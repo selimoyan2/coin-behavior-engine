@@ -1,0 +1,133 @@
+{
+  "sprint_id": "CBE_SPRINT_41_CROSS_ASSET_VALIDITY",
+  "generated_at_utc": "2026-12-14T21:18:19Z",
+  "data_provider": "https://data-api.binance.vision",
+  "provider_server_time_utc": "2026-12-14T21:13:31Z",
+  "requested_interval": "1h",
+  "requested_coverage_utc": [
+    "2022-01-01T00:00:00Z",
+    "2026-12-14T19:00:00Z"
+  ],
+  "reference_asset_btc": {
+    "dataset_id": "cbe_btcusdt_spot_v2026_12_s39",
+    "checksum_sha256": "a3e6cc8837689e507f31a81e9b2b0c6e723eaeb0327d0db8586afafbea51c778",
+    "reused_without_redownload": true
+  },
+  "assets": {
+    "ETHUSDT": {
+      "symbol": "ETHUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "quote_currency": "USDT",
+      "interval": "1h",
+      "local_file": "data\\versioned_datasets\\sprint41_cross_asset_1h\\ETHUSDT-1h-2022-01_to_2026-12.parquet",
+      "sha256": "bba7fa03c7f402d970945296095ada561b86215779fde4fe70d05025a29c85d5",
+      "size_bytes": 4064559,
+      "row_count": 43411,
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_timestamp_utc": "2026-12-14T19:00:00Z",
+      "duplicate_count": 0,
+      "misaligned_count": 0,
+      "incomplete_count": 0,
+      "synthetic_candles": 0,
+      "gap_count": 1,
+      "total_missing_bars": 1,
+      "gaps": [
+        {
+          "prev_utc": "2023-03-24T12:00:00Z",
+          "next_utc": "2023-03-24T14:00:00Z",
+          "missing_bars": 1,
+          "sample_missing_utc": [
+            "2023-03-24T13:00:00Z"
+          ]
+        }
+      ],
+      "ohlcv_checks": {
+        "finite": true,
+        "positive_prices": true,
+        "non_negative_volume": true,
+        "high_ge_low": true,
+        "high_ge_open_close": true,
+        "low_le_open_close": true
+      },
+      "validation_passed": true
+    },
+    "SOLUSDT": {
+      "symbol": "SOLUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "quote_currency": "USDT",
+      "interval": "1h",
+      "local_file": "data\\versioned_datasets\\sprint41_cross_asset_1h\\SOLUSDT-1h-2022-01_to_2026-12.parquet",
+      "sha256": "fc8d77852bcf770d93c507b6c898e64e45c562c960379369b33e42277172a1e1",
+      "size_bytes": 3494010,
+      "row_count": 43411,
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_timestamp_utc": "2026-12-14T19:00:00Z",
+      "duplicate_count": 0,
+      "misaligned_count": 0,
+      "incomplete_count": 0,
+      "synthetic_candles": 0,
+      "gap_count": 1,
+      "total_missing_bars": 1,
+      "gaps": [
+        {
+          "prev_utc": "2023-03-24T12:00:00Z",
+          "next_utc": "2023-03-24T14:00:00Z",
+          "missing_bars": 1,
+          "sample_missing_utc": [
+            "2023-03-24T13:00:00Z"
+          ]
+        }
+      ],
+      "ohlcv_checks": {
+        "finite": true,
+        "positive_prices": true,
+        "non_negative_volume": true,
+        "high_ge_low": true,
+        "high_ge_open_close": true,
+        "low_le_open_close": true
+      },
+      "validation_passed": true
+    },
+    "BNBUSDT": {
+      "symbol": "BNBUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "quote_currency": "USDT",
+      "interval": "1h",
+      "local_file": "data\\versioned_datasets\\sprint41_cross_asset_1h\\BNBUSDT-1h-2022-01_to_2026-12.parquet",
+      "sha256": "72813102550dda2a601092acaaec8e3f33b818256db0ec2bdc48c8cc8ddd480a",
+      "size_bytes": 3422161,
+      "row_count": 43411,
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_timestamp_utc": "2026-12-14T19:00:00Z",
+      "duplicate_count": 0,
+      "misaligned_count": 0,
+      "incomplete_count": 0,
+      "synthetic_candles": 0,
+      "gap_count": 1,
+      "total_missing_bars": 1,
+      "gaps": [
+        {
+          "prev_utc": "2023-03-24T12:00:00Z",
+          "next_utc": "2023-03-24T14:00:00Z",
+          "missing_bars": 1,
+          "sample_missing_utc": [
+            "2023-03-24T13:00:00Z"
+          ]
+        }
+      ],
+      "ohlcv_checks": {
+        "finite": true,
+        "positive_prices": true,
+        "non_negative_volume": true,
+        "high_ge_low": true,
+        "high_ge_open_close": true,
+        "low_le_open_close": true
+      },
+      "validation_passed": true
+    }
+  },
+  "all_assets_valid": true
+}
