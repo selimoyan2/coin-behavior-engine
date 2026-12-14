@@ -1,0 +1,168 @@
+{
+  "protocol_sha256": "c101cf6f2c4798823fa3763532d7b90c1d2d87fb00fbc2cce83f6c8512f67a51",
+  "forecast_calibration_policy": "FIXED_CLASSIFIER_WITH_ASSET_LOCAL_CALIBRATION",
+  "assets": {
+    "ETHUSDT": {
+      "4h": {
+        "eligible_observations": 690,
+        "unconditional_historical_mean_vol": {
+          "rmse": 47.8827,
+          "mae": 29.5163
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 55.3123,
+          "mae": 41.021
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 53.8018,
+          "mae": 40.8852
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 45.9705,
+          "mae": 29.9331
+        },
+        "relative_rmse_advantage_vs_ewma_pct": 14.56,
+        "paired_4h_loss_vs_ewma": {
+          "mean_squared_error_diff": 781.3503,
+          "ci_95_lower": 230.3658,
+          "ci_95_upper": 1385.712,
+          "p_value_one_sided_pos": 0.009995,
+          "p_value_two_sided": 0.014993,
+          "block_length_hours": 24,
+          "hac_t_stat": 2.8794,
+          "hac_p_one_sided_pos": 0.002054
+        },
+        "incremental_predictive_value_verdict": "LOWER_RMSE_BUT_SUPERIORITY_UNPROVEN",
+        "holm_9_adj_p_one_sided_pos": 0.05997
+      },
+      "12h": {
+        "eligible_observations": 682,
+        "unconditional_historical_mean_vol": {
+          "rmse": 44.5479,
+          "mae": 28.5902
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 47.5615,
+          "mae": 36.1734
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 44.3469,
+          "mae": 34.3984
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 40.4941,
+          "mae": 28.5709
+        },
+        "relative_rmse_advantage_vs_ewma_pct": 8.69
+      }
+    },
+    "SOLUSDT": {
+      "4h": {
+        "eligible_observations": 690,
+        "unconditional_historical_mean_vol": {
+          "rmse": 45.3002,
+          "mae": 32.5478
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 51.9564,
+          "mae": 38.0218
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 50.4464,
+          "mae": 37.7429
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 49.2702,
+          "mae": 35.4276
+        },
+        "relative_rmse_advantage_vs_ewma_pct": 2.33,
+        "paired_4h_loss_vs_ewma": {
+          "mean_squared_error_diff": 117.2823,
+          "ci_95_lower": -362.2399,
+          "ci_95_upper": 531.5022,
+          "p_value_one_sided_pos": 0.310345,
+          "p_value_two_sided": 0.595702,
+          "block_length_hours": 24,
+          "hac_t_stat": 0.5717,
+          "hac_p_one_sided_pos": 0.283847
+        },
+        "incremental_predictive_value_verdict": "LOWER_RMSE_BUT_SUPERIORITY_UNPROVEN",
+        "holm_9_adj_p_one_sided_pos": 0.310345
+      },
+      "12h": {
+        "eligible_observations": 682,
+        "unconditional_historical_mean_vol": {
+          "rmse": 40.3743,
+          "mae": 30.2941
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 44.734,
+          "mae": 32.6473
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 41.5943,
+          "mae": 31.6024
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 46.3263,
+          "mae": 33.5578
+        },
+        "relative_rmse_advantage_vs_ewma_pct": -11.38
+      }
+    },
+    "BNBUSDT": {
+      "4h": {
+        "eligible_observations": 690,
+        "unconditional_historical_mean_vol": {
+          "rmse": 41.7814,
+          "mae": 25.8879
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 46.1003,
+          "mae": 32.7205
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 45.7182,
+          "mae": 33.0499
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 38.4605,
+          "mae": 24.8085
+        },
+        "relative_rmse_advantage_vs_ewma_pct": 15.87,
+        "paired_4h_loss_vs_ewma": {
+          "mean_squared_error_diff": 610.9411,
+          "ci_95_lower": 273.0326,
+          "ci_95_upper": 1030.0754,
+          "p_value_one_sided_pos": 0.004998,
+          "p_value_two_sided": 0.004998,
+          "block_length_hours": 24,
+          "hac_t_stat": 3.0153,
+          "hac_p_one_sided_pos": 0.001331
+        },
+        "incremental_predictive_value_verdict": "SUPPORTED_INCREMENTAL_PREDICTIVE_VALUE",
+        "holm_9_adj_p_one_sided_pos": 0.039984
+      },
+      "12h": {
+        "eligible_observations": 682,
+        "unconditional_historical_mean_vol": {
+          "rmse": 40.7724,
+          "mae": 25.6672
+        },
+        "trailing_24h_realized_vol_persistence": {
+          "rmse": 39.5013,
+          "mae": 28.1286
+        },
+        "causal_ewma_vol_lambda_0_94": {
+          "rmse": 38.0553,
+          "mae": 27.837
+        },
+        "regime_conditioned_historical_mean_vol": {
+          "rmse": 34.2049,
+          "mae": 23.1702
+        },
+        "relative_rmse_advantage_vs_ewma_pct": 10.12
+      }
+    }
+  }
+}

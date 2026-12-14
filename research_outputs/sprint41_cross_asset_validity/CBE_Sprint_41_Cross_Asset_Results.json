@@ -1,0 +1,384 @@
+{
+  "sprint_id": "CBE_SPRINT_41_CROSS_ASSET_VALIDITY",
+  "executed_at_utc": "2026-12-14T21:20:53Z",
+  "protocol_sha256": "c101cf6f2c4798823fa3763532d7b90c1d2d87fb00fbc2cce83f6c8512f67a51",
+  "software_versions": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6"
+  },
+  "random_seed": 42,
+  "prefix_invariance_audits": {
+    "ETHUSDT": {
+      "historical_bars_checked": 42717,
+      "regime_label_mismatches": 0,
+      "prefix_invariance_passed": true
+    },
+    "SOLUSDT": {
+      "historical_bars_checked": 42717,
+      "regime_label_mismatches": 0,
+      "prefix_invariance_passed": true
+    },
+    "BNBUSDT": {
+      "historical_bars_checked": 42717,
+      "regime_label_mismatches": 0,
+      "prefix_invariance_passed": true
+    }
+  },
+  "cross_asset_correlations": {
+    "hourly_return_pearson_corr": {
+      "BTCUSDT": {
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.8971,
+        "SOLUSDT": 0.8611,
+        "BNBUSDT": 0.9045
+      },
+      "ETHUSDT": {
+        "BTCUSDT": 0.8971,
+        "ETHUSDT": 1.0,
+        "SOLUSDT": 0.8965,
+        "BNBUSDT": 0.9034
+      },
+      "SOLUSDT": {
+        "BTCUSDT": 0.8611,
+        "ETHUSDT": 0.8965,
+        "SOLUSDT": 1.0,
+        "BNBUSDT": 0.8822
+      },
+      "BNBUSDT": {
+        "BTCUSDT": 0.9045,
+        "ETHUSDT": 0.9034,
+        "SOLUSDT": 0.8822,
+        "BNBUSDT": 1.0
+      }
+    },
+    "forward_4h_vol_pearson_corr": {
+      "BTCUSDT": {
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.8908,
+        "SOLUSDT": 0.8428,
+        "BNBUSDT": 0.864
+      },
+      "ETHUSDT": {
+        "BTCUSDT": 0.8908,
+        "ETHUSDT": 1.0,
+        "SOLUSDT": 0.9111,
+        "BNBUSDT": 0.896
+      },
+      "SOLUSDT": {
+        "BTCUSDT": 0.8428,
+        "ETHUSDT": 0.9111,
+        "SOLUSDT": 1.0,
+        "BNBUSDT": 0.8931
+      },
+      "BNBUSDT": {
+        "BTCUSDT": 0.864,
+        "ETHUSDT": 0.896,
+        "SOLUSDT": 0.8931,
+        "BNBUSDT": 1.0
+      }
+    }
+  },
+  "summary_counts": {
+    "REPLICATED": 2,
+    "NOT_REPLICATED": 4,
+    "CONTRADICTORY_EVIDENCE": 0,
+    "INCONCLUSIVE": 0,
+    "INVALID_DATA_LEAKAGE": 0
+  },
+  "association_results": [
+    {
+      "test_id": "ETHUSDT_4h",
+      "asset": "ETHUSDT",
+      "horizon_hours": 4,
+      "tier": "PRIMARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 690,
+      "hv_obs": 165,
+      "non_hv_obs": 525,
+      "hv_distinct_episodes": 7,
+      "non_overlapping_windows": 172,
+      "lag1_autocorrelation": 0.8034,
+      "effective_sample_size_approx": 75.2,
+      "historical_delta_pct": 40.2202,
+      "hv_mean_vol_pct": 74.7639,
+      "non_hv_mean_vol_pct": 49.5901,
+      "observed_delta_pct": 25.1738,
+      "block_bootstrap": {
+        "observed_delta_pct": 25.1738,
+        "ci_95_lower_pct": 4.7193,
+        "ci_95_upper_pct": 48.4818,
+        "p_value_one_sided_pos": 0.017491,
+        "p_value_two_sided": 0.023488,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 25.1738,
+        "hac_se": 9.012,
+        "hac_t_stat": 2.7933,
+        "hac_p_one_sided_pos": 0.002681,
+        "hac_p_two_sided": 0.005362,
+        "maxlags": 4
+      },
+      "holm_9_adj_p_one_sided_pos": 0.072465,
+      "holm_9_adj_p_two_sided": 0.093952,
+      "replication_classification": "NOT_REPLICATED"
+    },
+    {
+      "test_id": "ETHUSDT_12h",
+      "asset": "ETHUSDT",
+      "horizon_hours": 12,
+      "tier": "SECONDARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 682,
+      "hv_obs": 165,
+      "non_hv_obs": 517,
+      "hv_distinct_episodes": 7,
+      "non_overlapping_windows": 56,
+      "lag1_autocorrelation": 0.9484,
+      "effective_sample_size_approx": 18.0,
+      "historical_delta_pct": 43.4518,
+      "hv_mean_vol_pct": 93.9449,
+      "non_hv_mean_vol_pct": 61.0377,
+      "observed_delta_pct": 32.9072,
+      "block_bootstrap": {
+        "observed_delta_pct": 32.9072,
+        "ci_95_lower_pct": 6.097,
+        "ci_95_upper_pct": 61.8989,
+        "p_value_one_sided_pos": 0.014493,
+        "p_value_two_sided": 0.018491,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 32.9072,
+        "hac_se": 12.5627,
+        "hac_t_stat": 2.6194,
+        "hac_p_one_sided_pos": 0.004502,
+        "hac_p_two_sided": 0.009004,
+        "maxlags": 12
+      },
+      "holm_9_adj_p_one_sided_pos": 0.072465,
+      "holm_9_adj_p_two_sided": 0.092455,
+      "replication_classification": "NOT_REPLICATED"
+    },
+    {
+      "test_id": "SOLUSDT_4h",
+      "asset": "SOLUSDT",
+      "horizon_hours": 4,
+      "tier": "PRIMARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 690,
+      "hv_obs": 96,
+      "non_hv_obs": 594,
+      "hv_distinct_episodes": 5,
+      "non_overlapping_windows": 172,
+      "lag1_autocorrelation": 0.8085,
+      "effective_sample_size_approx": 73.1,
+      "historical_delta_pct": 79.3623,
+      "hv_mean_vol_pct": 81.0997,
+      "non_hv_mean_vol_pct": 56.6467,
+      "observed_delta_pct": 24.453,
+      "block_bootstrap": {
+        "observed_delta_pct": 24.453,
+        "ci_95_lower_pct": -5.1144,
+        "ci_95_upper_pct": 51.0217,
+        "p_value_one_sided_pos": 0.042979,
+        "p_value_two_sided": 0.095452,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 24.453,
+        "hac_se": 10.2317,
+        "hac_t_stat": 2.3899,
+        "hac_p_one_sided_pos": 0.00856,
+        "hac_p_two_sided": 0.01712,
+        "maxlags": 4
+      },
+      "holm_9_adj_p_one_sided_pos": 0.128937,
+      "holm_9_adj_p_two_sided": 0.286356,
+      "replication_classification": "NOT_REPLICATED"
+    },
+    {
+      "test_id": "SOLUSDT_12h",
+      "asset": "SOLUSDT",
+      "horizon_hours": 12,
+      "tier": "SECONDARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 682,
+      "hv_obs": 96,
+      "non_hv_obs": 586,
+      "hv_distinct_episodes": 5,
+      "non_overlapping_windows": 56,
+      "lag1_autocorrelation": 0.9563,
+      "effective_sample_size_approx": 15.2,
+      "historical_delta_pct": 88.2498,
+      "hv_mean_vol_pct": 93.7321,
+      "non_hv_mean_vol_pct": 68.5761,
+      "observed_delta_pct": 25.1559,
+      "block_bootstrap": {
+        "observed_delta_pct": 25.1559,
+        "ci_95_lower_pct": -9.5614,
+        "ci_95_upper_pct": 56.2803,
+        "p_value_one_sided_pos": 0.062469,
+        "p_value_two_sided": 0.131434,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 25.1559,
+        "hac_se": 13.6671,
+        "hac_t_stat": 1.8406,
+        "hac_p_one_sided_pos": 0.033056,
+        "hac_p_two_sided": 0.066112,
+        "maxlags": 12
+      },
+      "holm_9_adj_p_one_sided_pos": 0.128937,
+      "holm_9_adj_p_two_sided": 0.286356,
+      "replication_classification": "NOT_REPLICATED"
+    },
+    {
+      "test_id": "BNBUSDT_4h",
+      "asset": "BNBUSDT",
+      "horizon_hours": 4,
+      "tier": "PRIMARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 690,
+      "hv_obs": 165,
+      "non_hv_obs": 525,
+      "hv_distinct_episodes": 5,
+      "non_overlapping_windows": 172,
+      "lag1_autocorrelation": 0.8074,
+      "effective_sample_size_approx": 73.5,
+      "historical_delta_pct": 42.784,
+      "hv_mean_vol_pct": 72.9106,
+      "non_hv_mean_vol_pct": 39.1544,
+      "observed_delta_pct": 33.7562,
+      "block_bootstrap": {
+        "observed_delta_pct": 33.7562,
+        "ci_95_lower_pct": 13.9075,
+        "ci_95_upper_pct": 52.8166,
+        "p_value_one_sided_pos": 0.003498,
+        "p_value_two_sided": 0.003998,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 33.7562,
+        "hac_se": 7.6481,
+        "hac_t_stat": 4.4137,
+        "hac_p_one_sided_pos": 6e-06,
+        "hac_p_two_sided": 1.2e-05,
+        "maxlags": 4
+      },
+      "holm_9_adj_p_one_sided_pos": 0.031482,
+      "holm_9_adj_p_two_sided": 0.035982,
+      "replication_classification": "REPLICATED"
+    },
+    {
+      "test_id": "BNBUSDT_12h",
+      "asset": "BNBUSDT",
+      "horizon_hours": 12,
+      "tier": "SECONDARY",
+      "sample_adequacy": "ADEQUATE",
+      "eligible_total_obs": 682,
+      "hv_obs": 165,
+      "non_hv_obs": 517,
+      "hv_distinct_episodes": 5,
+      "non_overlapping_windows": 56,
+      "lag1_autocorrelation": 0.9518,
+      "effective_sample_size_approx": 16.8,
+      "historical_delta_pct": 47.9705,
+      "hv_mean_vol_pct": 92.1511,
+      "non_hv_mean_vol_pct": 47.5643,
+      "observed_delta_pct": 44.5868,
+      "block_bootstrap": {
+        "observed_delta_pct": 44.5868,
+        "ci_95_lower_pct": 18.1406,
+        "ci_95_upper_pct": 73.6529,
+        "p_value_one_sided_pos": 0.005497,
+        "p_value_two_sided": 0.005497,
+        "valid_bootstrap_replicates": 2000,
+        "block_length_hours": 24
+      },
+      "newey_west_hac": {
+        "slope_delta_pct": 44.5868,
+        "hac_se": 11.6458,
+        "hac_t_stat": 3.8286,
+        "hac_p_one_sided_pos": 7e-05,
+        "hac_p_two_sided": 0.000141,
+        "maxlags": 12
+      },
+      "holm_9_adj_p_one_sided_pos": 0.039984,
+      "holm_9_adj_p_two_sided": 0.039984,
+      "replication_classification": "REPLICATED"
+    }
+  ],
+  "forecast_superiority_4h_results": [
+    {
+      "test_id": "ETHUSDT_4h_VS_EWMA",
+      "asset": "ETHUSDT",
+      "horizon_hours": 4,
+      "regime_rmse": 45.9705,
+      "ewma_rmse": 53.8018,
+      "relative_rmse_advantage_pct": 14.56,
+      "paired_loss": {
+        "mean_squared_error_diff": 781.3503,
+        "ci_95_lower": 230.3658,
+        "ci_95_upper": 1385.712,
+        "p_value_one_sided_pos": 0.009995,
+        "p_value_two_sided": 0.014993,
+        "block_length_hours": 24,
+        "hac_t_stat": 2.8794,
+        "hac_p_one_sided_pos": 0.002054
+      },
+      "holm_9_adj_p_one_sided_pos": 0.05997,
+      "holm_9_adj_p_two_sided": 0.089958,
+      "incremental_predictive_value_verdict": "LOWER_RMSE_BUT_SUPERIORITY_UNPROVEN"
+    },
+    {
+      "test_id": "SOLUSDT_4h_VS_EWMA",
+      "asset": "SOLUSDT",
+      "horizon_hours": 4,
+      "regime_rmse": 49.2702,
+      "ewma_rmse": 50.4464,
+      "relative_rmse_advantage_pct": 2.33,
+      "paired_loss": {
+        "mean_squared_error_diff": 117.2823,
+        "ci_95_lower": -362.2399,
+        "ci_95_upper": 531.5022,
+        "p_value_one_sided_pos": 0.310345,
+        "p_value_two_sided": 0.595702,
+        "block_length_hours": 24,
+        "hac_t_stat": 0.5717,
+        "hac_p_one_sided_pos": 0.283847
+      },
+      "holm_9_adj_p_one_sided_pos": 0.310345,
+      "holm_9_adj_p_two_sided": 0.595702,
+      "incremental_predictive_value_verdict": "LOWER_RMSE_BUT_SUPERIORITY_UNPROVEN"
+    },
+    {
+      "test_id": "BNBUSDT_4h_VS_EWMA",
+      "asset": "BNBUSDT",
+      "horizon_hours": 4,
+      "regime_rmse": 38.4605,
+      "ewma_rmse": 45.7182,
+      "relative_rmse_advantage_pct": 15.87,
+      "paired_loss": {
+        "mean_squared_error_diff": 610.9411,
+        "ci_95_lower": 273.0326,
+        "ci_95_upper": 1030.0754,
+        "p_value_one_sided_pos": 0.004998,
+        "p_value_two_sided": 0.004998,
+        "block_length_hours": 24,
+        "hac_t_stat": 3.0153,
+        "hac_p_one_sided_pos": 0.001331
+      },
+      "holm_9_adj_p_one_sided_pos": 0.039984,
+      "holm_9_adj_p_two_sided": 0.039984,
+      "incremental_predictive_value_verdict": "SUPPORTED_INCREMENTAL_PREDICTIVE_VALUE"
+    }
+  ]
+}

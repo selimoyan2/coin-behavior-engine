@@ -1,0 +1,38 @@
+{
+  "plan_id": "CBE_BTC_LONGER_HORIZON_OUT_OF_SAMPLE_PLAN_V1",
+  "created_at_utc": "2026-12-14T21:20:53Z",
+  "asset": "BTCUSDT",
+  "exchange": "BINANCE",
+  "market_type": "SPOT",
+  "data_source": "cbe_btcusdt_spot_refreshed_archive (hourly automated refresh, untouched by Sprint 40)",
+  "sprint40_cutoff_boundaries": {
+    "5m_last_evaluated_utc": "2026-12-14T20:15:00Z",
+    "1h_last_evaluated_utc": "2026-12-14T19:00:00Z"
+  },
+  "next_evaluation_start_boundaries": {
+    "5m_start_utc": "2026-12-14T20:20:00Z",
+    "1h_start_utc": "2026-12-14T20:00:00Z"
+  },
+  "planned_windows": {
+    "btc_90_day_window": {
+      "start_1h_utc": "2026-12-14T20:00:00Z",
+      "fixed_cutoff_1h_utc": "2027-03-14T20:00:00Z",
+      "expected_1h_bars": 2160,
+      "no_early_peeking": true,
+      "no_early_stopping": true
+    },
+    "btc_180_day_window": {
+      "start_1h_utc": "2026-12-14T20:00:00Z",
+      "fixed_cutoff_1h_utc": "2027-06-12T20:00:00Z",
+      "expected_1h_bars": 4320,
+      "no_early_peeking": true,
+      "no_early_stopping": true
+    }
+  },
+  "isolation_rules": {
+    "prospective_lockbox_reused": false,
+    "shadow_capture_outcomes_reused": false,
+    "production_cron_modified": false,
+    "executed_in_sprint41": false
+  }
+}

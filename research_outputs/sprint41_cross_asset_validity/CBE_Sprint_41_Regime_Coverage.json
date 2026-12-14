@@ -1,0 +1,269 @@
+{
+  "evaluation_period_1h_utc": [
+    "2026-11-15T22:00:00Z",
+    "2026-12-14T19:00:00Z"
+  ],
+  "cross_asset_correlations": {
+    "hourly_return_pearson_corr": {
+      "BTCUSDT": {
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.8971,
+        "SOLUSDT": 0.8611,
+        "BNBUSDT": 0.9045
+      },
+      "ETHUSDT": {
+        "BTCUSDT": 0.8971,
+        "ETHUSDT": 1.0,
+        "SOLUSDT": 0.8965,
+        "BNBUSDT": 0.9034
+      },
+      "SOLUSDT": {
+        "BTCUSDT": 0.8611,
+        "ETHUSDT": 0.8965,
+        "SOLUSDT": 1.0,
+        "BNBUSDT": 0.8822
+      },
+      "BNBUSDT": {
+        "BTCUSDT": 0.9045,
+        "ETHUSDT": 0.9034,
+        "SOLUSDT": 0.8822,
+        "BNBUSDT": 1.0
+      }
+    },
+    "forward_4h_vol_pearson_corr": {
+      "BTCUSDT": {
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.8908,
+        "SOLUSDT": 0.8428,
+        "BNBUSDT": 0.864
+      },
+      "ETHUSDT": {
+        "BTCUSDT": 0.8908,
+        "ETHUSDT": 1.0,
+        "SOLUSDT": 0.9111,
+        "BNBUSDT": 0.896
+      },
+      "SOLUSDT": {
+        "BTCUSDT": 0.8428,
+        "ETHUSDT": 0.9111,
+        "SOLUSDT": 1.0,
+        "BNBUSDT": 0.8931
+      },
+      "BNBUSDT": {
+        "BTCUSDT": 0.864,
+        "ETHUSDT": 0.896,
+        "SOLUSDT": 0.8931,
+        "BNBUSDT": 1.0
+      }
+    }
+  },
+  "assets": {
+    "ETHUSDT": {
+      "evaluation_period_1h_utc": [
+        "2026-11-15T22:00:00Z",
+        "2026-12-14T19:00:00Z"
+      ],
+      "total_evaluation_1h_bars": 694,
+      "total_distinct_episodes": 67,
+      "regimes_observed": [
+        "SIDEWAYS",
+        "UNCERTAIN",
+        "TRENDING_BULL",
+        "TRENDING_BEAR",
+        "POSSIBLE_REVERSAL",
+        "HIGH_VOLATILITY"
+      ],
+      "missing_regimes": [],
+      "per_regime_coverage": {
+        "SIDEWAYS": {
+          "observations_1h": 399,
+          "share_pct": 57.49,
+          "distinct_episodes": 27,
+          "completed_episodes": 26,
+          "censored_episodes": 1,
+          "mean_episode_hours": 14.78
+        },
+        "UNCERTAIN": {
+          "observations_1h": 49,
+          "share_pct": 7.06,
+          "distinct_episodes": 3,
+          "completed_episodes": 3,
+          "censored_episodes": 0,
+          "mean_episode_hours": 16.33
+        },
+        "TRENDING_BULL": {
+          "observations_1h": 38,
+          "share_pct": 5.48,
+          "distinct_episodes": 10,
+          "completed_episodes": 10,
+          "censored_episodes": 0,
+          "mean_episode_hours": 3.8
+        },
+        "TRENDING_BEAR": {
+          "observations_1h": 32,
+          "share_pct": 4.61,
+          "distinct_episodes": 12,
+          "completed_episodes": 12,
+          "censored_episodes": 0,
+          "mean_episode_hours": 2.67
+        },
+        "POSSIBLE_REVERSAL": {
+          "observations_1h": 11,
+          "share_pct": 1.59,
+          "distinct_episodes": 8,
+          "completed_episodes": 8,
+          "censored_episodes": 0,
+          "mean_episode_hours": 1.38
+        },
+        "HIGH_VOLATILITY": {
+          "observations_1h": 165,
+          "share_pct": 23.78,
+          "distinct_episodes": 7,
+          "completed_episodes": 6,
+          "censored_episodes": 1,
+          "mean_episode_hours": 23.57
+        }
+      },
+      "historical_hv_share_pct": 8.54,
+      "evaluation_hv_share_pct": 23.78
+    },
+    "SOLUSDT": {
+      "evaluation_period_1h_utc": [
+        "2026-11-15T22:00:00Z",
+        "2026-12-14T19:00:00Z"
+      ],
+      "total_evaluation_1h_bars": 694,
+      "total_distinct_episodes": 81,
+      "regimes_observed": [
+        "SIDEWAYS",
+        "UNCERTAIN",
+        "TRENDING_BULL",
+        "TRENDING_BEAR",
+        "POSSIBLE_REVERSAL",
+        "HIGH_VOLATILITY"
+      ],
+      "missing_regimes": [],
+      "per_regime_coverage": {
+        "SIDEWAYS": {
+          "observations_1h": 279,
+          "share_pct": 40.2,
+          "distinct_episodes": 31,
+          "completed_episodes": 31,
+          "censored_episodes": 0,
+          "mean_episode_hours": 9.0
+        },
+        "UNCERTAIN": {
+          "observations_1h": 144,
+          "share_pct": 20.75,
+          "distinct_episodes": 8,
+          "completed_episodes": 7,
+          "censored_episodes": 1,
+          "mean_episode_hours": 18.0
+        },
+        "TRENDING_BULL": {
+          "observations_1h": 73,
+          "share_pct": 10.52,
+          "distinct_episodes": 19,
+          "completed_episodes": 19,
+          "censored_episodes": 0,
+          "mean_episode_hours": 3.84
+        },
+        "TRENDING_BEAR": {
+          "observations_1h": 99,
+          "share_pct": 14.27,
+          "distinct_episodes": 15,
+          "completed_episodes": 15,
+          "censored_episodes": 0,
+          "mean_episode_hours": 6.6
+        },
+        "POSSIBLE_REVERSAL": {
+          "observations_1h": 3,
+          "share_pct": 0.43,
+          "distinct_episodes": 3,
+          "completed_episodes": 3,
+          "censored_episodes": 0,
+          "mean_episode_hours": 1.0
+        },
+        "HIGH_VOLATILITY": {
+          "observations_1h": 96,
+          "share_pct": 13.83,
+          "distinct_episodes": 5,
+          "completed_episodes": 4,
+          "censored_episodes": 1,
+          "mean_episode_hours": 19.2
+        }
+      },
+      "historical_hv_share_pct": 6.21,
+      "evaluation_hv_share_pct": 13.83
+    },
+    "BNBUSDT": {
+      "evaluation_period_1h_utc": [
+        "2026-11-15T22:00:00Z",
+        "2026-12-14T19:00:00Z"
+      ],
+      "total_evaluation_1h_bars": 694,
+      "total_distinct_episodes": 69,
+      "regimes_observed": [
+        "SIDEWAYS",
+        "UNCERTAIN",
+        "TRENDING_BULL",
+        "TRENDING_BEAR",
+        "POSSIBLE_REVERSAL",
+        "HIGH_VOLATILITY"
+      ],
+      "missing_regimes": [],
+      "per_regime_coverage": {
+        "SIDEWAYS": {
+          "observations_1h": 391,
+          "share_pct": 56.34,
+          "distinct_episodes": 27,
+          "completed_episodes": 26,
+          "censored_episodes": 1,
+          "mean_episode_hours": 14.48
+        },
+        "UNCERTAIN": {
+          "observations_1h": 76,
+          "share_pct": 10.95,
+          "distinct_episodes": 7,
+          "completed_episodes": 7,
+          "censored_episodes": 0,
+          "mean_episode_hours": 10.86
+        },
+        "TRENDING_BULL": {
+          "observations_1h": 13,
+          "share_pct": 1.87,
+          "distinct_episodes": 6,
+          "completed_episodes": 6,
+          "censored_episodes": 0,
+          "mean_episode_hours": 2.17
+        },
+        "TRENDING_BEAR": {
+          "observations_1h": 21,
+          "share_pct": 3.03,
+          "distinct_episodes": 11,
+          "completed_episodes": 11,
+          "censored_episodes": 0,
+          "mean_episode_hours": 1.91
+        },
+        "POSSIBLE_REVERSAL": {
+          "observations_1h": 28,
+          "share_pct": 4.03,
+          "distinct_episodes": 13,
+          "completed_episodes": 13,
+          "censored_episodes": 0,
+          "mean_episode_hours": 2.15
+        },
+        "HIGH_VOLATILITY": {
+          "observations_1h": 165,
+          "share_pct": 23.78,
+          "distinct_episodes": 5,
+          "completed_episodes": 4,
+          "censored_episodes": 1,
+          "mean_episode_hours": 33.0
+        }
+      },
+      "historical_hv_share_pct": 7.95,
+      "evaluation_hv_share_pct": 23.78
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "sprint_id": "CBE_SPRINT_41_CROSS_ASSET_VALIDITY",
+  "generated_at_utc": "2026-12-14T21:22:15Z",
+  "total_artifacts": 8,
+  "artifacts": {
+    "CBE_Sprint_41_Baseline_Comparison.json": {
+      "sha256": "bc8a5499b70e65a7ac12e339fdda7356982ad4f845fc013376d7a9eed12a1d9d",
+      "size_bytes": 5257
+    },
+    "CBE_Sprint_41_Cross_Asset_Results.csv": {
+      "sha256": "6fee55f2a41ed7157d6cef2acb1233d3c6d43ae7bbb6fd07504aa9d14b47ecec",
+      "size_bytes": 977
+    },
+    "CBE_Sprint_41_Cross_Asset_Results.json": {
+      "sha256": "342e1783af2afc9402f911d3aa0af3928096b7f0b0b1b44214c635d499b29f07",
+      "size_bytes": 11930
+    },
+    "CBE_Sprint_41_Dataset_Manifest.json": {
+      "sha256": "9f9809b87429fe4a442a62b2ed04a71d96680a0cf425ec2d9825a1b1aa24e05b",
+      "size_bytes": 4304
+    },
+    "CBE_Sprint_41_Preregistered_Protocol.json": {
+      "sha256": "c101cf6f2c4798823fa3763532d7b90c1d2d87fb00fbc2cce83f6c8512f67a51",
+      "size_bytes": 5822
+    },
+    "CBE_Sprint_41_Prospective_Research_Plan.json": {
+      "sha256": "32d67fae148706cdff034bc2c9e607d18eeb55ccf59d088317597be39a674386",
+      "size_bytes": 1271
+    },
+    "CBE_Sprint_41_Regime_Coverage.json": {
+      "sha256": "8087e7da7ffe50393a0f3171e1ac689314ade23b762e6a71482dd4e59d89fc68",
+      "size_bytes": 7508
+    },
+    "CBE_Sprint_41_Scientific_Report.md": {
+      "sha256": "e16f8a3616da6fc28c84282d8e40c93a0393101acc6b3ffee037d99b06159cb0",
+      "size_bytes": 7625
+    }
+  }
+}
