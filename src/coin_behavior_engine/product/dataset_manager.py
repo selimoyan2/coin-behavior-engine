@@ -250,36 +250,114 @@ class DatasetManager:
             "manifest_version": manifest.get("manifest_version"),
         }
 
+    @staticmethod
+    def classify_freshness_status(
+        age_seconds: Optional[float],
+        timeframe_seconds: int = 300,
+        is_frozen_snapshot: bool = False,
+        provider_available: bool = True,
+    ) -> str:
+        """Deterministic freshness status classification aligned with Sprint 39 contract.
+
+        Categories:
+        - FROZEN_RESEARCH_SNAPSHOT: intentionally frozen offline research archive
+        - PROVIDER_UNAVAILABLE: upstream data provider unreachable
+        - UNKNOWN: missing or unparseable timestamp
+        - FRESH: age <= 2 * timeframe_seconds
+        - DELAYED: 2 * timeframe_seconds < age <= 12 * timeframe_seconds
+        - STALE: age > 12 * timeframe_seconds
+        """
+        if is_frozen_snapshot:
+            return "FROZEN_RESEARCH_SNAPSHOT"
+        if not provider_available:
+            return "PROVIDER_UNAVAILABLE"
+        if age_seconds is None or age_seconds < 0:
+            return "UNKNOWN"
+        if age_seconds <= 2 * timeframe_seconds:
+            return "FRESH"
+        if age_seconds <= 12 * timeframe_seconds:
+            return "DELAYED"
+        return "STALE"
+
     def get_freshness_metrics(self) -> Dict[str, Any]:
-        """Return dataset cutoff, age, and historical freshness telemetry."""
+        """Return dataset cutoff, age, worker separation, and truthful freshness telemetry."""
         manifest = self.get_manifest()
-        latest_candle = manifest.get("latest_candle_utc") or "2026-09-30T23:55:00Z"
+        now_dt = datetime.now(timezone.utc)
+        now_utc_iso = now_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        latest_candle_info = self.get_latest_candle("5m")
+        latest_candle = (
+            (latest_candle_info or {}).get("timestamp_utc")
+            or manifest.get("latest_candle_utc")
+        )
         cutoff = latest_candle
 
-        days_since = None
-        try:
-            cutoff_dt = datetime.fromisoformat(cutoff.replace("Z", "+00:00"))
-            now_dt = datetime.now(timezone.utc)
-            days_since = round((now_dt - cutoff_dt).total_seconds() / 86400, 1)
-        except Exception:
-            days_since = 24.5
+        archive_age_sec: Optional[float] = None
+        days_since: Optional[float] = None
+        if cutoff:
+            try:
+                cutoff_dt = datetime.fromisoformat(cutoff.replace("Z", "+00:00"))
+                archive_age_sec = max(0.0, (now_dt - cutoff_dt).total_seconds())
+                days_since = round(archive_age_sec / 86400.0, 1)
+            except Exception:
+                archive_age_sec = None
+                days_since = None
 
-        latest_month = manifest.get("latest_month", "2026-09")
+        # Read worker last processed bar separately (never conflate with archive candle)
+        worker_last_bar: Optional[str] = None
+        worker_age_sec: Optional[float] = None
+        state_file = self.base_dir.parent / "prospective" / "current_state.json"
+        if state_file.exists():
+            try:
+                st = json.loads(state_file.read_text(encoding="utf-8"))
+                worker_last_bar = st.get("last_processed_bar") or None
+                if worker_last_bar:
+                    w_dt = datetime.fromisoformat(worker_last_bar.replace("Z", "+00:00"))
+                    worker_age_sec = max(0.0, (now_dt - w_dt).total_seconds())
+            except Exception:
+                worker_last_bar = None
+                worker_age_sec = None
+
+        latest_month = manifest.get("latest_month", "UNKNOWN")
         tier = "T-0_CURRENT_PERIOD" if latest_month >= "2026-10" else "T-1_REFINED_ARCHIVE"
+        archive_freshness_status = self.classify_freshness_status(
+            age_seconds=archive_age_sec,
+            timeframe_seconds=300,
+            is_frozen_snapshot=True,
+        )
+        archive_age_classification = self.classify_freshness_status(
+            age_seconds=archive_age_sec,
+            timeframe_seconds=300,
+            is_frozen_snapshot=False,
+        )
+        worker_freshness_status = self.classify_freshness_status(
+            age_seconds=worker_age_sec,
+            timeframe_seconds=300,
+            is_frozen_snapshot=False,
+        )
 
         return {
             "freshness_tier": tier,
             "latest_archive_month": latest_month,
-            "current_candidate_month": "2026-10",
-            "current_candidate_status": "SOURCE_NOT_AVAILABLE",
-            "freshness_ratio_pct": 100.0,
+            "current_candidate_month": latest_month,
+            "current_candidate_status": "FROZEN_RESEARCH_SNAPSHOT",
+            "freshness_ratio_pct": 100.0 if latest_candle else 0.0,
             "latest_imported_candle_utc": latest_candle,
+            "archive_latest_closed_candle_utc": latest_candle,
+            "research_snapshot_cutoff_utc": cutoff,
             "dataset_cutoff_utc": cutoff,
+            "worker_last_processed_bar_utc": worker_last_bar,
+            "latest_successful_ingestion_utc": manifest.get("generated_at_utc"),
+            "current_utc_timestamp": now_utc_iso,
             "dataset_manifest_version": manifest.get("manifest_version", "UNKNOWN"),
             "manifest_generated_at_utc": manifest.get("generated_at_utc"),
             "total_available_months": len(manifest.get("available_months", [])),
             "days_since_archive_cutoff": days_since,
-            "status_label": "DONDURULMUŞ TARİHSEL ARŞİV (FROZEN ARCHIVE)",
+            "archive_freshness_status": archive_freshness_status,
+            "archive_age_classification": archive_age_classification,
+            "worker_freshness_status": worker_freshness_status,
+            "provider_availability": "OFFLINE_RESEARCH_MODE",
+            "status_label": "DONDURULMUŞ TARİHSEL ARŞİV (FROZEN RESEARCH SNAPSHOT)",
             "live_connectivity_implication": "ZERO_LIVE_CONNECTIVITY (STRICTLY_OFFLINE)",
         }
 

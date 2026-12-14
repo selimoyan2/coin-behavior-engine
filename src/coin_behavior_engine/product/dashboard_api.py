@@ -3516,10 +3516,14 @@ class ProductDashboardApiService:
         manifest = ContentIntegrityEngine.generate_canonical_manifest()
         manifest_sha = manifest.get("manifest_sha256", "UNKNOWN")
 
+        raw_env = os.environ.get("CBE_ENV", "").strip()
+        resolved_env = raw_env if raw_env else "UNCONFIGURED"
+
         return {
             "status": "success",
             "application_name": "Coin Behavior Engine",
-            "environment": os.environ.get("CBE_ENV", "staging"),
+            "environment": resolved_env,
+            "environment_configured": bool(raw_env),
             "canonical_model_version": f"{FROZEN_MODEL_VERSION} (FROZEN)",
             "source_commit_sha": source_commit,
             "build_commit_sha": build_commit,
@@ -3544,6 +3548,7 @@ class ProductDashboardApiService:
         return {
             "status": "success",
             "environment": identity["environment"],
+            "environment_configured": identity.get("environment_configured", False),
             "application_version": identity["canonical_model_version"],
             "build_commit": identity["build_commit_sha"],
             "build_commit_short": short_rev,

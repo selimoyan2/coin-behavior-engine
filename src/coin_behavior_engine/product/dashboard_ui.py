@@ -15,6 +15,9 @@ Provides a unified, responsive, dark-mode research workspace:
 from __future__ import annotations
 
 
+DASHBOARD_VERSION = "V15"
+
+
 def render_product_dashboard_html() -> str:
     """Render the master CBE Product Dashboard HTML."""
     html = """<!DOCTYPE html>
@@ -22,8 +25,8 @@ def render_product_dashboard_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Coin Behavior Engine | Araştırma Portalı & Piyasa İstihbaratı V13</title>
-  <meta name="application-name" content="Coin Behavior Engine | Araştırma Portalı & Piyasa İstihbaratı V12 / V13">
+  <title>Coin Behavior Engine | Araştırma Portalı & Piyasa İstihbaratı __DASHBOARD_VERSION__</title>
+  <meta name="application-name" content="Coin Behavior Engine | Araştırma Portalı & Piyasa İstihbaratı __DASHBOARD_VERSION__">
   <meta name="description" content="Coin Behavior Engine piyasa davranışı, araştırma sonuçları, yönetişim ve kanıt arşivi.">
   <style>
     :root {
@@ -8339,38 +8342,73 @@ def render_product_dashboard_html() -> str:
 
     function renderRegimeTransitionMatrix(matData) {
       const tbody = document.getElementById("regime-matrix-tbody");
-      if (!tbody || !matData || !matData.probabilities_matrix) return;
+      if (!tbody) return;
 
-      const regimes = matData.regimes || [];
-      const probs = matData.probabilities_matrix;
-      const cells = matData.cells || [];
+      const regimes = Array.isArray(matData && matData.regimes) ? matData.regimes : [];
+      const probs = Array.isArray(matData && matData.probabilities_matrix) ? matData.probabilities_matrix : [];
+      const cells = Array.isArray(matData && matData.cells) ? matData.cells : [];
+
+      if (regimes.length === 0 || probs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="padding: 16px; text-align: center; color: #94a3b8;">Rejim geçiş matrisi verisi şu anda mevcut değil.</td></tr>`;
+        const badgeEmpty = document.getElementById("matrix-continuity-badge");
+        if (badgeEmpty) {
+          badgeEmpty.innerHTML = "ℹ️ Geçiş matrisi verisi bulunamadı";
+          badgeEmpty.style.background = "#1e293b";
+          badgeEmpty.style.color = "#94a3b8";
+        }
+        return;
+      }
 
       let html = "";
       for (let i = 0; i < regimes.length; i++) {
         const fromR = regimes[i];
+        const rowProbs = Array.isArray(probs[i]) ? probs[i] : [];
         html += `<tr style="border-bottom: 1px solid #1e293b;">`;
         html += `<td style="padding: 8px 10px; text-align: left; font-weight: bold; color: #cbd5e1; background: #0f172a;">${fromR}</td>`;
 
         for (let j = 0; j < regimes.length; j++) {
           const toR = regimes[j];
-          const p = probs[i][j];
-          const cellObj = cells.find(c => c.from_regime === fromR && c.to_regime === toR);
-          const ciLow = cellObj ? cellObj.bayesian_ci_lower_95 : 0;
-          const ciHigh = cellObj ? cellObj.bayesian_ci_upper_95 : 0;
+          const rawP = rowProbs[j];
+          const p = (typeof rawP === "number" && Number.isFinite(rawP)) ? rawP : null;
+          const cellObj = cells.find(c => c && c.from_regime === fromR && c.to_regime === toR);
+
+          let ciLow = null;
+          let ciHigh = null;
+          if (cellObj) {
+            if (Array.isArray(cellObj.credible_interval_95) && cellObj.credible_interval_95.length >= 2) {
+              const lVal = Number(cellObj.credible_interval_95[0]);
+              const hVal = Number(cellObj.credible_interval_95[1]);
+              if (Number.isFinite(lVal) && Number.isFinite(hVal)) {
+                ciLow = lVal;
+                ciHigh = hVal;
+              }
+            } else if (
+              typeof cellObj.bayesian_ci_lower_95 === "number" && Number.isFinite(cellObj.bayesian_ci_lower_95) &&
+              typeof cellObj.bayesian_ci_upper_95 === "number" && Number.isFinite(cellObj.bayesian_ci_upper_95)
+            ) {
+              ciLow = cellObj.bayesian_ci_lower_95;
+              ciHigh = cellObj.bayesian_ci_upper_95;
+            }
+          }
+
           const isDiag = (i === j);
 
           // Color scale
           let bg = "#0f172a";
-          if (p > 0.60) bg = "#1e3a8a";
-          else if (p > 0.30) bg = "#1e293b";
-          else if (p > 0.10) bg = "#172554";
+          if (p !== null) {
+            if (p > 0.60) bg = "#1e3a8a";
+            else if (p > 0.30) bg = "#1e293b";
+            else if (p > 0.10) bg = "#172554";
+          }
 
+          const probLabel = p !== null ? `%${(p * 100).toFixed(1)}` : "N/A";
+          const ciLabel = (ciLow !== null && ciHigh !== null) ? `[${ciLow.toFixed(2)}, ${ciHigh.toFixed(2)}]` : "[N/A]";
           const warnBadge = (cellObj && cellObj.low_sample_warning) ? `<span style="font-size: 8px; color: #f59e0b; display: block;">⚠️ N<30</span>` : "";
 
           html += `
             <td onclick="openRegimeCellDrawer('${fromR}', '${toR}')" style="background: ${bg}; padding: 8px 6px; cursor: pointer; border: 1px solid #334155; transition: all 0.2s;" onmouseover="this.style.borderColor='#38bdf8'" onmouseout="this.style.borderColor='#334155'">
-              <div style="font-weight: bold; color: ${isDiag ? '#60a5fa' : '#fff'}; font-size: 12px;">%${(p * 100).toFixed(1)}</div>
-              <div style="font-size: 9px; color: #94a3b8; margin-top: 2px;">[${ciLow.toFixed(2)}, ${ciHigh.toFixed(2)}]</div>
+              <div style="font-weight: bold; color: ${isDiag ? '#60a5fa' : '#fff'}; font-size: 12px;">${probLabel}</div>
+              <div style="font-size: 9px; color: #94a3b8; margin-top: 2px;">${ciLabel}</div>
               ${warnBadge}
             </td>
           `;
@@ -8382,12 +8420,18 @@ def render_product_dashboard_html() -> str:
       // Update continuity badge
       const badge = document.getElementById("matrix-continuity-badge");
       if (badge) {
+        const obsCount = (typeof matData.total_transitions_observed === "number" && Number.isFinite(matData.total_transitions_observed))
+          ? matData.total_transitions_observed.toLocaleString()
+          : "N/A";
+        const gapCount = (typeof matData.data_gap_count === "number" && Number.isFinite(matData.data_gap_count))
+          ? matData.data_gap_count
+          : "N/A";
         if (matData.timestamp_continuity_verified) {
-          badge.innerHTML = `✓ Zaman Sürekliliği Doğrulandı (Gözlem: ${matData.total_transitions_observed.toLocaleString()}, Gaps: ${matData.data_gap_count})`;
+          badge.innerHTML = `✓ Zaman Sürekliliği Doğrulandı (Gözlem: ${obsCount}, Gaps: ${gapCount})`;
           badge.style.background = "#064e3b";
           badge.style.color = "#6ee7b7";
         } else {
-          badge.innerHTML = `⚠️ Zaman Boşluğu Tespit Edildi (${matData.data_gap_count} kesinti)`;
+          badge.innerHTML = `⚠️ Zaman Boşluğu Tespit Edildi (${gapCount} kesinti)`;
           badge.style.background = "#450a0a";
           badge.style.color = "#fca5a5";
         }
@@ -9137,6 +9181,7 @@ def render_product_dashboard_html() -> str:
     # Inject Navigation System V2 scripts
     html = html.replace("</script>\n</body>", render_navigation_system_v2_scripts() + "\n</script>\n</body>", 1)
 
+    html = html.replace("__DASHBOARD_VERSION__", DASHBOARD_VERSION)
     return html
 
 

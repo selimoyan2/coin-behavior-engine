@@ -49,6 +49,7 @@ data/shadow_v080/
 data/cache/
 data/binance_spot_multiyear/1m/
 data/multiyear/
+data/versioned_datasets/
 data/research_library/
 research_outputs/reports/
 

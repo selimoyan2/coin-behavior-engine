@@ -1,0 +1,599 @@
+{
+  "dataset_id": "cbe_btcusdt_spot_v2026_12_s39",
+  "schema_version": "1.0.0",
+  "created_at_utc": "2026-12-14T20:24:48Z",
+  "provider_server_time_utc": "2026-12-14T20:23:24Z",
+  "data_provider": "https://data-api.binance.vision",
+  "exchange": "BINANCE",
+  "market_type": "SPOT",
+  "quote_currency": "USDT",
+  "asset_universe": [
+    "BTCUSDT"
+  ],
+  "asset_universe_count": 1,
+  "supported_intervals": [
+    "5m",
+    "15m",
+    "1h",
+    "4h",
+    "1d"
+  ],
+  "parent_dataset": {
+    "dataset_id": "cbe-manifest-v2-73a6212acca3",
+    "path": "data/binance_spot_multiyear",
+    "manifest_sha256_before": "1ff50222c31a486b094a7f2ac9f06d38b1258527e5492acbef5faf9a73c55f14",
+    "manifest_sha256_after": "1ff50222c31a486b094a7f2ac9f06d38b1258527e5492acbef5faf9a73c55f14",
+    "preserved_unchanged": true,
+    "reused_immutable_parquet_files": 290
+  },
+  "coverage": {
+    "first_candle_utc": "2022-01-01T00:00:00Z",
+    "last_closed_candle_5m_utc": "2026-12-14T20:15:00Z",
+    "provider_latest_closed_5m_utc": "2026-12-14T20:15:00Z",
+    "recovery_start_5m_utc": "2026-11-15T21:20:00Z",
+    "recovery_end_5m_utc": "2026-12-14T20:15:00Z",
+    "total_months": 60,
+    "complete_months": 59,
+    "partial_months": 1,
+    "months_range": "2022-01..2026-12"
+  },
+  "recovery_metrics": {
+    "total_new_candles_appended_all_timeframes": 12014,
+    "new_5m_candles_appended": 8340,
+    "known_missing_5m_before": 8,
+    "known_missing_5m_recovered": 8,
+    "known_missing_5m_remaining": 0,
+    "additional_5m_gaps_discovered": 0,
+    "total_unresolved_5m_gaps": 0,
+    "duplicate_candles": 0,
+    "duplicates_prevented_during_merge": 3,
+    "synthetic_candles": 0,
+    "incomplete_candles_imported": 0
+  },
+  "known_8_gaps_audit": [
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-03T05:15:00Z",
+      "expected_open_time_ms": 1793682900000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-03T05:10:00Z",
+      "next_adjacent_candle_utc": "2026-11-03T05:30:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76828.01,
+      "recovered_volume": 21.04243
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-03T05:20:00Z",
+      "expected_open_time_ms": 1793683200000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-03T05:10:00Z",
+      "next_adjacent_candle_utc": "2026-11-03T05:30:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76826.01,
+      "recovered_volume": 17.19345
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-03T05:25:00Z",
+      "expected_open_time_ms": 1793683500000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-03T05:10:00Z",
+      "next_adjacent_candle_utc": "2026-11-03T05:30:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76725.09,
+      "recovered_volume": 31.12485
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-04T22:00:00Z",
+      "expected_open_time_ms": 1793829600000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-04T21:55:00Z",
+      "next_adjacent_candle_utc": "2026-11-04T22:05:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 80288.59,
+      "recovered_volume": 20.38993
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-05T01:35:00Z",
+      "expected_open_time_ms": 1793842500000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-05T01:30:00Z",
+      "next_adjacent_candle_utc": "2026-11-05T01:40:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 80655.85,
+      "recovered_volume": 44.13514
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-07T09:00:00Z",
+      "expected_open_time_ms": 1794042000000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-07T08:55:00Z",
+      "next_adjacent_candle_utc": "2026-11-07T09:15:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76176.0,
+      "recovered_volume": 32.38346
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-07T09:05:00Z",
+      "expected_open_time_ms": 1794042300000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-07T08:55:00Z",
+      "next_adjacent_candle_utc": "2026-11-07T09:15:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76155.2,
+      "recovered_volume": 13.39727
+    },
+    {
+      "asset": "BTCUSDT",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "timeframe": "5m",
+      "expected_utc": "2026-11-07T09:10:00Z",
+      "expected_open_time_ms": 1794042600000,
+      "already_in_original": false,
+      "previous_adjacent_candle_utc": "2026-11-07T08:55:00Z",
+      "next_adjacent_candle_utc": "2026-11-07T09:15:00Z",
+      "authoritative_source": "https://data-api.binance.vision/api/v3/klines",
+      "source_available": true,
+      "classification": "RECOVERABLE_SOURCE_GAP",
+      "recovery_result": "RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+      "recovered_close": 76193.61,
+      "recovered_volume": 11.79149
+    }
+  ],
+  "intervals": {
+    "5m": {
+      "reused_immutable_months_count": 58,
+      "original_2026_11_rows": 4280,
+      "original_last_candle_utc": "2026-11-15T21:15:00Z",
+      "recovery_start_utc": "2026-11-15T21:20:00Z",
+      "latest_closed_candle_utc": "2026-12-14T20:15:00Z",
+      "provider_latest_closed_expected_utc": "2026-12-14T20:15:00Z",
+      "new_candles_appended": 8340,
+      "recovered_gap_candles": 8,
+      "duplicates_prevented": 0,
+      "shared_historical_overlap_identical": true,
+      "documented_corrections": [],
+      "materialized_months": {
+        "2026-11": {
+          "file": "5m/BTCUSDT-5m-2026-11.parquet",
+          "sha256": "bb74178aef8176e483911e42470e8b1ef720b0af8975bfbde6d5dd0aeca08249",
+          "validation": {
+            "valid": true,
+            "row_count": 8640,
+            "first_timestamp_utc": "2026-11-01T00:00:00Z",
+            "last_timestamp_utc": "2026-11-30T23:55:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        },
+        "2026-12": {
+          "file": "5m/BTCUSDT-5m-2026-12.parquet",
+          "sha256": "02e0c4916426118dabaedf04e66aea17d3034069881633943049700c1f2dc230",
+          "validation": {
+            "valid": true,
+            "row_count": 3988,
+            "first_timestamp_utc": "2026-12-01T00:00:00Z",
+            "last_timestamp_utc": "2026-12-14T20:15:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        }
+      }
+    },
+    "15m": {
+      "reused_immutable_months_count": 58,
+      "original_2026_11_rows": 1428,
+      "original_last_candle_utc": "2026-11-15T21:15:00Z",
+      "recovery_start_utc": "2026-11-15T21:30:00Z",
+      "latest_closed_candle_utc": "2026-12-14T20:00:00Z",
+      "provider_latest_closed_expected_utc": "2026-12-14T20:00:00Z",
+      "new_candles_appended": 2779,
+      "recovered_gap_candles": 0,
+      "duplicates_prevented": 1,
+      "shared_historical_overlap_identical": true,
+      "documented_corrections": [
+        {
+          "type": "MISALIGNED_TIMESTAMP_REPAIRED_FROM_AUTHORITATIVE_SOURCE",
+          "original_misaligned_utc": "2026-11-04T22:05:00Z",
+          "corrected_aligned_utc": "2026-11-04T22:00:00Z",
+          "recovered_from_provider": true
+        },
+        {
+          "type": "MISSING_BAR_RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+          "gap_start_utc": "2026-11-03T05:15:00Z",
+          "gap_end_utc": "2026-11-03T05:15:00Z",
+          "recovered_bars": 1
+        },
+        {
+          "type": "MISSING_BAR_RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+          "gap_start_utc": "2026-11-04T22:00:00Z",
+          "gap_end_utc": "2026-11-04T22:00:00Z",
+          "recovered_bars": 1
+        },
+        {
+          "type": "MISSING_BAR_RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+          "gap_start_utc": "2026-11-07T09:00:00Z",
+          "gap_end_utc": "2026-11-07T09:00:00Z",
+          "recovered_bars": 1
+        }
+      ],
+      "materialized_months": {
+        "2026-11": {
+          "file": "15m/BTCUSDT-15m-2026-11.parquet",
+          "sha256": "9e975d52cb43d07e36745c12322e107a35c48c5b4361505673cd254c6afcf280",
+          "validation": {
+            "valid": true,
+            "row_count": 2880,
+            "first_timestamp_utc": "2026-11-01T00:00:00Z",
+            "last_timestamp_utc": "2026-11-30T23:45:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        },
+        "2026-12": {
+          "file": "15m/BTCUSDT-15m-2026-12.parquet",
+          "sha256": "4a43db2da01835522485fdf373fd758e79ab81290fabebb4ca520424b6f3e3b3",
+          "validation": {
+            "valid": true,
+            "row_count": 1329,
+            "first_timestamp_utc": "2026-12-01T00:00:00Z",
+            "last_timestamp_utc": "2026-12-14T20:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        }
+      }
+    },
+    "1h": {
+      "reused_immutable_months_count": 58,
+      "original_2026_11_rows": 358,
+      "original_last_candle_utc": "2026-11-15T21:00:00Z",
+      "recovery_start_utc": "2026-11-15T22:00:00Z",
+      "latest_closed_candle_utc": "2026-12-14T19:00:00Z",
+      "provider_latest_closed_expected_utc": "2026-12-14T19:00:00Z",
+      "new_candles_appended": 694,
+      "recovered_gap_candles": 0,
+      "duplicates_prevented": 2,
+      "shared_historical_overlap_identical": true,
+      "documented_corrections": [
+        {
+          "type": "MISALIGNED_TIMESTAMP_REPAIRED_FROM_AUTHORITATIVE_SOURCE",
+          "original_misaligned_utc": "2026-11-04T22:05:00Z",
+          "corrected_aligned_utc": "2026-11-04T22:00:00Z",
+          "recovered_from_provider": true
+        },
+        {
+          "type": "MISALIGNED_TIMESTAMP_REPAIRED_FROM_AUTHORITATIVE_SOURCE",
+          "original_misaligned_utc": "2026-11-07T09:15:00Z",
+          "corrected_aligned_utc": "2026-11-07T09:00:00Z",
+          "recovered_from_provider": true
+        },
+        {
+          "type": "MISSING_BAR_RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+          "gap_start_utc": "2026-11-04T22:00:00Z",
+          "gap_end_utc": "2026-11-04T22:00:00Z",
+          "recovered_bars": 1
+        },
+        {
+          "type": "MISSING_BAR_RECOVERED_FROM_AUTHORITATIVE_SOURCE",
+          "gap_start_utc": "2026-11-07T09:00:00Z",
+          "gap_end_utc": "2026-11-07T09:00:00Z",
+          "recovered_bars": 1
+        }
+      ],
+      "materialized_months": {
+        "2026-11": {
+          "file": "1h/BTCUSDT-1h-2026-11.parquet",
+          "sha256": "dbc935c1ed03d1fcdad07c13691a6938b6617bcf1f1661e693c690e863a0c521",
+          "validation": {
+            "valid": true,
+            "row_count": 720,
+            "first_timestamp_utc": "2026-11-01T00:00:00Z",
+            "last_timestamp_utc": "2026-11-30T23:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        },
+        "2026-12": {
+          "file": "1h/BTCUSDT-1h-2026-12.parquet",
+          "sha256": "a43387875589eab5d17ed6143af269b39e0c2edd195958a1f4d7226562c4ab31",
+          "validation": {
+            "valid": true,
+            "row_count": 332,
+            "first_timestamp_utc": "2026-12-01T00:00:00Z",
+            "last_timestamp_utc": "2026-12-14T19:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        }
+      }
+    },
+    "4h": {
+      "reused_immutable_months_count": 58,
+      "original_2026_11_rows": 90,
+      "original_last_candle_utc": "2026-11-15T20:00:00Z",
+      "recovery_start_utc": "2026-11-16T00:00:00Z",
+      "latest_closed_candle_utc": "2026-12-14T16:00:00Z",
+      "provider_latest_closed_expected_utc": "2026-12-14T16:00:00Z",
+      "new_candles_appended": 173,
+      "recovered_gap_candles": 0,
+      "duplicates_prevented": 0,
+      "shared_historical_overlap_identical": true,
+      "documented_corrections": [],
+      "materialized_months": {
+        "2026-11": {
+          "file": "4h/BTCUSDT-4h-2026-11.parquet",
+          "sha256": "1730338929afac72c285a2d7a5fd1f2af65fc667c1aa0a651a4c2d370b0b9f62",
+          "validation": {
+            "valid": true,
+            "row_count": 180,
+            "first_timestamp_utc": "2026-11-01T00:00:00Z",
+            "last_timestamp_utc": "2026-11-30T20:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        },
+        "2026-12": {
+          "file": "4h/BTCUSDT-4h-2026-12.parquet",
+          "sha256": "0e8c726cb204e20bf545b3ba0ede1f9b60ae7b4cf74384d2468f79680e4cd0a7",
+          "validation": {
+            "valid": true,
+            "row_count": 83,
+            "first_timestamp_utc": "2026-12-01T00:00:00Z",
+            "last_timestamp_utc": "2026-12-14T16:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        }
+      }
+    },
+    "1d": {
+      "reused_immutable_months_count": 58,
+      "original_2026_11_rows": 15,
+      "original_last_candle_utc": "2026-11-15T00:00:00Z",
+      "recovery_start_utc": "2026-11-16T00:00:00Z",
+      "latest_closed_candle_utc": "2026-12-13T00:00:00Z",
+      "provider_latest_closed_expected_utc": "2026-12-13T00:00:00Z",
+      "new_candles_appended": 28,
+      "recovered_gap_candles": 0,
+      "duplicates_prevented": 0,
+      "shared_historical_overlap_identical": true,
+      "documented_corrections": [],
+      "materialized_months": {
+        "2026-11": {
+          "file": "1d/BTCUSDT-1d-2026-11.parquet",
+          "sha256": "02bba1083c0da6c08365743a2e950a91cb2e61ec2fd79391080571c0aeaa2e8b",
+          "validation": {
+            "valid": true,
+            "row_count": 30,
+            "first_timestamp_utc": "2026-11-01T00:00:00Z",
+            "last_timestamp_utc": "2026-11-30T00:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        },
+        "2026-12": {
+          "file": "1d/BTCUSDT-1d-2026-12.parquet",
+          "sha256": "0f4c2453148b84f265a4d5e35315a1da46eb2a2eef8d92de3af0d1d5dd4b61a3",
+          "validation": {
+            "valid": true,
+            "row_count": 13,
+            "first_timestamp_utc": "2026-12-01T00:00:00Z",
+            "last_timestamp_utc": "2026-12-13T00:00:00Z",
+            "duplicate_count": 0,
+            "strictly_ordered": true,
+            "misaligned_count": 0,
+            "future_count": 0,
+            "incomplete_count": 0,
+            "utc_tz_ok": true,
+            "ohlcv_checks": {
+              "finite": true,
+              "positive_prices": true,
+              "non_negative_volume": true,
+              "high_ge_low": true,
+              "high_ge_open_close": true,
+              "low_le_open_close": true
+            },
+            "gap_count": 0,
+            "total_missing_bars": 0,
+            "gaps": []
+          }
+        }
+      }
+    }
+  },
+  "dataset_checksum_sha256": "a3e6cc8837689e507f31a81e9b2b0c6e723eaeb0327d0db8586afafbea51c778",
+  "validation_status": "PASSED",
+  "shared_historical_overlap_verified": true,
+  "future_out_of_sample_holdout_candidate": {
+    "start_utc": "2026-11-15T21:20:00Z",
+    "end_utc": "2026-12-14T20:15:00Z",
+    "previously_used_in_training_or_selection": false,
+    "previously_used_in_sprint37_38_hypotheses": false,
+    "status": "CANDIDATE_UNTOUCHED_POST_SNAPSHOT_INTERVAL"
+  },
+  "promoted_to_canonical_production": false
+}
