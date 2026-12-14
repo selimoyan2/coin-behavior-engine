@@ -3469,6 +3469,16 @@ def render_research_explorer_scripts() -> str:
         };
 
         const reqHeaders = getAuthHeaders('application/json');
+        const hasOperatorAuth = !!(
+          reqHeaders && (reqHeaders['Authorization'] || reqHeaders['authorization'] || reqHeaders['X-Operator-Token'] || reqHeaders['x-operator-token'])
+        );
+        if (!hasOperatorAuth) {
+          const outEl = document.getElementById('rpt-raw-output');
+          if (outEl) {
+            outEl.innerText = 'Yetkilendirme gerekli: Rapor oluşturmak için operatör oturumu açın.';
+          }
+          return;
+        }
 
         const res = await fetch('/api/v1/product/research-reports/generate', {
           method: 'POST',

@@ -69,16 +69,37 @@ class RefreshExecutionLock:
         self.acquired = False
         self.recovered_stale_lock = False
 
+    @staticmethod
+    def _is_pid_alive(pid: Any) -> bool:
+        if not isinstance(pid, int) or pid <= 0:
+            return False
+        if pid == os.getpid():
+            return True
+        try:
+            os.kill(pid, 0)
+            return True
+        except ProcessLookupError:
+            return False
+        except PermissionError:
+            return True
+        except OSError:
+            return False
+
     def acquire(self) -> bool:
         self.lock_path.parent.mkdir(parents=True, exist_ok=True)
         now_epoch = time.time()
 
-        # Check for existing lock and recover only if provably stale
+        # Check for existing lock and recover ONLY if stale AND owning PID is not alive on this host
         if self.lock_path.exists():
             try:
                 meta = json.loads(self.lock_path.read_text(encoding="utf-8"))
                 lock_epoch = float(meta.get("acquired_epoch", 0.0))
+                lock_pid = meta.get("pid")
+                lock_host = meta.get("hostname")
                 age = now_epoch - lock_epoch
+                if lock_host == socket.gethostname() and self._is_pid_alive(lock_pid):
+                    # Active long-running process on same host must never lose its lock merely due to TTL
+                    return False
                 if age > self.stale_after_seconds:
                     self.lock_path.unlink(missing_ok=True)
                     self.recovered_stale_lock = True

@@ -8294,7 +8294,10 @@ def render_product_dashboard_html() -> str:
     function loadReportsTab() {
       updateReportFormFields();
       if (!lastReportData) {
-        generateResearchReport('json');
+        const outEl = document.getElementById("rpt-raw-output");
+        if (outEl && !outEl.innerText.trim()) {
+          outEl.innerText = "Rapor oluşturmak için yetkili operatör oturumu ile 'Raporu Derle' butonunu kullanın.";
+        }
       }
     }
   
@@ -8485,18 +8488,45 @@ def render_product_dashboard_html() -> str:
 
     function renderRegimeDurations(durData) {
       const tbody = document.getElementById("regime-durations-tbody");
-      if (!tbody || !durData) return;
+      if (!tbody) return;
+
+      const entries = (durData && typeof durData === "object" && !Array.isArray(durData))
+        ? Object.entries(durData)
+        : [];
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="padding: 12px; text-align: center; color: #94a3b8;">Rejim süre analizi verisi şu anda mevcut değil.</td></tr>`;
+        return;
+      }
+
+      const fmtHours = (v) => (typeof v === "number" && Number.isFinite(v)) ? `${v.toFixed(1)}h` : "N/A";
+      const fmtInt = (v) => (typeof v === "number" && Number.isFinite(v)) ? `${v}` : "N/A";
 
       let html = "";
-      for (const [regime, info] of Object.entries(durData)) {
+      for (const [regime, info] of entries) {
+        const safeInfo = (info && typeof info === "object") ? info : {};
+        const epCount = (safeInfo.completed_episodes_count !== undefined && safeInfo.completed_episodes_count !== null)
+          ? safeInfo.completed_episodes_count
+          : safeInfo.episode_count;
+        const medH = safeInfo.median_duration_hours;
+        const meanH = safeInfo.mean_duration_hours;
+        const p90H = (safeInfo.duration_quantiles_hours && typeof safeInfo.duration_quantiles_hours === "object" && safeInfo.duration_quantiles_hours.p90 !== undefined)
+          ? safeInfo.duration_quantiles_hours.p90
+          : safeInfo.p90_duration_hours;
+        const censoredCount = (safeInfo.censored_episodes_count !== undefined && safeInfo.censored_episodes_count !== null)
+          ? safeInfo.censored_episodes_count
+          : safeInfo.right_censored_count;
+        const censoredLabel = (typeof censoredCount === "number" && Number.isFinite(censoredCount))
+          ? `${censoredCount} adet`
+          : "N/A";
+
         html += `
           <tr style="border-bottom: 1px solid #1e293b;">
             <td style="padding: 6px 8px; font-weight: bold; color: #fff;">${regime}</td>
-            <td style="padding: 6px 8px; color: #94a3b8;">${info.episode_count}</td>
-            <td style="padding: 6px 8px; color: #38bdf8; font-weight: bold;">${info.median_duration_hours.toFixed(1)}h</td>
-            <td style="padding: 6px 8px; color: #cbd5e1;">${info.mean_duration_hours.toFixed(1)}h</td>
-            <td style="padding: 6px 8px; color: #10b981;">${info.p90_duration_hours.toFixed(1)}h</td>
-            <td style="padding: 6px 8px; color: #f59e0b;">${info.right_censored_count} adet</td>
+            <td style="padding: 6px 8px; color: #94a3b8;">${fmtInt(epCount)}</td>
+            <td style="padding: 6px 8px; color: #38bdf8; font-weight: bold;">${fmtHours(medH)}</td>
+            <td style="padding: 6px 8px; color: #cbd5e1;">${fmtHours(meanH)}</td>
+            <td style="padding: 6px 8px; color: #10b981;">${fmtHours(p90H)}</td>
+            <td style="padding: 6px 8px; color: #f59e0b;">${censoredLabel}</td>
           </tr>
         `;
       }

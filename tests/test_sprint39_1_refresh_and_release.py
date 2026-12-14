@@ -211,3 +211,37 @@ class TestSprint391RefreshService:
         assert fm["refreshed_archive"]["archive_classification"] == "HOURLY_REFRESHED_MARKET_ARCHIVE"
         assert fm["refreshed_archive"]["status"] == "SUCCESS"
         assert fm["refreshed_archive"]["provider_available"] is True
+
+    def test_05_active_long_running_pid_cannot_lose_lock_on_ttl_expiry(self, tmp_path: Path):
+        import os, socket
+        lock_path = tmp_path / "refresh.lock"
+        # Lock held by CURRENT live PID on same host with expired epoch (2 hours old, TTL 60s)
+        lock_path.write_text(
+            json.dumps(
+                {
+                    "pid": os.getpid(),
+                    "hostname": socket.gethostname(),
+                    "acquired_epoch": time.time() - 7200,
+                    "acquired_utc": "2026-12-14T18:00:00Z",
+                }
+            ),
+            encoding="utf-8",
+        )
+        lock = RefreshExecutionLock(lock_path, stale_after_seconds=60)
+        assert lock.acquire() is False
+        assert lock.recovered_stale_lock is False
+
+    def test_06_regime_durations_fix_and_report_auth_gate(self):
+        from coin_behavior_engine.product.dashboard_ui import render_product_dashboard_html
+        html = render_product_dashboard_html()
+        # Task B: renderRegimeDurations uses exact API fields + N/A fallback + empty state
+        assert "completed_episodes_count" in html
+        assert "duration_quantiles_hours" in html
+        assert "censored_episodes_count" in html
+        assert "Rejim süre analizi verisi şu anda mevcut değil." in html
+        # Task B: renderRegimeTransitionMatrix still intact
+        assert "credible_interval_95" in html
+        # Task C: loadReportsTab does not auto-fire generateResearchReport on tab open
+        assert "function loadReportsTab() {\n      updateReportFormFields();\n      if (!lastReportData) {\n        generateResearchReport('json');" not in html
+        assert "hasOperatorAuth" in html
+        assert "Yetkilendirme gerekli: Rapor oluşturmak için operatör oturumu açın." in html
