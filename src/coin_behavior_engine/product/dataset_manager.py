@@ -336,6 +336,55 @@ class DatasetManager:
             is_frozen_snapshot=False,
         )
 
+        # Optionally read independent hourly refreshed market archive status (strictly separated from frozen archive)
+        refreshed_archive_status: Dict[str, Any] = {
+            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+            "status": "NOT_CONFIGURED",
+            "last_successful_refresh_utc": None,
+            "last_attempted_refresh_utc": None,
+            "latest_closed_by_timeframe": {},
+            "provider_available": None,
+        }
+        refreshed_dir_env = os.environ.get("CBE_REFRESHED_ARCHIVE_DIR", "").strip()
+        candidate_status_paths = []
+        if refreshed_dir_env:
+            candidate_status_paths.append(Path(refreshed_dir_env) / "refresh_status.json")
+        candidate_status_paths.append(Path("/var/lib/cbe_datasets/refreshed_archive/cbe_btcusdt_spot_refreshed_archive/refresh_status.json"))
+        for sp in candidate_status_paths:
+            if sp.exists():
+                try:
+                    rs = json.loads(sp.read_text(encoding="utf-8"))
+                    cadence_min = int(rs.get("refresh_cadence_minutes", 60))
+                    last_ok = rs.get("last_successful_refresh_utc")
+                    ref_fresh = "UNKNOWN"
+                    if rs.get("provider_available") is False:
+                        ref_fresh = "PROVIDER_UNAVAILABLE"
+                    elif last_ok:
+                        ok_dt = datetime.fromisoformat(last_ok.replace("Z", "+00:00"))
+                        age_sec = max(0.0, (now_dt - ok_dt).total_seconds())
+                        # Relative to configured hourly cadence + 15m publication buffer
+                        if age_sec <= (cadence_min + 15) * 60:
+                            ref_fresh = "FRESH"
+                        elif age_sec <= (cadence_min * 3) * 60:
+                            ref_fresh = "DELAYED"
+                        else:
+                            ref_fresh = "STALE"
+                    refreshed_archive_status = {
+                        "archive_id": rs.get("archive_id", "cbe_btcusdt_spot_refreshed_archive"),
+                        "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+                        "refresh_cadence_minutes": cadence_min,
+                        "status": rs.get("status", "UNKNOWN"),
+                        "freshness_status": ref_fresh,
+                        "last_successful_refresh_utc": last_ok,
+                        "last_attempted_refresh_utc": rs.get("last_attempted_refresh_utc"),
+                        "latest_closed_by_timeframe": rs.get("latest_closed_by_timeframe", {}),
+                        "provider_available": rs.get("provider_available"),
+                        "last_error": rs.get("last_error"),
+                    }
+                except Exception:
+                    pass
+                break
+
         return {
             "freshness_tier": tier,
             "latest_archive_month": latest_month,
@@ -347,6 +396,7 @@ class DatasetManager:
             "research_snapshot_cutoff_utc": cutoff,
             "dataset_cutoff_utc": cutoff,
             "worker_last_processed_bar_utc": worker_last_bar,
+            "prospective_worker_status": "INTENTIONALLY_FROZEN",
             "latest_successful_ingestion_utc": manifest.get("generated_at_utc"),
             "current_utc_timestamp": now_utc_iso,
             "dataset_manifest_version": manifest.get("manifest_version", "UNKNOWN"),
@@ -356,6 +406,7 @@ class DatasetManager:
             "archive_freshness_status": archive_freshness_status,
             "archive_age_classification": archive_age_classification,
             "worker_freshness_status": worker_freshness_status,
+            "refreshed_archive": refreshed_archive_status,
             "provider_availability": "OFFLINE_RESEARCH_MODE",
             "status_label": "DONDURULMUŞ TARİHSEL ARŞİV (FROZEN RESEARCH SNAPSHOT)",
             "live_connectivity_implication": "ZERO_LIVE_CONNECTIVITY (STRICTLY_OFFLINE)",
