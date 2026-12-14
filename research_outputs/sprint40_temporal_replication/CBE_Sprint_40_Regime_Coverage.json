@@ -1,0 +1,67 @@
+{
+  "evaluation_period_1h_utc": [
+    "2026-11-15T22:00:00Z",
+    "2026-12-14T19:00:00Z"
+  ],
+  "total_evaluation_1h_bars": 694,
+  "total_distinct_episodes": 62,
+  "regimes_observed": [
+    "SIDEWAYS",
+    "UNCERTAIN",
+    "TRENDING_BULL",
+    "TRENDING_BEAR",
+    "POSSIBLE_REVERSAL",
+    "HIGH_VOLATILITY"
+  ],
+  "missing_regimes": [],
+  "per_regime_coverage": {
+    "SIDEWAYS": {
+      "observations_1h": 308,
+      "share_pct": 44.38,
+      "distinct_episodes": 21,
+      "completed_episodes": 20,
+      "censored_episodes": 1,
+      "mean_episode_hours": 14.67
+    },
+    "UNCERTAIN": {
+      "observations_1h": 28,
+      "share_pct": 4.03,
+      "distinct_episodes": 3,
+      "completed_episodes": 3,
+      "censored_episodes": 0,
+      "mean_episode_hours": 9.33
+    },
+    "TRENDING_BULL": {
+      "observations_1h": 13,
+      "share_pct": 1.87,
+      "distinct_episodes": 5,
+      "completed_episodes": 5,
+      "censored_episodes": 0,
+      "mean_episode_hours": 2.6
+    },
+    "TRENDING_BEAR": {
+      "observations_1h": 22,
+      "share_pct": 3.17,
+      "distinct_episodes": 8,
+      "completed_episodes": 8,
+      "censored_episodes": 0,
+      "mean_episode_hours": 2.75
+    },
+    "POSSIBLE_REVERSAL": {
+      "observations_1h": 49,
+      "share_pct": 7.06,
+      "distinct_episodes": 17,
+      "completed_episodes": 17,
+      "censored_episodes": 0,
+      "mean_episode_hours": 2.88
+    },
+    "HIGH_VOLATILITY": {
+      "observations_1h": 274,
+      "share_pct": 39.48,
+      "distinct_episodes": 8,
+      "completed_episodes": 7,
+      "censored_episodes": 1,
+      "mean_episode_hours": 34.25
+    }
+  }
+}

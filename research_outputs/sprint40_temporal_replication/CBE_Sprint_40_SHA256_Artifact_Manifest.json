@@ -1,0 +1,31 @@
+{
+  "sprint_id": "CBE_SPRINT_40_TEMPORAL_PREDICTIVE_VALIDITY_REPLICATION",
+  "generated_at_utc": "2026-12-14T21:07:27Z",
+  "total_artifacts": 6,
+  "artifacts": {
+    "CBE_Sprint_40_Baseline_Comparison.json": {
+      "sha256": "e9e695f90f3fca642815ff02855f64a24b66234dc4a97c7c8cab063b795b7b8e",
+      "size_bytes": 3386
+    },
+    "CBE_Sprint_40_Hypothesis_Replication_Results.csv": {
+      "sha256": "eb059897d80f6d908932a38e4a1d39de26e30d7050f73aed1d4ae9f419d0bdba",
+      "size_bytes": 786
+    },
+    "CBE_Sprint_40_Hypothesis_Replication_Results.json": {
+      "sha256": "4cd9d1bafc22ae7f15e8eaec26b8cf2247b38bada749ddd9adda08ced42843c9",
+      "size_bytes": 7825
+    },
+    "CBE_Sprint_40_Preregistered_Protocol.json": {
+      "sha256": "86dae7d9e09b2af5f826cbd150352c4f45235b68a49456080552721a2458f14c",
+      "size_bytes": 8182
+    },
+    "CBE_Sprint_40_Regime_Coverage.json": {
+      "sha256": "14445218e69f606f7b396280a2b25042747824aa536fd8face35dcbc3438c3ef",
+      "size_bytes": 1689
+    },
+    "CBE_Sprint_40_Temporal_Predictive_Validity_Report.md": {
+      "sha256": "dd7693084f6843caf1e2f691000356c0de11c3c3fd7fbea13ae1b7da7b1a1857",
+      "size_bytes": 9498
+    }
+  }
+}

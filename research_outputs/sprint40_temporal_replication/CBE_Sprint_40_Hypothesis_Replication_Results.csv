@@ -1,0 +1,5 @@
+hypothesis_id,horizon_hours,sample_adequacy,new_eligible_total_obs,new_hv_obs,new_hv_distinct_episodes,original_historical_delta_pct,observed_delta_pct,ci_95_lower_pct,ci_95_upper_pct,raw_p_one_sided_pos,holm_adj_p_one_sided_pos,hac_t_stat,non_overlapping_stride_delta_pct,replication_classification
+H_HIGH_VOLATILITY_4h,4,ADEQUATE,690,274,8,31.6199,27.0204,6.7584,47.1199,0.005497,0.021988,4.1254,29.4307,REPLICATED
+H_HIGH_VOLATILITY_12h,12,ADEQUATE,682,274,8,34.1849,28.8286,6.8302,51.7467,0.008996,0.026988,3.1121,26.3207,REPLICATED
+H_HIGH_VOLATILITY_24h,24,ADEQUATE,670,274,8,31.4851,20.4617,-0.311,43.2324,0.041979,0.083958,1.838,12.1791,NOT_REPLICATED
+H_HIGH_VOLATILITY_72h,72,ADEQUATE,622,268,8,24.2812,6.1029,-13.6309,24.0212,0.27936,0.27936,0.6252,-13.1154,NOT_REPLICATED

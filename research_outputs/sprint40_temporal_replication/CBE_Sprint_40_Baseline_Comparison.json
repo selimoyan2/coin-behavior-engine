@@ -1,0 +1,113 @@
+{
+  "protocol_sha256": "86dae7d9e09b2af5f826cbd150352c4f45235b68a49456080552721a2458f14c",
+  "historical_fit_period_1h_utc": [
+    "2022-01-01 00:00:00+00:00",
+    "2026-11-15T21:00:00Z"
+  ],
+  "evaluation_period_1h_utc": [
+    "2026-11-15T22:00:00Z",
+    "2026-12-14T19:00:00Z"
+  ],
+  "horizons": {
+    "4h": {
+      "eligible_observations": 690,
+      "historical_unconditional_mean_vol_pct": 32.9805,
+      "historical_hv_mean_vol_pct": 62.2816,
+      "historical_non_hv_mean_vol_pct": 30.6617,
+      "unconditional_historical_mean_vol": {
+        "rmse": 48.06,
+        "mae": 30.258
+      },
+      "trailing_24h_realized_vol_persistence": {
+        "rmse": 48.2531,
+        "mae": 35.8643
+      },
+      "causal_ewma_vol_lambda_0_94": {
+        "rmse": 46.3004,
+        "mae": 34.8813
+      },
+      "regime_conditioned_historical_mean_vol": {
+        "rmse": 42.5917,
+        "mae": 28.8534
+      },
+      "regime_beats_unconditional_rmse": true,
+      "regime_beats_lagged_24h_rmse": true,
+      "regime_beats_ewma_rmse": true
+    },
+    "12h": {
+      "eligible_observations": 682,
+      "historical_unconditional_mean_vol_pct": 39.9971,
+      "historical_hv_mean_vol_pct": 71.6805,
+      "historical_non_hv_mean_vol_pct": 37.4957,
+      "unconditional_historical_mean_vol": {
+        "rmse": 47.5182,
+        "mae": 31.6283
+      },
+      "trailing_24h_realized_vol_persistence": {
+        "rmse": 40.7116,
+        "mae": 30.206
+      },
+      "causal_ewma_vol_lambda_0_94": {
+        "rmse": 37.641,
+        "mae": 28.22
+      },
+      "regime_conditioned_historical_mean_vol": {
+        "rmse": 39.9927,
+        "mae": 27.1928
+      },
+      "regime_beats_unconditional_rmse": true,
+      "regime_beats_lagged_24h_rmse": true,
+      "regime_beats_ewma_rmse": false
+    },
+    "24h": {
+      "eligible_observations": 670,
+      "historical_unconditional_mean_vol_pct": 42.4857,
+      "historical_hv_mean_vol_pct": 71.6767,
+      "historical_non_hv_mean_vol_pct": 40.1916,
+      "unconditional_historical_mean_vol": {
+        "rmse": 45.6901,
+        "mae": 31.6484
+      },
+      "trailing_24h_realized_vol_persistence": {
+        "rmse": 39.5967,
+        "mae": 29.4898
+      },
+      "causal_ewma_vol_lambda_0_94": {
+        "rmse": 36.3291,
+        "mae": 26.2815
+      },
+      "regime_conditioned_historical_mean_vol": {
+        "rmse": 39.16,
+        "mae": 27.3917
+      },
+      "regime_beats_unconditional_rmse": true,
+      "regime_beats_lagged_24h_rmse": true,
+      "regime_beats_ewma_rmse": false
+    },
+    "72h": {
+      "eligible_observations": 622,
+      "historical_unconditional_mean_vol_pct": 45.0577,
+      "historical_hv_mean_vol_pct": 67.5759,
+      "historical_non_hv_mean_vol_pct": 43.2947,
+      "unconditional_historical_mean_vol": {
+        "rmse": 43.7196,
+        "mae": 32.2349
+      },
+      "trailing_24h_realized_vol_persistence": {
+        "rmse": 40.6502,
+        "mae": 30.5947
+      },
+      "causal_ewma_vol_lambda_0_94": {
+        "rmse": 38.6526,
+        "mae": 28.6995
+      },
+      "regime_conditioned_historical_mean_vol": {
+        "rmse": 38.7526,
+        "mae": 28.3
+      },
+      "regime_beats_unconditional_rmse": true,
+      "regime_beats_lagged_24h_rmse": true,
+      "regime_beats_ewma_rmse": false
+    }
+  }
+}
