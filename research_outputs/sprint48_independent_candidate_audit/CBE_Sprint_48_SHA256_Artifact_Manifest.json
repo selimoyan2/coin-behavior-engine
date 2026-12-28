@@ -1,0 +1,28 @@
+{
+  "manifest_id": "CBE_SPRINT_48_SHA256_ARTIFACT_MANIFEST_V1",
+  "generated_at_utc": "2026-12-28T13:39:30Z",
+  "candidate_artifact_sha256": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+  "canonical_model_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+  "artifacts": {
+    "CBE_Sprint_48_Independent_Audit_Report.md": {
+      "sha256": "7c00a29867855700a0e4b544d9fbe70e304dc57a993c2dde487e204e276ad305",
+      "size_bytes": 7885
+    },
+    "CBE_Sprint_48_Audit_Findings.json": {
+      "sha256": "6db5895bb9efbcea8c63f2a25e88de6087d4c10165234d2d9d321bc8c24b8912",
+      "size_bytes": 4135
+    },
+    "CBE_Sprint_48_Metric_Reproduction.json": {
+      "sha256": "8c4f1631e8daf85d855159ee0706acf104f63dcb0e8b791156508d0e70fe077f",
+      "size_bytes": 3582
+    },
+    "CBE_Sprint_48_Baseline_Fairness.json": {
+      "sha256": "067d0331c09c2544c8260dafc39109423873af41b18c1ff7fd541616da9729bf",
+      "size_bytes": 1586
+    },
+    "CBE_Sprint_48_Candidate_Prospective_Protocol_Draft.json": {
+      "sha256": "ea33053a4afed744a710d000bf37ce9a0ef26fe4b8a78ed8428e3ea09e3d42a6",
+      "size_bytes": 5972
+    }
+  }
+}
