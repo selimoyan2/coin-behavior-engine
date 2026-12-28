@@ -1,0 +1,45 @@
+{
+  "manifest_id": "CBE_SPRINT_50_SHA256_ARTIFACT_MANIFEST_V1",
+  "generated_at_utc": "2026-12-28T22:26:00Z",
+  "protocol_commit": "3f94301a8d32bbf0e42540e488c71dd3050de3bf",
+  "canonical_model_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+  "existing_4h_candidate_sha256": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+  "artifacts": {
+    "CBE_Sprint_50_Research_Protocol.json": {
+      "sha256": "351331b0d68676283695df8d5351a467a36d67e5286ed6be9af531a71c193988",
+      "size_bytes": 5927
+    },
+    "CBE_Sprint_50_Data_Lineage.json": {
+      "sha256": "0b0cc1d92d745d10fb475c7da553ec57794e801e59996ccb11713e018dd3af99",
+      "size_bytes": 3133
+    },
+    "CBE_Sprint_50_Model_Comparison.csv": {
+      "sha256": "aca76fac698f2f7495a30952e60320a75f88511827a65608a0d5b012afb924ec",
+      "size_bytes": 1571
+    },
+    "CBE_Sprint_50_Statistical_Evidence.json": {
+      "sha256": "88856adc68ca11f58aa68d46b9a54aa2b728060a4bf0e713ef8d332aeabfd686",
+      "size_bytes": 4810
+    },
+    "CBE_Sprint_50_Regime_And_Calibration.json": {
+      "sha256": "0781c910e1b9c05b8a800b200eab223569a8c7a2b451697e881cf9692dbdb42b",
+      "size_bytes": 7087
+    },
+    "CBE_Sprint_50_Model_Artifacts_Manifest.json": {
+      "sha256": "ce7dfcd33b62b2cf43075a7d816311b321479e39c84d534e9299610e46844b15",
+      "size_bytes": 2122
+    },
+    "CBE_Sprint_50_Research_Report.md": {
+      "sha256": "d6f88fa2257d07471049d6351083f4c7d30aa301fcba3fe0e5bc415075e372fa",
+      "size_bytes": 5556
+    },
+    "models/cbe_ng_h12_010_research.json/cbe_ng_model_artifact.json": {
+      "sha256": "2a40432ee3e17371c2383fa5fe3cce5b0224b01b524868c60b8274127ab0a764",
+      "size_bytes": 2604
+    },
+    "models/cbe_ng_h24_010_research.json/cbe_ng_model_artifact.json": {
+      "sha256": "121c71ecfd6a98d7089eb475d652c307d989a53cb663e59da80933ea75550ab5",
+      "size_bytes": 2594
+    }
+  }
+}

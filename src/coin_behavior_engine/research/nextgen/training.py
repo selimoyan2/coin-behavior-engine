@@ -44,6 +44,7 @@ from coin_behavior_engine.research.nextgen.regimes import (
     calibrate_frozen_thresholds,
 )
 from coin_behavior_engine.research.nextgen.targets import (
+    SUPPORTED_HORIZONS,
     TARGET_4H_HORIZON_HOURS,
     TARGET_4H_IDENTITY,
     TARGET_4H_UNITS,
@@ -131,7 +132,8 @@ def validate_fitted_model(model: Optional[FittedNextGenModel]) -> Tuple[bool, st
         return False, "FEATURE_SCHEMA_CHECKSUM_MISMATCH"
     if model.estimator_type not in SUPPORTED_ESTIMATOR_TYPES:
         return False, f"UNSUPPORTED_ESTIMATOR_TYPE: {model.estimator_type}"
-    if model.target_identity != TARGET_4H_IDENTITY or model.target_units != TARGET_4H_UNITS:
+    expected_target = SUPPORTED_HORIZONS.get(model.forecast_horizon_hours)
+    if expected_target is None or model.target_identity != expected_target or model.target_units != TARGET_4H_UNITS:
         return False, "INCOMPATIBLE_TARGET_SPECIFICATION"
 
     k = len(model.feature_names)
@@ -157,28 +159,38 @@ def validate_fitted_model(model: Optional[FittedNextGenModel]) -> Tuple[bool, st
     return True, "VALID"
 
 
-def fit_volatility_4h_model(
+def fit_volatility_model(
     feature_df: pd.DataFrame,
     target_df: Optional[pd.DataFrame],
     config: TrainingConfig,
+    *,
+    horizon_hours: int = TARGET_4H_HORIZON_HOURS,
 ) -> TrainingResult:
-    """Fail-closed training pipeline for CBE-NG-0.1.0-DEV 4h volatility Ridge estimator."""
+    """Fail-closed training pipeline for CBE-NG multi-horizon (4h/12h/24h) volatility estimators."""
+    if horizon_hours not in SUPPORTED_HORIZONS:
+        return TrainingResult(
+            TrainingStatus.FAILED_INVALID_INPUT,
+            None,
+            f"Unsupported horizon_hours={horizon_hours}; supported={sorted(SUPPORTED_HORIZONS)}",
+        )
+    target_col = SUPPORTED_HORIZONS[horizon_hours]
+
     # 1. Protected data boundary check
     try:
         enforce_protected_data_boundary(
             feature_df,
             max_allowed_open_utc=min(MAX_ALLOWED_BAR_OPEN_UTC, config.training_cutoff_utc),
-            context="fit_volatility_4h_model:features",
+            context=f"fit_volatility_model:h={horizon_hours}:features",
         )
     except ProtectedDataViolationError as exc:
         return TrainingResult(TrainingStatus.FAILED_PROTECTED_DATA_VIOLATION, None, str(exc))
 
     # 2. Target presence & alignment checks (Fixes Defect B by design)
-    if target_df is None or len(target_df) == 0 or TARGET_4H_IDENTITY not in target_df.columns:
+    if target_df is None or len(target_df) == 0 or target_col not in target_df.columns:
         return TrainingResult(
             TrainingStatus.FAILED_MISSING_REQUIRED_TARGET,
             None,
-            f"Required target column '{TARGET_4H_IDENTITY}' missing or empty.",
+            f"Required target column '{target_col}' missing or empty.",
         )
 
     for col in FEATURE_COLUMNS:
@@ -218,7 +230,7 @@ def fit_volatility_4h_model(
         )
 
     X = feature_df.loc[eligible, list(FEATURE_COLUMNS)].to_numpy(dtype=np.float64)
-    y = target_df.loc[eligible, TARGET_4H_IDENTITY].to_numpy(dtype=np.float64)
+    y = target_df.loc[eligible, target_col].to_numpy(dtype=np.float64)
     if not (np.all(np.isfinite(X)) and np.all(np.isfinite(y))):
         return TrainingResult(
             TrainingStatus.FAILED_INVALID_INPUT,
@@ -299,7 +311,7 @@ def fit_volatility_4h_model(
     if "outcome_completion_utc" in target_df.columns:
         max_out_ts = pd.to_datetime(target_df.loc[eligible, "outcome_completion_utc"], utc=True).max()
     else:
-        max_out_ts = max_feat_ts + pd.Timedelta(hours=TARGET_4H_HORIZON_HOURS + 1)
+        max_out_ts = max_feat_ts + pd.Timedelta(hours=horizon_hours + 1)
 
     model = FittedNextGenModel(
         artifact_format_version=ARTIFACT_FORMAT_VERSION,
@@ -311,9 +323,9 @@ def fit_volatility_4h_model(
         feature_names=tuple(FEATURE_COLUMNS),
         feature_schema_version=FEATURE_SCHEMA_VERSION,
         feature_schema_checksum=get_feature_schema_checksum(),
-        target_identity=TARGET_4H_IDENTITY,
+        target_identity=target_col,
         target_units=TARGET_4H_UNITS,
-        forecast_horizon_hours=TARGET_4H_HORIZON_HOURS,
+        forecast_horizon_hours=int(horizon_hours),
         scaler_mean=s_mean,
         scaler_scale=s_scale,
         coefficients=coefs,
@@ -341,3 +353,12 @@ def fit_volatility_4h_model(
         return TrainingResult(TrainingStatus.FAILED_EMPTY_MODEL_ARTIFACT, None, msg, sample_count=n_valid)
 
     return TrainingResult(TrainingStatus.SUCCESS, model, "TRAINING_VERIFIED", sample_count=n_valid)
+
+
+def fit_volatility_4h_model(
+    feature_df: pd.DataFrame,
+    target_df: Optional[pd.DataFrame],
+    config: TrainingConfig,
+) -> TrainingResult:
+    """Fail-closed training pipeline for CBE-NG 4h volatility estimator — preserved unchanged."""
+    return fit_volatility_model(feature_df, target_df, config, horizon_hours=TARGET_4H_HORIZON_HOURS)

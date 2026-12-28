@@ -1,0 +1,45 @@
+{
+  "document_id": "CBE_SPRINT_50_MODEL_ARTIFACTS_MANIFEST_V1",
+  "models": {
+    "H12": {
+      "model_identity": "CBE-NG-H12-0.1.0-RESEARCH",
+      "forecast_horizon_hours": 12,
+      "target_identity": "fwd_realized_vol_12h_ann_pct",
+      "feature_schema": "NG-FEAT-1.0.0",
+      "feature_schema_checksum": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+      "artifact_path": "research_outputs/sprint50_multi_horizon_volatility/models/cbe_ng_h12_010_research.json",
+      "artifact_checksum_sha256": "e03bbe7eb6ceb5aeb844869dd4c09b09ad636300696dad23071616a4685e8729",
+      "subprocess_reload": {
+        "subprocess_reload_passed": true,
+        "prediction_abs_diff": 0.0,
+        "loaded_identity": "CBE-NG-H12-0.1.0-RESEARCH",
+        "loaded_horizon_hours": 12,
+        "loaded_target_identity": "fwd_realized_vol_12h_ann_pct",
+        "loaded_checksum": "e03bbe7eb6ceb5aeb844869dd4c09b09ad636300696dad23071616a4685e8729"
+      },
+      "provenance": "RESEARCH_ONLY",
+      "is_live_prediction": false,
+      "production_approved": false
+    },
+    "H24": {
+      "model_identity": "CBE-NG-H24-0.1.0-RESEARCH",
+      "forecast_horizon_hours": 24,
+      "target_identity": "fwd_realized_vol_24h_ann_pct",
+      "feature_schema": "NG-FEAT-1.0.0",
+      "feature_schema_checksum": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+      "artifact_path": "research_outputs/sprint50_multi_horizon_volatility/models/cbe_ng_h24_010_research.json",
+      "artifact_checksum_sha256": "a25c9ecd980837caabeb8ebb7f5c9e7dd0cc3397f4d80448da22214efffda6af",
+      "subprocess_reload": {
+        "subprocess_reload_passed": true,
+        "prediction_abs_diff": 0.0,
+        "loaded_identity": "CBE-NG-H24-0.1.0-RESEARCH",
+        "loaded_horizon_hours": 24,
+        "loaded_target_identity": "fwd_realized_vol_24h_ann_pct",
+        "loaded_checksum": "a25c9ecd980837caabeb8ebb7f5c9e7dd0cc3397f4d80448da22214efffda6af"
+      },
+      "provenance": "RESEARCH_ONLY",
+      "is_live_prediction": false,
+      "production_approved": false
+    }
+  }
+}

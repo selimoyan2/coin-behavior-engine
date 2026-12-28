@@ -1,0 +1,170 @@
+{
+  "document_id": "CBE_SPRINT_50_STATISTICAL_EVIDENCE_V1",
+  "generated_at_utc": "2026-12-28T22:23:27Z",
+  "multiplicity_method": "HOLM_BONFERRONI_4_PRIMARY_TESTS",
+  "family_alpha": 0.05,
+  "practical_threshold_rel_rmse_pct": 5.0,
+  "existing_4h_candidate_checksum_unchanged": true,
+  "primary_comparisons": {
+    "H12_EWMA": {
+      "horizon": "H12",
+      "benchmark": "EWMA",
+      "candidate_rmse": 17.0855,
+      "benchmark_rmse": 19.1164,
+      "relative_rmse_improvement_pct": 10.6238,
+      "candidate_mae": 12.6297,
+      "benchmark_mae": 14.0594,
+      "hac": {
+        "n": 3298,
+        "mean_paired_loss_diff": 73.5221,
+        "hac_se": 18.6906,
+        "hac_z_stat": 3.9336,
+        "raw_p_one_sided": 4.2e-05,
+        "hac_95_ci": [
+          36.8892,
+          110.155
+        ],
+        "hac_bandwidth_L": 24,
+        "effective_sample_size_n_eff": 446.75
+      },
+      "circular_block_bootstrap": {
+        "mean": 73.5221,
+        "ci_95": [
+          39.7646,
+          112.2675
+        ],
+        "block_length_hours": 24,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "non_overlapping_stride": {
+        "stride_hours": 12,
+        "start_offset": 0,
+        "n_stride": 275,
+        "mean_paired_loss_diff": 63.1728
+      },
+      "holm_adjusted_p_one_sided": 0.000168,
+      "scientific_classification": "A_STATISTICALLY_SUPPORTED_PRACTICAL_SATISFIED"
+    },
+    "H12_HAR_RV": {
+      "horizon": "H12",
+      "benchmark": "HAR_RV",
+      "candidate_rmse": 17.0855,
+      "benchmark_rmse": 17.0674,
+      "relative_rmse_improvement_pct": -0.1065,
+      "candidate_mae": 12.6297,
+      "benchmark_mae": 12.2293,
+      "hac": {
+        "n": 3298,
+        "mean_paired_loss_diff": -0.6207,
+        "hac_se": 9.2115,
+        "hac_z_stat": -0.0674,
+        "raw_p_one_sided": 0.52686,
+        "hac_95_ci": [
+          -18.6749,
+          17.4336
+        ],
+        "hac_bandwidth_L": 24,
+        "effective_sample_size_n_eff": 481.39
+      },
+      "circular_block_bootstrap": {
+        "mean": -0.6207,
+        "ci_95": [
+          -16.8627,
+          19.237
+        ],
+        "block_length_hours": 24,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "non_overlapping_stride": {
+        "stride_hours": 12,
+        "start_offset": 0,
+        "n_stride": 275,
+        "mean_paired_loss_diff": 13.6497
+      },
+      "holm_adjusted_p_one_sided": 1.0,
+      "scientific_classification": "D_NO_DEMONSTRATED_INCREMENTAL_VALUE"
+    },
+    "H24_EWMA": {
+      "horizon": "H24",
+      "benchmark": "EWMA",
+      "candidate_rmse": 15.7612,
+      "benchmark_rmse": 17.5607,
+      "relative_rmse_improvement_pct": 10.2472,
+      "candidate_mae": 12.3383,
+      "benchmark_mae": 13.014,
+      "hac": {
+        "n": 3286,
+        "mean_paired_loss_diff": 59.9617,
+        "hac_se": 21.5967,
+        "hac_z_stat": 2.7764,
+        "raw_p_one_sided": 0.002748,
+        "hac_95_ci": [
+          17.633,
+          102.2904
+        ],
+        "hac_bandwidth_L": 48,
+        "effective_sample_size_n_eff": 266.24
+      },
+      "circular_block_bootstrap": {
+        "mean": 59.9617,
+        "ci_95": [
+          18.3088,
+          103.4302
+        ],
+        "block_length_hours": 24,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "non_overlapping_stride": {
+        "stride_hours": 24,
+        "start_offset": 0,
+        "n_stride": 137,
+        "mean_paired_loss_diff": 75.1489
+      },
+      "holm_adjusted_p_one_sided": 0.008244,
+      "scientific_classification": "A_STATISTICALLY_SUPPORTED_PRACTICAL_SATISFIED"
+    },
+    "H24_HAR_RV": {
+      "horizon": "H24",
+      "benchmark": "HAR_RV",
+      "candidate_rmse": 15.7612,
+      "benchmark_rmse": 15.4514,
+      "relative_rmse_improvement_pct": -2.0052,
+      "candidate_mae": 12.3383,
+      "benchmark_mae": 11.5631,
+      "hac": {
+        "n": 3286,
+        "mean_paired_loss_diff": -9.6707,
+        "hac_se": 10.2641,
+        "hac_z_stat": -0.9422,
+        "raw_p_one_sided": 0.826952,
+        "hac_95_ci": [
+          -29.7879,
+          10.4465
+        ],
+        "hac_bandwidth_L": 48,
+        "effective_sample_size_n_eff": 275.0
+      },
+      "circular_block_bootstrap": {
+        "mean": -9.6707,
+        "ci_95": [
+          -26.5993,
+          9.783
+        ],
+        "block_length_hours": 24,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "non_overlapping_stride": {
+        "stride_hours": 24,
+        "start_offset": 0,
+        "n_stride": 137,
+        "mean_paired_loss_diff": 1.4799
+      },
+      "holm_adjusted_p_one_sided": 1.0,
+      "scientific_classification": "D_NO_DEMONSTRATED_INCREMENTAL_VALUE"
+    }
+  }
+}

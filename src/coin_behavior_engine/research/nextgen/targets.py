@@ -19,33 +19,44 @@ from coin_behavior_engine.research.nextgen.data_guard import (
 )
 
 TARGET_4H_IDENTITY = "fwd_realized_vol_4h_ann_pct"
+TARGET_12H_IDENTITY = "fwd_realized_vol_12h_ann_pct"
+TARGET_24H_IDENTITY = "fwd_realized_vol_24h_ann_pct"
 TARGET_4H_UNITS = "annualized_pct"
 TARGET_4H_HORIZON_HOURS = 4
+SUPPORTED_HORIZONS = {
+    4: TARGET_4H_IDENTITY,
+    12: TARGET_12H_IDENTITY,
+    24: TARGET_24H_IDENTITY,
+}
 
 
-def build_forward_volatility_4h_target(
+def build_forward_volatility_target(
     df_ohlcv: pd.DataFrame,
     *,
+    horizon_hours: int,
     cutoff_end_exclusive_utc: Optional[str] = None,
     enforce_guard: bool = True,
     max_allowed_open_utc: str = MAX_ALLOWED_BAR_OPEN_UTC,
 ) -> pd.DataFrame:
-    """Generate 4h forward realized annualized volatility (%) with strict continuity and right-censoring.
+    """Generate h-hour forward realized annualized volatility (%) with strict continuity and right-censoring.
 
-    For bar open_time t (forecast origin t+1h), uses strictly future closed bars {t+1h..t+4h}.
-    Outcome completes at (t+4h) + 59m59.999s. If cutoff_end_exclusive_utc is given, any origin
-    whose final outcome bar does not close strictly before cutoff_end_exclusive_utc is censored (NaN).
+    Uses the exact audited return & annualization convention established by the 4h target:
+    simple 1h returns over strictly future closed bars {t+1h..t+h}, ddof=0 std * sqrt(8760) * 100.
     """
+    if horizon_hours not in SUPPORTED_HORIZONS:
+        raise ValueError(f"Unsupported forecast horizon_hours={horizon_hours}; supported={sorted(SUPPORTED_HORIZONS)}")
+    target_col = SUPPORTED_HORIZONS[horizon_hours]
+
     if enforce_guard:
         enforce_protected_data_boundary(
             df_ohlcv,
             max_allowed_open_utc=max_allowed_open_utc,
-            context="build_forward_volatility_4h_target",
+            context=f"build_forward_volatility_target:h={horizon_hours}",
         )
 
     df = df_ohlcv.copy().sort_values("open_time").reset_index(drop=True)
     n = len(df)
-    h = TARGET_4H_HORIZON_HOURS
+    h = int(horizon_hours)
     hour_ms = 3600 * 1000
     ann = math.sqrt(24.0 * 365.0) * 100.0
 
@@ -78,6 +89,23 @@ def build_forward_volatility_4h_target(
         "open_time": df["open_time"],
         "datetime": dt_open,
         "outcome_completion_utc": outcome_complete_utc,
-        TARGET_4H_IDENTITY: target_vals,
+        target_col: target_vals,
         "target_available": target_available,
     })
+
+
+def build_forward_volatility_4h_target(
+    df_ohlcv: pd.DataFrame,
+    *,
+    cutoff_end_exclusive_utc: Optional[str] = None,
+    enforce_guard: bool = True,
+    max_allowed_open_utc: str = MAX_ALLOWED_BAR_OPEN_UTC,
+) -> pd.DataFrame:
+    """Generate 4h forward realized annualized volatility (%) — preserved unchanged."""
+    return build_forward_volatility_target(
+        df_ohlcv,
+        horizon_hours=TARGET_4H_HORIZON_HOURS,
+        cutoff_end_exclusive_utc=cutoff_end_exclusive_utc,
+        enforce_guard=enforce_guard,
+        max_allowed_open_utc=max_allowed_open_utc,
+    )

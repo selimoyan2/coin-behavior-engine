@@ -1,0 +1,82 @@
+{
+  "artifact_checksum_sha256": "e03bbe7eb6ceb5aeb844869dd4c09b09ad636300696dad23071616a4685e8729",
+  "payload": {
+    "artifact_format_version": "CBE-NG-ARTIFACT-V1.0",
+    "estimator_params": {
+      "ridge_alpha": 100.0
+    },
+    "estimator_type": "RIDGE_STANDARDIZED",
+    "feature_names": [
+      "log_return_1h",
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "momentum_24h_pct",
+      "relative_volume_24h"
+    ],
+    "feature_schema_checksum": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+    "feature_schema_version": "NG-FEAT-1.0.0",
+    "forecast_horizon_hours": 12,
+    "frozen_regime_thresholds": {
+      "calibration_mode": "FROZEN_CALIBRATED",
+      "hv_multiplier": 1.3,
+      "reversal_mom_pct": 2.0,
+      "trend_mom_pct": 3.5,
+      "vol_24h_p25_pct": 27.423680305101193,
+      "vol_24h_p75_pct": 53.95343682680124
+    },
+    "model_identity": "CBE-NG-H12-0.1.0-RESEARCH",
+    "model_status": "RESEARCH_ONLY",
+    "model_version": "0.1.0-dev",
+    "parameters": {
+      "coefficients": [
+        -0.04114489908868021,
+        1.8937270487596762,
+        -0.5413579700138816,
+        -0.32730563584946565,
+        13.537766727931821,
+        -1.6161563105947978,
+        3.0984919720312054
+      ],
+      "intercept": 40.614543784272556,
+      "scaler_mean": [
+        1.2123110947996367e-05,
+        40.31505142729679,
+        44.08908179881406,
+        0.927128808077051,
+        46.71482502476414,
+        0.06511212165899413,
+        1.0266836567322328
+      ],
+      "scaler_scale": [
+        0.0054249203712417255,
+        31.090568143099613,
+        25.180098901460173,
+        0.40407844850344415,
+        24.844205877794234,
+        2.6434981949970164,
+        0.7583844664743206
+      ],
+      "tree_ensemble": null
+    },
+    "target_identity": "fwd_realized_vol_12h_ann_pct",
+    "target_units": "annualized_pct",
+    "training_provenance": {
+      "created_at_utc": "2026-12-28T22:22:54Z",
+      "max_training_feature_timestamp_utc": "2026-06-30T11:00:00Z",
+      "max_training_outcome_timestamp_utc": "2026-07-01T00:00:00Z",
+      "random_seed": 42,
+      "software_versions": {
+        "numpy": "2.4.6",
+        "pandas": "3.0.6",
+        "python": "3.11.16",
+        "scikit_learn": "1.9.1"
+      },
+      "source_commit": "3f94301a8d32bbf0e42540e488c71dd3050de3bf",
+      "training_cutoff_utc": "2026-07-01T00:00:00Z",
+      "training_dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+      "training_sample_count": 37897
+    }
+  }
+}

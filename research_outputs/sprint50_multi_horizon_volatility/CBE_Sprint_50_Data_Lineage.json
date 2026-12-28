@@ -1,0 +1,100 @@
+{
+  "document_id": "CBE_SPRINT_50_DATA_LINEAGE_V1",
+  "generated_at_utc": "2026-12-28T22:22:41Z",
+  "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "total_raw_bars": 42717,
+  "first_bar_open_utc": "2022-01-01T00:00:00Z",
+  "max_real_research_bar_open_utc": "2026-11-15T21:00:00Z",
+  "protected_boundary_enforced": true,
+  "horizons": {
+    "H12": {
+      "target_identity": "fwd_realized_vol_12h_ann_pct",
+      "development_folds": {
+        "FOLD_1_2024": {
+          "train_n": 16009,
+          "val_n": 8772,
+          "purged_boundary_origins": 12,
+          "candidate_rmse": 21.9041,
+          "ewma_rmse": 25.1276,
+          "har_rv_rmse": 22.6593
+        },
+        "FOLD_2_2025": {
+          "train_n": 24793,
+          "val_n": 8748,
+          "purged_boundary_origins": 12,
+          "candidate_rmse": 19.2812,
+          "ewma_rmse": 21.66,
+          "har_rv_rmse": 19.4528
+        },
+        "FOLD_3_H1_2026": {
+          "train_n": 33553,
+          "val_n": 4332,
+          "purged_boundary_origins": 12,
+          "candidate_rmse": 18.99,
+          "ewma_rmse": 21.5543,
+          "har_rv_rmse": 19.4675
+        }
+      },
+      "final_training_sample_count": 37897,
+      "final_assessment_sample_count": 3298,
+      "final_purged_boundary_origins": 12,
+      "max_training_feature_timestamp_utc": "2026-06-30T11:00:00Z",
+      "max_training_outcome_timestamp_utc": "2026-07-01T00:00:00Z",
+      "b3_s40_train_means": {
+        "hv_mean": 71.983,
+        "non_hv_mean": 38.0075
+      },
+      "b4_har_rv_train_beta": [
+        6.446364,
+        0.407619,
+        0.250546,
+        0.089351
+      ]
+    },
+    "H24": {
+      "target_identity": "fwd_realized_vol_24h_ann_pct",
+      "development_folds": {
+        "FOLD_1_2024": {
+          "train_n": 15985,
+          "val_n": 8760,
+          "purged_boundary_origins": 24,
+          "candidate_rmse": 19.8476,
+          "ewma_rmse": 23.1239,
+          "har_rv_rmse": 20.4406
+        },
+        "FOLD_2_2025": {
+          "train_n": 24769,
+          "val_n": 8736,
+          "purged_boundary_origins": 24,
+          "candidate_rmse": 17.922,
+          "ewma_rmse": 19.9017,
+          "har_rv_rmse": 17.691
+        },
+        "FOLD_3_H1_2026": {
+          "train_n": 33529,
+          "val_n": 4320,
+          "purged_boundary_origins": 24,
+          "candidate_rmse": 16.5829,
+          "ewma_rmse": 19.3266,
+          "har_rv_rmse": 17.3485
+        }
+      },
+      "final_training_sample_count": 37873,
+      "final_assessment_sample_count": 3286,
+      "final_purged_boundary_origins": 24,
+      "max_training_feature_timestamp_utc": "2026-06-29T23:00:00Z",
+      "max_training_outcome_timestamp_utc": "2026-07-01T00:00:00Z",
+      "b3_s40_train_means": {
+        "hv_mean": 71.8649,
+        "non_hv_mean": 40.7788
+      },
+      "b4_har_rv_train_beta": [
+        8.864132,
+        0.341447,
+        0.298329,
+        0.105711
+      ]
+    }
+  }
+}

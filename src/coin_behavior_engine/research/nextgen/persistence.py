@@ -104,7 +104,11 @@ def save_model_artifact(model: FittedNextGenModel, artifact_dir: Path) -> Path:
     return target_path
 
 
-def load_model_artifact(artifact_path: Path) -> FittedNextGenModel:
+def load_model_artifact(
+    artifact_path: Path,
+    *,
+    expected_horizon_hours: int | None = None,
+) -> FittedNextGenModel:
     """Strictly validate and load a persisted CBE-NG model artifact (zero silent fallback)."""
     path = Path(artifact_path)
     if path.is_dir():
@@ -130,7 +134,12 @@ def load_model_artifact(artifact_path: Path) -> FittedNextGenModel:
 
     if payload.get("artifact_format_version") != ARTIFACT_FORMAT_VERSION:
         raise ModelArtifactError(f"UNSUPPORTED_ARTIFACT_VERSION: {payload.get('artifact_format_version')}")
-    allowed_identities = (MODEL_IDENTITY, "CBE-NG-0.2.0-RESEARCH-CANDIDATE")
+    allowed_identities = (
+        MODEL_IDENTITY,
+        "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+        "CBE-NG-H12-0.1.0-RESEARCH",
+        "CBE-NG-H24-0.1.0-RESEARCH",
+    )
     if payload.get("model_identity") not in allowed_identities:
         raise ModelArtifactError(f"UNSUPPORTED_MODEL_IDENTITY: {payload.get('model_identity')}")
 
@@ -177,5 +186,9 @@ def load_model_artifact(artifact_path: Path) -> FittedNextGenModel:
     ok, msg = validate_fitted_model(model)
     if not ok:
         raise ModelArtifactError(f"LOADED_MODEL_VALIDATION_FAILED: {msg}")
+    if expected_horizon_hours is not None and model.forecast_horizon_hours != int(expected_horizon_hours):
+        raise ModelArtifactError(
+            f"HORIZON_MISMATCH: expected={expected_horizon_hours}h, actual={model.forecast_horizon_hours}h"
+        )
 
     return model
