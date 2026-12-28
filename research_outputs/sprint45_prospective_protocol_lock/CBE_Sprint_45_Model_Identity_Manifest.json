@@ -1,0 +1,43 @@
+{
+  "manifest_id": "CBE_SPRINT_45_MODEL_IDENTITY_MANIFEST_V1",
+  "sprint": "45",
+  "created_at_utc": "2026-12-28T12:55:00Z",
+  "identities": {
+    "CANONICAL_CBE_0_7_0": {
+      "role": "FROZEN_PRODUCTION_REFERENCE_NOT_IN_PROSPECTIVE_CONFIRMATORY_FAMILY",
+      "policy": "STRICTLY_FROZEN",
+      "freeze_v2_hashes": "29/29",
+      "checksum_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+      "source_file": "src/coin_behavior_engine/market_state/engine.py",
+      "source_commit": "849e76ed27d9275921c7d2b11cd340a543790c80",
+      "parity_status": "CANONICAL_PARITY_NOT_ESTABLISHED"
+    },
+    "DERIVED_RESEARCH_CLASSIFIER_S40": {
+      "role": "PRIMARY_CONFIRMATORY_PROSPECTIVE_CANDIDATE",
+      "source_file": "src/coin_behavior_engine/research/sprint40_temporal_replication.py",
+      "source_commit": "05660c5c3aa6dfdd4810c0274c6b9e4a4337188a",
+      "source_sha256": "f76e1d290702ae77c40a2f0b862f8da407d0189b354a2d65a29dd4ae422ef6d5",
+      "function": "assign_causal_regimes",
+      "features": ["return = close.pct_change().fillna(0.0)", "ret_roll_vol = return.rolling(24).std().fillna(0.0)", "vol_p75 = ret_roll_vol.expanding(min_periods=100).quantile(0.75).fillna(0.015)"],
+      "hv_rule": "ret_roll_vol >= vol_p75 * 1.3",
+      "forecast_specification": "Binary HV-conditioned historical mean: yhat_t = 62.2816 if HIGH_VOLATILITY else 30.6617 (4h annualized %)",
+      "calibration_cutoff_utc": "2026-11-15T21:00:00Z",
+      "calibration_artifact": "research_outputs/sprint40_temporal_replication/CBE_Sprint_40_Baseline_Comparison.json",
+      "parameter_freeze_policy": "FROZEN_AT_2026_11_15_NO_REFITTING",
+      "target_definition": "fwd_vol_4h_pct = std(4 future 1h simple returns) * sqrt(8760) * 100.0 (strict 3600s continuity)"
+    },
+    "DERIVED_SIX_REGIME_FORECAST_S42": {
+      "role": "EXPLORATORY_SENSITIVITY_ONLY_NOT_CONFIRMATORY",
+      "source_file": "src/coin_behavior_engine/research/sprint42_canonical_parity_audit.py",
+      "source_commit": "1e2104d4d69e39e25d08952cc82797b033a61cbf",
+      "note": "Must NOT be substituted for DERIVED_RESEARCH_CLASSIFIER_S40 in PRIMARY_H1."
+    },
+    "CAUSAL_EWMA_LAMBDA_0_94": {
+      "role": "PRIMARY_BENCHMARK_BASELINE",
+      "source_file": "src/coin_behavior_engine/research/sprint40_temporal_replication.py",
+      "source_commit": "05660c5c3aa6dfdd4810c0274c6b9e4a4337188a",
+      "formula": "ewma_var[t] = 0.94 * ewma_var[t-1] + 0.06 * return[t]^2; ewma_vol_pct[t] = sqrt(ewma_var[t]) * sqrt(8760) * 100.0",
+      "initialization": "var(returns[:24]) at 2022-01-01T00:00:00Z warmup start"
+    }
+  }
+}

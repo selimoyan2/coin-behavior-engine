@@ -1,0 +1,49 @@
+{
+  "policy_id": "CBE_SPRINT_45_PROMOTION_CRITERIA_V1",
+  "sprint": "45",
+  "model_promotion_automatic": false,
+  "canonical_cbe_0_7_0_remains_frozen": true,
+  "practical_significance_thresholds_preregistered": {
+    "justification": "Derived solely from pre-holdout Sprint 40 BTC 4h evidence (observed 8.01% relative RMSE reduction, 42.5917 vs 46.3004) without inspecting protected future data.",
+    "minimum_relative_rmse_improvement_vs_ewma_pct": 5.0,
+    "minimum_paired_sq_err_loss_improvement": "d_bar > 0 with lower 95% HAC CI > 0 AND sequential boundary crossed",
+    "minimum_regime_coverage_at_final_look": {
+      "hv_observations": 120,
+      "distinct_hv_episodes": 8,
+      "effective_sample_size_n_eff": 200
+    },
+    "robustness_requirements": [
+      "Circular block-bootstrap 95% CI (block=24h, 2000 reps) agrees in direction with primary HAC test",
+      "Non-overlapping 4h stride point estimate remains positive (d_bar_nonov > 0)",
+      "Zero data leakage, zero synthetic candles, zero protocol violations"
+    ],
+    "non_equivalence_disclaimer": "Meeting volatility forecast practical significance does NOT establish directional price predictability or economic trading profitability."
+  },
+  "five_stage_promotion_governance": [
+    {
+      "stage": "STAGE_1",
+      "name": "SCIENTIFIC_RESEARCH_EVIDENCE_ACCEPTED",
+      "requirement": "Both PRIMARY_H1 sequential rejection AND >= 5.0% practical RMSE improvement AND all robustness/data-quality gates met on untouched prospective window."
+    },
+    {
+      "stage": "STAGE_2",
+      "name": "SEPARATELY_VERSIONED_CANDIDATE_TECHNICAL_REVIEW",
+      "requirement": "Candidate receives new distinct version identity (never overwriting CBE-0.7.0)."
+    },
+    {
+      "stage": "STAGE_3",
+      "name": "MODEL_TRAINING_EXPORT_LOAD_INTEGRITY_VERIFIED",
+      "requirement": "Non-empty serialized weights, deterministic replay, and explicit fallback provenance verified."
+    },
+    {
+      "stage": "STAGE_4",
+      "name": "INDEPENDENT_FUNCTIONAL_AND_SAFETY_AUDIT",
+      "requirement": "Zero single-row collapse, zero misleading API labels, HTTP 403 live-trading lock verified."
+    },
+    {
+      "stage": "STAGE_5",
+      "name": "SEPARATE_OPERATOR_AUTHORIZATION",
+      "requirement": "Explicit written operator approval required before any production activation. Live trading remains PERMANENTLY_PROHIBITED."
+    }
+  ]
+}

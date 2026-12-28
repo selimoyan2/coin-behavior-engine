@@ -1,0 +1,38 @@
+{
+  "manifest_id": "CBE_SPRINT_45_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "45",
+  "generated_at_utc": "2026-12-28T12:56:06Z",
+  "branch": "research/sprint45-prospective-protocol-lock",
+  "scientific_base_commit": "50a154a7c84b133ed80aa046ed61b8e2992d0c8f",
+  "accepted_production_reference": "ea4daaec7f3dd9bed5d7e0e19111ed7152368a66",
+  "artifacts": {
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Prospective_Protocol.json": {
+      "sha256": "4e8a1202cb48cc2de015ca49173288370bb09c5c144d3fe86d73a669e7163723",
+      "size_bytes": 7539
+    },
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Statistical_Analysis_Plan.md": {
+      "sha256": "001687e527eea2b4073ea1833bbee2b79bfe0e4fd8bd4d1c41d3e270ae76d015",
+      "size_bytes": 4708
+    },
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Sequential_Testing_Policy.json": {
+      "sha256": "aad799393ff61a541de51814cf545a4a5843538b918e392b655fde46630feada",
+      "size_bytes": 3025
+    },
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Model_Identity_Manifest.json": {
+      "sha256": "a95747a98c2a15e8a9886db0ae5b63fbedd6dac4f3c65c42d12b3cc68dae25e3",
+      "size_bytes": 2608
+    },
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Promotion_Criteria.json": {
+      "sha256": "0df7dcb0a367aa8d04d1359e549373a2b54ded1b89823d58effec449c3354715",
+      "size_bytes": 2400
+    },
+    "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Protocol_Lock_Report.md": {
+      "sha256": "a9a9c9d2b25edc93cd7d0817f8e219c3e9f641f8f37aaa35df0d85c443c772fb",
+      "size_bytes": 4748
+    },
+    "tests/test_sprint45_prospective_protocol.py": {
+      "sha256": "1071b5990f227707697b3061f92ed5773d59db11abdb6dd626d5889d635cc140",
+      "size_bytes": 8218
+    }
+  }
+}

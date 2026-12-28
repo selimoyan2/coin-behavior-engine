@@ -1,0 +1,40 @@
+{
+  "policy_id": "CBE_SPRINT_45_SEQUENTIAL_TESTING_POLICY_V1",
+  "sprint": "45",
+  "overall_confirmatory_fwer": 0.05,
+  "one_sided_convention": true,
+  "primary_hypothesis_count": 2,
+  "hypothesis_alpha_allocation": {
+    "method": "BONFERRONI_FIXED_ALLOCATION",
+    "PRIMARY_H1_4h_paired_loss_vs_ewma": 0.025,
+    "PRIMARY_H2_4h_hv_association": 0.025,
+    "fwer_guarantee": "By union bound, P(reject any true H0 across both looks and both primary hypotheses) <= 0.025 + 0.025 = 0.050000."
+  },
+  "sequential_spending_design": {
+    "method": "LAN_DEMETS_OBRIEN_FLEMING_ALPHA_SPENDING",
+    "spending_function_formula": "alpha_star(t) = 2 * (1 - Phi(z_{1 - alpha_k/2} / sqrt(t))) for t in (0, 1], with alpha_k = 0.025",
+    "planned_looks": 2,
+    "look_1_window": "[2026-12-14T20:00:00Z, 2027-03-14T20:00:00Z) (90d)",
+    "look_2_window": "[2026-12-14T20:00:00Z, 2027-06-12T20:00:00Z) (180d)"
+  },
+  "information_fraction_policy": {
+    "definition": "Data-driven HAC information fraction t_1 = clip(N_eff_90d / N_eff_planned_180d, 0.15, 0.95) where N_eff_planned_180d = 2 * N_eff_90d_expected_or_observed_calendar_scaled (specifically, at Look 1 compute t_1 = clip(I_1 / I_max_planned, 0.15, 0.95); at Look 2 compute exact covariance rho = sqrt(min(1.0, I_1 / I_2)) = sqrt(Var_NW(est_2) / Var_NW(est_1)) directly from the observed HAC variances).",
+    "calendar_midpoint_reference_t1_0_50": {
+      "t1": 0.5,
+      "interim_alpha_spent_one_sided": 0.001525,
+      "interim_z_boundary_z1": 2.9626,
+      "final_z_boundary_z2": 1.9686,
+      "final_nominal_one_sided_alpha": 0.0245,
+      "incremental_final_type1_error": 0.023475,
+      "exact_total_type1_error_per_hypothesis": 0.025
+    },
+    "deviation_handling": "If observed t_1 != 0.50, evaluate alpha_1 = alpha_star(t_1) and z_1 = Phi^{-1}(1 - alpha_1); at Look 2 solve exact bivariate normal P(Z_1 <= z_1, Z_2 > z_2 | rho = sqrt(t_1_obs)) = alpha_k - alpha_1 for z_2."
+  },
+  "operational_edge_cases": {
+    "insufficient_information_at_look_1": "If Look 1 fails minimum information gates (N_eff < 100 or HV_obs < 60 or HV_episodes < 4), spend 0 alpha at Look 1 (classify Look 1 as INCONCLUSIVE_INSUFFICIENT_INFORMATION) and carry full alpha_k = 0.025 to Look 2 (z_2 = 1.9600).",
+    "missed_interim_look": "If Look 1 is skipped entirely before inspection, full alpha_k = 0.025 is evaluated at Look 2 (z_2 = 1.9600).",
+    "early_rejection_at_look_1": "Because no early stopping of data collection is permitted, data collection continues untouched through 2027-06-12T20:00:00Z; Look 2 final analysis MUST still be reported for full 180-day effect size and precision estimation, while Look 1 confirmatory rejection remains logged.",
+    "confidence_interval_reporting": "Report standard 95% HAC and circular block-bootstrap CIs alongside sequential-adjusted p-values; clearly distinguish nominal 95% CIs from sequential rejection boundaries."
+  },
+  "synthetic_validation_status": "VERIFIED_BY_EXACT_BIVARIATE_NORMAL_INTEGRAL_AND_DETERMINISTIC_SYNTHETIC_TESTS"
+}
