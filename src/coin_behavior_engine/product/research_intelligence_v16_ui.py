@@ -288,6 +288,7 @@ def render_v16_research_scripts() -> str:
     // DASHBOARD V16 — RESEARCH INTELLIGENCE CENTER (LAZY-LOADED, ZERO POLLING)
     // =========================================================================
     window.__v16ResearchCache = null;
+    window.__v16ResearchPromise = null;
 
     function v16Esc(val) {
       if (val === null || val === undefined) return "Veri Mevcut Değil";
@@ -305,16 +306,19 @@ def render_v16_research_scripts() -> str:
 
     async function loadV16ResearchDataOnce() {
       if (window.__v16ResearchCache) return window.__v16ResearchCache;
-      const [regRes, histRes, auditRes, prospRes, buildRes, healthRes] = await Promise.all([
+      if (window.__v16ResearchPromise) return window.__v16ResearchPromise;
+      window.__v16ResearchPromise = Promise.all([
         fetch("/api/v1/research/model-registry").then(r => r.json()).catch(() => null),
         fetch("/api/v1/research/historical-evidence").then(r => r.json()).catch(() => null),
         fetch("/api/v1/research/audit-findings").then(r => r.json()).catch(() => null),
         fetch("/api/v1/research/prospective-status").then(r => r.json()).catch(() => null),
         fetch("/api/v1/product/runtime-build").then(r => r.json()).catch(() => null),
         fetch("/health").then(r => r.json()).catch(() => null),
-      ]);
-      window.__v16ResearchCache = { reg: regRes, hist: histRes, audit: auditRes, prosp: prospRes, build: buildRes, health: healthRes };
-      return window.__v16ResearchCache;
+      ]).then(([regRes, histRes, auditRes, prospRes, buildRes, healthRes]) => {
+        window.__v16ResearchCache = { reg: regRes, hist: histRes, audit: auditRes, prosp: prospRes, build: buildRes, health: healthRes };
+        return window.__v16ResearchCache;
+      });
+      return window.__v16ResearchPromise;
     }
 
     function renderV16BarChartSvg(items, maxVal) {
