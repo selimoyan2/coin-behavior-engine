@@ -9186,6 +9186,11 @@ def render_product_dashboard_html() -> str:
         render_v16_research_scripts,
         render_v16_research_styles,
     )
+    from coin_behavior_engine.product.operational_market_ui import (
+        render_operational_market_html,
+        render_operational_market_scripts,
+        render_operational_market_styles,
+    )
 
     # Inject Navigation System V2 styles and dropdown contents
     html = html.replace("</style>", render_navigation_system_v2_styles() + "\n  </style>", 1)
@@ -9221,6 +9226,12 @@ def render_product_dashboard_html() -> str:
     html = html.replace(pv_nav_hook, render_v16_research_nav_tabs() + "\n    " + pv_nav_hook, 1)
     html = html.replace(main_hook, render_v16_research_html() + "\n  " + main_hook, 1)
     html = html.replace("</script>\n</body>", render_v16_research_scripts() + "\n</script>\n</body>", 1)
+
+    # Inject Sprint 49.2 Operational Market Data & Dynamic Date Selector UI into #module-overview
+    html = html.replace("</style>", render_operational_market_styles() + "\n  </style>", 1)
+    ov_hook = '<section id="module-overview" class="tab-content active">'
+    html = html.replace(ov_hook, ov_hook + "\n" + render_operational_market_html(), 1)
+    html = html.replace("</script>\n</body>", render_operational_market_scripts() + "\n</script>\n</body>", 1)
 
     # Inject Navigation System V2 scripts
     html = html.replace("</script>\n</body>", render_navigation_system_v2_scripts() + "\n</script>\n</body>", 1)

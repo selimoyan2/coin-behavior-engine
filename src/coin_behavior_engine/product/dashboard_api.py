@@ -315,6 +315,21 @@ class ProductDashboardApiService:
                 return HTTPStatus.OK, cls.get_runtime_build()
             elif sub_path in ("central-coverage", "dataset/central-coverage"):
                 return HTTPStatus.OK, cls.get_central_coverage_api()
+            elif sub_path == "operational-market/status":
+                from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+                src = query_params.get("source", ["operational"])[0]
+                iv = query_params.get("interval", ["1h"])[0]
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_archive_status(source=src, interval=iv)
+            elif sub_path == "operational-market/candles":
+                from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+                src = query_params.get("source", ["operational"])[0]
+                iv = query_params.get("interval", ["1h"])[0]
+                m = query_params.get("month", [None])[0]
+                lim = int(query_params.get("limit", ["300"])[0])
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_candles(source=src, interval=iv, month=m, limit=lim)
+            elif sub_path == "operational-market/ticker":
+                from coin_behavior_engine.product.operational_market_adapter import CurrentBtcPriceAdapter
+                return HTTPStatus.OK, CurrentBtcPriceAdapter.get_current_price()
             elif sub_path in ("candle-quality-audit", "quality/candle-audit"):
                 return HTTPStatus.OK, cls.get_candle_quality_audit_api()
             elif sub_path in ("market-behavior/regimes", "regimes/analytics-v2"):
