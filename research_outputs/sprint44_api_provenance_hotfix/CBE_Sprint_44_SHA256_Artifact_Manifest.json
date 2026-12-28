@@ -1,0 +1,49 @@
+{
+  "manifest_id": "CBE_SPRINT_44_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "44",
+  "generated_at_utc": "2026-12-28T11:32:14Z",
+  "branch": "hotfix/sprint44-api-provenance",
+  "hotfix_base_commit": "2109d9e167da9df5d705b7005db0dc986fa52173",
+  "artifacts": {
+    "research_outputs/sprint44_api_provenance_hotfix/CBE_Sprint_44_Hotfix_Report.md": {
+      "sha256": "f8cd8e23692cfde72eafa4145ebd697cbc2f7d8f20a13e2950a22f3d3690423e",
+      "size_bytes": 6670
+    },
+    "research_outputs/sprint44_api_provenance_hotfix/CBE_Sprint_44_API_Contract_Diff.json": {
+      "sha256": "3df779156d0e5068cb4e552c6bdac2e36874441516e2408b7f64af558555616b",
+      "size_bytes": 3632
+    },
+    "research_outputs/sprint44_api_provenance_hotfix/CBE_Sprint_44_Release_Checklist.json": {
+      "sha256": "a8962b841db7ee9dfa6208fa1727060fd7be51bc1165a4c45082dadedd647dc3",
+      "size_bytes": 2814
+    },
+    "src/coin_behavior_engine/product/intelligence_api.py": {
+      "sha256": "82cb281c32629e9c04d7991fe58ccbda8f02c77412ae35a555ad16f6749db44d",
+      "size_bytes": 50034
+    },
+    "src/coin_behavior_engine/product/market_data_adapter.py": {
+      "sha256": "986e6c07c963c5b4913e96131c34e1c594d2d359c4fbf028947e5c0e31b97d9d",
+      "size_bytes": 23981
+    },
+    "src/coin_behavior_engine/web/server.py": {
+      "sha256": "8252231bb29b5fb1d3012f077f15a3a8314c5d7e52e72ba63732eb43c669d55e",
+      "size_bytes": 77770
+    },
+    "src/coin_behavior_engine/web/static/intelligence/client.js": {
+      "sha256": "b338218b1fa479373aee9539debe3bb99743a97a99c7b93ba11c3978639362f3",
+      "size_bytes": 25112
+    },
+    "tests/test_sprint44_api_provenance_hotfix.py": {
+      "sha256": "1f4f70de9a75c22a685f9ae87e514ca344268ae35714491fe5205c605ffb1f4d",
+      "size_bytes": 7514
+    },
+    "tests/test_sprint10_03_market_intelligence_api.py": {
+      "sha256": "2cd2f9b5e8a583a69f3640b12ac249fa3953cbb494f0e0098627b8b76f5152b5",
+      "size_bytes": 16184
+    },
+    "tests/test_sprint10_04_frontend_and_provenance.py": {
+      "sha256": "04ead038461ead0a5443299b0c8621a138e23a8a10b8faac3bb3e817dd1969a1",
+      "size_bytes": 14386
+    }
+  }
+}

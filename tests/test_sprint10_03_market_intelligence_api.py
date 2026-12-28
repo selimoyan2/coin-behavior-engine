@@ -96,16 +96,19 @@ def test_02_api_index_and_endpoints_listing():
 
 
 def test_03_market_overview_endpoint():
-    """Test 3: Verify /market-overview returns factual spot market data."""
+    """Test 3: Verify /market-overview fails closed without fabricated static fixtures."""
     code, resp = MarketIntelligenceApiService.handle_request("/api/v1/intelligence/market-overview")
     assert code == HTTPStatus.OK
     meta = resp["metadata"]
-    assert meta["evidence_classification"] == ApiEvidenceClassification.FACTUAL_MARKET_DATA.value
+    assert meta["evidence_classification"] in (
+        ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+        ApiEvidenceClassification.NOT_AVAILABLE.value,
+    )
     assert meta["model_version"] == "CBE-0.7.0"
 
     data = resp["data"]
     assert data["symbol"] == "BTCUSDT"
-    assert data["spot_price_usdt"] > 0
+    assert data["spot_price_usdt"] != 63842.15
     assert data["data_mode"] == "SPOT_ONLY_U0"
 
 
@@ -215,7 +218,7 @@ def test_08_calibration_diagnostics():
 
 
 def test_09_volatility_analysis():
-    """Test 9: Verify /volatility returns term structure and compression ratio."""
+    """Test 9: Verify /volatility returns realized historical volatility schema without static fixtures."""
     code, resp = MarketIntelligenceApiService.handle_request("/api/v1/intelligence/volatility")
     assert code == HTTPStatus.OK
     data = resp["data"]
@@ -225,7 +228,8 @@ def test_09_volatility_analysis():
     assert "1h" in vol
     assert "4h" in vol
     assert "24h" in vol
-    assert data["compression_ratio"] > 0
+    assert data["volatility_kind"] == "REALIZED_HISTORICAL_VOLATILITY"
+    assert data["is_live_prediction"] is False
     assert "cadence" in data
     assert "5-minute" in data["cadence"]
 
@@ -261,10 +265,12 @@ def test_11_probability_provenance_static_fallbacks():
     assert jump["provenance_type"] == ApiEvidenceClassification.STATIC_FALLBACK_CONSTANT.value
     assert jump["is_live_prediction"] is False
 
-    # Directional probability
+    # Directional probability (fail-closed NOT_AVAILABLE; no fabricated 0.54 live prediction)
     dir_p = probs["directional_probability_up"]
-    assert dir_p["is_live_prediction"] is True
-    assert dir_p["provenance_type"] == "MODEL_DERIVED"
+    assert dir_p["value"] is None
+    assert dir_p["is_live_prediction"] is False
+    assert dir_p["provenance_type"] == ApiEvidenceClassification.NOT_AVAILABLE.value
+    assert dir_p["reason_code"] == "NO_VALIDATED_LIVE_MODEL"
 
 
 def test_12_feature_availability():

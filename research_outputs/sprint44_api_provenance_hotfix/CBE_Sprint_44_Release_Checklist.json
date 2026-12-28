@@ -1,0 +1,42 @@
+{
+  "checklist_id": "CBE_SPRINT_44_1_FUTURE_RELEASE_CHECKLIST_V1",
+  "sprint": "44",
+  "status": "READY_FOR_SEPARATE_OPERATOR_AUTHORIZATION",
+  "production_deployment_in_sprint44": "STRICTLY_NOT_DEPLOYED",
+  "previous_production_commit": "2109d9e167da9df5d705b7005db0dc986fa52173",
+  "previous_production_container_observed_in_s43": "bb2d91f51a4a",
+  "previous_production_image_observed_in_s43": "6t63aehpaw0cw1bbt4zcm09g:2109d9e167da9df5d705b7005db0dc986fa52173",
+  "changed_application_files": [
+    "src/coin_behavior_engine/product/intelligence_api.py",
+    "src/coin_behavior_engine/product/market_data_adapter.py",
+    "src/coin_behavior_engine/web/server.py",
+    "src/coin_behavior_engine/web/static/intelligence/client.js"
+  ],
+  "changed_test_files": [
+    "tests/test_sprint44_api_provenance_hotfix.py",
+    "tests/test_sprint10_03_market_intelligence_api.py",
+    "tests/test_sprint10_04_frontend_and_provenance.py"
+  ],
+  "pre_deployment_gates_for_sprint_44_1": [
+    "Verify current live container ID, image ID/digest, and recoverability of previous production image before building.",
+    "Verify fast-forward merge from hotfix/sprint44-api-provenance into main (zero unrelated research code).",
+    "Verify CBE-0.7.0 Freeze V2 29/29 hashes remain intact.",
+    "Verify START_WORKER=false and CBE_PROSPECTIVE_OBSERVATION_ENABLED=false preserved in Coolify env.",
+    "Verify /etc/cron.d/cbe_market_data_refresh and protected BTCUSDT archive remain untouched."
+  ],
+  "post_deployment_acceptance_checks": [
+    "GET /health -> HTTP 200, worker_status == DISABLED, worker_running == false, worker_last_processed_bar == 2026-10-23T21:15:00Z.",
+    "GET /api/v1/intelligence/probability-provenance -> HTTP 200, directional_probability_up.value == null, expansion_probability_4h.value == null, is_live_prediction == false.",
+    "GET /api/v1/intelligence/market-overview -> HTTP 200, spot_price_usdt != 63842.15.",
+    "GET /api/v1/intelligence/volatility -> HTTP 200, volatility_kind == REALIZED_HISTORICAL_VOLATILITY, is_live_prediction == false.",
+    "POST /api/v1/product/trade/execute -> HTTP 403.",
+    "Playwright smoke on /intelligence and Dashboard V15 -> 0 console errors, 0 page errors."
+  ],
+  "rollback_trigger_conditions": [
+    "Any HTTP 5xx on /health, /, /intelligence, or /api/v1/product/* endpoints.",
+    "Any regression in HTTP 403 live-trading or unauthorized-report protections.",
+    "Any Freeze V2 hash mismatch or unexpected ProspectiveWorker activation.",
+    "Any broken Dashboard V15 module or unhandled browser console error."
+  ],
+  "rollback_image_verification_requirement": "Before deploying in Sprint 44.1, verify local retention/digest of 6t63aehpaw0cw1bbt4zcm09g:2109d9e167da9df5d705b7005db0dc986fa52173 on srv1114257 (do NOT assume prior images were not pruned)."
+}

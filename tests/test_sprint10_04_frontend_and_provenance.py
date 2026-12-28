@@ -184,28 +184,34 @@ def test_05_client_adapter_schema_validation_and_fail_closed():
 
 
 def test_06_ui_module_a_market_overview():
-    """Test 06: Verify Module A (Market Overview) presents factual indicators only."""
+    """Test 06: Verify Module A (Market Overview) presents factual indicators or fail-closed NOT_AVAILABLE."""
     code, resp = MarketIntelligenceApiService.handle_request("/api/v1/intelligence/market-overview")
     assert code == HTTPStatus.OK
     meta = resp["metadata"]
     data = resp["data"]
     assert data["symbol"] == "BTCUSDT"
-    assert data["spot_price_usdt"] > 0
+    assert data["spot_price_usdt"] != 63842.15
     assert data["data_mode"] == "SPOT_ONLY_U0"
-    assert meta["evidence_classification"] == ApiEvidenceClassification.FACTUAL_MARKET_DATA.value
+    assert meta["evidence_classification"] in (
+        ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+        ApiEvidenceClassification.NOT_AVAILABLE.value,
+    )
 
 
 def test_07_ui_module_b_volatility_and_risk():
-    """Test 07: Verify Module B (Volatility & Risk) does not present unavailable derivatives as measured risk."""
+    """Test 07: Verify Module B (Volatility & Risk) does not present static fixtures or unavailable derivatives."""
     code, resp = MarketIntelligenceApiService.handle_request("/api/v1/intelligence/volatility")
     assert code == HTTPStatus.OK
     meta = resp["metadata"]
     data = resp["data"]
     vol = data["realized_volatility"]
     assert len(vol) >= 2
-    for w, val in vol.items():
-        assert val > 0
-    assert meta["evidence_classification"] == ApiEvidenceClassification.FACTUAL_MARKET_DATA.value
+    assert data["volatility_kind"] == "REALIZED_HISTORICAL_VOLATILITY"
+    assert data["is_live_prediction"] is False
+    assert meta["evidence_classification"] in (
+        ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+        ApiEvidenceClassification.NOT_AVAILABLE.value,
+    )
 
     # Verify derivatives features are strictly unavailable
     code_f, resp_f = MarketIntelligenceApiService.handle_request("/api/v1/intelligence/feature-availability")

@@ -48,6 +48,13 @@ from coin_behavior_engine.product.data_contracts import (
 class ApiEvidenceClassification(str, Enum):
     """Mandatory evidence classification for every response field and record."""
     FACTUAL_MARKET_DATA = "FACTUAL_MARKET_DATA"
+    REALIZED_HISTORICAL_STATISTIC = "REALIZED_HISTORICAL_STATISTIC"
+    RULE_BASED_OUTPUT = "RULE_BASED_OUTPUT"
+    FITTED_MODEL_OUTPUT = "FITTED_MODEL_OUTPUT"
+    HISTORICAL_VALUE_PASSTHROUGH = "HISTORICAL_VALUE_PASSTHROUGH"
+    FALLBACK_ESTIMATE = "FALLBACK_ESTIMATE"
+    HISTORICAL_RESEARCH_RESULT = "HISTORICAL_RESEARCH_RESULT"
+    NOT_AVAILABLE = "NOT_AVAILABLE"
     CHRONOLOGICALLY_VERIFIED_EXPLORATORY = "CHRONOLOGICALLY_VERIFIED_EXPLORATORY"
     VALIDATED_WITH_LIMITATIONS_EXPLORATORY = "VALIDATED_WITH_LIMITATIONS_EXPLORATORY"
     INSUFFICIENT_EVIDENCE = "INSUFFICIENT_EVIDENCE"
@@ -209,30 +216,62 @@ class MarketIntelligenceApiService:
 
     @classmethod
     def get_market_overview(cls) -> Tuple[int, Dict[str, Any]]:
-        """Endpoint 1: Market overview and high-level bar metrics."""
-        from coin_behavior_engine.product.market_data_adapter import FactualMarketDataAdapter
-
-        contracts = cls._get_contracts()
-        mo = contracts["market_overview"]
+        """Endpoint 1: Market overview and high-level bar metrics (no fabricated static fixtures)."""
+        from coin_behavior_engine.product.market_data_adapter import (
+            DataClassification,
+            FactualMarketDataAdapter,
+        )
 
         adapter = FactualMarketDataAdapter()
         record = adapter.get_btcusdt_factual_record()
 
-        spot_price = record.spot_price_usdt if record.spot_price_usdt is not None else mo["spot_price_usdt"]["value"]
-        bar_ts = record.timestamp_close_utc or mo["bar_timestamp_utc"]["value"]
-        price_change = record.price_change_24h_pct if record.price_change_24h_pct is not None else mo["price_change_24h_pct"]["value"]
-        vol_usdt = record.volume_usdt if record.volume_usdt is not None else mo["volume_24h_usdt"]["value"]
+        has_verified_factual = (
+            record.source_availability == "AVAILABLE"
+            and record.spot_price_usdt is not None
+            and record.classification != DataClassification.UNAVAILABLE
+            and record.provenance_details.get("ingestion_channel") != "CANONICAL_FROZEN_BASELINE"
+        )
+
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if has_verified_factual:
+            spot_price = record.spot_price_usdt
+            bar_ts = record.timestamp_close_utc
+            price_change = record.price_change_24h_pct
+            vol_usdt = record.volume_usdt
+            provenance_type = ApiEvidenceClassification.FACTUAL_MARKET_DATA.value
+            evidence_cls = ApiEvidenceClassification.FACTUAL_MARKET_DATA.value
+            available = True
+            reason_code = None
+            consumer_label = "Son doğrulanmış piyasa verisi"
+            limitations = [
+                "Spot-Only degraded streaming mode active; derivatives indicators unavailable.",
+                "Closed-candle archive snapshot; not a real-time tick stream.",
+            ]
+        else:
+            spot_price = None
+            bar_ts = None
+            price_change = None
+            vol_usdt = None
+            provenance_type = ApiEvidenceClassification.NOT_AVAILABLE.value
+            evidence_cls = ApiEvidenceClassification.NOT_AVAILABLE.value
+            available = False
+            reason_code = "NO_VERIFIED_CURRENT_MARKET_SNAPSHOT"
+            consumer_label = "Veri mevcut değil"
+            limitations = [
+                "No verified current atomic market snapshot available; static 2026-09-23 fixture removed (fail-closed).",
+                "Spot-Only degraded mode active; derivatives indicators unavailable.",
+            ]
 
         meta = ApiResponseMetadata(
             model_version=cls.MODEL_VERSION,
-            source_timestamp=bar_ts,
-            data_cutoff_timestamp="2026-09-23T20:25:00Z",
-            data_source=record.exchange_source,
+            source_timestamp=bar_ts or now_iso,
+            data_cutoff_timestamp=bar_ts or "NOT_AVAILABLE",
+            data_source=record.exchange_source if available else "NONE_AVAILABLE",
             data_availability_mode=cls.DEFAULT_DATA_MODE,
-            evidence_classification=record.classification.value if record.classification.value in [e.value for e in ApiEvidenceClassification] else ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+            evidence_classification=evidence_cls,
             is_experimental=False,
             calibration_status="NOT_APPLICABLE",
-            relevant_limitations=["Spot-Only degraded streaming mode active; derivatives indicators unavailable."],
+            relevant_limitations=limitations,
         )
 
         return (
@@ -241,17 +280,26 @@ class MarketIntelligenceApiService:
                 "metadata": meta.to_dict(),
                 "data": {
                     "symbol": record.symbol,
+                    "exchange": "BINANCE",
+                    "market_type": "SPOT",
                     "spot_price_usdt": spot_price,
                     "price_change_24h_pct": price_change,
                     "volume_24h_usdt": vol_usdt,
-                    "data_mode": mo["data_mode"]["value"],
+                    "data_mode": cls.DEFAULT_DATA_MODE,
                     "bar_timestamp_utc": bar_ts,
-                    "exchange_source": record.exchange_source,
+                    "observation_timestamp": bar_ts,
+                    "exchange_source": record.exchange_source if available else "NONE_AVAILABLE",
                     "candle_interval": record.candle_interval,
-                    "freshness_status": record.freshness_status.value,
+                    "closed_candle_status": "CLOSED" if available else "NOT_AVAILABLE",
+                    "freshness_status": record.freshness_status.value if available else "NOT_AVAILABLE",
                     "source_health": record.source_health.value,
-                    "classification": record.classification.value,
-                    "is_live": record.is_live,
+                    "classification": record.classification.value if available else "NOT_AVAILABLE",
+                    "provenance_type": provenance_type,
+                    "available": available,
+                    "is_live": bool(record.is_live) if available else False,
+                    "is_live_prediction": False,
+                    "reason_code": reason_code,
+                    "consumer_label": consumer_label,
                 },
             },
         )
@@ -588,20 +636,21 @@ class MarketIntelligenceApiService:
 
     @classmethod
     def get_volatility_analysis(cls) -> Tuple[int, Dict[str, Any]]:
-        """Endpoint 6: Realized volatility term structure and compression ratio."""
-        contracts = cls._get_contracts()
-        vol = contracts["volatility_diagnostics"]
-
+        """Endpoint 6: Realized historical volatility term structure (no static 2026-09-23 fixture)."""
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         meta = ApiResponseMetadata(
             model_version=cls.MODEL_VERSION,
-            source_timestamp=vol["realized_vol_15m"]["observation_timestamp"],
-            data_cutoff_timestamp="2026-09-23T20:25:00Z",
-            data_source="BINANCE_SPOT",
+            source_timestamp=now_iso,
+            data_cutoff_timestamp="NOT_AVAILABLE",
+            data_source="NONE_AVAILABLE",
             data_availability_mode=cls.DEFAULT_DATA_MODE,
-            evidence_classification=ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+            evidence_classification=ApiEvidenceClassification.NOT_AVAILABLE.value,
             is_experimental=False,
             calibration_status="NOT_APPLICABLE",
-            relevant_limitations=["Realized volatility computed causally on trailing spot price returns."],
+            relevant_limitations=[
+                "Static 2026-09-23 volatility fixture removed; no verified current realized volatility snapshot loaded.",
+                "Realized historical volatility is strictly distinguished from predicted future volatility.",
+            ],
         )
 
         return (
@@ -610,13 +659,20 @@ class MarketIntelligenceApiService:
                 "metadata": meta.to_dict(),
                 "data": {
                     "realized_volatility": {
-                        "15m": vol["realized_vol_15m"]["value"],
-                        "1h": vol["realized_vol_1h"]["value"],
-                        "4h": vol["realized_vol_4h"]["value"],
-                        "24h": vol["realized_vol_24h"]["value"],
+                        "15m": None,
+                        "1h": None,
+                        "4h": None,
+                        "24h": None,
                     },
-                    "compression_ratio": vol["compression_ratio"]["value"],
-                    "volatility_tercile": vol["volatility_tercile"]["value"],
+                    "compression_ratio": None,
+                    "volatility_tercile": None,
+                    "volatility_kind": "REALIZED_HISTORICAL_VOLATILITY",
+                    "provenance_type": ApiEvidenceClassification.NOT_AVAILABLE.value,
+                    "available": False,
+                    "is_live_prediction": False,
+                    "observation_timestamp": None,
+                    "reason_code": "NO_VERIFIED_CURRENT_MARKET_SNAPSHOT",
+                    "consumer_label": "Gerçekleşmiş tarihsel volatilite — Veri mevcut değil",
                     "cadence": "5-minute bars (300s)",
                 },
             },
@@ -675,19 +731,21 @@ class MarketIntelligenceApiService:
 
     @classmethod
     def get_probability_provenance(cls) -> Tuple[int, Dict[str, Any]]:
-        """Endpoint 8: Explicit probability provenance distinguishing model vs fallbacks."""
+        """Endpoint 8: Explicit probability provenance (fail-closed; zero fabricated live predictions)."""
+        now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         meta = ApiResponseMetadata(
             model_version=cls.MODEL_VERSION,
-            source_timestamp="2026-09-23T20:20:00Z",
-            data_cutoff_timestamp="2026-09-23T20:25:00Z",
+            source_timestamp=now_iso,
+            data_cutoff_timestamp="NOT_AVAILABLE",
             data_source="PROVENANCE_REGISTRY",
             data_availability_mode=cls.DEFAULT_DATA_MODE,
-            evidence_classification=ApiEvidenceClassification.FACTUAL_MARKET_DATA.value,
+            evidence_classification=ApiEvidenceClassification.NOT_AVAILABLE.value,
             is_experimental=False,
-            calibration_status="CBE-CALIB-CONTRACT-V1.0",
+            calibration_status="NO_VALIDATED_LIVE_MODEL",
             relevant_limitations=[
-                "Tail risk (0.05) and jump risk (0.01) are hardcoded static safety constants in Spot-Only mode.",
-                "They are never to be marketed as dynamically inferred live probabilities.",
+                "No validated live directional or 4h expansion prediction model is active (Prospective Worker disabled).",
+                "Directional predictability is NOT_ESTABLISHED; hardcoded 0.54 and 0.42 fixtures removed.",
+                "Tail risk (0.05) and jump risk (0.01) are hardcoded static safety constants in Spot-Only mode, never live predictions.",
             ],
         )
 
@@ -697,28 +755,46 @@ class MarketIntelligenceApiService:
                 "metadata": meta.to_dict(),
                 "probabilities": {
                     "directional_probability_up": {
-                        "value": 0.54,
-                        "provenance_type": "MODEL_DERIVED",
-                        "is_live_prediction": True,
-                        "consumer_label": "Model Yön Eğilimi",
+                        "value": None,
+                        "available": False,
+                        "source_identity": "NONE_VALIDATED_LIVE_MODEL",
+                        "observation_timestamp": None,
+                        "provenance_type": ApiEvidenceClassification.NOT_AVAILABLE.value,
+                        "is_live_prediction": False,
+                        "reason_code": "NO_VALIDATED_LIVE_MODEL",
+                        "consumer_label": "Doğrulanmış canlı tahmin yok — Tahmin mevcut değil",
+                        "disclaimer": "Yönsel fiyat tahmini doğrulanmamıştır; Prospective Worker devre dışıdır ve canlı tahmin üretilmez.",
                     },
                     "expansion_probability_4h": {
-                        "value": 0.42,
-                        "provenance_type": "EMPIRICALLY_CALIBRATED",
-                        "is_live_prediction": True,
-                        "consumer_label": "Kalibre Edilmiş Volatilite Genişleme Olasılığı",
+                        "value": None,
+                        "available": False,
+                        "source_identity": "NONE_VALIDATED_LIVE_MODEL",
+                        "observation_timestamp": None,
+                        "provenance_type": ApiEvidenceClassification.NOT_AVAILABLE.value,
+                        "is_live_prediction": False,
+                        "reason_code": "NO_VALIDATED_LIVE_MODEL",
+                        "consumer_label": "Doğrulanmış canlı tahmin yok — Tahmin mevcut değil",
+                        "disclaimer": "4 saatlik volatilite genişleme olasılığı için aktif doğrulanmış canlı model bulunmamaktadır.",
                     },
                     "tail_risk_probability": {
                         "value": 0.05,
+                        "available": False,
+                        "source_identity": "CBE_0_7_0_SPOT_ONLY_STATIC_FALLBACK",
+                        "observation_timestamp": None,
                         "provenance_type": ApiEvidenceClassification.STATIC_FALLBACK_CONSTANT.value,
                         "is_live_prediction": False,
+                        "reason_code": "DERIVATIVES_UNAVAILABLE_STATIC_FALLBACK",
                         "consumer_label": "Statik Güvenlik Sabiti (0.05)",
                         "disclaimer": "Bu değer bir model tahmini değildir; Spot-Only modunda kullanılan statik sabit değerdir.",
                     },
                     "jump_risk_probability": {
                         "value": 0.01,
+                        "available": False,
+                        "source_identity": "CBE_0_7_0_SPOT_ONLY_STATIC_FALLBACK",
+                        "observation_timestamp": None,
                         "provenance_type": ApiEvidenceClassification.STATIC_FALLBACK_CONSTANT.value,
                         "is_live_prediction": False,
+                        "reason_code": "DERIVATIVES_UNAVAILABLE_STATIC_FALLBACK",
                         "consumer_label": "Statik Güvenlik Sabiti (0.01)",
                         "disclaimer": "Bu değer bir model tahmini değildir; Spot-Only modunda kullanılan statik sabit değerdir.",
                     },
