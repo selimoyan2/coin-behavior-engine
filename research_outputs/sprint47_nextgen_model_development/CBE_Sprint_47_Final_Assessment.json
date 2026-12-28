@@ -1,0 +1,186 @@
+{
+  "assessment_id": "CBE_SPRINT_47_FINAL_HISTORICAL_ASSESSMENT_V1",
+  "created_at_utc": "2026-12-28T13:26:34Z",
+  "evidence_classification": "RETROSPECTIVE_DEVELOPMENT_EVIDENCE",
+  "inference_classification": "EXPLORATORY_HISTORICAL_ONLY",
+  "selected_candidate_id": "M1_RIDGE_A100",
+  "selected_model_identity": "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+  "selected_model_status": "HISTORICAL_DEVELOPMENT_CANDIDATE",
+  "model_artifact_path": "research_outputs/sprint47_nextgen_model_development/selected_candidate_artifact/cbe_ng_model_artifact.json",
+  "model_artifact_checksum": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+  "train_sample_count": 37913,
+  "max_training_feature_timestamp_utc": "2026-06-30T19:00:00Z",
+  "max_training_outcome_timestamp_utc": "2026-07-01T00:00:00Z",
+  "eval_interval_utc": [
+    "2026-07-01T00:00:00Z",
+    "2026-11-15T22:00:00Z"
+  ],
+  "eval_eligible_samples": 3306,
+  "invalid_raw_pred_count": 0,
+  "invalid_raw_pred_rate_pct": 0.0,
+  "models": {
+    "B0_UNCOND_MEAN": {
+      "n": 3306,
+      "rmse": 21.8688,
+      "mae": 17.4607,
+      "mean_signed_error": 9.1711,
+      "median_abs_error": 16.6938,
+      "relative_rmse_improvement_vs_ewma_pct": 1.9572
+    },
+    "B1_TRAILING_24H": {
+      "n": 3306,
+      "rmse": 22.6566,
+      "mae": 16.4629,
+      "mean_signed_error": 7.6353,
+      "median_abs_error": 12.5379,
+      "relative_rmse_improvement_vs_ewma_pct": -1.5744
+    },
+    "B2_CAUSAL_EWMA": {
+      "n": 3306,
+      "rmse": 22.3054,
+      "mae": 16.7816,
+      "mean_signed_error": 8.4828,
+      "median_abs_error": 13.4307,
+      "relative_rmse_improvement_vs_ewma_pct": 0.0
+    },
+    "B3_S40_BINARY_REGIME": {
+      "n": 3306,
+      "rmse": 21.2591,
+      "mae": 16.4558,
+      "mean_signed_error": 7.6064,
+      "median_abs_error": 15.3293,
+      "relative_rmse_improvement_vs_ewma_pct": 4.6907
+    },
+    "B4_HAR_RV": {
+      "n": 3306,
+      "rmse": 18.8894,
+      "mae": 12.7761,
+      "mean_signed_error": 1.1495,
+      "median_abs_error": 9.7144,
+      "relative_rmse_improvement_vs_ewma_pct": 15.3145
+    },
+    "LOCKED_CANDIDATE_M1_RIDGE_A100": {
+      "n": 3306,
+      "rmse": 18.509,
+      "mae": 12.7811,
+      "mean_signed_error": 1.9795,
+      "median_abs_error": 9.7889,
+      "relative_rmse_improvement_vs_ewma_pct": 17.0201
+    }
+  },
+  "paired_loss_vs_ewma_hac": {
+    "mean_paired_loss_diff": 154.9478,
+    "hac_se": 21.2313,
+    "hac_z_stat": 7.2981,
+    "hac_95_ci": [
+      113.3352,
+      196.5604
+    ],
+    "hac_lag_L": 8,
+    "effective_sample_size_n_eff": 842.01,
+    "n": 3306
+  },
+  "paired_loss_vs_ewma_bootstrap": {
+    "mean": 154.9478,
+    "ci_95": [
+      113.2785,
+      202.4253
+    ],
+    "block_length_hours": 24,
+    "n_boot": 2000,
+    "seed": 42
+  },
+  "paired_loss_vs_ewma_non_overlapping_4h_mean": 153.8254,
+  "regime_robustness": {
+    "HIGH_VOLATILITY": {
+      "n": 89,
+      "candidate_rmse": 25.7813,
+      "ewma_rmse": 49.5619,
+      "relative_improvement_pct": 47.9817,
+      "adequacy": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+    },
+    "SIDEWAYS": {
+      "n": 1509,
+      "candidate_rmse": 18.5443,
+      "ewma_rmse": 22.7017,
+      "relative_improvement_pct": 18.3132,
+      "adequacy": "ADEQUATE"
+    },
+    "TRENDING_BULL": {
+      "n": 126,
+      "candidate_rmse": 32.9484,
+      "ewma_rmse": 36.7187,
+      "relative_improvement_pct": 10.2681,
+      "adequacy": "ADEQUATE"
+    },
+    "TRENDING_BEAR": {
+      "n": 81,
+      "candidate_rmse": 32.9544,
+      "ewma_rmse": 33.7563,
+      "relative_improvement_pct": 2.3754,
+      "adequacy": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+    },
+    "UNCERTAIN": {
+      "n": 1475,
+      "candidate_rmse": 14.797,
+      "ewma_rmse": 15.8963,
+      "relative_improvement_pct": 6.9156,
+      "adequacy": "ADEQUATE"
+    },
+    "POSSIBLE_REVERSAL": {
+      "n": 26,
+      "candidate_rmse": 16.1562,
+      "ewma_rmse": 22.8911,
+      "relative_improvement_pct": 29.4216,
+      "adequacy": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+    }
+  },
+  "advancement_gates": {
+    "A_functional_integrity": {
+      "passed": true,
+      "observed": "Sprint 46/47 functional invariants verified"
+    },
+    "B_positive_pooled_dev_improvement": {
+      "passed": true,
+      "observed": "17.2587%"
+    },
+    "C_fold_consistency": {
+      "passed": true,
+      "observed": "3/3 folds beat EWMA"
+    },
+    "D_final_rmse_improvement_ge_5pct": {
+      "passed": true,
+      "observed": "17.0201%"
+    },
+    "E_positive_paired_loss_diff": {
+      "passed": true,
+      "observed": "d_bar=154.9478 (HAC 95% CI [113.3352, 196.5604])"
+    },
+    "F_no_material_baseline_degradation": {
+      "passed": true,
+      "observed": "vs HAR-RV: -2.014% (<= 5.0% allowed)"
+    },
+    "G_no_silent_fallback": {
+      "passed": true,
+      "observed": "0 silent fallbacks"
+    },
+    "H_complete_artifact_persistence": {
+      "passed": true,
+      "observed": "Saved cbe_ng_model_artifact.json, sha256=242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa"
+    },
+    "I_independent_subprocess_reload": {
+      "passed": true,
+      "observed": "subprocess reload parity max_diff=7.11e-15, stream_diff=2.13e-14"
+    },
+    "J_no_protected_data_access": {
+      "passed": true,
+      "observed": "Max bar open 2026-11-15T21:00:00Z <= 2026-11-15T21:00:00Z"
+    },
+    "K_no_leakage_or_alignment_issue": {
+      "passed": true,
+      "observed": "Strict 4h purge and common mask verified"
+    }
+  },
+  "all_gates_passed": true,
+  "advancement_decision": "SPRINT47_HISTORICAL_CANDIDATE_READY_FOR_AUDIT"
+}

@@ -1,0 +1,54 @@
+{
+  "manifest_id": "CBE_SPRINT_47_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "47",
+  "generated_at_utc": "2026-12-28T13:27:58Z",
+  "branch": "research/sprint47-nextgen-model-development",
+  "development_protocol_commit": "f3905835ae7b886e93d0319137649d0c29631e8c",
+  "candidate_selection_commit": "d4c1bce36fd373a8c89932c36fcd0ff19de3eedf",
+  "artifacts": {
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Development_Protocol.json": {
+      "sha256": "3b761eb2eff22c73f08c745ba44efdf9d4a06b7fa1b7fe9ecd4124ad8507f420",
+      "size_bytes": 6954
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Data_And_Fold_Manifest.json": {
+      "sha256": "be6dcbc61147e7ba1c6b92921a7c97aa2b330be55db99faf91b0eda8b198ea46",
+      "size_bytes": 1248
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Model_Comparison.csv": {
+      "sha256": "a083b268c28fa5f3cd76480a99d7876c695c3e1506d13ea9a2eccf9039781df0",
+      "size_bytes": 2157
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Candidate_Selection.json": {
+      "sha256": "f873cd02183616bdce6ad21d0fe6660dc1ab2bad1a1fda56f53a91424fc1d94e",
+      "size_bytes": 1157
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Final_Assessment.json": {
+      "sha256": "2d8e342a24406bb91fa3ee016ed0e0f7b6f03b355557ea76de550da8c548cee8",
+      "size_bytes": 5709
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Model_Development_Report.md": {
+      "sha256": "fe5aa5e8ea84ef0ce361dbdfbc80e368128a39e5a568bce83b56dcf394497970",
+      "size_bytes": 7492
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_45_Amendment_v1.json": {
+      "sha256": "3aa8668e537f32257b95b380afb81c56fd2876abe4d3768e3c1df7d71080f604",
+      "size_bytes": 4982
+    },
+    "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_45_Amendment_v1_Review.md": {
+      "sha256": "a1f92d3273113f7c669e04c518b930d3952a1f0736084b0232cbd4c2dfb6e27c",
+      "size_bytes": 3052
+    },
+    "research_outputs/sprint47_nextgen_model_development/selected_candidate_artifact/cbe_ng_model_artifact.json": {
+      "sha256": "611eccace96f8930e396bf73406b6f539c6f4b1152a781dbb43a59ad167a2eb1",
+      "size_bytes": 2599
+    },
+    "src/coin_behavior_engine/research/sprint47_model_development.py": {
+      "sha256": "f47037dbc6e5f5dca6f5db5f257d4fed12b7e5c79cfb0e0bb20fa81fee6fabff",
+      "size_bytes": 32011
+    },
+    "tests/test_sprint47_model_development.py": {
+      "sha256": "efc14eaa87d7bca10717cee063c9a047d9f3df8c4c344230ba0b0a4a50ae7a53",
+      "size_bytes": 6944
+    }
+  }
+}
