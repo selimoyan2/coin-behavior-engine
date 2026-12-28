@@ -1,0 +1,103 @@
+{
+  "protocol_id": "CBE_SPRINT_47_DEVELOPMENT_PROTOCOL_V1",
+  "sprint": "47",
+  "classification": "RETROSPECTIVE_DEVELOPMENT_EVIDENCE",
+  "confirmatory_status": "NOT_INDEPENDENT_PROSPECTIVE_VALIDATION",
+  "created_at_utc": "2026-12-28T13:24:00Z",
+  "scientific_base_commit": "4936c6699a96232d154a2b66d2df703c93bbf1ce",
+  "accepted_production_reference": "ea4daaec7f3dd9bed5d7e0e19111ed7152368a66",
+  "dataset_specification": {
+    "market": "BINANCE_SPOT_BTCUSDT_1H",
+    "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "sources": [
+      "data/binance_spot_multiyear/1h/BTCUSDT-1h-2022-01..2026-10.parquet (immutable original archive, manifest 1ff50222...55f14)",
+      "data/versioned_datasets/cbe_btcusdt_spot_v2026_12_s39/1h/BTCUSDT-1h-2026-11.parquet (strictly capped at access layer <= 2026-11-15T21:00:00Z)"
+    ],
+    "max_development_bar_open_utc": "2026-11-15T21:00:00Z",
+    "max_development_target_completion_utc": "2026-11-15T22:00:00Z",
+    "sprint40_holdout_excluded": true,
+    "protected_future_holdout_excluded": true,
+    "protected_holdout_start_utc": "2026-12-14T20:00:00Z"
+  },
+  "target_and_feature_contract": {
+    "target_identity": "fwd_realized_vol_4h_ann_pct",
+    "target_units": "annualized_pct",
+    "horizon_hours": 4,
+    "feature_schema_version": "NG-FEAT-1.0.0",
+    "feature_schema_checksum": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+    "negative_prediction_policy": "Record exact count and proportion of raw predictions < 0.0 transparently; apply max(0.0, raw_pred) consistently across all candidates."
+  },
+  "chronological_folds": {
+    "purge_rule": "At every train/validation boundary T_cut, every training origin must satisfy outcome_completion_utc <= T_cut (4h strict purge).",
+    "fold_1": {
+      "train_end_exclusive_utc": "2024-01-01T00:00:00Z",
+      "val_start_inclusive_utc": "2024-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2025-01-01T00:00:00Z"
+    },
+    "fold_2": {
+      "train_end_exclusive_utc": "2025-01-01T00:00:00Z",
+      "val_start_inclusive_utc": "2025-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2026-01-01T00:00:00Z"
+    },
+    "fold_3": {
+      "train_end_exclusive_utc": "2026-01-01T00:00:00Z",
+      "val_start_inclusive_utc": "2026-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2026-07-01T00:00:00Z"
+    },
+    "locked_final_historical_assessment": {
+      "train_end_exclusive_utc": "2026-07-01T00:00:00Z",
+      "eval_start_inclusive_utc": "2026-07-01T00:00:00Z",
+      "eval_end_exclusive_utc": "2026-11-15T22:00:00Z",
+      "used_for_selection": false
+    }
+  },
+  "baseline_family": {
+    "B0": "HISTORICAL_UNCONDITIONAL_MEAN (training targets only)",
+    "B1": "TRAILING_24H_REALIZED_VOL_PERSISTENCE",
+    "B2": "CAUSAL_EWMA_LAMBDA_0_94 (primary benchmark)",
+    "B3": "FOLD_CALIBRATED_DERIVED_S40_BINARY_REGIME_FORECAST (training targets only; distinct from frozen S45 model)",
+    "B4": "HAR_RV_CAUSAL_BASELINE (24h, 168h, 720h trailing annualized realized vol OLS fit on training targets only)"
+  },
+  "candidate_family": {
+    "max_configurations_budget": 12,
+    "predeclared_configurations_count": 10,
+    "random_seed": 42,
+    "configurations": [
+      {"id": "M1_RIDGE_A1", "family": "M1", "estimator_type": "RIDGE_STANDARDIZED", "complexity_rank": 1, "params": {"ridge_alpha": 1.0}},
+      {"id": "M1_RIDGE_A10", "family": "M1", "estimator_type": "RIDGE_STANDARDIZED", "complexity_rank": 1, "params": {"ridge_alpha": 10.0}},
+      {"id": "M1_RIDGE_A100", "family": "M1", "estimator_type": "RIDGE_STANDARDIZED", "complexity_rank": 1, "params": {"ridge_alpha": 100.0}},
+      {"id": "M2_ENET_A001_L02", "family": "M2", "estimator_type": "ELASTIC_NET_STANDARDIZED", "complexity_rank": 2, "params": {"alpha": 0.01, "l1_ratio": 0.2, "max_iter": 5000, "tol": 1e-6}},
+      {"id": "M2_ENET_A001_L05", "family": "M2", "estimator_type": "ELASTIC_NET_STANDARDIZED", "complexity_rank": 2, "params": {"alpha": 0.01, "l1_ratio": 0.5, "max_iter": 5000, "tol": 1e-6}},
+      {"id": "M2_ENET_A010_L02", "family": "M2", "estimator_type": "ELASTIC_NET_STANDARDIZED", "complexity_rank": 2, "params": {"alpha": 0.1, "l1_ratio": 0.2, "max_iter": 5000, "tol": 1e-6}},
+      {"id": "M2_ENET_A010_L05", "family": "M2", "estimator_type": "ELASTIC_NET_STANDARDIZED", "complexity_rank": 2, "params": {"alpha": 0.1, "l1_ratio": 0.5, "max_iter": 5000, "tol": 1e-6}},
+      {"id": "M3_GBDT_N50_D2", "family": "M3", "estimator_type": "GRADIENT_BOOSTING_TREES", "complexity_rank": 3, "params": {"n_estimators": 50, "max_depth": 2, "learning_rate": 0.05}},
+      {"id": "M3_GBDT_N100_D2", "family": "M3", "estimator_type": "GRADIENT_BOOSTING_TREES", "complexity_rank": 3, "params": {"n_estimators": 100, "max_depth": 2, "learning_rate": 0.05}},
+      {"id": "M3_GBDT_N100_D3", "family": "M3", "estimator_type": "GRADIENT_BOOSTING_TREES", "complexity_rank": 3, "params": {"n_estimators": 100, "max_depth": 3, "learning_rate": 0.05}}
+    ]
+  },
+  "selection_and_tie_breaking_policy": {
+    "primary_metric": "Pooled out-of-fold RMSE across Folds 1, 2, and 3 on common eligible mask (including HAR-RV 720h warmup).",
+    "tie_tolerance_relative_pct": 1.0,
+    "tie_breaking_rule": "Among all candidates within 1.0% relative pooled RMSE of the minimum pooled RMSE, select lowest complexity_rank (M1 < M2 < M3); within same family select highest regularization (largest alpha) or fewest trees/shallowest depth.",
+    "no_winner_rule": "If best candidate has pooled RMSE >= EWMA pooled RMSE, return NO_CREDIBLE_INCREMENTAL_VALUE."
+  },
+  "uncertainty_and_advancement_gates": {
+    "hac_lag_rule": "Newey-West Bartlett kernel, L = max(4, floor(4 * (N/100)^(2/9)))",
+    "bootstrap_sensitivity": {"block_length_hours": 24, "n_boot": 2000, "seed": 42},
+    "advancement_gates": {
+      "A_functional_integrity": "All Sprint 46/47 functional invariants pass",
+      "B_positive_pooled_dev_improvement": "Pooled dev RMSE < EWMA pooled dev RMSE",
+      "C_fold_consistency": "At least 2 of 3 dev folds beat EWMA",
+      "D_final_rmse_improvement_ge_5pct": "Final historical assessment relative RMSE improvement vs EWMA >= 5.0%",
+      "E_positive_paired_loss_diff": "Mean paired squared-error diff d_bar = mean(SE_EWMA - SE_cand) > 0",
+      "F_no_material_baseline_degradation": "Final candidate RMSE must not exceed HAR-RV (B4) RMSE by more than 5.0% relative",
+      "G_no_silent_fallback": "Zero silent fallbacks",
+      "H_complete_artifact_persistence": "Non-executable JSON artifact with SHA-256 checksum persisted",
+      "I_independent_subprocess_reload": "Independent subprocess reload passes within atol=1e-10",
+      "J_no_protected_data_access": "Zero access to >= 2026-11-15T22:00:00Z",
+      "K_no_leakage_or_alignment_issue": "Strict 4h purge and common mask verified"
+    },
+    "promoted_identity_if_all_gates_pass": "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+    "non_promoted_identity_if_any_gate_fails": "CBE-NG-0.1.0-DEV"
+  }
+}
