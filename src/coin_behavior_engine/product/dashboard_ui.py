@@ -15,7 +15,7 @@ Provides a unified, responsive, dark-mode research workspace:
 from __future__ import annotations
 
 
-DASHBOARD_VERSION = "V15"
+DASHBOARD_VERSION = "V16"
 
 
 def render_product_dashboard_html() -> str:
@@ -4331,6 +4331,8 @@ def render_product_dashboard_html() -> str:
       }
       if (tabId === 'btc-timing') setTimeout(loadBtcTimingTab, 50);
       if (tabId === 'predictive-validity') setTimeout(loadPredictiveValidity, 50);
+      if (tabId === 'model-research-center' && typeof renderV16ResearchCenter === 'function') setTimeout(renderV16ResearchCenter, 50);
+      if (tabId === 'prospective-research' && typeof renderV16ProspectiveCenter === 'function') setTimeout(renderV16ProspectiveCenter, 50);
       if (tabId === 'research-explorer') setTimeout(loadResearchExplorer, 50);
       if (tabId === 'unified-workspace') setTimeout(loadUnifiedWorkspace, 50);
       if (tabId === 'regimes') setTimeout(loadRegimeTransitionLab, 50);
@@ -9178,6 +9180,12 @@ def render_product_dashboard_html() -> str:
         render_navigation_system_v2_scripts,
         render_more_modules_dropdown_html,
     )
+    from coin_behavior_engine.product.research_intelligence_v16_ui import (
+        render_v16_research_html,
+        render_v16_research_nav_tabs,
+        render_v16_research_scripts,
+        render_v16_research_styles,
+    )
 
     # Inject Navigation System V2 styles and dropdown contents
     html = html.replace("</style>", render_navigation_system_v2_styles() + "\n  </style>", 1)
@@ -9207,6 +9215,12 @@ def render_product_dashboard_html() -> str:
     html = html.replace(pv_nav_hook, render_predictive_validity_nav_tab() + "\n    " + pv_nav_hook, 1)
     html = html.replace(main_hook, render_predictive_validity_html() + "\n  " + main_hook, 1)
     html = html.replace("</script>\n</body>", render_predictive_validity_scripts() + "\n</script>\n</body>", 1)
+
+    # Inject Sprint 49 Dashboard V16 Research Intelligence Center UI
+    html = html.replace("</style>", render_v16_research_styles() + "\n  </style>", 1)
+    html = html.replace(pv_nav_hook, render_v16_research_nav_tabs() + "\n    " + pv_nav_hook, 1)
+    html = html.replace(main_hook, render_v16_research_html() + "\n  " + main_hook, 1)
+    html = html.replace("</script>\n</body>", render_v16_research_scripts() + "\n</script>\n</body>", 1)
 
     # Inject Navigation System V2 scripts
     html = html.replace("</script>\n</body>", render_navigation_system_v2_scripts() + "\n</script>\n</body>", 1)

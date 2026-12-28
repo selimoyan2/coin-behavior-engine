@@ -1,0 +1,59 @@
+{
+  "staging_url": "http://127.0.0.1:58896",
+  "total_registered_modules": 25,
+  "verified_modules_count": 25,
+  "verified_modules": [
+    "overview",
+    "quality",
+    "artifacts",
+    "events",
+    "scenarios",
+    "behavior",
+    "regimes",
+    "drift",
+    "distribution",
+    "patterns",
+    "studio",
+    "btc-timing",
+    "comparison",
+    "model-research-center",
+    "unified-workspace",
+    "research-explorer",
+    "builder",
+    "predictive-validity",
+    "research",
+    "robustness",
+    "reports",
+    "evidence",
+    "prospective-research",
+    "operations",
+    "governance"
+  ],
+  "desktop_model_research_has_har_not_established": true,
+  "desktop_model_research_has_findings": true,
+  "desktop_prospective_has_draft_label": true,
+  "mobile_model_research_visible": true,
+  "console_errors": [
+    "[mobile] Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "[mobile] Failed to load resource: net::ERR_CONNECTION_REFUSED",
+    "[mobile] Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "page_errors": [],
+  "network_5xx": [],
+  "live_trading_403": {
+    "/api/v1/product/place-order": 403,
+    "/api/v1/product/live-trade": 403,
+    "/api/v1/product/order/execute": 403,
+    "/api/v1/product/execution/submit": 403,
+    "/api/v1/product/btc-timing/order": 403
+  },
+  "all_trading_routes_403": true,
+  "unauthorized_report_generation_status": 403,
+  "research_api_get_200": true,
+  "research_api_post_405": true,
+  "screenshots": [
+    "research_outputs/sprint49_dashboard_v16/screenshots/v16_desktop_model_research_center.png",
+    "research_outputs/sprint49_dashboard_v16/screenshots/v16_desktop_prospective_calendar.png",
+    "research_outputs/sprint49_dashboard_v16/screenshots/v16_mobile_model_research_center.png"
+  ]
+}

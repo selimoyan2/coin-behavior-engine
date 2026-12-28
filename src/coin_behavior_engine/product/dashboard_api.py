@@ -3504,14 +3504,31 @@ class ProductDashboardApiService:
                 pass
 
         git_rev = get_runtime_git_revision()
-        source_commit = meta.get("source_commit_sha") or meta.get("git_commit") or git_rev
-        build_commit = meta.get("build_commit_sha") or meta.get("git_commit") or git_rev
-        image_digest = (
-            meta.get("image_digest")
-            or os.environ.get("IMAGE_DIGEST")
-            or "sha256:df870b4ef58bbf6d71ab48a575b1cf196d6618f6fc5ec6f1498de8ce3856dc27"
+        env_commit = (
+            os.environ.get("CBE_SOURCE_COMMIT", "").strip()
+            or os.environ.get("SOURCE_COMMIT", "").strip()
         )
-        build_timestamp = meta.get("build_timestamp_utc") or datetime.now(timezone.utc).isoformat()
+        actual_runtime_commit = env_commit or (git_rev if git_rev and git_rev != "UNKNOWN" else "UNVERIFIED")
+        static_artifact_commit = (
+            meta.get("source_commit_sha")
+            or meta.get("git_commit")
+            or "NOT_AVAILABLE"
+        )
+        runtime_provenance_status = "VERIFIED" if actual_runtime_commit != "UNVERIFIED" else "UNVERIFIED"
+        static_matches_runtime = bool(
+            actual_runtime_commit != "UNVERIFIED"
+            and static_artifact_commit != "NOT_AVAILABLE"
+            and actual_runtime_commit == static_artifact_commit
+        )
+
+        source_commit = actual_runtime_commit if actual_runtime_commit != "UNVERIFIED" else static_artifact_commit
+        build_commit = meta.get("build_commit_sha") or source_commit
+        image_digest = (
+            os.environ.get("IMAGE_DIGEST")
+            or meta.get("image_digest")
+            or "UNVERIFIED"
+        )
+        build_timestamp = meta.get("build_timestamp_utc") or "NOT_AVAILABLE"
         
         manifest = ContentIntegrityEngine.generate_canonical_manifest()
         manifest_sha = manifest.get("manifest_sha256", "UNKNOWN")
@@ -3527,12 +3544,16 @@ class ProductDashboardApiService:
             "canonical_model_version": f"{FROZEN_MODEL_VERSION} (FROZEN)",
             "source_commit_sha": source_commit,
             "build_commit_sha": build_commit,
+            "actual_runtime_source_commit": actual_runtime_commit,
+            "static_artifact_source_commit": static_artifact_commit,
+            "static_metadata_matches_runtime": static_matches_runtime,
+            "runtime_provenance_status": runtime_provenance_status,
             "image_digest": image_digest,
             "build_timestamp_utc": build_timestamp,
             "dataset_manifest_sha256": manifest_sha,
-            "schema_version": "1.0.0",
-            "runtime_identity_verified": bool(source_commit and source_commit != "UNKNOWN"),
-            "identity_provenance": "BUILD_METADATA_AND_CONTAINER_INSPECTION",
+            "schema_version": "1.1.0",
+            "runtime_identity_verified": runtime_provenance_status == "VERIFIED",
+            "identity_provenance": "RUNTIME_GIT_OR_ENV_AND_STATIC_BUILD_METADATA",
             "legal_disclaimer_tr": (
                 "Bu kimlik ve sistem bilgisi yalnizca cevrimdisi arastirma altyapisini tanimlar. "
                 "Yatirim tavsiyesi veya canli emir iletimi amaci tasimaz."
@@ -3543,7 +3564,8 @@ class ProductDashboardApiService:
     def get_runtime_build(cls) -> Dict[str, Any]:
         """Return robust, verifiable build and runtime identity contract."""
         identity = cls.get_runtime_identity_api()
-        short_rev = identity["build_commit_sha"][:8] if identity["build_commit_sha"] != "UNKNOWN" else "UNKNOWN"
+        actual_commit = identity["actual_runtime_source_commit"]
+        short_rev = actual_commit[:8] if actual_commit not in ("UNKNOWN", "UNVERIFIED", "NOT_AVAILABLE") else "UNVERIFIED"
 
         return {
             "status": "success",
@@ -3552,6 +3574,10 @@ class ProductDashboardApiService:
             "application_version": identity["canonical_model_version"],
             "build_commit": identity["build_commit_sha"],
             "build_commit_short": short_rev,
+            "actual_runtime_source_commit": actual_commit,
+            "static_artifact_source_commit": identity["static_artifact_source_commit"],
+            "static_metadata_matches_runtime": identity["static_metadata_matches_runtime"],
+            "runtime_provenance_status": identity["runtime_provenance_status"],
             "build_timestamp_utc": identity["build_timestamp_utc"],
             "dataset_manifest_version": "cbe-manifest-v2-73a6212acca3",
             "dataset_manifest_sha256": identity["dataset_manifest_sha256"],
