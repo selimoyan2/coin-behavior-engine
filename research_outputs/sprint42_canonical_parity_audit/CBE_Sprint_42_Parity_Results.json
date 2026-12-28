@@ -1,0 +1,2819 @@
+{
+  "document_id": "CBE_SPRINT_42_PARITY_RESULTS_V1",
+  "sprint": "42",
+  "generated_at_utc": "2026-12-28T10:51:35Z",
+  "audit_classification": "RETROSPECTIVE_EXPLORATORY_MODEL_AUDIT",
+  "protocol_sha256": "1e0b51242853e66170ba8632b5f1359a7520b6009f2d0d3abbb0c807211b5cf6",
+  "regime_mapping_sha256": "63299afe0ce30f120913a372c456807cbc22360eda8557eda13e3f59a76eddb3",
+  "canonical_freeze_verification": {
+    "status": "FREEZE_VERIFIED",
+    "verified": true,
+    "canonical_hashes_verified": "29/29",
+    "legacy_manifest_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9"
+  },
+  "replay_verification": {
+    "replay_determinism_passed": true,
+    "determinism_bars_checked": 1000,
+    "prefix_invariance_passed": true,
+    "prefix_invariance_horizons_tested": [
+      24,
+      72,
+      168,
+      720
+    ],
+    "authoritative_predict_bar_diagnostic": {
+      "sample_bars_tested": 20,
+      "returned_states_distribution": {
+        "DELEVERAGING_STRESS": 20
+      },
+      "single_row_percentile_collapse_confirmed": true,
+      "vol_forecast_equals_trailing_vol_24h_count": 20,
+      "lockbox_u0_vol_models_empty": true
+    }
+  },
+  "assets": {
+    "BTCUSDT": {
+      "role": "PRIMARY_PARITY_TARGET",
+      "cross_asset_threshold_limitation": null,
+      "replay_metadata": {
+        "asset": "BTCUSDT",
+        "dataset_sha256": "a3e6cc8837689e507f31a81e9b2b0c6e723eaeb0327d0db8586afafbea51c778",
+        "total_aligned_bars": 43411,
+        "first_timestamp_utc": "2022-01-01T00:00:00Z",
+        "last_timestamp_utc": "2026-12-14T19:00:00Z",
+        "active_fallback_level": "SPOT_ONLY_U0",
+        "attribution_tier": "CANONICAL_COMPATIBLE_DERIVED_OUTPUT",
+        "causal_calibration_mode": "PREDECLARED_FROZEN",
+        "feature_availability_pct": 54.55,
+        "strict_future_holdout_excluded": true
+      },
+      "full_aligned_history": {
+        "aligned_observations": 43411,
+        "start_utc": "2022-01-01T00:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "NORMAL": 18491,
+          "TAIL_RISK_ELEVATED": 9352,
+          "HIGH_VOLATILITY": 7057,
+          "EXPANSION_WATCH": 4302,
+          "QUIET": 2445,
+          "COMPRESSION": 1764
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 20778,
+          "UNCERTAIN": 13833,
+          "HIGH_VOLATILITY": 3410,
+          "TRENDING_BULL": 2441,
+          "TRENDING_BEAR": 1929,
+          "POSSIBLE_REVERSAL": 1020
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 2445,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 1764,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 9177,
+            "UNCERTAIN": 8622,
+            "TRENDING_BULL": 398,
+            "TRENDING_BEAR": 294,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 3189,
+            "UNCERTAIN": 975,
+            "TRENDING_BULL": 80,
+            "TRENDING_BEAR": 58,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 5590,
+            "UNCERTAIN": 27,
+            "TRENDING_BULL": 847,
+            "TRENDING_BEAR": 518,
+            "POSSIBLE_REVERSAL": 73,
+            "HIGH_VOLATILITY": 2
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 2822,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 1116,
+            "TRENDING_BEAR": 1059,
+            "POSSIBLE_REVERSAL": 947,
+            "HIGH_VOLATILITY": 3408
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 43411,
+          "BOTH": 2,
+          "CANONICAL_ONLY": 7055,
+          "RESEARCH_ONLY": 3408,
+          "NEITHER": 32946,
+          "canonical_positive_count": 7057,
+          "canonical_positive_pct": 16.2562,
+          "research_positive_count": 3410,
+          "research_positive_pct": 7.8552,
+          "exact_agreement_pct": 75.8978,
+          "cohens_kappa": -0.118,
+          "jaccard_index": 0.0002,
+          "canonical_precision_wrt_research": 0.0003,
+          "canonical_recall_wrt_research": 0.0006
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 43411,
+          "BOTH": 3410,
+          "CANONICAL_ONLY": 12999,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 27002,
+          "canonical_positive_count": 16409,
+          "canonical_positive_pct": 37.7992,
+          "research_positive_count": 3410,
+          "research_positive_pct": 7.8552,
+          "exact_agreement_pct": 70.056,
+          "cohens_kappa": 0.246,
+          "jaccard_index": 0.2078,
+          "canonical_precision_wrt_research": 0.2078,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 34.6272,
+          "all_bars_4group_cohens_kappa": 0.1266,
+          "comparable_subset_bars": 32093,
+          "comparable_subset_coverage_pct": 73.9283,
+          "comparable_subset_exact_agreement_pct": 46.8389,
+          "comparable_subset_cohens_kappa": 0.1568,
+          "canonical_only_structure_bars": 6066,
+          "derived_only_directional_bars": 5390
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 6331,
+          "transition_rate_per_bar": 0.145842,
+          "self_transition_rate": 0.854158,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 652,
+              "total_bars": 2445,
+              "mean_duration_hours": 3.75,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 7.0,
+              "max_duration_hours": 18
+            },
+            "COMPRESSION": {
+              "episode_count": 574,
+              "total_bars": 1764,
+              "mean_duration_hours": 3.07,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 7.0,
+              "max_duration_hours": 19
+            },
+            "NORMAL": {
+              "episode_count": 2548,
+              "total_bars": 18491,
+              "mean_duration_hours": 7.26,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 17.0,
+              "max_duration_hours": 57
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 1168,
+              "total_bars": 4302,
+              "mean_duration_hours": 3.68,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 9.0,
+              "max_duration_hours": 18
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 924,
+              "total_bars": 7057,
+              "mean_duration_hours": 7.64,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 20.0,
+              "max_duration_hours": 45
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 466,
+              "total_bars": 9352,
+              "mean_duration_hours": 20.07,
+              "median_duration_hours": 10.0,
+              "p90_duration_hours": 47.0,
+              "max_duration_hours": 308
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 3525,
+          "transition_rate_per_bar": 0.081202,
+          "self_transition_rate": 0.918798,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 1397,
+              "total_bars": 20778,
+              "mean_duration_hours": 14.87,
+              "median_duration_hours": 8.0,
+              "p90_duration_hours": 37.4,
+              "max_duration_hours": 121
+            },
+            "UNCERTAIN": {
+              "episode_count": 605,
+              "total_bars": 13833,
+              "mean_duration_hours": 22.86,
+              "median_duration_hours": 10.0,
+              "p90_duration_hours": 56.0,
+              "max_duration_hours": 529
+            },
+            "TRENDING_BULL": {
+              "episode_count": 464,
+              "total_bars": 2441,
+              "mean_duration_hours": 5.26,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 14.0,
+              "max_duration_hours": 42
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 400,
+              "total_bars": 1929,
+              "mean_duration_hours": 4.82,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 12.0,
+              "max_duration_hours": 40
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 462,
+              "total_bars": 1020,
+              "mean_duration_hours": 2.21,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 13
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 198,
+              "total_bars": 3410,
+              "mean_duration_hours": 17.22,
+              "median_duration_hours": 12.5,
+              "p90_duration_hours": 39.0,
+              "max_duration_hours": 123
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7564,
+          "canonical_confidence_std": 0.0852,
+          "canonical_confidence_p10": 0.6383,
+          "canonical_confidence_p90": 0.8774,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 1764,
+              "mean_confidence": 0.8349,
+              "std_confidence": 0.0385
+            },
+            "EXPANSION_WATCH": {
+              "count": 4302,
+              "mean_confidence": 0.7316,
+              "std_confidence": 0.0336
+            },
+            "HIGH_VOLATILITY": {
+              "count": 7057,
+              "mean_confidence": 0.7896,
+              "std_confidence": 0.0579
+            },
+            "NORMAL": {
+              "count": 18491,
+              "mean_confidence": 0.6904,
+              "std_confidence": 0.0639
+            },
+            "QUIET": {
+              "count": 2445,
+              "mean_confidence": 0.8199,
+              "std_confidence": 0.0478
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 9352,
+              "mean_confidence": 0.8418,
+              "std_confidence": 0.0494
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      },
+      "sprint40_41_audit_window": {
+        "aligned_observations": 694,
+        "start_utc": "2026-11-15T22:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 365,
+          "HIGH_VOLATILITY": 177,
+          "NORMAL": 128,
+          "EXPANSION_WATCH": 18,
+          "COMPRESSION": 4,
+          "QUIET": 2
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 308,
+          "HIGH_VOLATILITY": 274,
+          "POSSIBLE_REVERSAL": 49,
+          "UNCERTAIN": 28,
+          "TRENDING_BEAR": 22,
+          "TRENDING_BULL": 13
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 2,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 4,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 105,
+            "UNCERTAIN": 19,
+            "TRENDING_BULL": 3,
+            "TRENDING_BEAR": 1,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 15,
+            "UNCERTAIN": 3,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 137,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 7,
+            "TRENDING_BEAR": 7,
+            "POSSIBLE_REVERSAL": 26,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 51,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 3,
+            "TRENDING_BEAR": 14,
+            "POSSIBLE_REVERSAL": 23,
+            "HIGH_VOLATILITY": 274
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 694,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 177,
+          "RESEARCH_ONLY": 274,
+          "NEITHER": 243,
+          "canonical_positive_count": 177,
+          "canonical_positive_pct": 25.5043,
+          "research_positive_count": 274,
+          "research_positive_pct": 39.4813,
+          "exact_agreement_pct": 35.0144,
+          "cohens_kappa": -0.4491,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 694,
+          "BOTH": 274,
+          "CANONICAL_ONLY": 268,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 152,
+          "canonical_positive_count": 542,
+          "canonical_positive_pct": 78.098,
+          "research_positive_count": 274,
+          "research_positive_pct": 39.4813,
+          "exact_agreement_pct": 61.3833,
+          "cohens_kappa": 0.3093,
+          "jaccard_index": 0.5055,
+          "canonical_precision_wrt_research": 0.5055,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 54.8991,
+          "all_bars_4group_cohens_kappa": 0.2603,
+          "comparable_subset_bars": 588,
+          "comparable_subset_coverage_pct": 84.7262,
+          "comparable_subset_exact_agreement_pct": 64.7959,
+          "comparable_subset_cohens_kappa": 0.3341,
+          "canonical_only_structure_bars": 22,
+          "derived_only_directional_bars": 84
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 72,
+          "transition_rate_per_bar": 0.103896,
+          "self_transition_rate": 0.896104,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 2,
+              "total_bars": 2,
+              "mean_duration_hours": 1.0,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 1.0,
+              "max_duration_hours": 1
+            },
+            "COMPRESSION": {
+              "episode_count": 2,
+              "total_bars": 4,
+              "mean_duration_hours": 2.0,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 2.8,
+              "max_duration_hours": 3
+            },
+            "NORMAL": {
+              "episode_count": 20,
+              "total_bars": 128,
+              "mean_duration_hours": 6.4,
+              "median_duration_hours": 2.5,
+              "p90_duration_hours": 16.2,
+              "max_duration_hours": 27
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 10,
+              "total_bars": 18,
+              "mean_duration_hours": 1.8,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 3.0,
+              "max_duration_hours": 3
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 22,
+              "total_bars": 177,
+              "mean_duration_hours": 8.05,
+              "median_duration_hours": 4.5,
+              "p90_duration_hours": 22.8,
+              "max_duration_hours": 34
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 17,
+              "total_bars": 365,
+              "mean_duration_hours": 21.47,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 64.2,
+              "max_duration_hours": 130
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 61,
+          "transition_rate_per_bar": 0.088023,
+          "self_transition_rate": 0.911977,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 21,
+              "total_bars": 308,
+              "mean_duration_hours": 14.67,
+              "median_duration_hours": 9.0,
+              "p90_duration_hours": 32.0,
+              "max_duration_hours": 68
+            },
+            "UNCERTAIN": {
+              "episode_count": 3,
+              "total_bars": 28,
+              "mean_duration_hours": 9.33,
+              "median_duration_hours": 8.0,
+              "p90_duration_hours": 15.2,
+              "max_duration_hours": 17
+            },
+            "TRENDING_BULL": {
+              "episode_count": 5,
+              "total_bars": 13,
+              "mean_duration_hours": 2.6,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 4.2,
+              "max_duration_hours": 5
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 8,
+              "total_bars": 22,
+              "mean_duration_hours": 2.75,
+              "median_duration_hours": 1.5,
+              "p90_duration_hours": 6.0,
+              "max_duration_hours": 6
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 17,
+              "total_bars": 49,
+              "mean_duration_hours": 2.88,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 7.4,
+              "max_duration_hours": 9
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 8,
+              "total_bars": 274,
+              "mean_duration_hours": 34.25,
+              "median_duration_hours": 24.0,
+              "p90_duration_hours": 69.1,
+              "max_duration_hours": 123
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7918,
+          "canonical_confidence_std": 0.0812,
+          "canonical_confidence_p10": 0.666,
+          "canonical_confidence_p90": 0.9,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 4,
+              "mean_confidence": 0.7773,
+              "std_confidence": 0.0145
+            },
+            "EXPANSION_WATCH": {
+              "count": 18,
+              "mean_confidence": 0.7464,
+              "std_confidence": 0.0259
+            },
+            "HIGH_VOLATILITY": {
+              "count": 177,
+              "mean_confidence": 0.7876,
+              "std_confidence": 0.0524
+            },
+            "NORMAL": {
+              "count": 128,
+              "mean_confidence": 0.6708,
+              "std_confidence": 0.0514
+            },
+            "QUIET": {
+              "count": 2,
+              "mean_confidence": 0.7374,
+              "std_confidence": 0.0085
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 365,
+              "mean_confidence": 0.8389,
+              "std_confidence": 0.0526
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      },
+      "disagreement_root_cause_audit_eval_window": {
+        "eval_total_bars": 694,
+        "strict_nominal_hv_tail_escalation_split_bars": 274,
+        "semantic_union_canonical_only_bars": 268,
+        "semantic_union_canonical_only_derived_regime_breakdown": {
+          "SIDEWAYS": 188,
+          "POSSIBLE_REVERSAL": 49,
+          "TRENDING_BEAR": 21,
+          "TRENDING_BULL": 10
+        },
+        "semantic_union_canonical_only_with_derived_momentum_label": 80,
+        "semantic_union_research_only_bars": 0,
+        "semantic_union_research_only_canonical_regime_breakdown": {},
+        "semantic_union_research_only_with_canonical_compression_label": 0,
+        "threshold_comparison_in_eval_window": {
+          "canonical_fixed_hv_threshold_pct": 45.404,
+          "canonical_fixed_tail_threshold_pct": 56.755,
+          "derived_expanding_hv_threshold_mean_pct": 69.4395,
+          "derived_expanding_hv_threshold_min_pct": 69.1141,
+          "derived_expanding_hv_threshold_max_pct": 69.8685
+        },
+        "top_5_canonical_only_episodes": [
+          {
+            "episode_type": "SEMANTIC_UNION_CANONICAL_ONLY",
+            "start_utc": "2026-11-24T13:00:00Z",
+            "end_utc": "2026-11-26T12:00:00Z",
+            "duration_hours": 48,
+            "canonical_labels": {
+              "HIGH_VOLATILITY": 27,
+              "TAIL_RISK_ELEVATED": 21
+            },
+            "derived_labels": {
+              "SIDEWAYS": 22,
+              "POSSIBLE_REVERSAL": 19,
+              "TRENDING_BEAR": 5,
+              "TRENDING_BULL": 2
+            },
+            "mean_canonical_vol_24h_pct": 55.44,
+            "mean_derived_vol_24h_pct": 55.48,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.36,
+            "mean_fwd_vol_4h_pct": 39.77
+          },
+          {
+            "episode_type": "SEMANTIC_UNION_CANONICAL_ONLY",
+            "start_utc": "2026-11-29T21:00:00Z",
+            "end_utc": "2026-12-01T20:00:00Z",
+            "duration_hours": 48,
+            "canonical_labels": {
+              "HIGH_VOLATILITY": 41,
+              "TAIL_RISK_ELEVATED": 7
+            },
+            "derived_labels": {
+              "SIDEWAYS": 38,
+              "POSSIBLE_REVERSAL": 4,
+              "TRENDING_BULL": 4,
+              "TRENDING_BEAR": 2
+            },
+            "mean_canonical_vol_24h_pct": 53.43,
+            "mean_derived_vol_24h_pct": 53.49,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.4,
+            "mean_fwd_vol_4h_pct": 38.56
+          },
+          {
+            "episode_type": "SEMANTIC_UNION_CANONICAL_ONLY",
+            "start_utc": "2026-11-16T14:00:00Z",
+            "end_utc": "2026-11-18T10:00:00Z",
+            "duration_hours": 45,
+            "canonical_labels": {
+              "HIGH_VOLATILITY": 44,
+              "TAIL_RISK_ELEVATED": 1
+            },
+            "derived_labels": {
+              "SIDEWAYS": 45
+            },
+            "mean_canonical_vol_24h_pct": 52.35,
+            "mean_derived_vol_24h_pct": 52.4,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.16,
+            "mean_fwd_vol_4h_pct": 33.42
+          },
+          {
+            "episode_type": "SEMANTIC_UNION_CANONICAL_ONLY",
+            "start_utc": "2026-11-19T03:00:00Z",
+            "end_utc": "2026-11-20T14:00:00Z",
+            "duration_hours": 36,
+            "canonical_labels": {
+              "HIGH_VOLATILITY": 35,
+              "TAIL_RISK_ELEVATED": 1
+            },
+            "derived_labels": {
+              "SIDEWAYS": 25,
+              "POSSIBLE_REVERSAL": 10,
+              "TRENDING_BEAR": 1
+            },
+            "mean_canonical_vol_24h_pct": 52.16,
+            "mean_derived_vol_24h_pct": 52.21,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.13,
+            "mean_fwd_vol_4h_pct": 54.83
+          },
+          {
+            "episode_type": "SEMANTIC_UNION_CANONICAL_ONLY",
+            "start_utc": "2026-11-22T13:00:00Z",
+            "end_utc": "2026-11-23T08:00:00Z",
+            "duration_hours": 20,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 20
+            },
+            "derived_labels": {
+              "SIDEWAYS": 14,
+              "POSSIBLE_REVERSAL": 3,
+              "TRENDING_BULL": 3
+            },
+            "mean_canonical_vol_24h_pct": 59.23,
+            "mean_derived_vol_24h_pct": 59.55,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.27,
+            "mean_fwd_vol_4h_pct": 32.08
+          }
+        ],
+        "top_5_research_only_episodes": [],
+        "top_5_strict_nominal_tail_split_episodes": [
+          {
+            "episode_type": "STRICT_NOMINAL_TAIL_ESCALATION_SPLIT",
+            "start_utc": "2026-12-03T05:00:00Z",
+            "end_utc": "2026-12-08T07:00:00Z",
+            "duration_hours": 123,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 123
+            },
+            "derived_labels": {
+              "HIGH_VOLATILITY": 123
+            },
+            "mean_canonical_vol_24h_pct": 128.29,
+            "mean_derived_vol_24h_pct": 127.74,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.51,
+            "mean_fwd_vol_4h_pct": 94.4
+          },
+          {
+            "episode_type": "STRICT_NOMINAL_TAIL_ESCALATION_SPLIT",
+            "start_utc": "2026-11-20T15:00:00Z",
+            "end_utc": "2026-11-22T12:00:00Z",
+            "duration_hours": 46,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 46
+            },
+            "derived_labels": {
+              "HIGH_VOLATILITY": 46
+            },
+            "mean_canonical_vol_24h_pct": 106.89,
+            "mean_derived_vol_24h_pct": 106.91,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.2,
+            "mean_fwd_vol_4h_pct": 65.4
+          },
+          {
+            "episode_type": "STRICT_NOMINAL_TAIL_ESCALATION_SPLIT",
+            "start_utc": "2026-12-09T02:00:00Z",
+            "end_utc": "2026-12-10T18:00:00Z",
+            "duration_hours": 41,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 41
+            },
+            "derived_labels": {
+              "HIGH_VOLATILITY": 41
+            },
+            "mean_canonical_vol_24h_pct": 82.27,
+            "mean_derived_vol_24h_pct": 82.25,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.73,
+            "mean_fwd_vol_4h_pct": 61.3
+          },
+          {
+            "episode_type": "STRICT_NOMINAL_TAIL_ESCALATION_SPLIT",
+            "start_utc": "2026-11-23T13:00:00Z",
+            "end_utc": "2026-11-24T12:00:00Z",
+            "duration_hours": 24,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 24
+            },
+            "derived_labels": {
+              "HIGH_VOLATILITY": 24
+            },
+            "mean_canonical_vol_24h_pct": 94.57,
+            "mean_derived_vol_24h_pct": 95.77,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.31,
+            "mean_fwd_vol_4h_pct": 41.66
+          },
+          {
+            "episode_type": "STRICT_NOMINAL_TAIL_ESCALATION_SPLIT",
+            "start_utc": "2026-11-27T14:00:00Z",
+            "end_utc": "2026-11-28T13:00:00Z",
+            "duration_hours": 24,
+            "canonical_labels": {
+              "TAIL_RISK_ELEVATED": 24
+            },
+            "derived_labels": {
+              "HIGH_VOLATILITY": 24
+            },
+            "mean_canonical_vol_24h_pct": 80.92,
+            "mean_derived_vol_24h_pct": 79.86,
+            "canonical_hv_threshold_pct": 45.4,
+            "canonical_tail_threshold_pct": 56.76,
+            "mean_derived_hv_threshold_pct": 69.38,
+            "mean_fwd_vol_4h_pct": 21.83
+          }
+        ]
+      }
+    },
+    "ETHUSDT": {
+      "role": "SECONDARY_CROSS_ASSET_DIAGNOSTIC",
+      "cross_asset_threshold_limitation": "BTC_CALIBRATED_FIXED_THRESHOLDS_CROSS_ASSET_LIMITATION",
+      "replay_metadata": {
+        "asset": "ETHUSDT",
+        "dataset_sha256": "bba7fa03c7f402d970945296095ada561b86215779fde4fe70d05025a29c85d5",
+        "total_aligned_bars": 43411,
+        "first_timestamp_utc": "2022-01-01T00:00:00Z",
+        "last_timestamp_utc": "2026-12-14T19:00:00Z",
+        "active_fallback_level": "SPOT_ONLY_U0",
+        "attribution_tier": "CANONICAL_COMPATIBLE_DERIVED_OUTPUT",
+        "causal_calibration_mode": "PREDECLARED_FROZEN",
+        "feature_availability_pct": 54.55,
+        "strict_future_holdout_excluded": true
+      },
+      "full_aligned_history": {
+        "aligned_observations": 43411,
+        "start_utc": "2022-01-01T00:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 18378,
+          "NORMAL": 12612,
+          "HIGH_VOLATILITY": 7789,
+          "EXPANSION_WATCH": 2784,
+          "QUIET": 1103,
+          "COMPRESSION": 745
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 18480,
+          "UNCERTAIN": 12419,
+          "TRENDING_BULL": 4095,
+          "HIGH_VOLATILITY": 3814,
+          "TRENDING_BEAR": 3592,
+          "POSSIBLE_REVERSAL": 1011
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 1102,
+            "TRENDING_BULL": 1,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 745,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 3899,
+            "UNCERTAIN": 8211,
+            "TRENDING_BULL": 311,
+            "TRENDING_BEAR": 191,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 1239,
+            "UNCERTAIN": 1477,
+            "TRENDING_BULL": 50,
+            "TRENDING_BEAR": 18,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 5596,
+            "UNCERTAIN": 848,
+            "TRENDING_BULL": 750,
+            "TRENDING_BEAR": 595,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 7746,
+            "UNCERTAIN": 36,
+            "TRENDING_BULL": 2983,
+            "TRENDING_BEAR": 2788,
+            "POSSIBLE_REVERSAL": 1011,
+            "HIGH_VOLATILITY": 3814
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 43411,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 7789,
+          "RESEARCH_ONLY": 3814,
+          "NEITHER": 31808,
+          "canonical_positive_count": 7789,
+          "canonical_positive_pct": 17.9425,
+          "research_positive_count": 3814,
+          "research_positive_pct": 8.7858,
+          "exact_agreement_pct": 73.2718,
+          "cohens_kappa": -0.1337,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 43411,
+          "BOTH": 3814,
+          "CANONICAL_ONLY": 22353,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 17244,
+          "canonical_positive_count": 26167,
+          "canonical_positive_pct": 60.2773,
+          "research_positive_count": 3814,
+          "research_positive_pct": 8.7858,
+          "exact_agreement_pct": 48.5084,
+          "cohens_kappa": 0.1194,
+          "jaccard_index": 0.1458,
+          "canonical_precision_wrt_research": 0.1458,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 20.3059,
+          "all_bars_4group_cohens_kappa": 0.0235,
+          "comparable_subset_bars": 31252,
+          "comparable_subset_coverage_pct": 71.991,
+          "comparable_subset_exact_agreement_pct": 28.2062,
+          "comparable_subset_cohens_kappa": -0.0194,
+          "canonical_only_structure_bars": 3529,
+          "derived_only_directional_bars": 8698
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 4776,
+          "transition_rate_per_bar": 0.110021,
+          "self_transition_rate": 0.889979,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 311,
+              "total_bars": 1103,
+              "mean_duration_hours": 3.55,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 7.0,
+              "max_duration_hours": 15
+            },
+            "COMPRESSION": {
+              "episode_count": 267,
+              "total_bars": 745,
+              "mean_duration_hours": 2.79,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 6.0,
+              "max_duration_hours": 17
+            },
+            "NORMAL": {
+              "episode_count": 1669,
+              "total_bars": 12612,
+              "mean_duration_hours": 7.56,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 17.0,
+              "max_duration_hours": 51
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 817,
+              "total_bars": 2784,
+              "mean_duration_hours": 3.41,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 8.0,
+              "max_duration_hours": 18
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 1078,
+              "total_bars": 7789,
+              "mean_duration_hours": 7.23,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 18.0,
+              "max_duration_hours": 43
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 635,
+              "total_bars": 18378,
+              "mean_duration_hours": 28.94,
+              "median_duration_hours": 19.0,
+              "p90_duration_hours": 62.6,
+              "max_duration_hours": 527
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 4421,
+          "transition_rate_per_bar": 0.101843,
+          "self_transition_rate": 0.898157,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 1738,
+              "total_bars": 18480,
+              "mean_duration_hours": 10.63,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 25.0,
+              "max_duration_hours": 126
+            },
+            "UNCERTAIN": {
+              "episode_count": 571,
+              "total_bars": 12419,
+              "mean_duration_hours": 21.75,
+              "median_duration_hours": 10.0,
+              "p90_duration_hours": 53.0,
+              "max_duration_hours": 373
+            },
+            "TRENDING_BULL": {
+              "episode_count": 699,
+              "total_bars": 4095,
+              "mean_duration_hours": 5.86,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 17.2,
+              "max_duration_hours": 41
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 700,
+              "total_bars": 3592,
+              "mean_duration_hours": 5.13,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 14.0,
+              "max_duration_hours": 41
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 512,
+              "total_bars": 1011,
+              "mean_duration_hours": 1.97,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 10
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 202,
+              "total_bars": 3814,
+              "mean_duration_hours": 18.88,
+              "median_duration_hours": 17.0,
+              "p90_duration_hours": 39.9,
+              "max_duration_hours": 133
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7745,
+          "canonical_confidence_std": 0.0855,
+          "canonical_confidence_p10": 0.6493,
+          "canonical_confidence_p90": 0.8949,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 745,
+              "mean_confidence": 0.8281,
+              "std_confidence": 0.0356
+            },
+            "EXPANSION_WATCH": {
+              "count": 2784,
+              "mean_confidence": 0.7308,
+              "std_confidence": 0.0349
+            },
+            "HIGH_VOLATILITY": {
+              "count": 7789,
+              "mean_confidence": 0.785,
+              "std_confidence": 0.0577
+            },
+            "NORMAL": {
+              "count": 12612,
+              "mean_confidence": 0.6797,
+              "std_confidence": 0.0596
+            },
+            "QUIET": {
+              "count": 1103,
+              "mean_confidence": 0.8149,
+              "std_confidence": 0.0457
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 18378,
+              "mean_confidence": 0.8371,
+              "std_confidence": 0.0493
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      },
+      "sprint40_41_audit_window": {
+        "aligned_observations": 694,
+        "start_utc": "2026-11-15T22:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 458,
+          "HIGH_VOLATILITY": 128,
+          "NORMAL": 83,
+          "QUIET": 12,
+          "EXPANSION_WATCH": 11,
+          "COMPRESSION": 2
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 399,
+          "HIGH_VOLATILITY": 165,
+          "UNCERTAIN": 49,
+          "TRENDING_BULL": 38,
+          "TRENDING_BEAR": 32,
+          "POSSIBLE_REVERSAL": 11
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 12,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 2,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 49,
+            "UNCERTAIN": 34,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 9,
+            "UNCERTAIN": 1,
+            "TRENDING_BULL": 1,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 115,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 7,
+            "TRENDING_BEAR": 6,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 226,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 30,
+            "TRENDING_BEAR": 26,
+            "POSSIBLE_REVERSAL": 11,
+            "HIGH_VOLATILITY": 165
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 694,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 128,
+          "RESEARCH_ONLY": 165,
+          "NEITHER": 401,
+          "canonical_positive_count": 128,
+          "canonical_positive_pct": 18.4438,
+          "research_positive_count": 165,
+          "research_positive_pct": 23.7752,
+          "exact_agreement_pct": 57.781,
+          "cohens_kappa": -0.2622,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 694,
+          "BOTH": 165,
+          "CANONICAL_ONLY": 421,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 108,
+          "canonical_positive_count": 586,
+          "canonical_positive_pct": 84.438,
+          "research_positive_count": 165,
+          "research_positive_pct": 23.7752,
+          "exact_agreement_pct": 39.3372,
+          "cohens_kappa": 0.1087,
+          "jaccard_index": 0.2816,
+          "canonical_precision_wrt_research": 0.2816,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 32.5648,
+          "all_bars_4group_cohens_kappa": 0.0753,
+          "comparable_subset_bars": 601,
+          "comparable_subset_coverage_pct": 86.5994,
+          "comparable_subset_exact_agreement_pct": 37.604,
+          "comparable_subset_cohens_kappa": 0.0793,
+          "canonical_only_structure_bars": 13,
+          "derived_only_directional_bars": 81
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 56,
+          "transition_rate_per_bar": 0.080808,
+          "self_transition_rate": 0.919192,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 3,
+              "total_bars": 12,
+              "mean_duration_hours": 4.0,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 8.2,
+              "max_duration_hours": 10
+            },
+            "COMPRESSION": {
+              "episode_count": 2,
+              "total_bars": 2,
+              "mean_duration_hours": 1.0,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 1.0,
+              "max_duration_hours": 1
+            },
+            "NORMAL": {
+              "episode_count": 11,
+              "total_bars": 83,
+              "mean_duration_hours": 7.55,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 18.0,
+              "max_duration_hours": 23
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 6,
+              "total_bars": 11,
+              "mean_duration_hours": 1.83,
+              "median_duration_hours": 1.5,
+              "p90_duration_hours": 3.0,
+              "max_duration_hours": 3
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 19,
+              "total_bars": 128,
+              "mean_duration_hours": 6.74,
+              "median_duration_hours": 6.0,
+              "p90_duration_hours": 11.0,
+              "max_duration_hours": 27
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 16,
+              "total_bars": 458,
+              "mean_duration_hours": 28.62,
+              "median_duration_hours": 18.5,
+              "p90_duration_hours": 59.5,
+              "max_duration_hours": 131
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 66,
+          "transition_rate_per_bar": 0.095238,
+          "self_transition_rate": 0.904762,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 27,
+              "total_bars": 399,
+              "mean_duration_hours": 14.78,
+              "median_duration_hours": 6.0,
+              "p90_duration_hours": 33.4,
+              "max_duration_hours": 98
+            },
+            "UNCERTAIN": {
+              "episode_count": 3,
+              "total_bars": 49,
+              "mean_duration_hours": 16.33,
+              "median_duration_hours": 19.0,
+              "p90_duration_hours": 20.6,
+              "max_duration_hours": 21
+            },
+            "TRENDING_BULL": {
+              "episode_count": 10,
+              "total_bars": 38,
+              "mean_duration_hours": 3.8,
+              "median_duration_hours": 2.5,
+              "p90_duration_hours": 5.4,
+              "max_duration_hours": 18
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 12,
+              "total_bars": 32,
+              "mean_duration_hours": 2.67,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 11
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 8,
+              "total_bars": 11,
+              "mean_duration_hours": 1.38,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 2.3,
+              "max_duration_hours": 3
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 7,
+              "total_bars": 165,
+              "mean_duration_hours": 23.57,
+              "median_duration_hours": 24.0,
+              "p90_duration_hours": 41.0,
+              "max_duration_hours": 44
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.8093,
+          "canonical_confidence_std": 0.0752,
+          "canonical_confidence_p10": 0.7005,
+          "canonical_confidence_p90": 0.9,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 2,
+              "mean_confidence": 0.8112,
+              "std_confidence": 0.0458
+            },
+            "EXPANSION_WATCH": {
+              "count": 11,
+              "mean_confidence": 0.7177,
+              "std_confidence": 0.0191
+            },
+            "HIGH_VOLATILITY": {
+              "count": 128,
+              "mean_confidence": 0.7951,
+              "std_confidence": 0.0471
+            },
+            "NORMAL": {
+              "count": 83,
+              "mean_confidence": 0.6697,
+              "std_confidence": 0.0442
+            },
+            "QUIET": {
+              "count": 12,
+              "mean_confidence": 0.7804,
+              "std_confidence": 0.035
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 458,
+              "mean_confidence": 0.8416,
+              "std_confidence": 0.0519
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      }
+    },
+    "SOLUSDT": {
+      "role": "SECONDARY_CROSS_ASSET_DIAGNOSTIC",
+      "cross_asset_threshold_limitation": "BTC_CALIBRATED_FIXED_THRESHOLDS_CROSS_ASSET_LIMITATION",
+      "replay_metadata": {
+        "asset": "SOLUSDT",
+        "dataset_sha256": "fc8d77852bcf770d93c507b6c898e64e45c562c960379369b33e42277172a1e1",
+        "total_aligned_bars": 43411,
+        "first_timestamp_utc": "2022-01-01T00:00:00Z",
+        "last_timestamp_utc": "2026-12-14T19:00:00Z",
+        "active_fallback_level": "SPOT_ONLY_U0",
+        "attribution_tier": "CANONICAL_COMPATIBLE_DERIVED_OUTPUT",
+        "causal_calibration_mode": "PREDECLARED_FROZEN",
+        "feature_availability_pct": 54.55,
+        "strict_future_holdout_excluded": true
+      },
+      "full_aligned_history": {
+        "aligned_observations": 43411,
+        "start_utc": "2022-01-01T00:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 30227,
+          "HIGH_VOLATILITY": 6328,
+          "NORMAL": 5675,
+          "EXPANSION_WATCH": 943,
+          "QUIET": 165,
+          "COMPRESSION": 73
+        },
+        "derived_regime_distribution": {
+          "UNCERTAIN": 13449,
+          "SIDEWAYS": 12923,
+          "TRENDING_BULL": 6903,
+          "TRENDING_BEAR": 6804,
+          "HIGH_VOLATILITY": 2749,
+          "POSSIBLE_REVERSAL": 583
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 165,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 73,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 5416,
+            "TRENDING_BULL": 115,
+            "TRENDING_BEAR": 144,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 919,
+            "TRENDING_BULL": 9,
+            "TRENDING_BEAR": 15,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 271,
+            "UNCERTAIN": 4897,
+            "TRENDING_BULL": 613,
+            "TRENDING_BEAR": 547,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 12652,
+            "UNCERTAIN": 1979,
+            "TRENDING_BULL": 6166,
+            "TRENDING_BEAR": 6098,
+            "POSSIBLE_REVERSAL": 583,
+            "HIGH_VOLATILITY": 2749
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 43411,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 6328,
+          "RESEARCH_ONLY": 2749,
+          "NEITHER": 34334,
+          "canonical_positive_count": 6328,
+          "canonical_positive_pct": 14.577,
+          "research_positive_count": 2749,
+          "research_positive_pct": 6.3325,
+          "exact_agreement_pct": 79.0906,
+          "cohens_kappa": -0.0968,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 43411,
+          "BOTH": 2749,
+          "CANONICAL_ONLY": 33806,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 6856,
+          "canonical_positive_count": 36555,
+          "canonical_positive_pct": 84.2068,
+          "research_positive_count": 2749,
+          "research_positive_pct": 6.3325,
+          "exact_agreement_pct": 22.1257,
+          "cohens_kappa": 0.025,
+          "jaccard_index": 0.0752,
+          "canonical_precision_wrt_research": 0.0752,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 6.7126,
+          "all_bars_4group_cohens_kappa": -0.029,
+          "comparable_subset_bars": 28129,
+          "comparable_subset_coverage_pct": 64.7969,
+          "comparable_subset_exact_agreement_pct": 10.3594,
+          "comparable_subset_cohens_kappa": -0.0792,
+          "canonical_only_structure_bars": 1016,
+          "derived_only_directional_bars": 14290
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 2841,
+          "transition_rate_per_bar": 0.065446,
+          "self_transition_rate": 0.934554,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 52,
+              "total_bars": 165,
+              "mean_duration_hours": 3.17,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 6.0,
+              "max_duration_hours": 8
+            },
+            "COMPRESSION": {
+              "episode_count": 32,
+              "total_bars": 73,
+              "mean_duration_hours": 2.28,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 7
+            },
+            "NORMAL": {
+              "episode_count": 761,
+              "total_bars": 5675,
+              "mean_duration_hours": 7.46,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 17.0,
+              "max_duration_hours": 61
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 391,
+              "total_bars": 943,
+              "mean_duration_hours": 2.41,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 5.0,
+              "max_duration_hours": 13
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 973,
+              "total_bars": 6328,
+              "mean_duration_hours": 6.5,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 16.0,
+              "max_duration_hours": 54
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 633,
+              "total_bars": 30227,
+              "mean_duration_hours": 47.75,
+              "median_duration_hours": 23.0,
+              "p90_duration_hours": 125.8,
+              "max_duration_hours": 1589
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 5785,
+          "transition_rate_per_bar": 0.133264,
+          "self_transition_rate": 0.866736,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 2029,
+              "total_bars": 12923,
+              "mean_duration_hours": 6.37,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 17.0,
+              "max_duration_hours": 62
+            },
+            "UNCERTAIN": {
+              "episode_count": 976,
+              "total_bars": 13449,
+              "mean_duration_hours": 13.78,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 37.0,
+              "max_duration_hours": 259
+            },
+            "TRENDING_BULL": {
+              "episode_count": 1092,
+              "total_bars": 6903,
+              "mean_duration_hours": 6.32,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 19.0,
+              "max_duration_hours": 47
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 1170,
+              "total_bars": 6804,
+              "mean_duration_hours": 5.82,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 17.0,
+              "max_duration_hours": 46
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 371,
+              "total_bars": 583,
+              "mean_duration_hours": 1.57,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 3.0,
+              "max_duration_hours": 8
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 148,
+              "total_bars": 2749,
+              "mean_duration_hours": 18.57,
+              "median_duration_hours": 10.0,
+              "p90_duration_hours": 44.6,
+              "max_duration_hours": 121
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7964,
+          "canonical_confidence_std": 0.0744,
+          "canonical_confidence_p10": 0.6882,
+          "canonical_confidence_p90": 0.8959,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 73,
+              "mean_confidence": 0.8155,
+              "std_confidence": 0.0337
+            },
+            "EXPANSION_WATCH": {
+              "count": 943,
+              "mean_confidence": 0.7268,
+              "std_confidence": 0.0333
+            },
+            "HIGH_VOLATILITY": {
+              "count": 6328,
+              "mean_confidence": 0.7787,
+              "std_confidence": 0.0554
+            },
+            "NORMAL": {
+              "count": 5675,
+              "mean_confidence": 0.6635,
+              "std_confidence": 0.053
+            },
+            "QUIET": {
+              "count": 165,
+              "mean_confidence": 0.7881,
+              "std_confidence": 0.0417
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 30227,
+              "mean_confidence": 0.8272,
+              "std_confidence": 0.0475
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      },
+      "sprint40_41_audit_window": {
+        "aligned_observations": 694,
+        "start_utc": "2026-11-15T22:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 519,
+          "NORMAL": 93,
+          "HIGH_VOLATILITY": 64,
+          "EXPANSION_WATCH": 16,
+          "QUIET": 2
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 279,
+          "UNCERTAIN": 144,
+          "TRENDING_BEAR": 99,
+          "HIGH_VOLATILITY": 96,
+          "TRENDING_BULL": 73,
+          "POSSIBLE_REVERSAL": 3
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 2,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 92,
+            "TRENDING_BULL": 1,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 16,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 14,
+            "UNCERTAIN": 34,
+            "TRENDING_BULL": 9,
+            "TRENDING_BEAR": 7,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 265,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 63,
+            "TRENDING_BEAR": 92,
+            "POSSIBLE_REVERSAL": 3,
+            "HIGH_VOLATILITY": 96
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 694,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 64,
+          "RESEARCH_ONLY": 96,
+          "NEITHER": 534,
+          "canonical_positive_count": 64,
+          "canonical_positive_pct": 9.2219,
+          "research_positive_count": 96,
+          "research_positive_pct": 13.8329,
+          "exact_agreement_pct": 76.9452,
+          "cohens_kappa": -0.1244,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 694,
+          "BOTH": 96,
+          "CANONICAL_ONLY": 487,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 111,
+          "canonical_positive_count": 583,
+          "canonical_positive_pct": 84.0058,
+          "research_positive_count": 96,
+          "research_positive_pct": 13.8329,
+          "exact_agreement_pct": 29.8271,
+          "cohens_kappa": 0.0593,
+          "jaccard_index": 0.1647,
+          "canonical_precision_wrt_research": 0.1647,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 14.121,
+          "all_bars_4group_cohens_kappa": -0.0355,
+          "comparable_subset_bars": 503,
+          "comparable_subset_coverage_pct": 72.4784,
+          "comparable_subset_exact_agreement_pct": 19.4831,
+          "comparable_subset_cohens_kappa": -0.0846,
+          "canonical_only_structure_bars": 16,
+          "derived_only_directional_bars": 175
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 56,
+          "transition_rate_per_bar": 0.080808,
+          "self_transition_rate": 0.919192,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 1,
+              "total_bars": 2,
+              "mean_duration_hours": 2.0,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 2.0,
+              "max_duration_hours": 2
+            },
+            "COMPRESSION": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "NORMAL": {
+              "episode_count": 16,
+              "total_bars": 93,
+              "mean_duration_hours": 5.81,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 13.0,
+              "max_duration_hours": 17
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 8,
+              "total_bars": 16,
+              "mean_duration_hours": 2.0,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 3.3,
+              "max_duration_hours": 4
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 19,
+              "total_bars": 64,
+              "mean_duration_hours": 3.37,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 7.2,
+              "max_duration_hours": 9
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 13,
+              "total_bars": 519,
+              "mean_duration_hours": 39.92,
+              "median_duration_hours": 24.0,
+              "p90_duration_hours": 93.0,
+              "max_duration_hours": 131
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 80,
+          "transition_rate_per_bar": 0.11544,
+          "self_transition_rate": 0.88456,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 31,
+              "total_bars": 279,
+              "mean_duration_hours": 9.0,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 20.0,
+              "max_duration_hours": 48
+            },
+            "UNCERTAIN": {
+              "episode_count": 8,
+              "total_bars": 144,
+              "mean_duration_hours": 18.0,
+              "median_duration_hours": 16.5,
+              "p90_duration_hours": 34.8,
+              "max_duration_hours": 53
+            },
+            "TRENDING_BULL": {
+              "episode_count": 19,
+              "total_bars": 73,
+              "mean_duration_hours": 3.84,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 5.2,
+              "max_duration_hours": 24
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 15,
+              "total_bars": 99,
+              "mean_duration_hours": 6.6,
+              "median_duration_hours": 3.0,
+              "p90_duration_hours": 15.8,
+              "max_duration_hours": 19
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 3,
+              "total_bars": 3,
+              "mean_duration_hours": 1.0,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 1.0,
+              "max_duration_hours": 1
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 5,
+              "total_bars": 96,
+              "mean_duration_hours": 19.2,
+              "median_duration_hours": 20.0,
+              "p90_duration_hours": 31.6,
+              "max_duration_hours": 38
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.799,
+          "canonical_confidence_std": 0.0783,
+          "canonical_confidence_p10": 0.6809,
+          "canonical_confidence_p90": 0.9,
+          "canonical_confidence_by_state": {
+            "EXPANSION_WATCH": {
+              "count": 16,
+              "mean_confidence": 0.7238,
+              "std_confidence": 0.0288
+            },
+            "HIGH_VOLATILITY": {
+              "count": 64,
+              "mean_confidence": 0.7833,
+              "std_confidence": 0.0515
+            },
+            "NORMAL": {
+              "count": 93,
+              "mean_confidence": 0.6552,
+              "std_confidence": 0.0533
+            },
+            "QUIET": {
+              "count": 2,
+              "mean_confidence": 0.7647,
+              "std_confidence": 0.0162
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 519,
+              "mean_confidence": 0.8292,
+              "std_confidence": 0.05
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      }
+    },
+    "BNBUSDT": {
+      "role": "SECONDARY_CROSS_ASSET_DIAGNOSTIC",
+      "cross_asset_threshold_limitation": "BTC_CALIBRATED_FIXED_THRESHOLDS_CROSS_ASSET_LIMITATION",
+      "replay_metadata": {
+        "asset": "BNBUSDT",
+        "dataset_sha256": "72813102550dda2a601092acaaec8e3f33b818256db0ec2bdc48c8cc8ddd480a",
+        "total_aligned_bars": 43411,
+        "first_timestamp_utc": "2022-01-01T00:00:00Z",
+        "last_timestamp_utc": "2026-12-14T19:00:00Z",
+        "active_fallback_level": "SPOT_ONLY_U0",
+        "attribution_tier": "CANONICAL_COMPATIBLE_DERIVED_OUTPUT",
+        "causal_calibration_mode": "PREDECLARED_FROZEN",
+        "feature_availability_pct": 54.55,
+        "strict_future_holdout_excluded": true
+      },
+      "full_aligned_history": {
+        "aligned_observations": 43411,
+        "start_utc": "2022-01-01T00:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "NORMAL": 17577,
+          "TAIL_RISK_ELEVATED": 12636,
+          "HIGH_VOLATILITY": 7340,
+          "EXPANSION_WATCH": 3108,
+          "QUIET": 1605,
+          "COMPRESSION": 1145
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 19360,
+          "UNCERTAIN": 14381,
+          "HIGH_VOLATILITY": 3559,
+          "TRENDING_BULL": 2911,
+          "TRENDING_BEAR": 2197,
+          "POSSIBLE_REVERSAL": 1003
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 1605,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 1145,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 6598,
+            "UNCERTAIN": 10293,
+            "TRENDING_BULL": 456,
+            "TRENDING_BEAR": 230,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 1880,
+            "UNCERTAIN": 1132,
+            "TRENDING_BULL": 67,
+            "TRENDING_BEAR": 29,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 5889,
+            "UNCERTAIN": 206,
+            "TRENDING_BULL": 844,
+            "TRENDING_BEAR": 401,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 4993,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 1544,
+            "TRENDING_BEAR": 1537,
+            "POSSIBLE_REVERSAL": 1003,
+            "HIGH_VOLATILITY": 3559
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 43411,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 7340,
+          "RESEARCH_ONLY": 3559,
+          "NEITHER": 32512,
+          "canonical_positive_count": 7340,
+          "canonical_positive_pct": 16.9082,
+          "research_positive_count": 3559,
+          "research_positive_pct": 8.1984,
+          "exact_agreement_pct": 74.8935,
+          "cohens_kappa": -0.1241,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 43411,
+          "BOTH": 3559,
+          "CANONICAL_ONLY": 16417,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 23435,
+          "canonical_positive_count": 19976,
+          "canonical_positive_pct": 46.016,
+          "research_positive_count": 3559,
+          "research_positive_pct": 8.1984,
+          "exact_agreement_pct": 62.1824,
+          "cohens_kappa": 0.1897,
+          "jaccard_index": 0.1782,
+          "canonical_precision_wrt_research": 0.1782,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 27.0945,
+          "all_bars_4group_cohens_kappa": 0.0525,
+          "comparable_subset_bars": 33143,
+          "comparable_subset_coverage_pct": 76.347,
+          "comparable_subset_exact_agreement_pct": 35.4886,
+          "comparable_subset_cohens_kappa": 0.0315,
+          "canonical_only_structure_bars": 4253,
+          "derived_only_directional_bars": 6111
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 5531,
+          "transition_rate_per_bar": 0.127413,
+          "self_transition_rate": 0.872587,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 495,
+              "total_bars": 1605,
+              "mean_duration_hours": 3.24,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 6.0,
+              "max_duration_hours": 19
+            },
+            "COMPRESSION": {
+              "episode_count": 437,
+              "total_bars": 1145,
+              "mean_duration_hours": 2.62,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 5.0,
+              "max_duration_hours": 18
+            },
+            "NORMAL": {
+              "episode_count": 2150,
+              "total_bars": 17577,
+              "mean_duration_hours": 8.18,
+              "median_duration_hours": 6.0,
+              "p90_duration_hours": 19.0,
+              "max_duration_hours": 96
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 975,
+              "total_bars": 3108,
+              "mean_duration_hours": 3.19,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 7.0,
+              "max_duration_hours": 17
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 970,
+              "total_bars": 7340,
+              "mean_duration_hours": 7.57,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 18.1,
+              "max_duration_hours": 47
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 505,
+              "total_bars": 12636,
+              "mean_duration_hours": 25.02,
+              "median_duration_hours": 17.0,
+              "p90_duration_hours": 59.0,
+              "max_duration_hours": 387
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 43411,
+          "total_transitions": 3828,
+          "transition_rate_per_bar": 0.088182,
+          "self_transition_rate": 0.911818,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 1537,
+              "total_bars": 19360,
+              "mean_duration_hours": 12.6,
+              "median_duration_hours": 5.0,
+              "p90_duration_hours": 32.0,
+              "max_duration_hours": 123
+            },
+            "UNCERTAIN": {
+              "episode_count": 590,
+              "total_bars": 14381,
+              "mean_duration_hours": 24.37,
+              "median_duration_hours": 8.0,
+              "p90_duration_hours": 64.0,
+              "max_duration_hours": 563
+            },
+            "TRENDING_BULL": {
+              "episode_count": 576,
+              "total_bars": 2911,
+              "mean_duration_hours": 5.05,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 14.0,
+              "max_duration_hours": 37
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 471,
+              "total_bars": 2197,
+              "mean_duration_hours": 4.66,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 13.0,
+              "max_duration_hours": 29
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 496,
+              "total_bars": 1003,
+              "mean_duration_hours": 2.02,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 17
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 159,
+              "total_bars": 3559,
+              "mean_duration_hours": 22.38,
+              "median_duration_hours": 20.0,
+              "p90_duration_hours": 46.6,
+              "max_duration_hours": 149
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7545,
+          "canonical_confidence_std": 0.0855,
+          "canonical_confidence_p10": 0.6345,
+          "canonical_confidence_p90": 0.8733,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 1145,
+              "mean_confidence": 0.8248,
+              "std_confidence": 0.0368
+            },
+            "EXPANSION_WATCH": {
+              "count": 3108,
+              "mean_confidence": 0.7262,
+              "std_confidence": 0.0339
+            },
+            "HIGH_VOLATILITY": {
+              "count": 7340,
+              "mean_confidence": 0.7813,
+              "std_confidence": 0.0567
+            },
+            "NORMAL": {
+              "count": 17577,
+              "mean_confidence": 0.6818,
+              "std_confidence": 0.0608
+            },
+            "QUIET": {
+              "count": 1605,
+              "mean_confidence": 0.802,
+              "std_confidence": 0.044
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 12636,
+              "mean_confidence": 0.8347,
+              "std_confidence": 0.0483
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      },
+      "sprint40_41_audit_window": {
+        "aligned_observations": 694,
+        "start_utc": "2026-11-15T22:00:00Z",
+        "end_utc": "2026-12-14T19:00:00Z",
+        "canonical_regime_distribution": {
+          "TAIL_RISK_ELEVATED": 281,
+          "NORMAL": 196,
+          "HIGH_VOLATILITY": 158,
+          "EXPANSION_WATCH": 45,
+          "QUIET": 12,
+          "COMPRESSION": 2
+        },
+        "derived_regime_distribution": {
+          "SIDEWAYS": 391,
+          "HIGH_VOLATILITY": 165,
+          "UNCERTAIN": 76,
+          "POSSIBLE_REVERSAL": 28,
+          "TRENDING_BEAR": 21,
+          "TRENDING_BULL": 13
+        },
+        "confusion_matrix_9x6": {
+          "QUIET": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 12,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "COMPRESSION": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 2,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "NORMAL": {
+            "SIDEWAYS": 138,
+            "UNCERTAIN": 57,
+            "TRENDING_BULL": 1,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EXPANSION_WATCH": {
+            "SIDEWAYS": 39,
+            "UNCERTAIN": 5,
+            "TRENDING_BULL": 1,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "HIGH_VOLATILITY": {
+            "SIDEWAYS": 148,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 2,
+            "TRENDING_BEAR": 8,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "TAIL_RISK_ELEVATED": {
+            "SIDEWAYS": 66,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 9,
+            "TRENDING_BEAR": 13,
+            "POSSIBLE_REVERSAL": 28,
+            "HIGH_VOLATILITY": 165
+          },
+          "JUMP_RISK_ELEVATED": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "EVENT_SHOCK_ACTIVE": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          },
+          "DELEVERAGING_STRESS": {
+            "SIDEWAYS": 0,
+            "UNCERTAIN": 0,
+            "TRENDING_BULL": 0,
+            "TRENDING_BEAR": 0,
+            "POSSIBLE_REVERSAL": 0,
+            "HIGH_VOLATILITY": 0
+          }
+        },
+        "high_volatility_strict_nominal": {
+          "total_bars": 694,
+          "BOTH": 0,
+          "CANONICAL_ONLY": 158,
+          "RESEARCH_ONLY": 165,
+          "NEITHER": 371,
+          "canonical_positive_count": 158,
+          "canonical_positive_pct": 22.7666,
+          "research_positive_count": 165,
+          "research_positive_pct": 23.7752,
+          "exact_agreement_pct": 53.4582,
+          "cohens_kappa": -0.3031,
+          "jaccard_index": 0.0,
+          "canonical_precision_wrt_research": 0.0,
+          "canonical_recall_wrt_research": 0.0
+        },
+        "high_volatility_semantic_elevated_union": {
+          "total_bars": 694,
+          "BOTH": 165,
+          "CANONICAL_ONLY": 274,
+          "RESEARCH_ONLY": 0,
+          "NEITHER": 255,
+          "canonical_positive_count": 439,
+          "canonical_positive_pct": 63.2565,
+          "research_positive_count": 165,
+          "research_positive_pct": 23.7752,
+          "exact_agreement_pct": 60.5187,
+          "cohens_kappa": 0.3068,
+          "jaccard_index": 0.3759,
+          "canonical_precision_wrt_research": 0.3759,
+          "canonical_recall_wrt_research": 1.0
+        },
+        "comparable_4group_projection": {
+          "all_bars_4group_exact_agreement_pct": 45.389,
+          "all_bars_4group_cohens_kappa": 0.2069,
+          "comparable_subset_bars": 586,
+          "comparable_subset_coverage_pct": 84.438,
+          "comparable_subset_exact_agreement_pct": 53.7543,
+          "comparable_subset_cohens_kappa": 0.2488,
+          "canonical_only_structure_bars": 47,
+          "derived_only_directional_bars": 62
+        },
+        "canonical_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 71,
+          "transition_rate_per_bar": 0.102453,
+          "self_transition_rate": 0.897547,
+          "episodes_by_regime": {
+            "QUIET": {
+              "episode_count": 2,
+              "total_bars": 12,
+              "mean_duration_hours": 6.0,
+              "median_duration_hours": 6.0,
+              "p90_duration_hours": 10.0,
+              "max_duration_hours": 11
+            },
+            "COMPRESSION": {
+              "episode_count": 2,
+              "total_bars": 2,
+              "mean_duration_hours": 1.0,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 1.0,
+              "max_duration_hours": 1
+            },
+            "NORMAL": {
+              "episode_count": 31,
+              "total_bars": 196,
+              "mean_duration_hours": 6.32,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 14.0,
+              "max_duration_hours": 19
+            },
+            "EXPANSION_WATCH": {
+              "episode_count": 15,
+              "total_bars": 45,
+              "mean_duration_hours": 3.0,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 5.0,
+              "max_duration_hours": 8
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 15,
+              "total_bars": 158,
+              "mean_duration_hours": 10.53,
+              "median_duration_hours": 7.0,
+              "p90_duration_hours": 20.6,
+              "max_duration_hours": 31
+            },
+            "TAIL_RISK_ELEVATED": {
+              "episode_count": 7,
+              "total_bars": 281,
+              "mean_duration_hours": 40.14,
+              "median_duration_hours": 24.0,
+              "p90_duration_hours": 78.2,
+              "max_duration_hours": 125
+            },
+            "JUMP_RISK_ELEVATED": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "EVENT_SHOCK_ACTIVE": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            },
+            "DELEVERAGING_STRESS": {
+              "episode_count": 0,
+              "total_bars": 0,
+              "mean_duration_hours": 0.0,
+              "median_duration_hours": 0.0,
+              "p90_duration_hours": 0.0,
+              "max_duration_hours": 0
+            }
+          }
+        },
+        "derived_transitions_and_episodes": {
+          "total_bars": 694,
+          "total_transitions": 68,
+          "transition_rate_per_bar": 0.098124,
+          "self_transition_rate": 0.901876,
+          "episodes_by_regime": {
+            "SIDEWAYS": {
+              "episode_count": 27,
+              "total_bars": 391,
+              "mean_duration_hours": 14.48,
+              "median_duration_hours": 4.0,
+              "p90_duration_hours": 40.4,
+              "max_duration_hours": 105
+            },
+            "UNCERTAIN": {
+              "episode_count": 7,
+              "total_bars": 76,
+              "mean_duration_hours": 10.86,
+              "median_duration_hours": 8.0,
+              "p90_duration_hours": 22.4,
+              "max_duration_hours": 26
+            },
+            "TRENDING_BULL": {
+              "episode_count": 6,
+              "total_bars": 13,
+              "mean_duration_hours": 2.17,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 4.5,
+              "max_duration_hours": 5
+            },
+            "TRENDING_BEAR": {
+              "episode_count": 11,
+              "total_bars": 21,
+              "mean_duration_hours": 1.91,
+              "median_duration_hours": 1.0,
+              "p90_duration_hours": 4.0,
+              "max_duration_hours": 4
+            },
+            "POSSIBLE_REVERSAL": {
+              "episode_count": 13,
+              "total_bars": 28,
+              "mean_duration_hours": 2.15,
+              "median_duration_hours": 2.0,
+              "p90_duration_hours": 2.8,
+              "max_duration_hours": 9
+            },
+            "HIGH_VOLATILITY": {
+              "episode_count": 5,
+              "total_bars": 165,
+              "mean_duration_hours": 33.0,
+              "median_duration_hours": 36.0,
+              "p90_duration_hours": 52.8,
+              "max_duration_hours": 62
+            }
+          }
+        },
+        "confidence_and_uncertainty_comparison": {
+          "canonical_confidence_mean": 0.7762,
+          "canonical_confidence_std": 0.0838,
+          "canonical_confidence_p10": 0.6611,
+          "canonical_confidence_p90": 0.9,
+          "canonical_confidence_by_state": {
+            "COMPRESSION": {
+              "count": 2,
+              "mean_confidence": 0.7833,
+              "std_confidence": 0.0122
+            },
+            "EXPANSION_WATCH": {
+              "count": 45,
+              "mean_confidence": 0.7457,
+              "std_confidence": 0.0294
+            },
+            "HIGH_VOLATILITY": {
+              "count": 158,
+              "mean_confidence": 0.7879,
+              "std_confidence": 0.0575
+            },
+            "NORMAL": {
+              "count": 196,
+              "mean_confidence": 0.6794,
+              "std_confidence": 0.0458
+            },
+            "QUIET": {
+              "count": 12,
+              "mean_confidence": 0.8078,
+              "std_confidence": 0.0401
+            },
+            "TAIL_RISK_ELEVATED": {
+              "count": 281,
+              "mean_confidence": 0.8407,
+              "std_confidence": 0.0534
+            }
+          },
+          "derived_classifier_confidence_available": false,
+          "derived_classifier_note": "DERIVED_RESEARCH_CLASSIFIER outputs hard deterministic labels with no confidence or uncertainty score."
+        }
+      }
+    }
+  }
+}

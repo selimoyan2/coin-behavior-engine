@@ -1,0 +1,42 @@
+{
+  "manifest_id": "CBE_SPRINT_42_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "42",
+  "generated_at_utc": "2026-12-28T10:54:41Z",
+  "branch": "research/sprint42-canonical-parity-audit",
+  "base_commit": "69bf3d6a61eb467f99d2123263e3506df3d025bf",
+  "audit_protocol_commit": "016f6da7a1999bfe748f3b1713bd2df2f9199ad8",
+  "artifacts": {
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Model_Audit_Protocol.json": {
+      "sha256": "1e0b51242853e66170ba8632b5f1359a7520b6009f2d0d3abbb0c807211b5cf6",
+      "size_bytes": 8707
+    },
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Model_Identity.json": {
+      "sha256": "9868f5215248f3407ede171475e9e6ea99121cec5ebd6144246acee079682265",
+      "size_bytes": 8051
+    },
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Regime_Mapping.json": {
+      "sha256": "63299afe0ce30f120913a372c456807cbc22360eda8557eda13e3f59a76eddb3",
+      "size_bytes": 5668
+    },
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Parity_Results.json": {
+      "sha256": "e498a2e7fc1f887b6789d1e6c527c42087166baa37d94970b57faf32d2bc8a93",
+      "size_bytes": 99940
+    },
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Exploratory_Comparison.json": {
+      "sha256": "b5e905f09eb898b1d35db23754d87cdb564641370e5e2dc7cdb5eb59654bc901",
+      "size_bytes": 38792
+    },
+    "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Canonical_Model_Audit_Report.md": {
+      "sha256": "637c34d85426dd9a2e4a325b2806bec3c4b9eff098ca095c8ea08e739a160458",
+      "size_bytes": 15176
+    },
+    "src/coin_behavior_engine/research/sprint42_canonical_parity_audit.py": {
+      "sha256": "ae4816fadc120dc88a7086b3f0d3d54306fe3ba7874688198a2de7486931ec56",
+      "size_bytes": 35709
+    },
+    "tests/test_sprint42_canonical_parity_audit.py": {
+      "sha256": "ce08e97983ff3d84ecb59184b63b1514a9cb72fbc89bc91ab64819cf2c3e08d5",
+      "size_bytes": 8177
+    }
+  }
+}
