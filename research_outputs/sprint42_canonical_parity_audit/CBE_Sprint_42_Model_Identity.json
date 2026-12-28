@@ -1,0 +1,159 @@
+{
+  "document_id": "CBE_SPRINT_42_MODEL_IDENTITY_V1",
+  "sprint": "42",
+  "generated_at_utc": "2026-12-28T10:48:00Z",
+  "canonical_model_cbe_0_7_0": {
+    "model_name": "UnifiedMarketStateEngine (CBE-0.7.0)",
+    "policy": "STRICTLY_FROZEN",
+    "freeze_v2_verified": true,
+    "canonical_hashes_verified": "29/29",
+    "reproducibility_manifest_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+    "source_files": {
+      "core_engine": {
+        "path": "src/coin_behavior_engine/market_state/engine.py",
+        "last_commit": "849e76ed27d9275921c7d2b11cd340a543790c80",
+        "sha256": "81150c3d5717b15c4667753ea2343a79ec1c2179774c2ad8c8460a24753968be"
+      },
+      "offline_replay_bridge": {
+        "path": "src/coin_behavior_engine/product/btc_timing_research/canonical_model_research_bridge.py",
+        "bridge_version": "CBE-CANONICAL-BRIDGE-V1.1",
+        "last_commit": "d92b1b5aebd82b0ab4ef20202fe0bf198e3f76c0",
+        "sha256": "78178f05af5408a00cb8120394f7d4fe55d1256a9caf0172f58ab0af554056ad"
+      },
+      "frozen_lockbox_pickle": {
+        "path": "data/models/cbe_070_canonical_frozen_lockbox.pkl",
+        "last_commit": "d92b1b5aebd82b0ab4ef20202fe0bf198e3f76c0",
+        "sha256": "3e089ffe584fac31c0bb6aa284a83ad6fdd0b0cffdf3b7645eec1a731d83fabd"
+      },
+      "frozen_lockbox_manifest": {
+        "path": "data/models/cbe_070_canonical_frozen_lockbox_manifest.json",
+        "sha256": "d7c2d27a7f4c6b756990929e400f85cba6cb62aeae8a8342d5653a6657134ae3"
+      }
+    },
+    "calibration_provenance": {
+      "partition": "data/historical/BTCUSDT-1h-2023-10-to-2024-11.parquet (bars 0:2000)",
+      "discovery_start_utc": "2023-10-01T00:00:00Z",
+      "discovery_end_utc": "2023-12-23T07:00:00Z",
+      "discovery_bars": 2000,
+      "timeframe": "1h"
+    },
+    "required_inputs": {
+      "SPOT_ONLY_U0": [
+        "volatility_realized_24h",
+        "volatility_compression_ratio",
+        "volume_zscore"
+      ],
+      "SPOT_DERIVATIVES_U1": [
+        "volatility_realized_24h",
+        "volatility_compression_ratio",
+        "volume_zscore",
+        "basis_level",
+        "funding_rate_latest",
+        "oi_change_1h",
+        "futures_taker_buy_sell_ratio"
+      ],
+      "CORE_BASELINE_U2": [
+        "U1 features + 5 UTC session/weekend flags"
+      ],
+      "FULL_CONTEXT_U5": [
+        "U2 features + routed ETF/SPX/DXY macro & event overlays"
+      ]
+    },
+    "feature_definitions_spot_1h": {
+      "log_ret": "ln(close_t / close_{t-1}), fillna(0.0)",
+      "volatility_realized_24h": "rolling(24, min_periods=6).std(log_ret) * sqrt(8760), fillna(0.01) [annualized decimal]",
+      "volatility_realized_6h": "rolling(6, min_periods=2).std(log_ret) * sqrt(8760), fillna(0.01) [annualized decimal]",
+      "volatility_compression_ratio": "volatility_realized_6h / max(volatility_realized_24h, 1e-6), fillna(1.0)",
+      "volume_zscore": "(volume - rolling(24, min_periods=6).mean) / rolling(24, min_periods=6).std, fillna(0.0)"
+    },
+    "frozen_thresholds": {
+      "vol_p25": 0.254757,
+      "vol_p75": 0.454040,
+      "comp_p25": 0.623250,
+      "comp_p75": 1.203961,
+      "oi_drop_p05": -0.05,
+      "basis_p05": -0.02,
+      "spot_tail_risk_multiplier": 1.25,
+      "spot_tail_risk_threshold": 0.567550
+    },
+    "regime_labels": [
+      "DELEVERAGING_STRESS",
+      "EVENT_SHOCK_ACTIVE",
+      "JUMP_RISK_ELEVATED",
+      "TAIL_RISK_ELEVATED",
+      "HIGH_VOLATILITY",
+      "EXPANSION_WATCH",
+      "COMPRESSION",
+      "QUIET",
+      "NORMAL"
+    ],
+    "spot_only_u0_reachable_labels": [
+      "TAIL_RISK_ELEVATED",
+      "HIGH_VOLATILITY",
+      "EXPANSION_WATCH",
+      "COMPRESSION",
+      "QUIET",
+      "NORMAL"
+    ],
+    "spot_only_u0_unreachable_labels": [
+      "DELEVERAGING_STRESS",
+      "EVENT_SHOCK_ACTIVE",
+      "JUMP_RISK_ELEVATED"
+    ],
+    "warmup_requirements": "6 bars minimum for rolling volatility/volume; 24 bars for full rolling window. Fixed pre-declared thresholds require zero expanding-window warm-up.",
+    "confidence_and_uncertainty_outputs": {
+      "bridge_epistemic_confidence": "Continuous [0.50, 0.95] from normalized distance to vol/comp bands.",
+      "authoritative_predict_bar_uncertainty": "Aleatoric IQR (p90-p10)/p50 and Epistemic Mahalanobis distance to discovery centroid."
+    },
+    "state_transition_mechanism": "Priority-ordered deterministic rule hierarchy (np.select) with no HMM smoothing; empirical 1h transition matrix stored in lockbox.",
+    "critical_implementation_audit_findings": {
+      "lockbox_fitted_submodels_empty": "In data/models/cbe_070_canonical_frozen_lockbox.pkl, vol_models (U0..U5), tail_models (U2, U5), and jump_models (U2, U5) are empty dicts ({}) because export_frozen_canonical_lockbox.py called fit_discovery() on feature-only DataFrame without fwd_vol_* or fwd_abs_ret_* targets. Consequently, predict_bar() falls back to bar['volatility_realized_24h'] pass-through, p_tail=0.05, and p_jump=0.01.",
+      "predict_bar_single_row_collapse": "UnifiedMarketStateEngine.predict_bar() constructs pd.DataFrame([bar]) and calls _classify_market_states_series(), which computes 25th/75th percentiles on a single row (vol_p25 == vol_p75 == vol), deterministically collapsing single-bar classification into TAIL_RISK_ELEVATED (or DELEVERAGING_STRESS if oi/basis=0).",
+      "offline_replay_status": "EXECUTABLE_VIA_VALIDATED_CANONICAL_BRIDGE (CanonicalModelResearchBridge.evaluate_historical_dataset with PREDECLARED_FROZEN thresholds, tier CANONICAL_COMPATIBLE_DERIVED_OUTPUT). Direct predict_bar() single-bar state classification is affected by the pre-existing single-row percentile collapse bug."
+    }
+  },
+  "derived_research_classifier": {
+    "model_name": "DERIVED_RESEARCH_CLASSIFIER (assign_causal_regimes)",
+    "source_file": "src/coin_behavior_engine/research/sprint40_temporal_replication.py",
+    "function": "assign_causal_regimes",
+    "accepted_reference_commit": "05660c5c3aa6dfdd4810c0274c6b9e4a4337188a",
+    "sha256": "f76e1d290702ae77c40a2f0b862f8da407d0189b354a2d65a29dd4ae422ef6d5",
+    "required_inputs": ["close"],
+    "required_timeframe": "1h",
+    "feature_definitions": {
+      "return": "close.pct_change().fillna(0.0) [simple return]",
+      "ret_roll_vol": "return.rolling(24).std().fillna(0.0) [non-annualized hourly std]",
+      "ret_roll_mom": "(close / close.shift(24) - 1.0).fillna(0.0) [24h simple return]",
+      "vol_p75": "ret_roll_vol.expanding(min_periods=100).quantile(0.75).fillna(0.015)",
+      "vol_p25": "ret_roll_vol.expanding(min_periods=100).quantile(0.25).fillna(0.005)"
+    },
+    "thresholds_and_priority_rules": [
+      "1. HIGH_VOLATILITY: ret_roll_vol >= vol_p75 * 1.3",
+      "2. TRENDING_BULL: ret_roll_mom >= 0.035",
+      "3. TRENDING_BEAR: ret_roll_mom <= -0.035",
+      "4. UNCERTAIN: ret_roll_vol <= vol_p25",
+      "5. POSSIBLE_REVERSAL: abs(ret_roll_mom) >= 0.02 and ret_roll_vol >= vol_p75",
+      "6. SIDEWAYS: default"
+    ],
+    "regime_labels": [
+      "HIGH_VOLATILITY",
+      "TRENDING_BULL",
+      "TRENDING_BEAR",
+      "UNCERTAIN",
+      "POSSIBLE_REVERSAL",
+      "SIDEWAYS"
+    ],
+    "warmup_requirements": "24 bars for rolling vol/momentum; 100 bars for expanding quantiles (fallback 0.015 / 0.005 prior to bar 100).",
+    "normalization_rules": "Asset-adaptive causal expanding quantiles for volatility; fixed dimensionless +/-3.5% and +/-2.0% thresholds for 24h momentum.",
+    "confidence_and_uncertainty_outputs": "None (hard deterministic label only).",
+    "state_transition_mechanism": "Priority-ordered deterministic if/elif chain per bar; no HMM smoothing."
+  },
+  "causal_ewma_baseline": {
+    "model_name": "Causal EWMA Volatility (lambda=0.94)",
+    "source_file": "src/coin_behavior_engine/research/sprint40_temporal_replication.py",
+    "formula": "ewma_var[t] = 0.94 * ewma_var[t-1] + 0.06 * return[t]^2; ewma_vol_pct[t] = sqrt(ewma_var[t]) * sqrt(8760) * 100.0",
+    "initialization": "var(returns[:24]) if len >= 24 else 1e-4",
+    "required_inputs": ["close"],
+    "required_timeframe": "1h"
+  }
+}

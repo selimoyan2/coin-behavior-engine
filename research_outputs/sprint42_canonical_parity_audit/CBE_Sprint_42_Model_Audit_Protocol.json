@@ -1,0 +1,173 @@
+{
+  "protocol_id": "CBE_SPRINT_42_CANONICAL_MODEL_PARITY_AUDIT_V1",
+  "sprint": "42",
+  "audit_classification": "RETROSPECTIVE_EXPLORATORY_MODEL_AUDIT",
+  "confirmatory_status": "NOT_CONFIRMATORY_OUT_OF_SAMPLE",
+  "created_at_utc": "2026-12-28T10:48:00Z",
+  "repository": "selimoyan2/coin-behavior-engine",
+  "base_commit": "69bf3d6a61eb467f99d2123263e3506df3d025bf",
+  "branch": "research/sprint42-canonical-parity-audit",
+  "canonical_model": {
+    "version": "CBE-0.7.0",
+    "policy": "STRICTLY_FROZEN",
+    "freeze_v2_status": "FREEZE_VERIFIED",
+    "canonical_hashes_verified": "29/29",
+    "legacy_manifest_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+    "freeze_commit": "849e76ed27d9275921c7d2b11cd340a543790c80"
+  },
+  "governance_restrictions": {
+    "production_deployment": "STRICTLY_NOT_DEPLOYED",
+    "live_trading_policy": "PERMANENTLY_PROHIBITED",
+    "prospective_worker_modified": false,
+    "prospective_lockbox_unlocked": false,
+    "shadow_capture_outcomes_inspected": false,
+    "future_post_cutoff_outcomes_inspected": false,
+    "future_holdout_boundary_1h_utc": "2026-12-14T20:00:00Z"
+  },
+  "datasets": {
+    "primary_asset": {
+      "symbol": "BTCUSDT",
+      "dataset_id": "cbe_btcusdt_spot_v2026_12_s39",
+      "checksum_sha256": "a3e6cc8837689e507f31a81e9b2b0c6e723eaeb0327d0db8586afafbea51c778",
+      "timeframe": "1h",
+      "exchange": "BINANCE",
+      "market_type": "SPOT",
+      "role": "PRIMARY_PARITY_AND_EXPLORATORY_AUDIT"
+    },
+    "secondary_cross_assets": {
+      "ETHUSDT": {
+        "file": "data/versioned_datasets/sprint41_cross_asset_1h/ETHUSDT-1h-2022-01_to_2026-12.parquet",
+        "sha256": "bba7fa03c7f402d970945296095ada561b86215779fde4fe70d05025a29c85d5",
+        "timeframe": "1h",
+        "role": "SECONDARY_CROSS_ASSET_PARITY_DIAGNOSTIC"
+      },
+      "SOLUSDT": {
+        "file": "data/versioned_datasets/sprint41_cross_asset_1h/SOLUSDT-1h-2022-01_to_2026-12.parquet",
+        "sha256": "fc8d77852bcf770d93c507b6c898e64e45c562c960379369b33e42277172a1e1",
+        "timeframe": "1h",
+        "role": "SECONDARY_CROSS_ASSET_PARITY_DIAGNOSTIC"
+      },
+      "BNBUSDT": {
+        "file": "data/versioned_datasets/sprint41_cross_asset_1h/BNBUSDT-1h-2022-01_to_2026-12.parquet",
+        "sha256": "72813102550dda2a601092acaaec8e3f33b818256db0ec2bdc48c8cc8ddd480a",
+        "timeframe": "1h",
+        "role": "SECONDARY_CROSS_ASSET_PARITY_DIAGNOSTIC"
+      },
+      "cross_asset_transferability_note": "Canonical CBE-0.7.0 bridge uses fixed BTC-2023 discovery absolute volatility thresholds (vol_p25=0.254757, vol_p75=0.454040). Cross-asset canonical replay is technically executable under SPOT_ONLY_U0 on 1h spot OHLCV, but carries explicit BTC_CALIBRATED_FIXED_THRESHOLDS_CROSS_ASSET_LIMITATION."
+    }
+  },
+  "evaluation_windows": {
+    "calibration_train_window_1h": {
+      "start_utc": "2022-01-01T00:00:00Z",
+      "end_utc": "2026-11-15T21:00:00Z",
+      "purpose": "Strict historical prefix for fitting regime-conditional volatility means (zero eval leakage)."
+    },
+    "sprint40_41_audit_window_1h": {
+      "start_utc": "2026-11-15T22:00:00Z",
+      "end_utc": "2026-12-14T19:00:00Z",
+      "expected_bars": 694,
+      "classification": "RETROSPECTIVE_EXPLORATORY_MODEL_AUDIT",
+      "purpose": "Exact aligned comparison against Sprint 40/41 evaluation window."
+    },
+    "full_aligned_history_1h": {
+      "start_utc": "2022-01-01T00:00:00Z",
+      "end_utc": "2026-12-14T19:00:00Z",
+      "purpose": "Full multi-year regime parity, confusion matrix, transition, and episode duration audit."
+    }
+  },
+  "canonical_replay_specification": {
+    "primary_validated_offline_interface": "CanonicalModelResearchBridge.evaluate_historical_dataset(causal_mode=CausalCalibrationMode.PREDECLARED_FROZEN)",
+    "attribution_tier": "CANONICAL_COMPATIBLE_DERIVED_OUTPUT",
+    "fallback_level_expected_for_spot": "SPOT_ONLY_U0",
+    "authoritative_single_bar_interface_audited": "CanonicalModelResearchBridge.predict_bar_authoritative() -> UnifiedMarketStateEngine.predict_bar()",
+    "determinism_verification": "Execute replay twice on identical input; require 100% bitwise identical labels, confidence, and volatility outputs.",
+    "prefix_invariance_verification": "Verify decision(T | data[0:T]) == decision(T | data[0:T+k]) for k in {24, 72, 168, 720} with zero mismatches."
+  },
+  "parity_metrics_preregistered": {
+    "aligned_observation_count": true,
+    "exact_agreement_strict_nominal_hv": true,
+    "exact_agreement_semantic_elevated_vol_union": true,
+    "cohens_kappa_binary_hv_strict": true,
+    "cohens_kappa_binary_hv_union": true,
+    "cohens_kappa_comparable_4state_projection": true,
+    "full_confusion_matrix_9x6": true,
+    "per_regime_agreement_and_overlap": true,
+    "high_volatility_2x2_breakdown": [
+      "BOTH",
+      "CANONICAL_ONLY",
+      "RESEARCH_ONLY",
+      "NEITHER"
+    ],
+    "state_transition_frequencies": true,
+    "regime_episode_duration_distributions": true,
+    "confidence_and_uncertainty_comparison": true
+  },
+  "disagreement_sampling_rule_preregistered": {
+    "window": "sprint40_41_audit_window_1h",
+    "asset": "BTCUSDT",
+    "selection_criterion": "Select top 5 longest contiguous CANONICAL_ONLY episodes and top 5 longest contiguous RESEARCH_ONLY episodes under the semantic elevated-volatility comparison (canonical in {HIGH_VOLATILITY, TAIL_RISK_ELEVATED} vs derived == HIGH_VOLATILITY), plus top 5 longest strict-nominal HIGH_VOLATILITY mismatch episodes. Ties broken chronologically by earliest start_utc.",
+    "root_cause_taxonomy": [
+      "TAIL_RISK_ESCALATION_SPLIT",
+      "FIXED_VS_EXPANDING_QUANTILE_THRESHOLD_DRIFT",
+      "RETURN_AND_ANNUALIZATION_DEFINITION_DIFFERENCE",
+      "MOMENTUM_PRIORITY_OVERRIDE_IN_DERIVED",
+      "COMPRESSION_PRIORITY_OVERRIDE_IN_CANONICAL"
+    ]
+  },
+  "exploratory_forecast_comparison_preregistered": {
+    "status": "EXPLORATORY_ONLY",
+    "horizons_hours": [4, 12],
+    "target_definition": "Strictly future realized annualized volatility (%) using exact Sprint 40/41 compute_forward_volatility_and_returns continuity check.",
+    "models_compared": [
+      {
+        "id": "CANONICAL_LABEL_CONDITIONED_RESEARCH_FORECAST",
+        "description": "Historical mean forward volatility conditioned on canonical 9-state label (fit strictly on <= 2026-11-15T21:00:00Z)."
+      },
+      {
+        "id": "CANONICAL_ELEVATED_VOL_BINARY_FORECAST",
+        "description": "Historical mean forward volatility conditioned on canonical high_vol_flag (HIGH_VOLATILITY or TAIL_RISK_ELEVATED; fit strictly on <= 2026-11-15T21:00:00Z)."
+      },
+      {
+        "id": "NATIVE_CANONICAL_VOL_PASSTHROUGH",
+        "description": "Direct output of UnifiedMarketStateEngine.predict_bar() volatility_forecasts[h]['mean'] * 100.0 (documented as trailing 24h log-vol pass-through because vol_models['U0'] is empty in frozen lockbox)."
+      },
+      {
+        "id": "DERIVED_RESEARCH_CLASSIFIER",
+        "description": "Historical mean forward volatility conditioned on derived 6-state regime (Sprint 40/41 exact specification; fit strictly on <= 2026-11-15T21:00:00Z)."
+      },
+      {
+        "id": "CAUSAL_EWMA_LAMBDA_0_94",
+        "description": "Exact Sprint 40/41 causal EWMA volatility baseline (lambda=0.94)."
+      }
+    ],
+    "metrics": [
+      "rmse",
+      "mae",
+      "relative_rmse_reduction_vs_ewma_pct",
+      "paired_sq_err_diff_mean",
+      "paired_sq_err_diff_block_bootstrap_95ci"
+    ],
+    "bootstrap_config": {
+      "method": "circular_moving_block_bootstrap",
+      "block_length_hours": 24,
+      "n_boot": 2000,
+      "seed": 42
+    }
+  },
+  "future_evaluation_protection_policy": {
+    "interval_convention": "HALF_OPEN_UTC_[start, end)",
+    "btc_90d_window": {
+      "start_inclusive_1h_utc": "2026-12-14T20:00:00Z",
+      "end_exclusive_1h_utc": "2027-03-14T20:00:00Z",
+      "last_included_bar_1h_utc": "2027-03-14T19:00:00Z",
+      "exact_1h_bars": 2160
+    },
+    "btc_180d_window": {
+      "start_inclusive_1h_utc": "2026-12-14T20:00:00Z",
+      "end_exclusive_1h_utc": "2027-06-12T20:00:00Z",
+      "last_included_bar_1h_utc": "2027-06-12T19:00:00Z",
+      "exact_1h_bars": 4320
+    },
+    "sequential_multiplicity_policy": "Because the 180-day window strictly contains the 90-day window (2160 shared bars + 2160 incremental bars), prospective evaluation MUST apply O'Brien-Fleming / Lan-DeMets alpha-spending (alpha_1 = 0.0054 at 90d interim look, alpha_2 = 0.0492 at 180d final look for overall two-look FWER <= 0.05) OR evaluate the two non-overlapping 90-day blocks ([0, 90d) and [90d, 180d)) with Holm-Bonferroni correction. No early stopping or parameter updates permitted at 90d."
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "mapping_id": "CBE_SPRINT_42_FROZEN_REGIME_TAXONOMY_MAPPING_V1",
+  "sprint": "42",
+  "frozen_before_comparison": true,
+  "frozen_at_utc": "2026-12-28T10:48:00Z",
+  "methodology_note": "Semantic mapping derived strictly from source-code definitions prior to computing any agreement or confusion statistics. Incompatible labels are NEVER forced into a shared taxonomy.",
+  "canonical_to_derived_mapping": [
+    {
+      "canonical_label": "HIGH_VOLATILITY",
+      "derived_label": "HIGH_VOLATILITY",
+      "compatibility_class": "PARTIAL_SEMANTIC_MATCH",
+      "rationale": "Both identify elevated 24h realized volatility, but canonical HIGH_VOLATILITY under SPOT_ONLY_U0 is a BOUNDED band [0.454040, 0.567550) (45.40%-56.76% annualized, fixed 2023 BTC calibration) because bars >= 0.567550 are escalated to TAIL_RISK_ELEVATED. Derived HIGH_VOLATILITY is an UNBOUNDED upper tail (ret_roll_vol >= expanding_p75 * 1.3)."
+    },
+    {
+      "canonical_label": "TAIL_RISK_ELEVATED",
+      "derived_label": "HIGH_VOLATILITY",
+      "compatibility_class": "PARTIAL_SEMANTIC_MATCH",
+      "rationale": "Under SPOT_ONLY_U0 (no derivatives), canonical TAIL_RISK_ELEVATED triggers purely when vol_24h >= 0.567550 (vol_p75 * 1.25) and sets high_vol_flag=True. It represents the extreme upper tail of 24h realized volatility that the derived classifier includes inside HIGH_VOLATILITY."
+    },
+    {
+      "canonical_label": "QUIET",
+      "derived_label": "UNCERTAIN",
+      "compatibility_class": "PARTIAL_SEMANTIC_MATCH",
+      "rationale": "Both identify low-volatility conditions (vol <= p25), but canonical QUIET additionally requires volatility_compression_ratio >= 1.203961, while derived UNCERTAIN triggers for any vol <= expanding_p25 not overridden by |24h momentum| >= 3.5%."
+    },
+    {
+      "canonical_label": "NORMAL",
+      "derived_label": "SIDEWAYS",
+      "compatibility_class": "PARTIAL_SEMANTIC_MATCH",
+      "rationale": "Both are the default residual regime when no priority condition triggers. However, derived SIDEWAYS excludes directional trends (|24h momentum| >= 3.5%) and reversals, whereas canonical NORMAL has no directional trend classifier."
+    },
+    {
+      "canonical_label": "COMPRESSION",
+      "derived_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Short-to-long volatility compression (vol_6h / vol_24h <= 0.623250 with vol < vol_p25) has no conceptual equivalent in the derived 6-regime classifier."
+    },
+    {
+      "canonical_label": "EXPANSION_WATCH",
+      "derived_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Volatility compression coupled with non-quiet baseline volatility (comp <= 0.623250 and vol >= 0.254757) has no conceptual equivalent in the derived classifier."
+    },
+    {
+      "canonical_label": "DELEVERAGING_STRESS",
+      "derived_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Derivatives-gated state (OI drop + negative basis). Structurally unreachable (0%) under SPOT_ONLY_U0 and absent from derived classifier."
+    },
+    {
+      "canonical_label": "EVENT_SHOCK_ACTIVE",
+      "derived_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Macro/event overlay state. Structurally unreachable (0%) under pure spot OHLCV and absent from derived classifier."
+    },
+    {
+      "canonical_label": "JUMP_RISK_ELEVATED",
+      "derived_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Derivatives-gated state (high vol + OI surge > 5%). Structurally unreachable (0%) under SPOT_ONLY_U0 and absent from derived classifier."
+    }
+  ],
+  "derived_unmapped_regimes": [
+    {
+      "derived_label": "TRENDING_BULL",
+      "canonical_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Directional +3.5% 24h momentum state. Canonical CBE-0.7.0 is strictly non-directional (directional edge quarantined)."
+    },
+    {
+      "derived_label": "TRENDING_BEAR",
+      "canonical_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Directional -3.5% 24h momentum state. Canonical CBE-0.7.0 is strictly non-directional."
+    },
+    {
+      "derived_label": "POSSIBLE_REVERSAL",
+      "canonical_label": null,
+      "compatibility_class": "NOT_COMPARABLE",
+      "rationale": "Directional |24h momentum| >= 2.0% with elevated vol >= p75. Canonical CBE-0.7.0 has no reversal state."
+    }
+  ],
+  "preregistered_comparison_projections": {
+    "strict_nominal_hv": {
+      "canonical_positive": ["HIGH_VOLATILITY"],
+      "derived_positive": ["HIGH_VOLATILITY"],
+      "interpretation": "Tests literal label equality of HIGH_VOLATILITY despite canonical TAIL_RISK_ELEVATED split."
+    },
+    "semantic_elevated_vol_union": {
+      "canonical_positive": ["HIGH_VOLATILITY", "TAIL_RISK_ELEVATED"],
+      "derived_positive": ["HIGH_VOLATILITY"],
+      "interpretation": "Tests whether canonical high_vol_flag (vol_24h >= 0.454040) agrees with derived HIGH_VOLATILITY (ret_roll_vol >= expanding_p75 * 1.3)."
+    },
+    "comparable_subset_projection": {
+      "canonical_groups": {
+        "ELEVATED_VOL": ["HIGH_VOLATILITY", "TAIL_RISK_ELEVATED"],
+        "LOW_VOL": ["QUIET"],
+        "BASELINE": ["NORMAL"],
+        "CANONICAL_ONLY_STRUCTURE": ["COMPRESSION", "EXPANSION_WATCH", "DELEVERAGING_STRESS", "EVENT_SHOCK_ACTIVE", "JUMP_RISK_ELEVATED"]
+      },
+      "derived_groups": {
+        "ELEVATED_VOL": ["HIGH_VOLATILITY"],
+        "LOW_VOL": ["UNCERTAIN"],
+        "BASELINE": ["SIDEWAYS"],
+        "DERIVED_ONLY_DIRECTIONAL": ["TRENDING_BULL", "TRENDING_BEAR", "POSSIBLE_REVERSAL"]
+      }
+    }
+  }
+}
