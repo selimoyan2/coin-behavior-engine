@@ -1,0 +1,108 @@
+{
+  "protocol_id": "CBE_SPRINT_50_MULTI_HORIZON_VOLATILITY_PROTOCOL_V1",
+  "created_at_utc": "2026-12-28T22:20:00Z",
+  "scientific_base_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+  "accepted_production_reference": "5bac17e0a62ee7fb682187607e56665d09a652c9",
+  "retrospective_reuse_disclosure": "This study is RETROSPECTIVE historical research reusing the exact Sprint 47/48 BTCUSDT historical assessment calendar (2026-07-01T00:00:00Z to 2026-11-15T22:00:00Z exclusive). It MUST NOT be described as a pristine independent prospective holdout.",
+  "protected_data_boundary": {
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "strict_forbidden_boundary_utc": "2026-11-15T22:00:00Z",
+    "protected_prospective_boundary_utc": "2026-12-14T20:00:00Z",
+    "enforcement_layer": "READ_LAYER_BEFORE_MATERIALIZATION"
+  },
+  "dataset_specification": {
+    "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "exchange": "BINANCE_SPOT",
+    "asset": "BTCUSDT",
+    "timeframe": "1h",
+    "total_raw_bars": 42717
+  },
+  "feature_schema": {
+    "schema_version": "NG-FEAT-1.0.0",
+    "schema_checksum_sha256": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+    "feature_count": 7,
+    "feature_columns": [
+      "log_return_1h",
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "momentum_24h_pct",
+      "relative_volume_24h"
+    ],
+    "warmup_bars": 24,
+    "no_new_features_added": true
+  },
+  "target_specifications": {
+    "return_and_annualization_convention": "Identical to audited 4h target in targets.py: simple 1h returns r_{t+k} = (C_{t+k} - C_{t+k-1}) / C_{t+k-1} for k=1..h; RV_h(t) = std(r_{t+1..t+h}, ddof=0) * sqrt(8760) * 100. Strictly forward returns after forecast origin t+1h; exact hourly continuity across all h bars; strict right-boundary censoring so outcome completion <= split cutoff.",
+    "H12": {
+      "target_identity": "fwd_realized_vol_12h_ann_pct",
+      "horizon_hours": 12,
+      "target_units": "annualized_pct"
+    },
+    "H24": {
+      "target_identity": "fwd_realized_vol_24h_ann_pct",
+      "horizon_hours": 24,
+      "target_units": "annualized_pct"
+    }
+  },
+  "chronological_splits_and_purging": {
+    "development_folds": [
+      {"fold_id": "FOLD_1_2024", "val_start_utc": "2024-01-01T00:00:00Z", "val_end_exclusive_utc": "2025-01-01T00:00:00Z"},
+      {"fold_id": "FOLD_2_2025", "val_start_utc": "2025-01-01T00:00:00Z", "val_end_exclusive_utc": "2026-01-01T00:00:00Z"},
+      {"fold_id": "FOLD_3_H1_2026", "val_start_utc": "2026-01-01T00:00:00Z", "val_end_exclusive_utc": "2026-07-01T00:00:00Z"}
+    ],
+    "final_historical_assessment": {
+      "train_max_outcome_utc": "2026-07-01T00:00:00Z",
+      "eval_start_utc": "2026-07-01T00:00:00Z",
+      "eval_end_exclusive_utc": "2026-11-15T22:00:00Z"
+    },
+    "horizon_specific_purging_policy": "For each horizon h in {12, 24}, training origins are strictly restricted to outcome_completion_utc <= eval_start_utc (purging final h hours before boundary). No training target uses any return from the evaluation window; StandardScaler fitted on training origins only."
+  },
+  "candidate_specifications": {
+    "estimator_type": "RIDGE_STANDARDIZED",
+    "ridge_alpha": 100.0,
+    "random_seed": 42,
+    "fixed_model_family_no_assessment_tuning": true,
+    "H12_model_identity": "CBE-NG-H12-0.1.0-RESEARCH",
+    "H24_model_identity": "CBE-NG-H24-0.1.0-RESEARCH",
+    "existing_4h_candidate_preserved_byte_for_byte": "CBE-NG-0.2.0-RESEARCH-CANDIDATE (242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa)"
+  },
+  "benchmark_specifications": {
+    "B0_UNCOND_MEAN": "Training-only unconditional mean of horizon-h target.",
+    "B1_TRAILING_24H": "Causal trailing 24h realized volatility (annualized %).",
+    "B2_CAUSAL_EWMA": "Causal EWMA volatility (lambda=0.94, annualized %).",
+    "B3_S40_BINARY_REGIME": "Training-only S40 binary HIGH_VOLATILITY vs non-HV conditional mean adapted to horizon h.",
+    "B4_HAR_RV": "Training-only OLS HAR-RV on causal trailing 24h, 168h, 720h realized volatility adapted to horizon h."
+  },
+  "missing_data_policy": "Exclude any origin with missing/non-finite features, missing/non-contiguous target bars, or missing benchmark values. All models within each horizon evaluated on the exact same common evaluation mask. Zero synthetic candle imputation.",
+  "statistical_inference_and_multiplicity": {
+    "primary_tests": ["H12_EWMA", "H12_HAR_RV", "H24_EWMA", "H24_HAR_RV"],
+    "paired_loss_diff": "d_t = (y_t - yhat_baseline_t)^2 - (y_t - yhat_candidate_t)^2 (positive favors candidate)",
+    "test_direction": "ONE_SIDED_SUPERIORITY",
+    "hac_estimator": "Newey-West Bartlett kernel HAC",
+    "predeclared_hac_bandwidths": {
+      "H12": 24,
+      "H24": 48,
+      "rationale": "L = max(12, 2*h) exceeds the MA(h-1) mechanical overlap lag and accommodates multi-hour volatility clustering."
+    },
+    "multiplicity_control": "Holm-Bonferroni step-down across all 4 primary tests at family alpha = 0.05",
+    "asymptotic_limitation_note": "Newey-West HAC is asymptotically valid; finite-sample exactness is not claimed."
+  },
+  "robustness_and_sensitivity": {
+    "circular_block_bootstrap": {
+      "block_length_hours": {"H12": 24, "H24": 24},
+      "replications": 2000,
+      "seed": 42
+    },
+    "predeclared_non_overlapping_stride": {
+      "H12": {"stride_hours": 12, "start_offset": 0},
+      "H24": {"stride_hours": 24, "start_offset": 0}
+    }
+  },
+  "practical_effect_threshold": {
+    "relative_rmse_reduction_min_pct": 5.0,
+    "justification": "Research decision criterion to distinguish meaningful incremental variance reduction from negligible numerical differences; NOT an economic trading profitability threshold."
+  }
+}
