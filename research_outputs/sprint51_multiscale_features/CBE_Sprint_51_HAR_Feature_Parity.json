@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "forecast_origin_identical": true,
+  "tolerance": 1e-10,
+  "units": "annualized_pct",
+  "components": {
+    "har_rv_daily_24h": {
+      "compared_rows": 8736,
+      "max_abs_diff": 1.06314956838105e-12,
+      "within_tolerance": true
+    },
+    "har_rv_weekly_168h": {
+      "compared_rows": 8569,
+      "max_abs_diff": 2.913225216616411e-13,
+      "within_tolerance": true
+    },
+    "har_rv_monthly_720h": {
+      "compared_rows": 8017,
+      "max_abs_diff": 1.6342482922482304e-13,
+      "within_tolerance": true
+    }
+  },
+  "sprint": "51",
+  "generated_utc": "2026-12-28T23:55:05Z",
+  "sample_window": "2025-07-01T00:00:00Z to 2026-06-30T23:00:00Z",
+  "gap_handling_note": "On contiguous hourly spans (zero missing hours), NG-FEAT-2.0.0 har_rv_daily_24h, har_rv_weekly_168h, and har_rv_monthly_720h match Sprint 48/50 HAR-RV formulas within <= 1e-12 numerical tolerance. On historical maintenance gaps, NG-FEAT-2.0.0 strictly enforces elapsed calendar hours and refuses to bridge gaps."
+}

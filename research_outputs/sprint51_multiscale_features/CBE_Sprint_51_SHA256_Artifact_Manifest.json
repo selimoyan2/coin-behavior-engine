@@ -1,0 +1,41 @@
+{
+  "sprint": "51",
+  "branch": "research/sprint51-multiscale-feature-architecture",
+  "feature_schema_version": "NG-FEAT-2.0.0",
+  "feature_schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+  "artifact_count": 8,
+  "artifacts": {
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Feature_Architecture_Report.md": {
+      "sha256": "a05980f0f1a9fbd8622740796b933a99a2df1ea4801c0e8c9e19884cc044681a",
+      "size_bytes": 4287
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Feature_Schema_V2.json": {
+      "sha256": "3f1a857e0f16669dd4b175591610709745a5b143b0018205c379abe079dff37a",
+      "size_bytes": 31673
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Feature_Definitions.json": {
+      "sha256": "132268e5465f802e0217677b5a762e10934b965a72d487a9fc3bd15c380957ca",
+      "size_bytes": 26850
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Feature_Quality_Diagnostics.json": {
+      "sha256": "1f49e882acabb125666b73c5122b3a1565ddf2140c2a058c5c4241ba34e39353",
+      "size_bytes": 33470
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Causality_Validation.json": {
+      "sha256": "70619c4dcb70816deb985e0351263c123b342d1db2e42f3b65bdccfa3a53cf8e",
+      "size_bytes": 1051
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_HAR_Feature_Parity.json": {
+      "sha256": "0a978e58eb06666c74054be9b17c257a24c451e04f1714ab14962c9c4d8dd935",
+      "size_bytes": 1041
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Ablation_Contract.json": {
+      "sha256": "277c121007add24e426d042084078be1f3735a68e6d65c9f59d9f324c4b7c901",
+      "size_bytes": 4781
+    },
+    "research_outputs/sprint51_multiscale_features/CBE_Sprint_51_Sprint52_Research_Plan.md": {
+      "sha256": "30e270430f1d672b23fdf26a50e24194178dccff808b6b9b4485279d2d0afeb6",
+      "size_bytes": 2798
+    }
+  }
+}

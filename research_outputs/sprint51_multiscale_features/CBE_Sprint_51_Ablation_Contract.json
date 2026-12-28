@@ -1,0 +1,167 @@
+{
+  "sprint": "51",
+  "schema_version": "NG-FEAT-2.0.0",
+  "schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+  "generated_utc": "2026-12-28T23:55:05Z",
+  "feature_groups": {
+    "G0": [
+      "log_return_1h",
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "momentum_24h_pct",
+      "relative_volume_24h"
+    ],
+    "G1": [
+      "har_rv_daily_24h",
+      "har_rv_weekly_168h",
+      "har_rv_monthly_720h"
+    ],
+    "G2": [
+      "rv_4h_ann_pct",
+      "rv_12h_ann_pct",
+      "rv_72h_ann_pct"
+    ],
+    "G3": [
+      "rv_ratio_4h_24h",
+      "rv_ratio_12h_24h",
+      "rv_ratio_24h_168h",
+      "rv_ratio_168h_720h",
+      "rv_ratio_24h_720h",
+      "vol_expansion_short_vs_weekly",
+      "vol_expansion_weekly_vs_monthly",
+      "vol_change_24h",
+      "vol_accel_24h",
+      "vol_pct_rank_720h"
+    ],
+    "G4": [
+      "mom_log_24h",
+      "mom_log_72h",
+      "mom_log_168h",
+      "mom_log_720h"
+    ]
+  },
+  "ablation_sets": {
+    "F0": {
+      "groups": [
+        "G0"
+      ],
+      "description": "Original NG-FEAT-1.0.0 baseline feature set",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h"
+      ]
+    },
+    "F1": {
+      "groups": [
+        "G1"
+      ],
+      "description": "HAR-RV compatible daily (24h), weekly (168h), and monthly (720h) features only",
+      "features": [
+        "har_rv_daily_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h"
+      ]
+    },
+    "F2": {
+      "groups": [
+        "G0",
+        "G1"
+      ],
+      "description": "NG-FEAT-1.0.0 + HAR-RV weekly/monthly (deduplicated har_rv_daily_24h == realized_vol_24h_ann_pct)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h"
+      ]
+    },
+    "F3": {
+      "groups": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "description": "Full multi-scale volatility + term structure + expansion/compression (deduplicated)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h",
+        "rv_4h_ann_pct",
+        "rv_12h_ann_pct",
+        "rv_72h_ann_pct",
+        "rv_ratio_4h_24h",
+        "rv_ratio_12h_24h",
+        "rv_ratio_24h_168h",
+        "rv_ratio_168h_720h",
+        "rv_ratio_24h_720h",
+        "vol_expansion_short_vs_weekly",
+        "vol_expansion_weekly_vs_monthly",
+        "vol_change_24h",
+        "vol_accel_24h",
+        "vol_pct_rank_720h"
+      ]
+    },
+    "F4": {
+      "groups": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "description": "Full NG-FEAT-2.0.0 architecture including multi-scale log-return momentum (deduplicated)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h",
+        "rv_4h_ann_pct",
+        "rv_12h_ann_pct",
+        "rv_72h_ann_pct",
+        "rv_ratio_4h_24h",
+        "rv_ratio_12h_24h",
+        "rv_ratio_24h_168h",
+        "rv_ratio_168h_720h",
+        "rv_ratio_24h_720h",
+        "vol_expansion_short_vs_weekly",
+        "vol_expansion_weekly_vs_monthly",
+        "vol_change_24h",
+        "vol_accel_24h",
+        "vol_pct_rank_720h",
+        "mom_log_24h",
+        "mom_log_72h",
+        "mom_log_168h",
+        "mom_log_720h"
+      ]
+    }
+  },
+  "deduplication_notes": [
+    "har_rv_daily_24h (G1) is mathematically identical to realized_vol_24h_ann_pct (G0); deduplicated in F2, F3, and F4.",
+    "rv_4h_ann_pct, rv_12h_ann_pct, rv_72h_ann_pct (G2) complement 24h (G0/G1), 168h (G1), and 720h (G1) so all six scales (4h, 12h, 24h, 72h, 168h, 720h) are represented without duplication.",
+    "No model training, feature ranking, or target-based selection was performed in Sprint 51."
+  ]
+}

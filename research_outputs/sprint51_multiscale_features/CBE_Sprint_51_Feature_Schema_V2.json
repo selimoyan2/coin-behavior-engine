@@ -1,0 +1,659 @@
+{
+  "schema_version": "NG-FEAT-2.0.0",
+  "previous_schema_version": "NG-FEAT-1.0.0",
+  "market": "BINANCE_SPOT_BTCUSDT_1H",
+  "hard_read_layer_boundary_utc": "2026-11-15T22:00:00Z",
+  "minimum_warmup_bars": 744,
+  "total_defined_columns": 27,
+  "unique_deduplicated_feature_count": 26,
+  "original_g0_feature_count": 7,
+  "feature_groups": {
+    "G0": [
+      "log_return_1h",
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "momentum_24h_pct",
+      "relative_volume_24h"
+    ],
+    "G1": [
+      "har_rv_daily_24h",
+      "har_rv_weekly_168h",
+      "har_rv_monthly_720h"
+    ],
+    "G2": [
+      "rv_4h_ann_pct",
+      "rv_12h_ann_pct",
+      "rv_72h_ann_pct"
+    ],
+    "G3": [
+      "rv_ratio_4h_24h",
+      "rv_ratio_12h_24h",
+      "rv_ratio_24h_168h",
+      "rv_ratio_168h_720h",
+      "rv_ratio_24h_720h",
+      "vol_expansion_short_vs_weekly",
+      "vol_expansion_weekly_vs_monthly",
+      "vol_change_24h",
+      "vol_accel_24h",
+      "vol_pct_rank_720h"
+    ],
+    "G4": [
+      "mom_log_24h",
+      "mom_log_72h",
+      "mom_log_168h",
+      "mom_log_720h"
+    ]
+  },
+  "ablation_sets": {
+    "F0": {
+      "groups": [
+        "G0"
+      ],
+      "description": "Original NG-FEAT-1.0.0 baseline feature set",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h"
+      ]
+    },
+    "F1": {
+      "groups": [
+        "G1"
+      ],
+      "description": "HAR-RV compatible daily (24h), weekly (168h), and monthly (720h) features only",
+      "features": [
+        "har_rv_daily_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h"
+      ]
+    },
+    "F2": {
+      "groups": [
+        "G0",
+        "G1"
+      ],
+      "description": "NG-FEAT-1.0.0 + HAR-RV weekly/monthly (deduplicated har_rv_daily_24h == realized_vol_24h_ann_pct)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h"
+      ]
+    },
+    "F3": {
+      "groups": [
+        "G0",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "description": "Full multi-scale volatility + term structure + expansion/compression (deduplicated)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h",
+        "rv_4h_ann_pct",
+        "rv_12h_ann_pct",
+        "rv_72h_ann_pct",
+        "rv_ratio_4h_24h",
+        "rv_ratio_12h_24h",
+        "rv_ratio_24h_168h",
+        "rv_ratio_168h_720h",
+        "rv_ratio_24h_720h",
+        "vol_expansion_short_vs_weekly",
+        "vol_expansion_weekly_vs_monthly",
+        "vol_change_24h",
+        "vol_accel_24h",
+        "vol_pct_rank_720h"
+      ]
+    },
+    "F4": {
+      "groups": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4"
+      ],
+      "description": "Full NG-FEAT-2.0.0 architecture including multi-scale log-return momentum (deduplicated)",
+      "features": [
+        "log_return_1h",
+        "realized_vol_6h_ann_pct",
+        "realized_vol_24h_ann_pct",
+        "vol_compression_6h_24h",
+        "parkinson_vol_24h_ann_pct",
+        "momentum_24h_pct",
+        "relative_volume_24h",
+        "har_rv_weekly_168h",
+        "har_rv_monthly_720h",
+        "rv_4h_ann_pct",
+        "rv_12h_ann_pct",
+        "rv_72h_ann_pct",
+        "rv_ratio_4h_24h",
+        "rv_ratio_12h_24h",
+        "rv_ratio_24h_168h",
+        "rv_ratio_168h_720h",
+        "rv_ratio_24h_720h",
+        "vol_expansion_short_vs_weekly",
+        "vol_expansion_weekly_vs_monthly",
+        "vol_change_24h",
+        "vol_accel_24h",
+        "vol_pct_rank_720h",
+        "mom_log_24h",
+        "mom_log_72h",
+        "mom_log_168h",
+        "mom_log_720h"
+      ]
+    }
+  },
+  "target_columns_excluded": true,
+  "forward_target_relationship_note": "NG-FEAT-2.0.0 backward-looking RV features use 1h log returns ln(C_t/C_{t-1}) with sample std (ddof=1) * sqrt(8760) * 100 over strictly contiguous elapsed calendar hours, matching NG-FEAT-1.0.0 and Sprint 48/50 HAR-RV. Sprint 46/50 forward targets (fwd_realized_vol_{4,12,24}h_ann_pct) use strictly future simple 1h returns with ddof=0 std * sqrt(8760) * 100 and are NEVER exposed as model inputs.",
+  "features": [
+    {
+      "name": "log_return_1h",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "ln(close_t / close_{t-1h}) where open_time_t - open_time_{t-1h} == 3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 1,
+      "min_closed_bars": 2,
+      "units": "log_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "realized_vol_6h_ann_pct",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-5h..t]) * sqrt(8760) * 100",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 6,
+      "min_closed_bars": 7,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "realized_vol_24h_ann_pct",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-23h..t]) * sqrt(8760) * 100",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_compression_6h_24h",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "realized_vol_6h_ann_pct / realized_vol_24h_ann_pct",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "parkinson_vol_24h_ann_pct",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "sqrt((1 / (4*ln(2))) * mean((ln(high/low))^2 over [t-23h..t])) * sqrt(8760) * 100",
+      "input_columns": [
+        "open_time",
+        "high",
+        "low"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 24,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "momentum_24h_pct",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "((close_t / close_{t-24h}) - 1.0) * 100 where open_time_t - open_time_{t-24h} == 24*3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "relative_volume_24h",
+      "version": "1.0.0",
+      "group": "G0",
+      "mathematical_definition": "volume_t / mean(volume[t-23h..t])",
+      "input_columns": [
+        "open_time",
+        "volume"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 24,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "har_rv_daily_24h",
+      "version": "2.0.0",
+      "group": "G1",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-23h..t]) * sqrt(8760) * 100 (exact Sprint 48/50 HAR-RV daily component)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": "realized_vol_24h_ann_pct"
+    },
+    {
+      "name": "har_rv_weekly_168h",
+      "version": "2.0.0",
+      "group": "G1",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-167h..t]) * sqrt(8760) * 100 (exact Sprint 48/50 HAR-RV weekly component, elapsed 168h)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 168,
+      "min_closed_bars": 169,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "har_rv_monthly_720h",
+      "version": "2.0.0",
+      "group": "G1",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-719h..t]) * sqrt(8760) * 100 (exact Sprint 48/50 HAR-RV monthly component, elapsed 720h)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 720,
+      "min_closed_bars": 721,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_4h_ann_pct",
+      "version": "2.0.0",
+      "group": "G2",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-3h..t]) * sqrt(8760) * 100 (elapsed 4h)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 4,
+      "min_closed_bars": 5,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_12h_ann_pct",
+      "version": "2.0.0",
+      "group": "G2",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-11h..t]) * sqrt(8760) * 100 (elapsed 12h)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 12,
+      "min_closed_bars": 13,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_72h_ann_pct",
+      "version": "2.0.0",
+      "group": "G2",
+      "mathematical_definition": "std_ddof1(log_return_1h[t-71h..t]) * sqrt(8760) * 100 (elapsed 72h)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 72,
+      "min_closed_bars": 73,
+      "units": "annualized_pct",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_ratio_4h_24h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "rv_4h_ann_pct / realized_vol_24h_ann_pct",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_ratio_12h_24h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "rv_12h_ann_pct / realized_vol_24h_ann_pct",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_ratio_24h_168h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "realized_vol_24h_ann_pct / har_rv_weekly_168h",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 168,
+      "min_closed_bars": 169,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_ratio_168h_720h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "har_rv_weekly_168h / har_rv_monthly_720h",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 720,
+      "min_closed_bars": 721,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "rv_ratio_24h_720h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "realized_vol_24h_ann_pct / har_rv_monthly_720h",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 720,
+      "min_closed_bars": 721,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_expansion_short_vs_weekly",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "(rv_4h_ann_pct - har_rv_weekly_168h) / har_rv_weekly_168h (descriptive relative expansion)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 168,
+      "min_closed_bars": 169,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_expansion_weekly_vs_monthly",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "(har_rv_weekly_168h - har_rv_monthly_720h) / har_rv_monthly_720h (descriptive relative expansion)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 720,
+      "min_closed_bars": 721,
+      "units": "dimensionless_ratio",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "FAIL_CLOSED_NAN: If denominator <= 1e-12 or non-finite, return NaN and mark feature unavailable (ZERO_DENOMINATOR); never substitute 0, 1, or Inf.",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_change_24h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "realized_vol_24h_ann_pct[t] - realized_vol_24h_ann_pct[t-24h] (exact 24h elapsed)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 48,
+      "min_closed_bars": 49,
+      "units": "annualized_pct_diff",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_accel_24h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "vol_change_24h[t] - vol_change_24h[t-24h] (second difference of 24h RV over 24h steps)",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 72,
+      "min_closed_bars": 73,
+      "units": "annualized_pct_diff2",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "vol_pct_rank_720h",
+      "version": "2.0.0",
+      "group": "G3",
+      "mathematical_definition": "mean(realized_vol_24h_ann_pct[t-719h..t] <= realized_vol_24h_ann_pct[t]) strictly causal in [0, 1]",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 743,
+      "min_closed_bars": 744,
+      "units": "percentile_0_to_1",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires 720 consecutive valid realized_vol_24h_ann_pct values (744 contiguous 1h bars); zero future data.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "Strictly causal empirical CDF rank in [1/720, 1.0]; no global fitting, no single-row collapse.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "mom_log_24h",
+      "version": "2.0.0",
+      "group": "G4",
+      "mathematical_definition": "ln(close_t / close_{t-24h}) where open_time_t - open_time_{t-24h} == 24*3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 24,
+      "min_closed_bars": 25,
+      "units": "log_return",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "mom_log_72h",
+      "version": "2.0.0",
+      "group": "G4",
+      "mathematical_definition": "ln(close_t / close_{t-72h}) where open_time_t - open_time_{t-72h} == 72*3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 72,
+      "min_closed_bars": 73,
+      "units": "log_return",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "mom_log_168h",
+      "version": "2.0.0",
+      "group": "G4",
+      "mathematical_definition": "ln(close_t / close_{t-168h}) where open_time_t - open_time_{t-168h} == 168*3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 168,
+      "min_closed_bars": 169,
+      "units": "log_return",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    },
+    {
+      "name": "mom_log_720h",
+      "version": "2.0.0",
+      "group": "G4",
+      "mathematical_definition": "ln(close_t / close_{t-720h}) where open_time_t - open_time_{t-720h} == 720*3600000 ms",
+      "input_columns": [
+        "open_time",
+        "close"
+      ],
+      "lookback_hours": 720,
+      "min_closed_bars": 721,
+      "units": "log_return",
+      "availability_timestamp": "candle_close_utc + 1ms == forecast_origin_utc (open_time + 3,600,000 ms)",
+      "missing_data_behavior": "FAIL_CLOSED_NAN: Requires exact elapsed calendar hours with zero bridged gaps; any missing constituent hour yields NaN.",
+      "zero_denominator_behavior": "NOT_APPLICABLE (no ratio denominator; requires positive finite close prices).",
+      "numerical_stability_policy": "IEEE-754 float64; reject NaN/Inf/non-positive prices/invalid OHLC; clamp variance >= 0.0 before sqrt; ddof=1 for sample std.",
+      "canonical_alias_of": null
+    }
+  ],
+  "feature_schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+  "generated_utc": "2026-12-28T23:55:05Z"
+}
