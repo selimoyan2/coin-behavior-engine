@@ -35,13 +35,34 @@ from coin_behavior_engine.research.nextgen.training import (
 )
 
 
-def _predict_linear_row(model: FittedNextGenModel, x: np.ndarray) -> float:
+def _predict_row_raw(model: FittedNextGenModel, x: np.ndarray) -> float:
+    if model.estimator_type == "GRADIENT_BOOSTING_TREES":
+        te = model.tree_ensemble
+        assert te is not None
+        pred = float(te["init_pred"])
+        lr = float(te["learning_rate"])
+        for tr in te["trees"]:
+            node = 0
+            feat = tr["feature"]
+            thresh = tr["threshold"]
+            left = tr["children_left"]
+            right = tr["children_right"]
+            while left[node] != -1:
+                if x[feat[node]] <= thresh[node]:
+                    node = left[node]
+                else:
+                    node = right[node]
+            pred += lr * float(tr["value"][node])
+        return pred
     mean = np.asarray(model.scaler_mean, dtype=np.float64)
     scale = np.asarray(model.scaler_scale, dtype=np.float64)
     coef = np.asarray(model.coefficients, dtype=np.float64)
     x_scaled = (x - mean) / scale
-    pred = float(np.dot(x_scaled, coef) + model.intercept)
-    return float(max(0.0, pred))
+    return float(np.dot(x_scaled, coef) + model.intercept)
+
+
+def _predict_linear_row(model: FittedNextGenModel, x: np.ndarray) -> float:
+    return float(max(0.0, _predict_row_raw(model, x)))
 
 
 class NextGenInferenceEngine:

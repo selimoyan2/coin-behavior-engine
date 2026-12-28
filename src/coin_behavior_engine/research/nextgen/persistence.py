@@ -48,6 +48,7 @@ def _model_to_canonical_payload(model: FittedNextGenModel) -> Dict[str, Any]:
             "scaler_scale": list(model.scaler_scale),
             "coefficients": list(model.coefficients),
             "intercept": model.intercept,
+            "tree_ensemble": model.tree_ensemble,
         },
         "frozen_regime_thresholds": model.frozen_regime_thresholds.to_dict(),
         "training_provenance": {
@@ -129,13 +130,14 @@ def load_model_artifact(artifact_path: Path) -> FittedNextGenModel:
 
     if payload.get("artifact_format_version") != ARTIFACT_FORMAT_VERSION:
         raise ModelArtifactError(f"UNSUPPORTED_ARTIFACT_VERSION: {payload.get('artifact_format_version')}")
-    if payload.get("model_identity") != MODEL_IDENTITY:
+    allowed_identities = (MODEL_IDENTITY, "CBE-NG-0.2.0-RESEARCH-CANDIDATE")
+    if payload.get("model_identity") not in allowed_identities:
         raise ModelArtifactError(f"UNSUPPORTED_MODEL_IDENTITY: {payload.get('model_identity')}")
 
     params = payload.get("parameters") or {}
     prov = payload.get("training_provenance") or {}
     th = payload.get("frozen_regime_thresholds") or {}
-    if not params or not params.get("coefficients"):
+    if not params or (not params.get("coefficients") and not params.get("tree_ensemble")):
         raise ModelArtifactError("EMPTY_FITTED_MODEL_PARAMETERS")
 
     try:
@@ -166,6 +168,7 @@ def load_model_artifact(artifact_path: Path) -> FittedNextGenModel:
             software_versions=dict(prov["software_versions"]),
             source_commit=prov["source_commit"],
             created_at_utc=prov["created_at_utc"],
+            tree_ensemble=params.get("tree_ensemble"),
             artifact_checksum=actual_sha,
         )
     except Exception as exc:

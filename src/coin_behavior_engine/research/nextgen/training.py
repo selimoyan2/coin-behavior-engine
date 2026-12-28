@@ -18,7 +18,8 @@ from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import pandas as pd
 import sklearn
-from sklearn.linear_model import Ridge
+from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.linear_model import ElasticNet, Ridge
 from sklearn.preprocessing import StandardScaler
 
 from coin_behavior_engine.research.nextgen.contracts import (
@@ -51,10 +52,20 @@ from coin_behavior_engine.research.nextgen.targets import (
 MIN_TRAINING_SAMPLES = 100
 
 
+SUPPORTED_ESTIMATOR_TYPES = (
+    "RIDGE_STANDARDIZED",
+    "ELASTIC_NET_STANDARDIZED",
+    "GRADIENT_BOOSTING_TREES",
+)
+
+
 @dataclass(frozen=True)
 class TrainingConfig:
     estimator_type: str = "RIDGE_STANDARDIZED"
     ridge_alpha: float = 100.0
+    estimator_params: Optional[Dict[str, Any]] = None
+    model_identity: str = MODEL_IDENTITY
+    model_status: str = MODEL_STATUS
     random_seed: int = 42
     min_samples: int = MIN_TRAINING_SAMPLES
     training_dataset_identity: str = "UNSPECIFIED_DEV_DATASET"
@@ -94,6 +105,7 @@ class FittedNextGenModel:
     software_versions: Dict[str, str]
     source_commit: str
     created_at_utc: str
+    tree_ensemble: Optional[Dict[str, Any]] = None
     artifact_checksum: Optional[str] = None
 
 
@@ -117,24 +129,29 @@ def validate_fitted_model(model: Optional[FittedNextGenModel]) -> Tuple[bool, st
         return False, "FEATURE_SCHEMA_VERSION_MISMATCH"
     if model.feature_schema_checksum != get_feature_schema_checksum():
         return False, "FEATURE_SCHEMA_CHECKSUM_MISMATCH"
-    if model.estimator_type != "RIDGE_STANDARDIZED":
+    if model.estimator_type not in SUPPORTED_ESTIMATOR_TYPES:
         return False, f"UNSUPPORTED_ESTIMATOR_TYPE: {model.estimator_type}"
     if model.target_identity != TARGET_4H_IDENTITY or model.target_units != TARGET_4H_UNITS:
         return False, "INCOMPATIBLE_TARGET_SPECIFICATION"
 
     k = len(model.feature_names)
-    if len(model.coefficients) != k or len(model.scaler_mean) != k or len(model.scaler_scale) != k:
-        return False, "FAILED_EMPTY_MODEL_ARTIFACT: coefficient/scaler dimension mismatch"
+    if model.estimator_type == "GRADIENT_BOOSTING_TREES":
+        te = model.tree_ensemble
+        if not isinstance(te, dict) or not te.get("trees") or not np.isfinite(te.get("init_pred", np.nan)):
+            return False, "FAILED_EMPTY_MODEL_ARTIFACT: missing tree_ensemble"
+    else:
+        if len(model.coefficients) != k or len(model.scaler_mean) != k or len(model.scaler_scale) != k:
+            return False, "FAILED_EMPTY_MODEL_ARTIFACT: coefficient/scaler dimension mismatch"
 
-    arrs = [
-        np.asarray(model.coefficients, dtype=np.float64),
-        np.asarray(model.scaler_mean, dtype=np.float64),
-        np.asarray(model.scaler_scale, dtype=np.float64),
-    ]
-    if not all(np.all(np.isfinite(a)) for a in arrs) or not np.isfinite(model.intercept):
-        return False, "INVALID_NUMERICAL_PARAMETERS"
-    if np.any(arrs[2] <= 0.0):
-        return False, "INVALID_SCALER_SCALE_NONPOSITIVE"
+        arrs = [
+            np.asarray(model.coefficients, dtype=np.float64),
+            np.asarray(model.scaler_mean, dtype=np.float64),
+            np.asarray(model.scaler_scale, dtype=np.float64),
+        ]
+        if not all(np.all(np.isfinite(a)) for a in arrs) or not np.isfinite(model.intercept):
+            return False, "INVALID_NUMERICAL_PARAMETERS"
+        if np.any(arrs[2] <= 0.0):
+            return False, "INVALID_SCALER_SCALE_NONPOSITIVE"
     if model.training_sample_count < MIN_TRAINING_SAMPLES:
         return False, "INSUFFICIENT_TRAINING_SAMPLES"
     return True, "VALID"
@@ -209,13 +226,71 @@ def fit_volatility_4h_model(
             "Non-finite feature or target values in eligible training rows.",
         )
 
-    scaler = StandardScaler()
-    X_scaled = scaler.fit_transform(X)
-    # Guard constant-feature scale=0 -> 1.0 (StandardScaler already sets 1.0, enforce explicitly)
-    scales = np.where(scaler.scale_ > 0.0, scaler.scale_, 1.0)
+    ep = dict(config.estimator_params or {})
+    tree_ensemble: Optional[Dict[str, Any]] = None
 
-    est = Ridge(alpha=float(config.ridge_alpha), random_state=int(config.random_seed))
-    est.fit(X_scaled, y)
+    if config.estimator_type == "RIDGE_STANDARDIZED":
+        alpha = float(ep.get("ridge_alpha", config.ridge_alpha))
+        scaler = StandardScaler()
+        X_scaled = scaler.fit_transform(X)
+        scales = np.where(scaler.scale_ > 0.0, scaler.scale_, 1.0)
+        est = Ridge(alpha=alpha, random_state=int(config.random_seed))
+        est.fit(X_scaled, y)
+        s_mean = tuple(float(v) for v in scaler.mean_)
+        s_scale = tuple(float(v) for v in scales)
+        coefs = tuple(float(v) for v in est.coef_)
+        intercept = float(est.intercept_)
+        ep_recorded = {"ridge_alpha": alpha}
+    elif config.estimator_type == "ELASTIC_NET_STANDARDIZED":
+        alpha = float(ep.get("alpha", 0.01))
+        l1_ratio = float(ep.get("l1_ratio", 0.5))
+        max_iter = int(ep.get("max_iter", 5000))
+        tol = float(ep.get("tol", 1e-6))
+        scaler = StandardScaler()
+        X_scaled = scaler.fit_transform(X)
+        scales = np.where(scaler.scale_ > 0.0, scaler.scale_, 1.0)
+        est = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, max_iter=max_iter, tol=tol, random_state=int(config.random_seed))
+        est.fit(X_scaled, y)
+        s_mean = tuple(float(v) for v in scaler.mean_)
+        s_scale = tuple(float(v) for v in scales)
+        coefs = tuple(float(v) for v in est.coef_)
+        intercept = float(est.intercept_)
+        ep_recorded = {"alpha": alpha, "l1_ratio": l1_ratio, "max_iter": max_iter, "tol": tol}
+    elif config.estimator_type == "GRADIENT_BOOSTING_TREES":
+        n_est = int(ep.get("n_estimators", 50))
+        max_d = int(ep.get("max_depth", 2))
+        lr = float(ep.get("learning_rate", 0.05))
+        est = GradientBoostingRegressor(
+            n_estimators=n_est,
+            max_depth=max_d,
+            learning_rate=lr,
+            random_state=int(config.random_seed),
+        )
+        est.fit(X, y)
+        init_pred = float(est.init_.constant_[0][0])
+        trees_json = []
+        for stage in est.estimators_:
+            tr = stage[0].tree_
+            trees_json.append({
+                "feature": [int(v) for v in tr.feature.tolist()],
+                "threshold": [float(v) for v in tr.threshold.tolist()],
+                "children_left": [int(v) for v in tr.children_left.tolist()],
+                "children_right": [int(v) for v in tr.children_right.tolist()],
+                "value": [float(v[0][0]) for v in tr.value.tolist()],
+            })
+        tree_ensemble = {"init_pred": init_pred, "learning_rate": lr, "trees": trees_json}
+        s_mean = tuple(0.0 for _ in FEATURE_COLUMNS)
+        s_scale = tuple(1.0 for _ in FEATURE_COLUMNS)
+        coefs = tuple(0.0 for _ in FEATURE_COLUMNS)
+        intercept = init_pred
+        ep_recorded = {"n_estimators": n_est, "max_depth": max_d, "learning_rate": lr}
+    else:
+        return TrainingResult(
+            TrainingStatus.FAILED_INVALID_INPUT,
+            None,
+            f"Unsupported estimator_type: {config.estimator_type}",
+            sample_count=n_valid,
+        )
 
     # Calibrate frozen regime thresholds on the exact eligible training prefix
     frozen_thresholds = calibrate_frozen_thresholds(feature_df.loc[eligible])
@@ -228,21 +303,21 @@ def fit_volatility_4h_model(
 
     model = FittedNextGenModel(
         artifact_format_version=ARTIFACT_FORMAT_VERSION,
-        model_identity=MODEL_IDENTITY,
+        model_identity=config.model_identity,
         model_version=MODEL_VERSION,
-        model_status=MODEL_STATUS,
+        model_status=config.model_status,
         estimator_type=config.estimator_type,
-        estimator_params={"ridge_alpha": float(config.ridge_alpha)},
+        estimator_params=ep_recorded,
         feature_names=tuple(FEATURE_COLUMNS),
         feature_schema_version=FEATURE_SCHEMA_VERSION,
         feature_schema_checksum=get_feature_schema_checksum(),
         target_identity=TARGET_4H_IDENTITY,
         target_units=TARGET_4H_UNITS,
         forecast_horizon_hours=TARGET_4H_HORIZON_HOURS,
-        scaler_mean=tuple(float(v) for v in scaler.mean_),
-        scaler_scale=tuple(float(v) for v in scales),
-        coefficients=tuple(float(v) for v in est.coef_),
-        intercept=float(est.intercept_),
+        scaler_mean=s_mean,
+        scaler_scale=s_scale,
+        coefficients=coefs,
+        intercept=intercept,
         frozen_regime_thresholds=frozen_thresholds,
         training_dataset_identity=config.training_dataset_identity,
         training_cutoff_utc=config.training_cutoff_utc,
@@ -258,6 +333,7 @@ def fit_volatility_4h_model(
         },
         source_commit=config.source_commit,
         created_at_utc=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        tree_ensemble=tree_ensemble,
     )
 
     ok, msg = validate_fitted_model(model)

@@ -1,0 +1,35 @@
+{
+  "manifest_id": "CBE_SPRINT_47_DATA_AND_FOLD_MANIFEST_V1",
+  "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "total_raw_bars": 42717,
+  "first_bar_open_utc": "2022-01-01T00:00:00Z",
+  "last_bar_open_utc": "2026-11-15T21:00:00Z",
+  "max_development_bar_open_utc": "2026-11-15T21:00:00Z",
+  "folds": {
+    "fold_1": {
+      "train_eligible_n": 16025,
+      "val_eligible_n": 8780,
+      "train_max_outcome_utc": "2024-01-01T00:00:00Z",
+      "val_start_utc": "2024-01-01T00:00:00Z",
+      "val_end_utc": "2024-12-31T19:00:00Z",
+      "purge_verified": true
+    },
+    "fold_2": {
+      "train_eligible_n": 24809,
+      "val_eligible_n": 8756,
+      "train_max_outcome_utc": "2025-01-01T00:00:00Z",
+      "val_start_utc": "2025-01-01T00:00:00Z",
+      "val_end_utc": "2025-12-31T19:00:00Z",
+      "purge_verified": true
+    },
+    "fold_3": {
+      "train_eligible_n": 33569,
+      "val_eligible_n": 4340,
+      "train_max_outcome_utc": "2026-01-01T00:00:00Z",
+      "val_start_utc": "2026-01-01T00:00:00Z",
+      "val_end_utc": "2026-06-30T19:00:00Z",
+      "purge_verified": true
+    }
+  }
+}

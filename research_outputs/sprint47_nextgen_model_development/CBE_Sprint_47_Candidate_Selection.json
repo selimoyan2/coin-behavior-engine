@@ -1,0 +1,35 @@
+{
+  "selection_id": "CBE_SPRINT_47_CANDIDATE_SELECTION_V1",
+  "created_at_utc": "2026-12-28T13:25:45Z",
+  "development_protocol_sha256": "3b761eb2eff22c73f08c745ba44efdf9d4a06b7fa1b7fe9ecd4124ad8507f420",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "selection_verdict": "SELECTED_FOR_LOCKED_FINAL_ASSESSMENT",
+  "min_candidate_pooled_rmse": 22.8111,
+  "tie_tolerance_1pct_ceiling": 23.0392,
+  "candidates_within_1pct_tie_band": [
+    "M1_RIDGE_A100",
+    "M1_RIDGE_A10",
+    "M1_RIDGE_A1",
+    "M2_ENET_A010_L05",
+    "M2_ENET_A010_L02",
+    "M2_ENET_A001_L02",
+    "M2_ENET_A001_L05",
+    "M3_GBDT_N100_D2",
+    "M3_GBDT_N100_D3"
+  ],
+  "selected_candidate": {
+    "id": "M1_RIDGE_A100",
+    "estimator_type": "RIDGE_STANDARDIZED",
+    "params": {
+      "ridge_alpha": 100.0
+    },
+    "complexity_rank": 1,
+    "pooled_rmse": 23.0091,
+    "ewma_pooled_rmse": 27.8085,
+    "relative_improvement_vs_ewma_pct": 17.2587,
+    "folds_beating_ewma": 3,
+    "invalid_raw_pred_rate_pct": 0.0
+  },
+  "failed_estimator_configurations": [],
+  "final_assessment_touched": false
+}
