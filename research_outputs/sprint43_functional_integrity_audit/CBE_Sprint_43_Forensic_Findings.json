@@ -1,0 +1,237 @@
+{
+  "document_id": "CBE_SPRINT_43_FORENSIC_FINDINGS_V1",
+  "sprint": "43",
+  "audit_type": "TARGETED_FORENSIC_AND_FUNCTIONAL_AUDIT",
+  "generated_at_utc": "2026-12-28T11:08:00Z",
+  "provenance": {
+    "repository": "selimoyan2/coin-behavior-engine",
+    "base_commit": "1e2104d4d69e39e25d08952cc82797b033a61cbf",
+    "branch": "research/sprint43-functional-integrity-audit",
+    "remote_main_head": "2109d9e167da9df5d705b7005db0dc986fa52173",
+    "actual_production_commit": "2109d9e167da9df5d705b7005db0dc986fa52173",
+    "actual_runtime_source_commit": "5ae49c66afb8558e03b2d60fc3ea9178a9137034",
+    "production_container_id": "bb2d91f51a4a",
+    "production_image": "6t63aehpaw0cw1bbt4zcm09g:2109d9e167da9df5d705b7005db0dc986fa52173",
+    "production_health": "healthy (Up 13 days, uptime_seconds=1174152.9, freeze_verified=true, hash_chain_valid=true)",
+    "production_env_flags": {
+      "CBE_ENV": "production",
+      "START_WORKER": "false"
+    },
+    "dashboard_version": "V15",
+    "canonical_model": "CBE-0.7.0",
+    "canonical_model_policy": "STRICTLY_FROZEN",
+    "canonical_hashes_verified": "29/29",
+    "canonical_checksum": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9"
+  },
+  "task_a_defect_a_single_row_collapse": {
+    "reproduced": true,
+    "classification": "DORMANT_CODE_DEFECT_WITH_HISTORICAL_WORKER_IMPACT",
+    "exact_source_location": "src/coin_behavior_engine/market_state/engine.py:521-522 (predict_bar) -> engine.py:362-415 (_classify_market_states_series)",
+    "root_cause": "predict_bar() constructs a 1-row DataFrame (dummy_df = pd.DataFrame([bar])) and calls _classify_market_states_series(dummy_df), which computes np.nanpercentile(..., 5/25/75) on a single scalar. Because np.nanpercentile([x], q) == x for any scalar x, cond_delev = (oi_chg <= oi_drop_p05) & (basis <= basis_p05) evaluates to (0.0 <= 0.0) & (0.0 <= 0.0) == True deterministically on every single-row call, collapsing 100% of single-bar classifications to DELEVERAGING_STRESS (highest priority in np.select).",
+    "mathematical_status": "DEGENERATE_SINGLE_ROW_QUANTILE_INCONSISTENT_WITH_CALIBRATION",
+    "affected_execution_modes": [
+      "UnifiedMarketStateEngine.predict_bar() direct single-bar inference",
+      "ProspectiveWorker.run_single_cycle() (STOPPED in production: START_WORKER=false; affected historical 8,432 records through 2026-10-23T21:15:00Z)",
+      "ProspectivePipeline (offline)",
+      "CanonicalModelResearchBridge.predict_bar_authoritative() (offline diagnostic)"
+    ],
+    "unaffected_execution_modes": [
+      "CanonicalModelResearchBridge.evaluate_historical_dataset(..., causal_mode=PREDECLARED_FROZEN) (uses pre-declared frozen thresholds, deterministic & prefix-invariant)",
+      "Dashboard V15 active /api/v1/product/* routes (zero runtime calls to predict_bar(); legacy DELEVERAGING_STRESS fail-closed suppressed to UNKNOWN)"
+    ],
+    "callers_traced": {
+      "direct_production_api_callers": [],
+      "dashboard_ui_runtime_callers": [],
+      "prospective_worker_callers": ["src/coin_behavior_engine/prospective/worker.py:482 (DISABLED: START_WORKER=false)"],
+      "offline_pipeline_and_audit_callers": [
+        "src/coin_behavior_engine/prospective/pipeline.py:187",
+        "src/coin_behavior_engine/product/btc_timing_research/canonical_model_research_bridge.py:202",
+        "src/coin_behavior_engine/audit/prospective_forensics.py:224",
+        "src/coin_behavior_engine/research/sprint42_canonical_parity_audit.py:655"
+      ],
+      "shadow_capture_references": "NONE (shadow capture cbe-080-live-capture uses candidate_v080/inference_pipeline.py, not UnifiedMarketStateEngine.predict_bar; outcomes NOT inspected)"
+    },
+    "production_reachability": "DORMANT_IN_ACTIVE_PRODUCTION (START_WORKER=false; 0 active API callers; historical worker records fail-closed suppressed to UNKNOWN in /api/v1/intelligence/market-regime and Dashboard V15)",
+    "severity": "P2"
+  },
+  "task_b_defect_b_empty_fitted_submodels": {
+    "reproduced": true,
+    "classification": "MODEL_TRAINING_EXPORT_OMISSION_AND_ARTIFACT_PACKAGING_DEFECT",
+    "empty_submodel_origin": "EXPORT_SCRIPT_OMITTED_FORWARD_TARGET_COLUMNS_AND_SPRINT07_NEVER_SERIALIZED_WEIGHTS",
+    "training_provenance": "PARTIAL_CODE_TRAIL_WEIGHTS_NEVER_PERSISTED_IN_SPRINT07",
+    "lifecycle_trace": {
+      "intended_training_procedure": "src/coin_behavior_engine/market_state/research.py:52-112 (Sprint 07 MarketStateResearchPipeline) merged 5m event features with data/derived/features_with_outcomes_5m.parquet (containing fwd_vol_* and fwd_abs_ret_* targets) and called engine.fit_discovery(df_disc) in memory to generate 29 CSV/JSON reports in data/reports/sprint07/, but NEVER serialized self.engine weights to disk.",
+      "worker_loading_omission": "src/coin_behavior_engine/prospective/worker.py:135-136 instantiated UnifiedMarketStateEngine() and manually set is_fitted = True without loading any model pickle, leaving vol_models={}, tail_models={}, jump_models={}.",
+      "lockbox_export_defect": "scripts/export_frozen_canonical_lockbox.py (commit d92b1b5a, Sprint 34.1) attempted to export data/models/cbe_070_canonical_frozen_lockbox.pkl by calling engine.fit_discovery(CanonicalModelResearchBridge.extract_features(df_disc)) on 2,000 1h bars of BTCUSDT-1h-2023-10-to-2024-11.parquet. Because extract_features() does NOT create fwd_vol_* or fwd_abs_ret_* target columns, engine.fit_discovery() silently skipped every Ridge and LogisticRegression fit (if target_col in df.columns was False), serializing empty dicts vol_models={U0..U5: {}}, tail_models={U2:{}, U5:{}}, jump_models={U2:{}, U5:{}}."
+    },
+    "lockbox_artifact_sha256": "3e089ffe584fac31c0bb6aa284a83ad6fdd0b0cffdf3b7645eec1a731d83fabd",
+    "production_reachability": "DORMANT_IN_ACTIVE_PRODUCTION (zero active API endpoints invoke predict_bar() or predict_batch_volatility(); affected historical ProspectiveWorker forecasts and offline predict_bar() calls)",
+    "severity": "P2"
+  },
+  "task_c_fallback_semantics": [
+    {
+      "capability": "Volatility Forecasting (predict_bar)",
+      "trigger_condition": "vol_models.get(active_model, {}).get(h) is None (ALWAYS true in frozen lockbox)",
+      "returned_value": "float(bar.get('volatility_realized_24h', 0.002)) + log-normal quantiles sigma=0.35",
+      "output_field": "volatility_forecasts[h]['mean'|'p10'..'p99']",
+      "semantic_class": "HISTORICAL_VALUE_PASSTHROUGH",
+      "explicitly_labeled_in_engine": false,
+      "downstream_recognizes_fallback": false,
+      "api_consumer_can_distinguish": false,
+      "dashboard_user_can_distinguish": "NOT_EXPOSED_IN_ACTIVE_V15_DASHBOARD"
+    },
+    {
+      "capability": "Tail Risk Forecasting (predict_bar)",
+      "trigger_condition": "tail_models.get(target_model, {}).get(h) is None (ALWAYS true in frozen lockbox)",
+      "returned_value": "0.05 (hardcoded constant)",
+      "output_field": "tail_risk_probabilities[h]",
+      "semantic_class": "FALLBACK_ESTIMATE",
+      "explicitly_labeled_in_engine": false,
+      "downstream_recognizes_fallback": true,
+      "api_consumer_can_distinguish": "YES_IN_PROBABILITY_PROVENANCE_LIMITATIONS_TEXT",
+      "dashboard_user_can_distinguish": true
+    },
+    {
+      "capability": "Jump Risk Forecasting (predict_bar)",
+      "trigger_condition": "jump_models.get(target_model, {}).get(h) is None (ALWAYS true in frozen lockbox)",
+      "returned_value": "0.01 (hardcoded constant)",
+      "output_field": "jump_risk_probabilities[h]",
+      "semantic_class": "FALLBACK_ESTIMATE",
+      "explicitly_labeled_in_engine": false,
+      "downstream_recognizes_fallback": true,
+      "api_consumer_can_distinguish": "YES_IN_PROBABILITY_PROVENANCE_LIMITATIONS_TEXT",
+      "dashboard_user_can_distinguish": true
+    },
+    {
+      "capability": "Regime Classification (predict_bar vs Bridge)",
+      "trigger_condition": "Single-row DataFrame in predict_bar() vs PREDECLARED_FROZEN in Bridge",
+      "returned_value": "DELEVERAGING_STRESS (predict_bar, suppressed to UNKNOWN in API/UI) vs 6 spot-reachable rule states (Bridge)",
+      "output_field": "current_market_state / consumer_state / canonical_regime",
+      "semantic_class": "RULE_BASED_OUTPUT",
+      "explicitly_labeled_in_engine": false,
+      "downstream_recognizes_fallback": true,
+      "api_consumer_can_distinguish": true,
+      "dashboard_user_can_distinguish": true
+    },
+    {
+      "capability": "Directional & Expansion Probabilities (/api/v1/intelligence/probability-provenance)",
+      "trigger_condition": "Static hardcoded dictionary in intelligence_api.py:697-710",
+      "returned_value": "directional_probability_up=0.54 (MODEL_DERIVED, is_live_prediction=true), expansion_probability_4h=0.42 (EMPIRICALLY_CALIBRATED, is_live_prediction=true)",
+      "output_field": "probabilities.directional_probability_up & probabilities.expansion_probability_4h",
+      "semantic_class": "FALLBACK_ESTIMATE",
+      "explicitly_labeled_in_engine": false,
+      "downstream_recognizes_fallback": false,
+      "api_consumer_can_distinguish": false,
+      "dashboard_user_can_distinguish": "MISLEADING_LIVE_PREDICTION_LABEL_IN_PUBLIC_API (P1)"
+    }
+  ],
+  "task_e_scientific_claim_audit": [
+    {
+      "claim": "Sprint 37: 4/30 hypotheses SUPPORTED (HIGH_VOLATILITY 4h/12h/24h/72h forward volatility), 25 NOT_SUPPORTED, 1 INCONCLUSIVE; directional predictability NOT_ESTABLISHED",
+      "original_source": "Sprint 37 / 37.1 / 37.2 scorecard (09_scientific_scorecard.json)",
+      "actual_model_identity": "DERIVED_RESEARCH_CLASSIFIER (assign_causal_regimes, 6-regime spot expanding quantile)",
+      "evidence_type": "IN_SAMPLE_HISTORICAL_ASSOCIATION_AND_WALK_FORWARD",
+      "scientific_status": "SUPPORTED_AS_REPORTED",
+      "correction_required": "NONE (explicitly labeled DERIVED_RESEARCH_CLASSIFIER and CANONICAL_PARITY_NOT_ESTABLISHED in Dashboard V14/V15)"
+    },
+    {
+      "claim": "Sprint 38: Dashboard V15 Evidence Explorer preserves 4/25/1 scorecard and labels DERIVED_RESEARCH_CLASSIFIER + CANONICAL_PARITY_NOT_ESTABLISHED",
+      "original_source": "Sprint 38 / 38.1 reports & predictive_validity_ui.py:764",
+      "actual_model_identity": "DERIVED_RESEARCH_CLASSIFIER (explicitly separated from CBE-0.7.0)",
+      "evidence_type": "UI_AND_API_EVIDENCE_PRESENTATION",
+      "scientific_status": "SUPPORTED_AS_REPORTED",
+      "correction_required": "NONE"
+    },
+    {
+      "claim": "Sprint 40: BTCUSDT 28.96d holdout replicated HIGH_VOLATILITY 4h (+27.02%, Holm p=0.0220) and 12h (+28.83%, Holm p=0.0270); 24h & 72h NOT_REPLICATED",
+      "original_source": "research_outputs/sprint40_temporal_replication/CBE_Sprint_40_Hypothesis_Replication_Results.json",
+      "actual_model_identity": "DERIVED_RESEARCH_CLASSIFIER (explicitly disclosed)",
+      "evidence_type": "TEMPORAL_OUT_OF_SAMPLE_REPLICATION",
+      "scientific_status": "SUPPORTED_AS_REPORTED",
+      "correction_required": "NONE"
+    },
+    {
+      "claim": "Sprint 41: Cross-asset 4h/12h association replicated on BNBUSDT only; ETHUSDT & SOLUSDT NOT_REPLICATED under 9-test Holm FWER",
+      "original_source": "research_outputs/sprint41_cross_asset_validity/CBE_Sprint_41_Cross_Asset_Results.json",
+      "actual_model_identity": "DERIVED_RESEARCH_CLASSIFIER (explicitly disclosed)",
+      "evidence_type": "CROSS_ASSET_TRANSFERABILITY_TEST",
+      "scientific_status": "SUPPORTED_AS_REPORTED",
+      "correction_required": "NONE"
+    },
+    {
+      "claim": "Sprint 42: Canonical CBE-0.7.0 parity NOT established; native canonical volatility pass-through underperforms EWMA across all 4 assets",
+      "original_source": "research_outputs/sprint42_canonical_parity_audit/CBE_Sprint_42_Canonical_Model_Audit_Report.md",
+      "actual_model_identity": "CANONICAL_CBE_0_7_0 vs DERIVED_RESEARCH_CLASSIFIER",
+      "evidence_type": "RETROSPECTIVE_EXPLORATORY_MODEL_AUDIT",
+      "scientific_status": "SUPPORTED_AS_REPORTED",
+      "correction_required": "NONE"
+    },
+    {
+      "claim": "Live /api/v1/intelligence/probability-provenance reports directional_probability_up=0.54 (MODEL_DERIVED, is_live_prediction=true) and expansion_probability_4h=0.42 (EMPIRICALLY_CALIBRATED, is_live_prediction=true)",
+      "original_source": "src/coin_behavior_engine/product/intelligence_api.py:697-710 (live at https://coin.ozelweb.com.tr/api/v1/intelligence/probability-provenance)",
+      "actual_model_identity": "STATIC_HARDCODED_FIXTURE (NOT CBE-0.7.0 which hardcodes p_up=0.50; ProspectiveWorker is STOPPED)",
+      "evidence_type": "LIVE_PRODUCTION_API_PAYLOAD",
+      "scientific_status": "MISATTRIBUTED_MODEL_IDENTITY",
+      "correction_required": "TRACK_A_P1_REMEDIATION (remove is_live_prediction=true and MODEL_DERIVED from static fixture values; align with quarantined directional edge)"
+    },
+    {
+      "claim": "Live /api/v1/intelligence/market-overview and /volatility serve static 2026-09-23 snapshot values (spot_price_usdt=63842.15) labeled FACTUAL_MARKET_DATA",
+      "original_source": "src/coin_behavior_engine/product/intelligence_api.py:590-624",
+      "actual_model_identity": "STATIC_HISTORICAL_FIXTURE_2026_09_23",
+      "evidence_type": "LIVE_PRODUCTION_API_PAYLOAD",
+      "scientific_status": "REQUIRES_QUALIFICATION",
+      "correction_required": "TRACK_A_P2_REMEDIATION (label explicitly as HISTORICAL_SNAPSHOT_2026_09_23 rather than live market data)"
+    }
+  ],
+  "task_f_rmse_reconciliation": {
+    "status": "EXPLAINED_OTHER_METHODOLOGICAL_DIFFERENCE",
+    "sprint40_btc_4h_derived_rmse": 42.5917,
+    "sprint42_btc_4h_derived_rmse": 42.0319,
+    "rmse_difference": -0.5598,
+    "eval_observations_identical": true,
+    "eval_n": 690,
+    "ewma_rmse_identical": true,
+    "ewma_rmse": 46.3004,
+    "calibration_cutoff_identical": "2026-11-15T21:00:00Z",
+    "exact_explanation": "Sprint 40 (sprint40_temporal_replication.py:424) conditioned on a 2-state binary indicator (HIGH_VOLATILITY vs non-HIGH_VOLATILITY: np.where(is_hv, hist_hv_mean, hist_non_hv_mean)), yielding RMSE=42.5917. Sprint 42 (sprint42_canonical_parity_audit.py:432) conditioned on all 6 derived regimes (tr.groupby('regime')[col].mean()), yielding RMSE=42.0319 on the exact same N=690 evaluation bars and identical EWMA baseline (46.3004). Neither result is erroneous; they represent binary vs 6-regime conditional mean estimators."
+  },
+  "task_g_protected_data_collection_health": {
+    "host": "srv1114257 (read-only metadata inspection only; zero future prices or outcomes inspected)",
+    "cron_file": "/etc/cron.d/cbe_market_data_refresh",
+    "cron_schedule": "5 * * * *",
+    "latest_attempted_refresh_utc": "2026-12-28T11:05:07Z",
+    "latest_successful_refresh_utc": "2026-12-28T11:05:14Z",
+    "refresh_duration_sec": 7,
+    "recent_runs_status": "30/30_SUCCESS",
+    "last_error": null,
+    "lock_status": "CLEAN_NO_LOCK (stale_lock_recovered=false)",
+    "archive_checksum_sha256": "9cc87e9ac3512f3e781dcec732e17071467f6de21e4aef02fa7ff3ee271e4e8b",
+    "new_candles_latest_run": {"5m": 12, "15m": 4, "1h": 1, "4h": 0, "1d": 0},
+    "latest_closed_by_timeframe": {
+      "5m": "2026-12-28T11:00:00Z",
+      "15m": "2026-12-28T10:45:00Z",
+      "1h": "2026-12-28T10:00:00Z",
+      "4h": "2026-12-28T04:00:00Z",
+      "1d": "2026-12-27T00:00:00Z"
+    },
+    "disk_capacity": "96G total, 40G used, 57G available (42% used)",
+    "archive_freshness": "HEALTHY_CURRENT_WITHIN_1H_CADENCE",
+    "future_outcomes_inspected": false
+  },
+  "future_holdout_sequential_policy_review": {
+    "btc_90d_window": "[2026-12-14T20:00:00Z, 2027-03-14T20:00:00Z) — 2160 1h bars",
+    "btc_180d_window": "[2026-12-14T20:00:00Z, 2027-06-12T20:00:00Z) — 4320 1h bars",
+    "completeness_status": "PARTIALLY_SPECIFIED_NEEDS_FORMAL_PRE_EVALUATION_LOCK_BEFORE_2027_03_14",
+    "specified_items": [
+      "Exact half-open UTC boundaries & bar counts (2160 / 4320)",
+      "Alpha-spending function (O'Brien-Fleming / Lan-DeMets: alpha_1=0.0054 at 90d, alpha_2=0.0492 at 180d) or non-overlapping 90d blocks with Holm-Bonferroni",
+      "No early peeking and no early stopping rules"
+    ],
+    "missing_specifications_to_lock_before_90d_evaluation": [
+      "Exact primary hypothesis subset (e.g., H_HIGH_VOLATILITY_4h & 12h only, and whether binary vs 6-regime RMSE forecast is primary)",
+      "Exact information fraction definition under serial correlation (effective N_eff vs calendar bar count)",
+      "Exact missing-data and right-censoring policy for boundary bars near 2027-03-14T19:00:00Z",
+      "Quantitative model promotion / non-promotion decision criteria"
+    ]
+  }
+}

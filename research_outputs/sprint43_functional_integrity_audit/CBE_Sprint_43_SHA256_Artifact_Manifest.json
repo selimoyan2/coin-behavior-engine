@@ -1,0 +1,29 @@
+{
+  "manifest_id": "CBE_SPRINT_43_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "43",
+  "generated_at_utc": "2026-12-28T11:09:18Z",
+  "branch": "research/sprint43-functional-integrity-audit",
+  "base_commit": "1e2104d4d69e39e25d08952cc82797b033a61cbf",
+  "artifacts": {
+    "research_outputs/sprint43_functional_integrity_audit/CBE_Sprint_43_Forensic_Findings.json": {
+      "sha256": "2ba969312d4271fa1c814751928aeabfb2b9f7b22a8fdd1ba2096d2aa6851b5e",
+      "size_bytes": 16576
+    },
+    "research_outputs/sprint43_functional_integrity_audit/CBE_Sprint_43_Production_Impact_Matrix.csv": {
+      "sha256": "41e514dc07785479f1819954c3f1d63c5653858fbd4318333ceb8f02e6643141",
+      "size_bytes": 7741
+    },
+    "research_outputs/sprint43_functional_integrity_audit/CBE_Sprint_43_Remediation_Plan.json": {
+      "sha256": "57c43ad255ae3452c5b389b6c529fee15869536211c1c9d208f3792d3c61ec80",
+      "size_bytes": 6541
+    },
+    "research_outputs/sprint43_functional_integrity_audit/CBE_Sprint_43_Functional_Integrity_Report.md": {
+      "sha256": "fe510cc763ce3eaf5abbbffd9bb99bd0ced5702dc909b2205b6ed8e9f760408c",
+      "size_bytes": 6660
+    },
+    "tests/test_sprint43_functional_integrity_audit.py": {
+      "sha256": "ef35930bd2d81c5acd3858d9fdd614761a94656bc963521dae227617afb3ac5f",
+      "size_bytes": 5069
+    }
+  }
+}

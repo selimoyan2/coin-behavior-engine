@@ -1,0 +1,78 @@
+{
+  "plan_id": "CBE_SPRINT_43_MINIMAL_REMEDIATION_PLAN_V1",
+  "sprint": "43",
+  "status": "PLAN_ONLY_NOT_IMPLEMENTED",
+  "created_at_utc": "2026-12-28T11:08:00Z",
+  "governance_invariant": "NEVER overwrite CBE-0.7.0 or its 29 frozen hashes. Any canonical model behavior change requires a separately versioned candidate and explicit operator authorization.",
+  "tracks": {
+    "TRACK_A_PRODUCTION_OUTPUT_TRANSPARENCY": {
+      "priority": "P1_IMMEDIATE_CANDIDATE",
+      "root_cause": "intelligence_api.py:677-710 serves hardcoded directional_probability_up=0.54 and expansion_probability_4h=0.42 with provenance_type=MODEL_DERIVED and is_live_prediction=true, contradicting quarantined directional edge and START_WORKER=false. Additionally, /health reports stale worker_status=RUNNING from current_state.json when START_WORKER=false.",
+      "affected_files": [
+        "src/coin_behavior_engine/product/intelligence_api.py",
+        "src/coin_behavior_engine/web/server.py"
+      ],
+      "proposed_technical_approach": "Replace hardcoded live directional/expansion provenance flags with QUARANTINED_UNVERIFIED / STATIC_HISTORICAL_FIXTURE_2026_09_23 and is_live_prediction=false; reconcile /health worker_status with actual START_WORKER=false runtime flag.",
+      "expected_user_facing_effect": "API consumers receive truthful provenance metadata with zero false live directional prediction claims.",
+      "frozen_hashes_affected": false,
+      "new_model_identity_required": false,
+      "required_tests": [
+        "Unit tests verifying /api/v1/intelligence/probability-provenance sets is_live_prediction=false and directional_probability_up=0.50 (QUARANTINED)",
+        "Unit tests verifying /health reports worker_status=STOPPED when START_WORKER=false"
+      ],
+      "rollback_considerations": "Standard Coolify image rollback to sha256:3e2ce8111ecc3d887d94854492590199106508c089930f30131be920e18a2133; zero persistent storage mutations.",
+      "required_operator_authorization": "EXPLICIT_OPERATOR_APPROVAL_FOR_PRODUCTION_API_HOTFIX"
+    },
+    "TRACK_B_SINGLE_ROW_INFERENCE_RESEARCH": {
+      "priority": "P2_RESEARCH_CANDIDATE",
+      "root_cause": "UnifiedMarketStateEngine.predict_bar() constructs a 1-row DataFrame and calls _classify_market_states_series(), collapsing np.nanpercentile([x], q)==x into DELEVERAGING_STRESS.",
+      "affected_files": [
+        "New versioned candidate module (e.g., src/coin_behavior_engine/candidate_v080/ or new CBE-0.8.x engine; DO NOT mutate CBE-0.7.0 engine.py)"
+      ],
+      "proposed_technical_approach": "Use pre-declared frozen calibration thresholds (or causal expanding history buffer >= 96 bars) for single-bar classification, with explicit SPOT_ONLY_U0 derivative-state gating (derivatives-dependent states marked UNAVAILABLE, never zero-defaulted).",
+      "expected_user_facing_effect": "Eliminates single-row DELEVERAGING_STRESS collapse in future candidate engines without altering CBE-0.7.0.",
+      "frozen_hashes_affected": false,
+      "new_model_identity_required": true,
+      "required_tests": [
+        "Single-bar vs batch prefix-invariance tests",
+        "Non-degenerate state diversity test across calm and high-volatility spot fixtures",
+        "Zero-modification Freeze V2 regression test (29/29 hashes intact)"
+      ],
+      "rollback_considerations": "Isolated research branch only; zero production impact until separately approved.",
+      "required_operator_authorization": "EXPLICIT_OPERATOR_APPROVAL_FOR_NEW_MODEL_CANDIDATE_VERSION"
+    },
+    "TRACK_C_MODEL_TRAINING_AND_ARTIFACT_PROVENANCE": {
+      "priority": "P2_RESEARCH_CANDIDATE",
+      "root_cause": "Sprint 07 never persisted fitted Ridge/LogisticRegression weights, and scripts/export_frozen_canonical_lockbox.py called fit_discovery() on feature-only 1h data without fwd_vol_* / fwd_abs_ret_* target columns, serializing empty submodel dicts.",
+      "affected_files": [
+        "New versioned export & validation pipeline (DO NOT overwrite data/models/cbe_070_canonical_frozen_lockbox.pkl)"
+      ],
+      "proposed_technical_approach": "Enforce fail-fast export assertions requiring non-empty vol_models/tail_models/jump_models with explicit training dataset SHA-256, target column checksums, and explicit fallback_used boolean in every prediction payload.",
+      "expected_user_facing_effect": "Guarantees future candidate model artifacts cannot silently ship empty submodels or unlabeled pass-through fallbacks.",
+      "frozen_hashes_affected": false,
+      "new_model_identity_required": true,
+      "required_tests": [
+        "Artifact export integrity test asserting non-empty fitted estimators and scaler parity",
+        "Fallback metadata test asserting explicit HISTORICAL_VALUE_PASSTHROUGH flag if any submodel is absent"
+      ],
+      "rollback_considerations": "Preserve cbe_070_canonical_frozen_lockbox.pkl immutably; new candidate writes to separately versioned artifact path.",
+      "required_operator_authorization": "EXPLICIT_OPERATOR_APPROVAL_FOR_CANDIDATE_ARTIFACT_EXPORT"
+    },
+    "TRACK_D_FUTURE_INDEPENDENT_SCIENTIFIC_VALIDATION": {
+      "priority": "P2_PRE_EVALUATION_GOVERNANCE",
+      "root_cause": "BTCUSDT 90d/180d prospective evaluation plan ([2026-12-14T20:00:00Z, 2027-03-14T20:00:00Z) and ..2027-06-12T20:00:00Z) has half-open boundaries and alpha-spending defined, but lacks locked primary hypothesis subset, effective N_eff information fraction rule, boundary censoring policy, and quantitative promotion criteria.",
+      "affected_files": [
+        "research_outputs/sprint44_prospective_protocol_lock/ (future pre-registration artifact only, before 2027-03-14T20:00:00Z)"
+      ],
+      "proposed_technical_approach": "Freeze a complete pre-evaluation amendment locking primary hypotheses (H_HIGH_VOLATILITY_4h, 12h), exact binary vs 6-regime forecast definitions, N_eff information fraction, missing-data/censoring rules, and promotion criteria strictly BEFORE inspecting any post-2026-12-14T20:00:00Z data.",
+      "expected_user_facing_effect": "Ensures scientifically airtight confirmatory evaluation when the 90-day window matures on 2027-03-14T20:00:00Z.",
+      "frozen_hashes_affected": false,
+      "new_model_identity_required": false,
+      "required_tests": [
+        "Protocol completeness schema test and strict post-cutoff zero-peeking verification"
+      ],
+      "rollback_considerations": "Read-only governance document.",
+      "required_operator_authorization": "OPERATOR_APPROVAL_TO_LOCK_PROSPECTIVE_PROTOCOL"
+    }
+  }
+}
