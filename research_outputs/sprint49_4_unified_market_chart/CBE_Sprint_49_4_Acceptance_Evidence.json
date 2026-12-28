@@ -1,0 +1,56 @@
+{
+  "sprint": "49.4",
+  "title": "Unified Historical & Live Market Chart — Staging Acceptance Evidence",
+  "acceptance_decision": "SPRINT49_4_UNIFIED_MARKET_CHART_STAGING_ACCEPTED",
+  "production_deployment": "STRICTLY_NOT_DEPLOYED",
+  "branch": "feature/sprint49-4-unified-market-chart",
+  "production_base_commit": "720ce63523b0e0fed2728560445a3de82ffbe8b2",
+  "canonical_model": {
+    "version": "CBE-0.7.0",
+    "policy": "STRICTLY_FROZEN",
+    "checksum_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+    "canonical_hashes_verified": "29/29"
+  },
+  "live_trading_policy": "PERMANENTLY_PROHIBITED",
+  "live_trading_http_403_endpoints_verified": "5/5",
+  "pytest_results": {
+    "suites": [
+      "tests/test_sprint49_4_unified_chart.py",
+      "tests/test_sprint49_2_live_market_data.py",
+      "tests/test_freeze_v2.py"
+    ],
+    "passed": 26,
+    "skipped": 0,
+    "failed": 0
+  },
+  "staging_browser_smoke": {
+    "status": "PASSED",
+    "duplicate_upper_chart_count": 0,
+    "mobile_duplicate_upper_chart_count": 0,
+    "unified_chart_panel_present": true,
+    "compact_status_strip_present": true,
+    "source_selector_in_toolbar": true,
+    "candlestick_canvas_present": true,
+    "dashboard_modules_count": 25,
+    "header_build_pill": "Build: 720ce635",
+    "header_operational_candle_pill": "Güncel Piyasa Son Mumu: 2026-12-28 23:00:00 UTC",
+    "header_frozen_candle_pill": "Sabit Bilimsel Arşiv Kesim: 2026-11-15 21:15:00 UTC",
+    "december_default_month": "2026-12",
+    "december_hud_regime": "Rejim bilgisi mevcut değil",
+    "historical_2022_month": "2022-12",
+    "frozen_archive_month": "2026-11",
+    "rollover_years_detected": ["all", "2027", "2026", "2025", "2024", "2023", "2022"],
+    "rollover_auto_month_without_reload": "2027-01",
+    "historical_selection_preserved": true,
+    "console_errors": 0,
+    "page_errors": 0,
+    "http_5xx": 0
+  },
+  "screenshots": [
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_december.png",
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_2022.png",
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_frozen.png",
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_jan2027_rollover.png",
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_mobile.png"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "sprint": "49.4",
+  "branch": "feature/sprint49-4-unified-market-chart",
+  "artifact_count": 9,
+  "artifacts": {
+    "research_outputs/sprint49_4_unified_market_chart/CBE_Sprint_49_4_Unified_Chart_Report.md": {
+      "sha256": "8967e35f5ff53202a5a8dd0557022cd082b7738409266f94a99281b19913c77f",
+      "size_bytes": 6518
+    },
+    "research_outputs/sprint49_4_unified_market_chart/CBE_Sprint_49_4_Data_Coverage_Report.json": {
+      "sha256": "b2a152045cf390dfaf65828e3a11d167ffb8945a82b565ab8aadcd582553d60f",
+      "size_bytes": 3140
+    },
+    "research_outputs/sprint49_4_unified_market_chart/CBE_Sprint_49_4_Acceptance_Evidence.json": {
+      "sha256": "a712b2a8101357ca1c6e3701313d42774a83f0635bc20f0cc61fa66dd29c5382",
+      "size_bytes": 2410
+    },
+    "research_outputs/sprint49_4_unified_market_chart/staging_smoke_results.json": {
+      "sha256": "6ba48df0b0ba94b7bf1714b81ac0a4d1d675e6e93ee9e969be90362232440e87",
+      "size_bytes": 1476
+    },
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_december.png": {
+      "sha256": "f22bddef051aab6dd99e8622f192cc64a19593ae4fa84c756219b90b09583977",
+      "size_bytes": 105593
+    },
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_2022.png": {
+      "sha256": "ffd0730c403f05421ae52a63903e7f854a411fa859c25f2d988aa00b149be9a4",
+      "size_bytes": 104341
+    },
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_frozen.png": {
+      "sha256": "e0d524a7735acbff5d1c6569a0630da22781b88e6a72190a3e6d1a67306a9a67",
+      "size_bytes": 104507
+    },
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_jan2027_rollover.png": {
+      "sha256": "6c5a2704e372624dd603b9105baab5659611fe48ca67241650f3f5dc5156bdeb",
+      "size_bytes": 91161
+    },
+    "research_outputs/sprint49_4_unified_market_chart/screenshots/s49_4_unified_mobile.png": {
+      "sha256": "632d4334dcffb565b63d701b79e118e7330a3e5228253e0b228cda0c6b5a02da",
+      "size_bytes": 43340
+    }
+  }
+}

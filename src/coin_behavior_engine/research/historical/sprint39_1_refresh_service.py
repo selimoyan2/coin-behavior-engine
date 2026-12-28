@@ -338,8 +338,8 @@ def run_incremental_refresh(
 
         manifest = {
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
-            "schema_version": "1.0.0",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
+            "schema_version": "1.1.0",
             "data_provider": client.active_base_url,
             "exchange": EXCHANGE,
             "market_type": MARKET_TYPE,
@@ -364,7 +364,7 @@ def run_incremental_refresh(
         status_payload = {
             "status": "SUCCESS",
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
             "refresh_cadence_minutes": cadence_minutes,
             "last_attempted_refresh_utc": attempt_utc,
             "last_successful_refresh_utc": completed_utc,
@@ -387,7 +387,7 @@ def run_incremental_refresh(
         failure_payload = {
             "status": "FAILED_PROVIDER_OR_VALIDATION",
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
             "refresh_cadence_minutes": cadence_minutes,
             "last_attempted_refresh_utc": attempt_utc,
             "last_successful_refresh_utc": prev_status.get("last_successful_refresh_utc"),

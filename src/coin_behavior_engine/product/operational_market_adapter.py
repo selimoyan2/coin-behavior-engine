@@ -1,11 +1,22 @@
-"""Read-Only Operational Market Data Adapter & Shared Cached BTCUSDT Spot Ticker (Sprint 49.2).
+"""Read-Only Unified Operational & Historical Market Data Adapter (Sprint 49.2 + Sprint 49.4).
 
 Strictly separates:
   1. Operational Refreshed Archive (`cbe_btcusdt_spot_refreshed_archive`) — mutable operational display only.
   2. Immutable Frozen Scientific Archive (`cbe-manifest-v2-73a6212acca3`) — preserved byte-for-byte.
   3. Immutable Sprint 39 Snapshot (`cbe_btcusdt_spot_v2026_12_s39`) — preserved byte-for-byte.
 
-Zero model inference, zero fabricated regime labels, zero hardcoded prices/months/years.
+Sprint 49.4 Enhancements:
+  - Read-Only Logical Market History Resolver: When `source="operational"`, logically spans
+    2022-01 through the latest verified operational closed candle by combining immutable
+    historical base segments (2022-01..2026-10) with operational refreshed partitions (2026-11+)
+    in memory/read-only without modifying or physically merging immutable datasets.
+    Deterministic overlap precedence: operational partition wins over partial frozen partition.
+  - Corrected Freshness & Time Semantics: Separates candle open time, candle close time,
+    latest expected closed candle open time, missing-candle delay (relative to expected closed
+    candle), and archive refresh age (relative to last successful refresh).
+  - Archive Generation Consistency verification against refresh_manifest.json.
+  - Full day / time_slot / limit / offset query support for the unified advanced candlestick chart.
+  - Zero model inference, zero fabricated regime labels, zero hardcoded prices/months/years.
 """
 
 from __future__ import annotations
@@ -33,6 +44,13 @@ INTERVAL_MS = {k: v * 60 * 1000 for k, v in INTERVAL_MINUTES.items()}
 PARTITION_RE = re.compile(r"^BTCUSDT-(5m|15m|1h|4h|1d)-(\d{4}-\d{2})\.parquet$")
 
 TURKEY_TZ = timezone(timedelta(hours=3))
+
+TIME_SLOT_BOUNDS = {
+    "00-06": (0, 6),
+    "06-12": (6, 12),
+    "12-18": (12, 18),
+    "18-24": (18, 24),
+}
 
 
 def _iso_utc(dt: datetime) -> str:
@@ -64,41 +82,122 @@ def _expected_candles_for_month(year: int, month: int, interval: str) -> int:
     return int((days * 24 * 60) // INTERVAL_MINUTES[interval])
 
 
+def compute_freshness_metrics(
+    latest_closed_open_dt: Optional[datetime],
+    interval: str,
+    cadence_minutes: int,
+    last_refresh_dt: Optional[datetime] = None,
+    now_dt: Optional[datetime] = None,
+) -> Dict[str, Any]:
+    """Compute exact candle-close-aware freshness metrics.
+
+    Distinguishes:
+      - candle open time (`latest_closed_candle_open_utc`)
+      - candle close time (`latest_closed_candle_close_utc`)
+      - latest expected closed candle open time (`latest_expected_closed_candle_open_utc`)
+      - missing-candle delay (`missing_candle_delay_seconds`, `missing_closed_candles_count`)
+      - archive refresh age (`archive_refresh_age_seconds`)
+
+    A healthy 1h candle opened at 22:00Z (closed at 22:59:59Z) checked at 23:05Z has:
+      latest_expected_closed_open = 22:00Z -> missing_candle_delay_seconds = 0 -> CURRENT.
+    """
+    now = (now_dt or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    iv_ms = INTERVAL_MS.get(interval, INTERVAL_MS["1h"])
+    iv_sec = iv_ms // 1000
+    now_ms = int(now.timestamp() * 1000)
+    expected_open_ms = ((now_ms // iv_ms) - 1) * iv_ms
+    expected_open_dt = datetime.fromtimestamp(expected_open_ms / 1000.0, tz=timezone.utc)
+
+    refresh_age_sec: Optional[int] = None
+    if last_refresh_dt is not None:
+        refresh_age_sec = max(0, int((now - last_refresh_dt.astimezone(timezone.utc)).total_seconds()))
+
+    if latest_closed_open_dt is None:
+        return {
+            "freshness_status": "NOT_AVAILABLE",
+            "latest_closed_candle_open_utc": None,
+            "latest_closed_candle_close_utc": None,
+            "latest_expected_closed_candle_open_utc": _iso_utc(expected_open_dt),
+            "missing_candle_delay_seconds": None,
+            "missing_closed_candles_count": None,
+            "archive_refresh_age_seconds": refresh_age_sec,
+            "data_lag_seconds": None,
+        }
+
+    open_ms = int(latest_closed_open_dt.astimezone(timezone.utc).timestamp() * 1000)
+    close_dt = datetime.fromtimestamp((open_ms + iv_ms - 1) / 1000.0, tz=timezone.utc)
+    missing_delay_ms = max(0, expected_open_ms - open_ms)
+    missing_delay_sec = int(missing_delay_ms // 1000)
+    missing_candles = int(missing_delay_ms // iv_ms)
+
+    cad_sec = max(int(cadence_minutes), 5) * 60
+    # Refresh grace window: allow up to 3x cadence (min 30m) before refresh age alone marks DELAYED
+    refresh_current_thresh = max(cad_sec * 3, 1800)
+    refresh_delayed_thresh = max(cad_sec * 12, 6 * 3600)
+
+    if missing_candles == 0:
+        if refresh_age_sec is None or refresh_age_sec <= refresh_current_thresh:
+            status = "CURRENT"
+        elif refresh_age_sec <= refresh_delayed_thresh:
+            status = "DELAYED"
+        else:
+            status = "STALE"
+    elif missing_candles <= 2 and missing_delay_sec <= max(iv_sec * 3, 6 * 3600):
+        status = "DELAYED"
+    else:
+        status = "STALE"
+
+    return {
+        "freshness_status": status,
+        "latest_closed_candle_open_utc": _iso_utc(latest_closed_open_dt),
+        "latest_closed_candle_close_utc": _iso_utc(close_dt),
+        "latest_expected_closed_candle_open_utc": _iso_utc(expected_open_dt),
+        "missing_candle_delay_seconds": missing_delay_sec,
+        "missing_closed_candles_count": missing_candles,
+        "archive_refresh_age_seconds": refresh_age_sec,
+        "data_lag_seconds": missing_delay_sec,
+    }
+
+
 def _compute_freshness(
     latest_closed_dt: Optional[datetime],
     interval: str,
     cadence_minutes: int,
     now_dt: Optional[datetime] = None,
 ) -> Tuple[str, Optional[int]]:
-    if latest_closed_dt is None:
-        return "NOT_AVAILABLE", None
-    now = now_dt or datetime.now(timezone.utc)
-    lag_sec = max(0, int((now - latest_closed_dt).total_seconds()))
-    iv_sec = INTERVAL_MINUTES.get(interval, 60) * 60
-    cad_sec = max(cadence_minutes, 5) * 60
-    current_thresh = iv_sec + cad_sec + 300
-    delayed_thresh = max(current_thresh * 3, 6 * 3600)
-    if lag_sec <= current_thresh:
-        return "CURRENT", lag_sec
-    if lag_sec <= delayed_thresh:
-        return "DELAYED", lag_sec
-    return "STALE", lag_sec
+    """Backward-compatible wrapper returning (freshness_status, missing_candle_delay_seconds)."""
+    m = compute_freshness_metrics(
+        latest_closed_open_dt=latest_closed_dt,
+        interval=interval,
+        cadence_minutes=cadence_minutes,
+        last_refresh_dt=None,
+        now_dt=now_dt,
+    )
+    return m["freshness_status"], m["missing_candle_delay_seconds"]
 
 
 class OperationalMarketDataAdapter:
-    """Bounded, atomic-safe, read-only adapter for operational vs frozen market archives."""
+    """Read-only unified logical market history resolver & freshness adapter."""
 
     _month_meta_cache: Dict[Tuple[str, int, int], Dict[str, Any]] = {}
     _lock = threading.Lock()
 
     @classmethod
-    def _inspect_parquet_partition(cls, path: Path, interval: str, ym: str) -> Dict[str, Any]:
+    def _inspect_parquet_partition(
+        cls,
+        path: Path,
+        interval: str,
+        ym: str,
+        segment_source: str = "OPERATIONAL_REFRESHED_ARCHIVE",
+    ) -> Dict[str, Any]:
         st = path.stat()
         key = (str(path), int(st.st_mtime_ns), int(st.st_size))
         with cls._lock:
             cached = cls._month_meta_cache.get(key)
             if cached is not None:
-                return dict(cached)
+                out = dict(cached)
+                out["segment_source"] = segment_source
+                return out
 
         df = pd.read_parquet(path, columns=["open_time"])
         year, month = int(ym[:4]), int(ym[5:7])
@@ -117,6 +216,7 @@ class OperationalMarketDataAdapter:
                 "last_open_utc": None,
                 "status_code": "NOT_AVAILABLE",
                 "status_label_tr": "VERİ MEVCUT DEĞİL",
+                "segment_source": segment_source,
             }
         else:
             ot = pd.to_numeric(df["open_time"], errors="coerce").dropna().astype("int64").to_numpy()
@@ -153,12 +253,13 @@ class OperationalMarketDataAdapter:
                 "last_open_utc": _iso_utc(last_dt),
                 "status_code": st_code,
                 "status_label_tr": st_tr,
+                "segment_source": segment_source,
             }
 
         with cls._lock:
             if len(cls._month_meta_cache) > 2048:
                 cls._month_meta_cache.clear()
-            cls._month_meta_cache[key] = info
+            cls._month_meta_cache[key] = dict(info)
         return dict(info)
 
     @classmethod
@@ -167,6 +268,95 @@ class OperationalMarketDataAdapter:
         if src in ("frozen", "scientific", "fixed"):
             return "frozen", FROZEN_SCIENTIFIC_DIR, "cbe-manifest-v2-73a6212acca3"
         return "operational", get_operational_archive_dir(), "cbe_btcusdt_spot_refreshed_archive"
+
+    @classmethod
+    def _read_operational_manifests(cls, op_dir: Path) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+        manifest_data: Dict[str, Any] = {}
+        status_data: Dict[str, Any] = {}
+        for mname in ("refresh_manifest.json", "archive_manifest.json", "manifest.json"):
+            mpath = op_dir / mname
+            if mpath.exists():
+                try:
+                    manifest_data = json.loads(mpath.read_text(encoding="utf-8"))
+                    break
+                except Exception:
+                    pass
+        spath = op_dir / "refresh_status.json"
+        if spath.exists():
+            try:
+                status_data = json.loads(spath.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+        return manifest_data, status_data
+
+    @classmethod
+    def _resolve_logical_partitions(
+        cls,
+        norm_source: str,
+        interval: str,
+    ) -> Tuple[Dict[str, Tuple[Path, str]], Dict[str, Any]]:
+        """Resolve month -> (parquet_path, segment_source) read-only without mutating any dataset.
+
+        For `frozen`: strictly `FROZEN_SCIENTIFIC_DIR`.
+        For `operational`:
+          - Operational partitions from `get_operational_archive_dir()` win deterministically
+            on any overlapping month (e.g. `2026-11`).
+          - Historical immutable segments from `FROZEN_SCIENTIFIC_DIR` fill earlier months
+            (`2022-01`..`2026-10`) read-only so the unified chart spans 2022 through present.
+        """
+        resolved: Dict[str, Tuple[Path, str]] = {}
+        op_months: List[str] = []
+        frozen_months: List[str] = []
+        overlap_months: List[str] = []
+
+        if norm_source == "frozen":
+            iv_dir = FROZEN_SCIENTIFIC_DIR / interval
+            if iv_dir.exists():
+                for pq in sorted(iv_dir.glob(f"BTCUSDT-{interval}-*.parquet")):
+                    m = PARTITION_RE.match(pq.name)
+                    if m:
+                        ym = m.group(2)
+                        resolved[ym] = (pq, "IMMUTABLE_SCIENTIFIC_SNAPSHOT")
+                        frozen_months.append(ym)
+            return resolved, {
+                "resolution_mode": "FROZEN_SCIENTIFIC_ONLY",
+                "immutable_base_months_count": len(frozen_months),
+                "operational_tail_months_count": 0,
+                "overlap_months": [],
+                "overlap_precedence": "FROZEN_ONLY",
+            }
+
+        # Operational logical resolution:
+        # 1) Load immutable historical base segments first
+        frozen_iv_dir = FROZEN_SCIENTIFIC_DIR / interval
+        if frozen_iv_dir.exists():
+            for pq in sorted(frozen_iv_dir.glob(f"BTCUSDT-{interval}-*.parquet")):
+                m = PARTITION_RE.match(pq.name)
+                if m:
+                    ym = m.group(2)
+                    resolved[ym] = (pq, "IMMUTABLE_SCIENTIFIC_HISTORICAL_BASE")
+                    frozen_months.append(ym)
+
+        # 2) Overlay operational refreshed partitions (deterministic precedence on overlap)
+        op_dir = get_operational_archive_dir()
+        op_iv_dir = op_dir / interval
+        if op_iv_dir.exists():
+            for pq in sorted(op_iv_dir.glob(f"BTCUSDT-{interval}-*.parquet")):
+                m = PARTITION_RE.match(pq.name)
+                if m:
+                    ym = m.group(2)
+                    if ym in resolved:
+                        overlap_months.append(ym)
+                    resolved[ym] = (pq, "OPERATIONAL_REFRESHED_ARCHIVE")
+                    op_months.append(ym)
+
+        return resolved, {
+            "resolution_mode": "READ_ONLY_LOGICAL_UNIFIED_HISTORY",
+            "immutable_base_months_count": len([ym for ym, (_, src) in resolved.items() if src == "IMMUTABLE_SCIENTIFIC_HISTORICAL_BASE"]),
+            "operational_tail_months_count": len(op_months),
+            "overlap_months": sorted(overlap_months),
+            "overlap_precedence": "OPERATIONAL_REFRESHED_ARCHIVE_OVER_PARTIAL_FROZEN",
+        }
 
     @classmethod
     def get_archive_status(
@@ -178,7 +368,7 @@ class OperationalMarketDataAdapter:
     ) -> Dict[str, Any]:
         iv = interval if interval in SUPPORTED_INTERVALS else "1h"
         norm_source, base_dir, default_id = cls._resolve_source_dir(source)
-        now = now_utc or datetime.now(timezone.utc)
+        now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
 
         if not base_dir.exists():
             return {
@@ -192,10 +382,18 @@ class OperationalMarketDataAdapter:
                     else "Sabit Bilimsel Araştırma Arşivi (Değişmez Veri Seti)"
                 ),
                 "provider": "Binance Spot (Public Market Data)",
+                "symbol": "BTCUSDT",
                 "interval": iv,
+                "supported_intervals": list(SUPPORTED_INTERVALS),
                 "freshness_status": "NOT_AVAILABLE",
                 "data_lag_seconds": None,
+                "missing_candle_delay_seconds": None,
+                "missing_closed_candles_count": None,
+                "archive_refresh_age_seconds": None,
                 "latest_closed_candle_utc": None,
+                "latest_closed_candle_open_utc": None,
+                "latest_closed_candle_close_utc": None,
+                "latest_expected_closed_candle_open_utc": None,
                 "latest_closed_candle_tr": None,
                 "last_successful_refresh_utc": None,
                 "auto_refresh_status": "NOT_AVAILABLE",
@@ -203,6 +401,7 @@ class OperationalMarketDataAdapter:
                 "months": [],
                 "latest_month": None,
                 "manifest_revision": "NOT_AVAILABLE",
+                "generation_consistent": False,
                 "integrity_status": "NOT_AVAILABLE",
                 "missing_data_months_count": 0,
                 "regime_overlay_policy": "NO_FABRICATED_REGIMES",
@@ -210,46 +409,99 @@ class OperationalMarketDataAdapter:
                 "reason": "OPERATIONAL_ARCHIVE_NOT_MOUNTED_OR_MISSING",
             }
 
-        # Read atomic refresh manifest if present
         manifest_data: Dict[str, Any] = {}
-        for mname in ("archive_manifest.json", "refresh_manifest.json", "manifest.json"):
-            mpath = base_dir / mname
-            if mpath.exists():
-                try:
-                    manifest_data = json.loads(mpath.read_text(encoding="utf-8"))
-                    break
-                except Exception:
-                    pass
+        status_data: Dict[str, Any] = {}
+        if norm_source == "operational":
+            manifest_data, status_data = cls._read_operational_manifests(base_dir)
+        else:
+            manifest_data, _ = cls._read_operational_manifests(base_dir)
 
-        iv_dir = base_dir / iv
+        resolved_map, lineage_info = cls._resolve_logical_partitions(norm_source, iv)
+
+        # If operational archive exists on disk but has 0 operational partitions for this interval,
+        # report unavailable rather than falsely claiming frozen history is live operational data.
+        if norm_source == "operational" and lineage_info["operational_tail_months_count"] == 0:
+            return {
+                "status": "unavailable",
+                "availability_status": "NOT_AVAILABLE",
+                "source": norm_source,
+                "dataset_identity": manifest_data.get("archive_id") or default_id,
+                "dataset_label_tr": "Güncel Piyasa Arşivi (Otomatik Güncellenir)",
+                "provider": "Binance Spot (Public Market Data)",
+                "symbol": "BTCUSDT",
+                "interval": iv,
+                "supported_intervals": list(SUPPORTED_INTERVALS),
+                "freshness_status": "NOT_AVAILABLE",
+                "data_lag_seconds": None,
+                "missing_candle_delay_seconds": None,
+                "missing_closed_candles_count": None,
+                "archive_refresh_age_seconds": None,
+                "latest_closed_candle_utc": None,
+                "latest_closed_candle_open_utc": None,
+                "latest_closed_candle_close_utc": None,
+                "latest_expected_closed_candle_open_utc": None,
+                "latest_closed_candle_tr": None,
+                "last_successful_refresh_utc": manifest_data.get("last_successful_refresh_utc"),
+                "auto_refresh_status": "NOT_AVAILABLE",
+                "years": [],
+                "months": [],
+                "latest_month": None,
+                "manifest_revision": manifest_data.get("archive_checksum_sha256") or "NOT_AVAILABLE",
+                "generation_consistent": False,
+                "integrity_status": "NOT_AVAILABLE",
+                "missing_data_months_count": 0,
+                "regime_overlay_policy": "NO_FABRICATED_REGIMES",
+                "is_live_prediction": False,
+                "reason": "OPERATIONAL_PARTITIONS_EMPTY",
+            }
+
         months_list: List[Dict[str, Any]] = []
-        if iv_dir.exists():
-            for pq in sorted(iv_dir.glob(f"BTCUSDT-{iv}-*.parquet")):
-                m = PARTITION_RE.match(pq.name)
-                if not m:
-                    continue
-                ym = m.group(2)
-                months_list.append(cls._inspect_parquet_partition(pq, iv, ym))
+        for ym in sorted(resolved_map.keys()):
+            pq, seg_src = resolved_map[ym]
+            months_list.append(cls._inspect_parquet_partition(pq, iv, ym, segment_source=seg_src))
 
         years_sorted = sorted({m["year"] for m in months_list}, reverse=True)
         latest_month = months_list[-1]["month"] if months_list else None
         latest_open_utc = months_list[-1]["last_open_utc"] if months_list else None
         latest_dt = _parse_utc(latest_open_utc)
 
-        cadence_min = int(manifest_data.get("cadence_minutes") or (5 if norm_source == "operational" else 60))
-        freshness, lag_sec = _compute_freshness(latest_dt, iv, cadence_min, now_dt=now)
-        if norm_source == "frozen":
-            freshness = "FROZEN_IMMUTABLE_SNAPSHOT"
-
-        last_refresh = manifest_data.get("last_successful_refresh_utc") or (
-            latest_open_utc if norm_source == "operational" else "2026-11-15T21:15:00Z"
+        cadence_min = int(
+            manifest_data.get("refresh_cadence_minutes")
+            or manifest_data.get("cadence_minutes")
+            or (5 if norm_source == "operational" else 60)
         )
-        last_err = manifest_data.get("last_error")
+        last_refresh = (
+            status_data.get("last_successful_refresh_utc")
+            or manifest_data.get("last_successful_refresh_utc")
+            or (latest_open_utc if norm_source == "operational" else "2026-11-15T21:15:00Z")
+        )
+        last_refresh_dt = _parse_utc(last_refresh)
+
+        fmetrics = compute_freshness_metrics(
+            latest_closed_open_dt=latest_dt,
+            interval=iv,
+            cadence_minutes=cadence_min,
+            last_refresh_dt=last_refresh_dt if norm_source == "operational" else None,
+            now_dt=now,
+        )
+        freshness = "FROZEN_IMMUTABLE_SNAPSHOT" if norm_source == "frozen" else fmetrics["freshness_status"]
+
+        last_err = status_data.get("last_error") or manifest_data.get("last_error")
         auto_status = (
             "FROZEN_STATIC"
             if norm_source == "frozen"
             else ("ERROR" if last_err else ("ACTIVE" if freshness in ("CURRENT", "DELAYED") else "STALE"))
         )
+
+        # Generation consistency verification (manifest latest candle vs actual parquet latest candle)
+        manifest_iv_latest = (
+            manifest_data.get("intervals", {}).get(iv, {}).get("latest_closed_open_utc")
+            if isinstance(manifest_data.get("intervals"), dict)
+            else None
+        )
+        generation_consistent = True
+        if norm_source == "operational" and manifest_iv_latest and latest_open_utc:
+            generation_consistent = (manifest_iv_latest == latest_open_utc)
 
         missing_months = sum(1 for m in months_list if m["missing_internal_candles"] > 0)
         complete_months = sum(1 for m in months_list if m["status_code"] == "COMPLETE_VERIFIED")
@@ -260,6 +512,10 @@ class OperationalMarketDataAdapter:
             "availability_status": "AVAILABLE" if months_list else "NOT_AVAILABLE",
             "source": norm_source,
             "dataset_identity": manifest_data.get("archive_id") or default_id,
+            "archive_classification": (
+                manifest_data.get("archive_classification")
+                or ("INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE" if norm_source == "operational" else "FROZEN_SCIENTIFIC_SNAPSHOT")
+            ),
             "dataset_label_tr": (
                 "Güncel Piyasa Arşivi (Otomatik Güncellenir)"
                 if norm_source == "operational"
@@ -270,14 +526,22 @@ class OperationalMarketDataAdapter:
             "interval": iv,
             "supported_intervals": list(SUPPORTED_INTERVALS),
             "freshness_status": freshness,
-            "data_lag_seconds": lag_sec,
+            "data_lag_seconds": fmetrics["missing_candle_delay_seconds"],
+            "missing_candle_delay_seconds": fmetrics["missing_candle_delay_seconds"],
+            "missing_closed_candles_count": fmetrics["missing_closed_candles_count"],
+            "archive_refresh_age_seconds": fmetrics["archive_refresh_age_seconds"],
             "latest_closed_candle_utc": latest_open_utc,
+            "latest_closed_candle_open_utc": fmetrics["latest_closed_candle_open_utc"],
+            "latest_closed_candle_close_utc": fmetrics["latest_closed_candle_close_utc"],
+            "latest_expected_closed_candle_open_utc": fmetrics["latest_expected_closed_candle_open_utc"],
             "latest_closed_candle_tr": _iso_tr(latest_dt) if latest_dt else None,
             "last_successful_refresh_utc": last_refresh,
             "last_error": last_err,
             "auto_refresh_status": auto_status,
             "cadence_minutes": cadence_min,
             "manifest_revision": manifest_data.get("archive_checksum_sha256") or manifest_data.get("manifest_version") or default_id,
+            "generation_consistent": generation_consistent,
+            "logical_history_lineage": lineage_info,
             "integrity_status": "VERIFIED_NO_INTERNAL_GAPS" if missing_months == 0 else "INTERNAL_GAPS_DETECTED",
             "coverage": {
                 "earliest_month": months_list[0]["month"] if months_list else None,
@@ -301,84 +565,182 @@ class OperationalMarketDataAdapter:
         source: str = "operational",
         interval: str = "1h",
         month: Optional[str] = None,
+        day: Optional[str] = None,
+        time_slot: Optional[str] = None,
         limit: int = 300,
+        offset: int = 0,
+        regime_map: Optional[Dict[int, str]] = None,
+        now_utc: Optional[datetime] = None,
     ) -> Dict[str, Any]:
         iv = interval if interval in SUPPORTED_INTERVALS else "1h"
-        lim = max(10, min(int(limit), 1000))
-        status_meta = cls.get_archive_status(source=source, interval=iv)
+        lim = max(1, min(int(limit), 1000))
+        off = max(0, int(offset))
+        status_meta = cls.get_archive_status(source=source, interval=iv, now_utc=now_utc)
         if status_meta["availability_status"] != "AVAILABLE":
             return {
                 "status": "unavailable",
+                "available": False,
                 "availability_status": "NOT_AVAILABLE",
                 "source": status_meta["source"],
                 "dataset_identity": status_meta["dataset_identity"],
+                "dataset_label_tr": status_meta["dataset_label_tr"],
                 "interval": iv,
                 "month": month,
+                "available_months": [],
                 "candles": [],
+                "count": 0,
+                "total_in_month": 0,
+                "offset": off,
+                "limit": lim,
                 "regime_label_tr": "Rejim bilgisi mevcut değil",
                 "is_live_prediction": False,
+                "message": "Operasyonel piyasa arşivi şu anda kullanılamıyor (NOT_AVAILABLE).",
             }
 
+        available_months = [m["month"] for m in status_meta["months"]]
         target_month = month if month else status_meta["latest_month"]
         if not target_month or not re.match(r"^\d{4}-\d{2}$", target_month):
             return {
                 "status": "error",
+                "available": False,
                 "availability_status": "NOT_AVAILABLE",
                 "source": status_meta["source"],
                 "dataset_identity": status_meta["dataset_identity"],
                 "interval": iv,
                 "month": target_month,
+                "available_months": available_months,
                 "candles": [],
+                "count": 0,
+                "total_in_month": 0,
                 "message": "Invalid month format (expected YYYY-MM).",
             }
 
-        _, base_dir, _ = cls._resolve_source_dir(source)
-        pq_path = base_dir / iv / f"BTCUSDT-{iv}-{target_month}.parquet"
-        if not pq_path.exists():
+        resolved_map, _ = cls._resolve_logical_partitions(status_meta["source"], iv)
+        entry = resolved_map.get(target_month)
+        if entry is None:
             return {
-                "status": "unavailable",
+                "status": "no_data",
+                "available": False,
                 "availability_status": "NOT_AVAILABLE",
                 "source": status_meta["source"],
                 "dataset_identity": status_meta["dataset_identity"],
+                "dataset_label_tr": status_meta["dataset_label_tr"],
                 "interval": iv,
                 "month": target_month,
+                "available_months": available_months,
+                "latest_available_month": status_meta["latest_month"],
                 "candles": [],
+                "count": 0,
+                "total_in_month": 0,
                 "regime_label_tr": "Rejim bilgisi mevcut değil",
                 "is_live_prediction": False,
+                "message": f"{target_month} için doğrulanmış mum verisi bulunamadı. Sistem sahte veya sentetik mum üretmez.",
             }
 
+        pq_path, segment_source = entry
         df = pd.read_parquet(pq_path, columns=["open_time", "open", "high", "low", "close", "volume"])
-        df = df.drop_duplicates(subset=["open_time"]).sort_values("open_time").tail(lim)
+        df = df.drop_duplicates(subset=["open_time"]).sort_values("open_time").reset_index(drop=True)
 
+        # Optional day and time_slot filtering (preserves existing advanced chart controls)
+        if (day and day != "all") or (time_slot and time_slot != "all"):
+            dt_series = pd.to_datetime(df["open_time"], unit="ms", utc=True)
+            mask = pd.Series(True, index=df.index)
+            if day and day != "all" and day.isdigit():
+                mask &= dt_series.dt.day == int(day)
+            if time_slot and time_slot in TIME_SLOT_BOUNDS:
+                h_start, h_end = TIME_SLOT_BOUNDS[time_slot]
+                mask &= (dt_series.dt.hour >= h_start) & (dt_series.dt.hour < h_end)
+            df = df.loc[mask].reset_index(drop=True)
+
+        total_records = int(len(df))
+        if total_records == 0:
+            return {
+                "status": "no_data",
+                "available": False,
+                "availability_status": "NOT_AVAILABLE",
+                "source": status_meta["source"],
+                "dataset_identity": status_meta["dataset_identity"],
+                "dataset_label_tr": status_meta["dataset_label_tr"],
+                "segment_source": segment_source,
+                "interval": iv,
+                "month": target_month,
+                "day": day or None,
+                "time_slot": time_slot or None,
+                "available_months": available_months,
+                "candles": [],
+                "count": 0,
+                "total_in_month": 0,
+                "offset": off,
+                "limit": lim,
+                "regime_label_tr": "Rejim bilgisi mevcut değil",
+                "is_live_prediction": False,
+                "message": f"{target_month} (gün={day or 'tümü'}, saat={time_slot or 'tümü'}) için doğrulanmış mum bulunamadı.",
+            }
+
+        # Slice from latest backwards when offset=0 (matches existing DatasetManager semantics)
+        end_idx = max(0, total_records - off)
+        start_idx = max(0, end_idx - lim)
+        df_slice = df.iloc[start_idx:end_idx]
+
+        reg_lookup = regime_map or {}
         candles: List[Dict[str, Any]] = []
-        for row in df.itertuples(index=False):
+        for row in df_slice.itertuples(index=False):
             ot_ms = int(row.open_time)
             dt = datetime.fromtimestamp(ot_ms / 1000.0, tz=timezone.utc)
+            iso_ts = _iso_utc(dt)
+            # Only attach validated historical regime if explicitly present in verified regime_map
+            # Never fabricate or default to SIDEWAYS on unverified operational timestamps
+            reg_val = reg_lookup.get(ot_ms)
+            if reg_val:
+                reg_avail = True
+                reg_tr = str(reg_val)
+            else:
+                reg_val = None
+                reg_avail = False
+                reg_tr = "Rejim bilgisi mevcut değil"
+
             candles.append({
+                "time": ot_ms // 1000,
                 "open_time": ot_ms,
-                "timestamp_utc": _iso_utc(dt),
-                "open": float(row.open),
-                "high": float(row.high),
-                "low": float(row.low),
-                "close": float(row.close),
-                "volume": float(row.volume),
-                "regime": None,
-                "regime_available": False,
-                "regime_label_tr": "Rejim bilgisi mevcut değil",
+                "open_time_ms": ot_ms,
+                "timestamp_utc": iso_ts,
+                "datetime_utc": iso_ts,
+                "open": round(float(row.open), 2),
+                "high": round(float(row.high), 2),
+                "low": round(float(row.low), 2),
+                "close": round(float(row.close), 2),
+                "volume": round(float(row.volume), 4),
+                "regime": reg_val,
+                "regime_available": reg_avail,
+                "regime_label_tr": reg_tr,
             })
 
         return {
             "status": "success",
+            "available": True,
             "availability_status": "AVAILABLE",
+            "symbol": "BTCUSDT",
             "source": status_meta["source"],
             "dataset_identity": status_meta["dataset_identity"],
             "dataset_label_tr": status_meta["dataset_label_tr"],
+            "segment_source": segment_source,
             "interval": iv,
             "month": target_month,
+            "day": day or None,
+            "time_slot": time_slot or None,
+            "available_months": available_months,
             "candle_count": len(candles),
+            "count": len(candles),
+            "total_in_month": total_records,
+            "offset": off,
+            "limit": lim,
             "latest_closed_candle_utc": candles[-1]["timestamp_utc"] if candles else None,
             "freshness_status": status_meta["freshness_status"],
-            "regime_overlay_policy": "NO_FABRICATED_REGIMES",
+            "missing_candle_delay_seconds": status_meta["missing_candle_delay_seconds"],
+            "archive_refresh_age_seconds": status_meta["archive_refresh_age_seconds"],
+            "generation_consistent": status_meta["generation_consistent"],
+            "manifest_version": status_meta["manifest_revision"],
+            "regime_overlay_policy": "VALIDATED_HISTORICAL_ONLY_NO_FABRICATION",
             "regime_label_tr": "Rejim bilgisi mevcut değil",
             "is_live_prediction": False,
             "candles": candles,

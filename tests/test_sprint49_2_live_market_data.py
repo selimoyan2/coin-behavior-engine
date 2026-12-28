@@ -78,7 +78,7 @@ def test_groups_acde_operational_rollover_and_latest_candle(tmp_path: Path, monk
     assert st["availability_status"] == "AVAILABLE"
     assert st["dataset_identity"] == "cbe_btcusdt_spot_refreshed_archive"
     assert st["freshness_status"] == "CURRENT"
-    assert st["years"] == [2027, 2026]
+    assert 2027 in st["years"] and 2026 in st["years"] and 2022 in st["years"]
     months = {m["month"]: m for m in st["months"]}
     assert "2026-12" in months and months["2026-12"]["status_label_tr"] == "TAM DOĞRULANMIŞ"
     assert "2027-01" in months and months["2027-01"]["status_label_tr"] == "KISMİ DOĞRULANMIŞ"
@@ -132,7 +132,7 @@ def test_groups_hij_missing_detection_and_duplicate_dedup(tmp_path: Path, monkey
     monkeypatch.setenv("CBE_OPERATIONAL_ARCHIVE_DIR", str(arch))
 
     st = OperationalMarketDataAdapter.get_archive_status(source="operational", interval="1h")
-    m = st["months"][0]
+    m = [x for x in st["months"] if x["month"] == "2026-12"][0]
     assert m["missing_internal_candles"] == 1
     assert m["duplicate_count"] == 1
     assert m["status_label_tr"] == "VERİ EKSİĞİ VAR"
@@ -175,8 +175,8 @@ def test_groups_mnqr_ui_controls_and_regime_safety(tmp_path: Path, monkeypatch: 
     html = render_product_dashboard_html()
     for term in (
         "Güncel Piyasa Arşivi (Otomatik Güncellenir)",
-        "Sabit Bilimsel Araştırma Arşivi (Değişmez Veri Seti)",
-        "Güncel Veriye Git",
+        "Sabit Bilimsel Araştırma Arşivi",
+        "Son Mevcut Veriye Git",
         "Rejim bilgisi mevcut değil",
         "inFlightStatus",
         "inFlightTicker",

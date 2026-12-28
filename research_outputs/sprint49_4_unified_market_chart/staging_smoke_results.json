@@ -1,0 +1,43 @@
+{
+  "status": "PASSED",
+  "duplicate_upper_chart_count": 0,
+  "mobile_duplicate_upper_chart_count": 0,
+  "unified_chart_panel_present": true,
+  "compact_status_strip_present": true,
+  "source_selector_in_toolbar": true,
+  "candlestick_canvas_present": true,
+  "dashboard_modules_count": 25,
+  "header_build_pill": "Build:\n720ce635",
+  "header_operational_candle_pill": "Güncel Piyasa Son Mumu:\n2026-12-28 23:00:00 UTC",
+  "header_frozen_candle_pill": "Sabit Bilimsel Arşiv Kesim:\n2026-11-15 21:15:00 UTC",
+  "december_default_month": "2026-12",
+  "december_hud_regime": "Rejim bilgisi mevcut değil",
+  "historical_2022_month": "2022-12",
+  "historical_2022_hud_time": "2022-12-31 23:00:00 UTC",
+  "frozen_archive_month": "2026-11",
+  "frozen_source_badge": "SABİT BİLİMSEL ARAŞTIRMA ARŞİVİ",
+  "rollover_years_detected": [
+    "all",
+    "2027",
+    "2026",
+    "2025",
+    "2024",
+    "2023",
+    "2022"
+  ],
+  "rollover_auto_month_without_reload": "2027-01",
+  "rollover_auto_hud_time": "2027-01-01 17:00:00 UTC",
+  "historical_selection_preserved_before": "2022-12",
+  "historical_selection_preserved_after": "2022-12",
+  "historical_selection_preserved": true,
+  "console_errors": [],
+  "page_errors": [],
+  "http_5xx": [],
+  "screenshots": [
+    "s49_4_unified_december.png",
+    "s49_4_unified_2022.png",
+    "s49_4_unified_frozen.png",
+    "s49_4_unified_jan2027_rollover.png",
+    "s49_4_unified_mobile.png"
+  ]
+}

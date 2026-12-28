@@ -537,9 +537,10 @@ def render_product_dashboard_html() -> str:
         <span>⚡</span> Coin Behavior Engine
       </div>
       <span class="badge badge-frozen">CBE-0.7.0 DONDURULDU</span>
-      <span class="badge badge-info" id="hdr-git-pill">Build: <code class="dyn-git-rev-short">36ccafcc</code></span>
+      <span class="badge badge-info" id="hdr-git-pill">Build: <code class="dyn-git-rev-short">-</code></span>
       <span class="badge" style="background:#1e293b; color:#38bdf8; border:1px solid #0284c7;" id="hdr-dataset-pill">Manifest: <code class="dyn-dataset-version">-</code></span>
-      <span class="badge" style="background:#0f172a; color:#34d399; border:1px solid #059669;" id="hdr-candle-pill">Son Mum: <code class="dyn-latest-candle">2026-11-15 21:15 UTC</code></span>
+      <span class="badge" style="background:#0f172a; color:#34d399; border:1px solid #059669;" id="hdr-candle-pill">Güncel Piyasa Son Mumu: <code class="dyn-op-latest-candle">Yükleniyor...</code></span>
+      <span class="badge" style="background:#111827; color:#cbd5e1; border:1px solid #334155;" id="hdr-frozen-candle-pill">Sabit Bilimsel Arşiv Kesim: <code class="dyn-latest-candle">2026-11-15 21:15 UTC</code></span>
       <span class="badge badge-danger">TECHNICAL NO-GO</span>
     </div>
     <div class="header-badges">
@@ -932,17 +933,25 @@ def render_product_dashboard_html() -> str:
         </div>
       </div>
 
-      <!-- Main Historical Chart embedded on Overview -->
+      <!-- Main Unified Historical & Live Market Chart embedded on Overview -->
       <div class="section-header">
-        <div class="section-title"><span>📈</span> Tarihsel Fiyat & Rejim Gözlemi (BTCUSDT)</div>
-        <div style="display: flex; gap: 6px;">
-          <span class="badge badge-info">ÇEVRİMDIŞI PARQUET ARŞİVİ</span>
-          <span class="badge badge-warn">ARAŞTIRMA KONTAMİNASYONLU</span>
+        <div class="section-title"><span>📈</span> Birleşik Piyasa Fiyat &amp; Rejim Gözlemi (BTCUSDT)</div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <span class="badge badge-info" id="chart-source-badge">GÜNCEL PİYASA ARŞİVİ (OTOMATİK)</span>
+          <span class="badge badge-warn">CANLI İŞLEM YASAK • YALNIZCA GÖZLEM</span>
         </div>
       </div>
 
-      <div class="chart-panel">
+      <div class="chart-panel" id="unified-chart-panel">
+        <!-- SPRINT49_4_UNIFIED_STRIP_HOOK -->
         <div class="chart-toolbar">
+          <div class="chart-controls-group">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Veri Kaynağı:</span>
+            <select id="candle-source-select" class="select-dropdown" onchange="changeCandleSource(this.value)" aria-label="Veri Kaynağı Seçici" style="min-width: 245px; border-color: #10b981;">
+              <option value="operational" selected>Güncel Piyasa Arşivi (Otomatik Güncellenir)</option>
+              <option value="frozen">Sabit Bilimsel Araştırma Arşivi</option>
+            </select>
+          </div>
           <div class="chart-controls-group">
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Zaman Dilimi:</span>
             <button class="pill-btn" onclick="setCandleInterval('5m', this)">5m</button>
@@ -955,17 +964,10 @@ def render_product_dashboard_html() -> str:
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Yıl:</span>
             <select id="candle-year-select" class="select-dropdown" onchange="changeCandleYear(this.value)">
               <option value="all">Tüm Yıllar</option>
-              <option value="2026" selected>2026</option>
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
             </select>
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Dönem / Ay:</span>
             <select id="candle-month-select" class="select-dropdown" onchange="changeCandleMonth(this.value)">
-              <option value="2026-11" selected>2026-11 (Kasım 2026 — Kısmi Doğrulandı [15 Kas 21:15])</option>
-              <option value="2026-10">2026-10 (Ekim 2026 — Tam Doğrulandı)</option>
-              <option value="2026-09">2026-09 (Eylül 2026 — Tam Doğrulandı)</option>
+              <option value="">Yükleniyor...</option>
             </select>
             <div style="display: flex; gap: 2px;">
               <button class="btn" style="padding: 4px 6px; font-size: 11px;" onclick="stepCandleMonth(-1)" title="Önceki Aya Git">◀ Ay</button>
@@ -1133,6 +1135,13 @@ def render_product_dashboard_html() -> str:
       <div class="chart-panel">
         <div class="chart-toolbar">
           <div class="chart-controls-group">
+            <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Veri Kaynağı:</span>
+            <select id="candle-source-select-2" class="select-dropdown" onchange="changeCandleSource(this.value)" style="min-width: 245px; border-color: #10b981;">
+              <option value="operational" selected>Güncel Piyasa Arşivi (Otomatik Güncellenir)</option>
+              <option value="frozen">Sabit Bilimsel Araştırma Arşivi</option>
+            </select>
+          </div>
+          <div class="chart-controls-group">
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Aralık:</span>
             <button class="pill-btn" onclick="setCandleInterval('5m', this)">5m</button>
             <button class="pill-btn" onclick="setCandleInterval('15m', this)">15m</button>
@@ -1144,17 +1153,10 @@ def render_product_dashboard_html() -> str:
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Yıl:</span>
             <select id="candle-year-select-2" class="select-dropdown" onchange="changeCandleYear(this.value)">
               <option value="all">Tüm Yıllar</option>
-              <option value="2026" selected>2026</option>
-              <option value="2025">2025</option>
-              <option value="2024">2024</option>
-              <option value="2023">2023</option>
-              <option value="2022">2022</option>
             </select>
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Dönem / Ay:</span>
             <select id="candle-month-select-2" class="select-dropdown" onchange="changeCandleMonth(this.value)">
-              <option value="2026-11" selected>2026-11 (Kasım 2026 — Kısmi Doğrulandı [15 Kas 21:15])</option>
-              <option value="2026-10">2026-10 (Ekim 2026 — Tam Doğrulandı)</option>
-              <option value="2026-09">2026-09 (Eylül 2026 — Tam Doğrulandı)</option>
+              <option value="">Yükleniyor...</option>
             </select>
             <div style="display: flex; gap: 2px;">
               <button class="btn" style="padding: 4px 6px; font-size: 11px;" onclick="stepCandleMonth(-1)" title="Önceki Aya Git">◀ Ay</button>
@@ -4253,19 +4255,22 @@ def render_product_dashboard_html() -> str:
     let selectedResearchCat = "all";
     let selectedArtifactExt = "all";
 
-    // Candlestick State
+    // Candlestick State (Unified Operational + Historical Chart — Sprint 49.4)
+    let candleSource = 'operational';
     let candleInterval = '1h';
-    let candleMonth = '2026-11';
+    let candleMonth = '';
     let candleYear = 'all';
     let candleDay = 'all';
     let candleTimeSlot = 'all';
     let candleLimit = 100;
     let candleOffset = 0;
-    let latestAvailableMonth = '2026-11';
+    let candleFollowLatest = true;
+    let latestAvailableMonth = '';
     let latestAvailableCandle = null;
     let candlesData = [];
     let candleEventMarkers = [];
     let candleMonthsList = [];
+    let candleMonthsDetail = {};
     let showEventMarkers = true;
     let crosshairPos = null;
     let currentAnalogData = null;
@@ -4442,20 +4447,31 @@ def render_product_dashboard_html() -> str:
     // Module 1: Overview
     async function loadOverview() {
       try {
-        const [ovRes, buildRes, dateRes, covRes] = await Promise.all([
+        const [ovRes, buildRes, opDateRes, frozenDateRes, covRes] = await Promise.all([
           fetch("/api/v1/product/overview"),
           fetch("/api/v1/product/runtime-build").catch(() => null),
-          fetch("/api/v1/product/available-dates?interval=5m").catch(() => null),
+          fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`).catch(() => null),
+          fetch("/api/v1/product/available-dates?interval=5m&source=frozen").catch(() => null),
           fetch("/api/v1/product/central-coverage").catch(() => null),
         ]);
 
-        if (ovRes && ovRes.ok) {
+        if (buildRes && buildRes.ok) {
+          const bData = await buildRes.json();
+          const verifiedCommit = bData.actual_runtime_source_commit || bData.build_commit || "";
+          const verifiedShort = bData.build_commit_short || (verifiedCommit ? verifiedCommit.substring(0, 8) : "UNVERIFIED");
+          if (verifiedCommit) {
+            document.querySelectorAll(".dyn-git-rev").forEach(el => el.innerText = verifiedCommit);
+          }
+          document.querySelectorAll(".dyn-git-rev-short").forEach(el => el.innerText = verifiedShort);
+          if (bData.dataset_manifest_version) {
+            document.querySelectorAll(".dyn-dataset-version").forEach(el => el.innerText = bData.dataset_manifest_version.substring(0, 16));
+          }
+        } else if (ovRes && ovRes.ok) {
           const data = await ovRes.json();
           if (data.git_revision) {
             const rev = data.git_revision;
-            const shortRev = rev.substring(0, 8);
             document.querySelectorAll(".dyn-git-rev").forEach(el => el.innerText = rev);
-            document.querySelectorAll(".dyn-git-rev-short").forEach(el => el.innerText = shortRev);
+            document.querySelectorAll(".dyn-git-rev-short").forEach(el => el.innerText = rev.substring(0, 8));
           }
         }
 
@@ -4466,26 +4482,18 @@ def render_product_dashboard_html() -> str:
           }
         }
 
-        if (buildRes && buildRes.ok) {
-          const bData = await buildRes.json();
-          if (bData.dataset_manifest_version) {
-            document.querySelectorAll(".dyn-dataset-version").forEach(el => el.innerText = bData.dataset_manifest_version.substring(0, 16));
+        if (frozenDateRes && frozenDateRes.ok) {
+          const fData = await frozenDateRes.json();
+          if (fData.latest_available_candle && fData.latest_available_candle.timestamp_utc) {
+            document.querySelectorAll(".dyn-latest-candle").forEach(el => el.innerText = fData.latest_available_candle.timestamp_utc.replace("T", " ").replace("Z", " UTC"));
           }
         }
 
-        if (dateRes && dateRes.ok) {
-          const dData = await dateRes.json();
-          if (dData.latest_available_candle && dData.latest_available_candle.timestamp_utc) {
-            document.querySelectorAll(".dyn-latest-candle").forEach(el => el.innerText = dData.latest_available_candle.timestamp_utc.replace("T", " "));
-            latestAvailableCandle = dData.latest_available_candle;
-          }
-          if (dData.latest_month) {
-            latestAvailableMonth = dData.latest_month;
-          }
-          if (dData.available_months) {
-            candleMonthsList = dData.available_months;
-            populateYearDropdowns();
-            populateMonthDropdowns();
+        if (opDateRes && opDateRes.ok) {
+          const dData = await opDateRes.json();
+          applyAvailableDatesPayload(dData, false);
+          if (dData.source === "operational" && dData.latest_available_candle && dData.latest_available_candle.timestamp_utc) {
+            document.querySelectorAll(".dyn-op-latest-candle").forEach(el => el.innerText = dData.latest_available_candle.timestamp_utc.replace("T", " ").replace("Z", " UTC"));
           }
         }
       } catch (e) {
@@ -4493,14 +4501,83 @@ def render_product_dashboard_html() -> str:
       }
     }
 
-    // Candlestick Chart Engine & Timeline Navigation
+    function applyAvailableDatesPayload(dData, preserveSelection) {
+      if (!dData) return;
+      if (dData.latest_available_candle && dData.latest_available_candle.timestamp_utc) {
+        latestAvailableCandle = dData.latest_available_candle;
+      }
+      if (dData.latest_month) {
+        latestAvailableMonth = dData.latest_month;
+      }
+      if (Array.isArray(dData.months_detail)) {
+        candleMonthsDetail = {};
+        dData.months_detail.forEach(m => { candleMonthsDetail[m.month] = m; });
+      }
+      if (Array.isArray(dData.available_months) && dData.available_months.length > 0) {
+        candleMonthsList = dData.available_months.slice();
+        if (!preserveSelection || !candleMonth || !candleMonthsList.includes(candleMonth)) {
+          candleMonth = dData.latest_month || candleMonthsList[candleMonthsList.length - 1];
+          candleYear = candleMonth ? candleMonth.split("-")[0] : "all";
+        }
+        populateYearDropdowns();
+        populateMonthDropdowns();
+      }
+    }
+
+    async function changeCandleSource(src) {
+      candleSource = (src === "frozen") ? "frozen" : "operational";
+      candleOffset = 0;
+      candleDay = 'all';
+      candleTimeSlot = 'all';
+      candleFollowLatest = (candleSource === "operational");
+
+      const s1 = document.getElementById("candle-source-select");
+      const s2 = document.getElementById("candle-source-select-2");
+      if (s1) s1.value = candleSource;
+      if (s2) s2.value = candleSource;
+
+      const d1 = document.getElementById("candle-day-select");
+      const d2 = document.getElementById("candle-day-select-2");
+      if (d1) d1.value = 'all';
+      if (d2) d2.value = 'all';
+
+      const t1 = document.getElementById("candle-slot-select");
+      const t2 = document.getElementById("candle-slot-select-2");
+      if (t1) t1.value = 'all';
+      if (t2) t2.value = 'all';
+
+      const srcBadge = document.getElementById("chart-source-badge");
+      if (srcBadge) {
+        srcBadge.textContent = candleSource === "operational"
+          ? "GÜNCEL PİYASA ARŞİVİ (OTOMATİK)"
+          : "SABİT BİLİMSEL ARAŞTIRMA ARŞİVİ";
+      }
+
+      try {
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        if (res.ok) {
+          const dData = await res.json();
+          candleMonth = dData.latest_month || "";
+          candleYear = candleMonth ? candleMonth.split("-")[0] : "all";
+          applyAvailableDatesPayload(dData, false);
+        }
+      } catch (e) {
+        console.warn("Source dates fetch error:", e);
+      }
+
+      if (typeof opSyncUnifiedStatus === "function") {
+        opSyncUnifiedStatus(false);
+      }
+      await loadHistoricalCandles();
+    }
+
+    // Candlestick Chart Engine & Timeline Navigation (Dynamic — Zero Hardcoded Years/Months)
     function populateYearDropdowns() {
       const years = new Set();
       candleMonthsList.forEach(m => {
         const yr = m.split('-')[0];
         if (yr) years.add(yr);
       });
-      years.add("2026");
       const sortedYears = Array.from(years).sort().reverse();
       const optionsHtml = '<option value="all">Tüm Yıllar</option>' + sortedYears.map(y => `
         <option value="${y}" ${y === candleYear ? 'selected' : ''}>${y}</option>
@@ -4514,6 +4591,7 @@ def render_product_dashboard_html() -> str:
     function changeCandleYear(yr) {
       candleYear = yr;
       candleOffset = 0;
+      candleFollowLatest = false;
       const ySel1 = document.getElementById("candle-year-select");
       const ySel2 = document.getElementById("candle-year-select-2");
       if (ySel1) ySel1.value = yr;
@@ -4531,25 +4609,31 @@ def render_product_dashboard_html() -> str:
     function updateCandleStatusBadges(m) {
       const b1 = document.getElementById("candle-data-status-badge");
       const b2 = document.getElementById("candle-data-status-badge-2");
+      const detail = candleMonthsDetail[m];
       let text = "";
       let bg = "";
       let color = "";
       let border = "";
-      if (m === '2026-10') {
-        text = 'EKİM 2026: TAM DOĞRULANMIŞ VERİ (8.928 5m Mum / 744 Saat, Sıfır Boşluk)';
-        bg = 'rgba(16, 185, 129, 0.15)';
-        color = '#34d399';
-        border = '1px solid rgba(16, 185, 129, 0.3)';
-      } else if (m === '2026-11') {
-        text = 'KASIM 2026: KISMİ DOĞRULANMIŞ VERİ (Kapsam: 01-15 Kasım 21:15 UTC, 4.280 Bar, Kesilme: 15 Kas 21:15)';
-        bg = 'rgba(245, 158, 11, 0.15)';
-        color = '#fbbf24';
-        border = '1px solid rgba(245, 158, 11, 0.3)';
+
+      if (detail) {
+        const srcTag = detail.segment_source === "OPERATIONAL_REFRESHED_ARCHIVE" ? "Operasyonel Arşiv" : "Tarihsel Temel";
+        text = `${m}: ${detail.status_label_tr} (${detail.candle_count}/${detail.expected_candles} mum • ${srcTag})`;
+        if (detail.status_code === "COMPLETE_VERIFIED") {
+          bg = 'rgba(16, 185, 129, 0.15)'; color = '#34d399'; border = '1px solid rgba(16, 185, 129, 0.3)';
+        } else if (detail.status_code === "PARTIAL_VERIFIED") {
+          bg = 'rgba(245, 158, 11, 0.15)'; color = '#fbbf24'; border = '1px solid rgba(245, 158, 11, 0.3)';
+        } else {
+          bg = 'rgba(239, 68, 68, 0.15)'; color = '#f87171'; border = '1px solid rgba(239, 68, 68, 0.3)';
+        }
+      } else if (candleSource === "frozen" && m === '2026-11') {
+        text = '2026-11: KISMİ DOĞRULANMIŞ (Sabit Bilimsel Arşiv Kesimi: 15 Kas 21:15 UTC)';
+        bg = 'rgba(245, 158, 11, 0.15)'; color = '#fbbf24'; border = '1px solid rgba(245, 158, 11, 0.3)';
+      } else if (m) {
+        text = `${m}: TAM DOĞRULANMIŞ VERİ`;
+        bg = 'rgba(16, 185, 129, 0.15)'; color = '#34d399'; border = '1px solid rgba(16, 185, 129, 0.3)';
       } else {
-        text = 'TAM DOĞRULANMIŞ VERİ (Eksiksiz Tarihsel Seri)';
-        bg = 'rgba(16, 185, 129, 0.15)';
-        color = '#34d399';
-        border = '1px solid rgba(16, 185, 129, 0.3)';
+        text = 'VERİ MEVCUT DEĞİL';
+        bg = 'rgba(148, 163, 184, 0.15)'; color = '#cbd5e1'; border = '1px solid rgba(148, 163, 184, 0.3)';
       }
       [b1, b2].forEach(b => {
         if (b) {
@@ -4563,27 +4647,22 @@ def render_product_dashboard_html() -> str:
 
     function populateMonthDropdowns() {
       let months = candleMonthsList.slice();
-      if (!months.includes("2026-10")) {
-        months.push("2026-10");
-      }
-      if (!months.includes("2026-11")) {
-        months.push("2026-11");
-      }
       months.sort().reverse();
       if (candleYear !== 'all') {
         months = months.filter(m => m.startsWith(candleYear));
       }
-      const optionsHtml = months.map(m => {
-        let suffix = "";
-        if (m === '2026-10') {
-          suffix = ' (Tam Doğrulandı: 8.928 bar)';
-        } else if (m === '2026-11') {
-          suffix = ' (Kısmi Doğrulandı: 15 Kas 21:15)';
-        } else if (m === '2026-09') {
-          suffix = ' (Tam Doğrulandı: 8.640 bar)';
-        }
-        return `<option value="${m}" ${m === candleMonth ? 'selected' : ''}>${m}${suffix}</option>`;
-      }).join("");
+      const optionsHtml = months.length
+        ? months.map(m => {
+            const d = candleMonthsDetail[m];
+            let suffix = "";
+            if (d) {
+              suffix = ` — ${d.status_label_tr} (${d.candle_count}/${d.expected_candles})`;
+            } else if (candleSource === "frozen" && m === '2026-11') {
+              suffix = ' — KISMİ DOĞRULANMIŞ (15 Kas 21:15)';
+            }
+            return `<option value="${m}" ${m === candleMonth ? 'selected' : ''}>${m}${suffix}</option>`;
+          }).join("")
+        : '<option value="">VERİ MEVCUT DEĞİL</option>';
       const sel1 = document.getElementById("candle-month-select");
       const sel2 = document.getElementById("candle-month-select-2");
       if (sel1) sel1.innerHTML = optionsHtml;
@@ -4593,17 +4672,18 @@ def render_product_dashboard_html() -> str:
 
     function stepCandleMonth(delta) {
       let months = candleMonthsList.slice();
-      if (!months.includes("2026-10")) months.push("2026-10");
       months.sort();
       let idx = months.indexOf(candleMonth);
       if (idx === -1) idx = months.length - 1;
       let newIdx = idx + delta;
       if (newIdx >= 0 && newIdx < months.length) {
+        candleFollowLatest = false;
         changeCandleMonth(months[newIdx]);
       }
     }
 
     function stepCandleDay(delta) {
+      candleFollowLatest = false;
       if (candleDay === 'all') {
         changeCandleDay(delta > 0 ? '01' : '30');
         return;
@@ -4630,6 +4710,7 @@ def render_product_dashboard_html() -> str:
     function changeCandleDay(day) {
       candleDay = day;
       candleOffset = 0;
+      candleFollowLatest = false;
       const sel1 = document.getElementById("candle-day-select");
       const sel2 = document.getElementById("candle-day-select-2");
       if (sel1) sel1.value = day;
@@ -4640,6 +4721,7 @@ def render_product_dashboard_html() -> str:
     function changeCandleSlot(slot) {
       candleTimeSlot = slot;
       candleOffset = 0;
+      candleFollowLatest = false;
       const sel1 = document.getElementById("candle-slot-select");
       const sel2 = document.getElementById("candle-slot-select-2");
       if (sel1) sel1.value = slot;
@@ -4647,41 +4729,46 @@ def render_product_dashboard_html() -> str:
       loadHistoricalCandles();
     }
 
-    function goToLatestCandle() {
-      if (latestAvailableMonth) {
-        candleMonth = latestAvailableMonth;
-      } else {
-        candleMonth = '2026-11';
-      }
-      if (candleMonth === '2026-11') {
-        candleDay = '15';
-      } else if (candleMonth === '2026-10') {
-        candleDay = '31';
-      } else {
-        candleDay = 'all';
-      }
+    async function goToLatestCandle() {
+      candleFollowLatest = (candleSource === "operational");
+      candleDay = 'all';
       candleTimeSlot = 'all';
       candleOffset = 0;
-      const m1 = document.getElementById("candle-month-select");
-      const m2 = document.getElementById("candle-month-select-2");
-      if (m1) m1.value = candleMonth;
-      if (m2) m2.value = candleMonth;
+      try {
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        if (res.ok) {
+          const dData = await res.json();
+          candleMonth = dData.latest_month || latestAvailableMonth || "";
+          candleYear = candleMonth ? candleMonth.split("-")[0] : "all";
+          applyAvailableDatesPayload(dData, false);
+        }
+      } catch (e) {
+        if (latestAvailableMonth) {
+          candleMonth = latestAvailableMonth;
+          candleYear = candleMonth.split("-")[0];
+        }
+      }
 
       const d1 = document.getElementById("candle-day-select");
       const d2 = document.getElementById("candle-day-select-2");
-      if (d1) d1.value = candleDay;
-      if (d2) d2.value = candleDay;
+      if (d1) d1.value = 'all';
+      if (d2) d2.value = 'all';
 
       const s1 = document.getElementById("candle-slot-select");
       const s2 = document.getElementById("candle-slot-select-2");
       if (s1) s1.value = 'all';
       if (s2) s2.value = 'all';
 
-      updateCandleStatusBadges(candleMonth);
-      loadHistoricalCandles();
+      populateYearDropdowns();
+      populateMonthDropdowns();
+      if (typeof opSyncUnifiedStatus === "function") {
+        opSyncUnifiedStatus(false);
+      }
+      await loadHistoricalCandles();
     }
 
     function zoomCandles(delta) {
+      candleFollowLatest = false;
       candleLimit = Math.max(25, Math.min(500, candleLimit + delta));
       const s1 = document.getElementById("candle-limit-select");
       const s2 = document.getElementById("candle-limit-select-2");
@@ -4690,7 +4777,7 @@ def render_product_dashboard_html() -> str:
       loadHistoricalCandles();
     }
 
-    function setCandleInterval(intv, btn) {
+    async function setCandleInterval(intv, btn) {
       candleInterval = intv;
       candleOffset = 0;
       document.querySelectorAll(".pill-btn").forEach(b => {
@@ -4699,14 +4786,29 @@ def render_product_dashboard_html() -> str:
         }
       });
       if (btn) btn.classList.add("active");
+      try {
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        if (res.ok) {
+          const dData = await res.json();
+          applyAvailableDatesPayload(dData, !candleFollowLatest);
+        }
+      } catch (e) {}
+      if (typeof opSyncUnifiedStatus === "function") {
+        opSyncUnifiedStatus(false);
+      }
       loadHistoricalCandles();
     }
 
     function changeCandleMonth(m) {
       candleMonth = m;
+      candleYear = m ? m.split("-")[0] : candleYear;
       candleOffset = 0;
+      candleFollowLatest = Boolean(candleSource === "operational" && latestAvailableMonth && m === latestAvailableMonth && candleDay === 'all' && candleTimeSlot === 'all');
       updateCandleStatusBadges(m);
-      // Sync both dropdowns if present
+      const y1 = document.getElementById("candle-year-select");
+      const y2 = document.getElementById("candle-year-select-2");
+      if (y1 && candleYear) y1.value = candleYear;
+      if (y2 && candleYear) y2.value = candleYear;
       const sel1 = document.getElementById("candle-month-select");
       const sel2 = document.getElementById("candle-month-select-2");
       if (sel1) sel1.value = m;
@@ -4726,6 +4828,7 @@ def render_product_dashboard_html() -> str:
 
     function panCandles(delta) {
       candleOffset = Math.max(0, candleOffset + delta);
+      candleFollowLatest = (candleOffset === 0 && candleSource === "operational" && candleMonth === latestAvailableMonth);
       loadHistoricalCandles();
     }
 
@@ -4734,6 +4837,7 @@ def render_product_dashboard_html() -> str:
       candleOffset = 0;
       candleDay = 'all';
       candleTimeSlot = 'all';
+      candleFollowLatest = (candleSource === "operational" && candleMonth === latestAvailableMonth);
       loadHistoricalCandles();
     }
 
@@ -4749,9 +4853,9 @@ def render_product_dashboard_html() -> str:
     async function loadHistoricalCandles() {
       showCandleStatus("Veriler yükleniyor...");
       try {
-        let url = `/api/v1/product/historical-candles?interval=${candleInterval}&month=${candleMonth}&limit=${candleLimit}&offset=${candleOffset}`;
-        if (candleDay && candleDay !== 'all') url += `&day=${candleDay}`;
-        if (candleTimeSlot && candleTimeSlot !== 'all') url += `&time_slot=${candleTimeSlot}`;
+        let url = `/api/v1/product/historical-candles?source=${encodeURIComponent(candleSource)}&interval=${encodeURIComponent(candleInterval)}&month=${encodeURIComponent(candleMonth || "")}&limit=${candleLimit}&offset=${candleOffset}`;
+        if (candleDay && candleDay !== 'all') url += `&day=${encodeURIComponent(candleDay)}`;
+        if (candleTimeSlot && candleTimeSlot !== 'all') url += `&time_slot=${encodeURIComponent(candleTimeSlot)}`;
 
         const res = await fetch(url);
         const data = await res.json().catch(() => ({}));
@@ -4759,20 +4863,20 @@ def render_product_dashboard_html() -> str:
         const alertBox1 = document.getElementById("candle-no-data-alert");
         const alertBox2 = document.getElementById("candle-no-data-alert-2");
 
-        if (!res.ok || data.status === "no_data" || data.available === false) {
-          const msg = data.message || `Veri bulunamadı (${candleMonth})`;
+        if (!res.ok || data.status === "no_data" || data.status === "unavailable" || data.available === false) {
+          const msg = data.message || `Veri bulunamadı (${candleMonth || candleSource})`;
           if (alertBox1) {
             alertBox1.style.display = "block";
             const titleEl = document.getElementById("no-data-alert-title");
             const msgEl = document.getElementById("no-data-alert-msg");
-            if (titleEl) titleEl.innerText = `${candleMonth} İçin Doğrulanmış Veri Bulunamadı`;
+            if (titleEl) titleEl.innerText = `${candleMonth || "Seçilen Dönem"} İçin Doğrulanmış Veri Bulunamadı`;
             if (msgEl) msgEl.innerText = msg + " Sistem sahte veya sentetik mum üretmez.";
           }
           if (alertBox2) {
             alertBox2.style.display = "block";
             const titleEl2 = document.getElementById("no-data-alert-title-2");
             const msgEl2 = document.getElementById("no-data-alert-msg-2");
-            if (titleEl2) titleEl2.innerText = `${candleMonth} İçin Doğrulanmış Veri Bulunamadı`;
+            if (titleEl2) titleEl2.innerText = `${candleMonth || "Seçilen Dönem"} İçin Doğrulanmış Veri Bulunamadı`;
             if (msgEl2) msgEl2.innerText = msg + " Sistem sahte veya sentetik mum üretmez.";
           }
           showCandleStatus(msg, true);
@@ -4786,11 +4890,17 @@ def render_product_dashboard_html() -> str:
         candlesData = data.candles || [];
         candleEventMarkers = data.event_markers || [];
 
-        // Update month select options if changed
+        if (data.month && !candleMonth) {
+          candleMonth = data.month;
+          candleYear = data.month.split("-")[0];
+        }
         if (data.available_months && JSON.stringify(data.available_months) !== JSON.stringify(candleMonthsList)) {
           candleMonthsList = data.available_months;
           latestAvailableMonth = candleMonthsList[candleMonthsList.length - 1];
+          populateYearDropdowns();
           populateMonthDropdowns();
+        } else if (data.month) {
+          updateCandleStatusBadges(data.month);
         }
 
         if (candlesData.length > 0) {
@@ -4847,8 +4957,21 @@ def render_product_dashboard_html() -> str:
       const updateRegimeBadge = (id) => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.innerText = c.regime;
-        el.className = "badge " + (c.regime.includes("BULL") ? "badge-success" : (c.regime.includes("BEAR") ? "badge-danger" : "badge-info"));
+        const hasRegime = Boolean(c.regime) && c.regime_available !== false;
+        if (!hasRegime) {
+          el.innerText = c.regime_label_tr || "Rejim bilgisi mevcut değil";
+          el.className = "badge";
+          el.style.background = "rgba(148,163,184,0.16)";
+          el.style.color = "#cbd5e1";
+          el.style.border = "1px solid rgba(148,163,184,0.35)";
+          return;
+        }
+        el.style.background = "";
+        el.style.color = "";
+        el.style.border = "";
+        const rStr = String(c.regime);
+        el.innerText = rStr;
+        el.className = "badge " + (rStr.includes("BULL") ? "badge-success" : (rStr.includes("BEAR") ? "badge-danger" : "badge-info"));
       };
       updateRegimeBadge("hud-regime");
       updateRegimeBadge("hud-regime-2");
@@ -4920,11 +5043,13 @@ def render_product_dashboard_html() -> str:
       const barW = chartW / n;
       const candleW = Math.max(1.2, barW * 0.7);
 
-      // 1. Regime background bands
+      // 1. Regime background bands (only when validated historical regime exists; zero fabrication)
       for (let i = 0; i < n; i++) {
         const c = candlesData[i];
-        ctx.fillStyle = regColors[c.regime] || "rgba(100, 116, 139, 0.06)";
-        ctx.fillRect(padLeft + i * barW, padTop, barW, priceH);
+        if (c.regime && c.regime_available !== false && regColors[c.regime]) {
+          ctx.fillStyle = regColors[c.regime];
+          ctx.fillRect(padLeft + i * barW, padTop, barW, priceH);
+        }
       }
 
       // 2. Price grid horizontal lines
@@ -9227,10 +9352,10 @@ def render_product_dashboard_html() -> str:
     html = html.replace(main_hook, render_v16_research_html() + "\n  " + main_hook, 1)
     html = html.replace("</script>\n</body>", render_v16_research_scripts() + "\n</script>\n</body>", 1)
 
-    # Inject Sprint 49.2 Operational Market Data & Dynamic Date Selector UI into #module-overview
+    # Inject Sprint 49.4 Compact Operational Status Strip INSIDE existing advanced candlestick chart (no duplicate chart)
     html = html.replace("</style>", render_operational_market_styles() + "\n  </style>", 1)
-    ov_hook = '<section id="module-overview" class="tab-content active">'
-    html = html.replace(ov_hook, ov_hook + "\n" + render_operational_market_html(), 1)
+    strip_hook = "<!-- SPRINT49_4_UNIFIED_STRIP_HOOK -->"
+    html = html.replace(strip_hook, render_operational_market_html(), 1)
     html = html.replace("</script>\n</body>", render_operational_market_scripts() + "\n</script>\n</body>", 1)
 
     # Inject Navigation System V2 scripts

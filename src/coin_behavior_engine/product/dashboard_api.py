@@ -80,23 +80,18 @@ def format_tr_month(m_str: str) -> str:
 
 
 def get_runtime_git_revision() -> str:
-    """Resolve verified running git revision with authoritative provenance layers."""
-    # Priority 1: Authoritative build_metadata.json created during deploy/build
-    meta_file = REPO_ROOT / "build_metadata.json"
-    if meta_file.exists():
-        try:
-            with open(meta_file, "r", encoding="utf-8") as f:
-                d = json.load(f)
-                commit = (
-                    d.get("source_commit_sha")
-                    or d.get("build_commit_sha")
-                    or d.get("git_commit")
-                    or d.get("git_revision")
-                )
-                if commit and commit != "UNKNOWN":
-                    return str(commit).strip()
-        except Exception:
-            pass
+    """Resolve verified running git revision with authoritative provenance layers.
+
+    Priority 1: Authoritative runtime environment variables injected by Coolify/Docker
+                (CBE_SOURCE_COMMIT, SOURCE_COMMIT, GIT_COMMIT_SHA, DEPLOY_COMMIT_SHA, COMMIT_SHA).
+    Priority 2: Live git repository HEAD (.git/HEAD or `git rev-parse HEAD`).
+    Priority 3: Static build_metadata.json fallback ONLY when neither runtime env nor git metadata exists.
+    """
+    # Priority 1: Verified runtime environment variables
+    for env_var in ("CBE_SOURCE_COMMIT", "SOURCE_COMMIT", "GIT_COMMIT_SHA", "DEPLOY_COMMIT_SHA", "COMMIT_SHA"):
+        val = os.environ.get(env_var, "").strip()
+        if val and val.upper() not in ("UNKNOWN", "UNVERIFIED", "NOT_AVAILABLE"):
+            return val
 
     # Priority 2: Direct git repository inspection if available
     try:
@@ -115,20 +110,28 @@ def get_runtime_git_revision() -> str:
     try:
         import subprocess
         out = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(REPO_ROOT), timeout=2)
-        return out.decode().strip()
+        rev = out.decode().strip()
+        if rev:
+            return rev
     except Exception:
         pass
 
-    # Priority 3: Verified runtime environment variables (guarded against stale image defaults)
-    for env_var in ("GIT_COMMIT_SHA", "DEPLOY_COMMIT_SHA", "COMMIT_SHA"):
-        val = os.environ.get(env_var, "").strip()
-        if val:
-            return val
-
-    # Priority 4: Staging container fallback
-    fallback_env = os.environ.get("SOURCE_COMMIT", "").strip()
-    if fallback_env:
-        return fallback_env
+    # Priority 3: Static build_metadata.json fallback
+    meta_file = REPO_ROOT / "build_metadata.json"
+    if meta_file.exists():
+        try:
+            with open(meta_file, "r", encoding="utf-8") as f:
+                d = json.load(f)
+                commit = (
+                    d.get("source_commit_sha")
+                    or d.get("build_commit_sha")
+                    or d.get("git_commit")
+                    or d.get("git_revision")
+                )
+                if commit and commit != "UNKNOWN":
+                    return str(commit).strip()
+        except Exception:
+            pass
 
     return "UNKNOWN"
 
@@ -325,8 +328,13 @@ class ProductDashboardApiService:
                 src = query_params.get("source", ["operational"])[0]
                 iv = query_params.get("interval", ["1h"])[0]
                 m = query_params.get("month", [None])[0]
+                day_p = query_params.get("day", [None])[0]
+                slot_p = query_params.get("time_slot", [None])[0]
                 lim = int(query_params.get("limit", ["300"])[0])
-                return HTTPStatus.OK, OperationalMarketDataAdapter.get_candles(source=src, interval=iv, month=m, limit=lim)
+                off = int(query_params.get("offset", ["0"])[0])
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_candles(
+                    source=src, interval=iv, month=m, day=day_p, time_slot=slot_p, limit=lim, offset=off
+                )
             elif sub_path == "operational-market/ticker":
                 from coin_behavior_engine.product.operational_market_adapter import CurrentBtcPriceAdapter
                 return HTTPStatus.OK, CurrentBtcPriceAdapter.get_current_price()
@@ -3015,7 +3023,7 @@ class ProductDashboardApiService:
     # -------------------------------------------------------------------------
     @classmethod
     def get_historical_candles(cls, params: Dict[str, List[str]]) -> Tuple[int, Dict[str, Any]]:
-        """Retrieve bounded historical candles with market regime overlay and date/slot filtering."""
+        """Retrieve bounded historical or operational candles with date/slot filtering."""
         interval = params.get("interval", ["1h"])[0].lower()
         allowed_intervals = ("5m", "15m", "1h", "4h", "1d")
         if interval not in allowed_intervals:
@@ -3023,6 +3031,58 @@ class ProductDashboardApiService:
                 "error": "Bad Request",
                 "message": f"Geçersiz zaman aralığı: '{interval}'. Desteklenenler: {', '.join(allowed_intervals)}",
             }
+
+        source = params.get("source", ["frozen"])[0].strip().lower()
+        if source == "operational":
+            from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+
+            req_month = params.get("month", [""])[0].strip() or None
+            day_param = params.get("day", [""])[0].strip() or None
+            slot_param = params.get("time_slot", [""])[0].strip() or None
+            limit = min(1000, max(1, int(params.get("limit", ["500"])[0])))
+            offset = max(0, int(params.get("offset", ["0"])[0]))
+
+            with cls._cache_lock:
+                if cls._cached_regime_map is None:
+                    cls._load_regime_timeline_map()
+                reg_map = cls._cached_regime_map or {}
+                if cls._cached_macro_reactions is None:
+                    cls._load_macro_reactions_data()
+                all_events = cls._cached_macro_reactions or []
+
+            res = OperationalMarketDataAdapter.get_candles(
+                source="operational",
+                interval=interval,
+                month=req_month,
+                day=day_param,
+                time_slot=slot_param,
+                limit=limit,
+                offset=offset,
+                regime_map=reg_map,
+            )
+            eff_month = res.get("month") or ""
+            month_events = [
+                {
+                    "event_id": e["event_id"],
+                    "event_name": e["event_name"],
+                    "event_category": e["event_category"],
+                    "published_at_utc": e["published_at_utc"],
+                    "timestamp_ms": e["timestamp_ms"],
+                    "icon": e["icon"],
+                    "ret_post_15m_pct": e["ret_post_15m_pct"],
+                    "ret_post_1h_pct": e["ret_post_1h_pct"],
+                    "ret_post_24h_pct": e["ret_post_24h_pct"],
+                }
+                for e in all_events
+                if eff_month and e["published_at_utc"].startswith(eff_month)
+            ]
+            res["month_events"] = month_events
+            res["event_markers"] = month_events
+            res["provenance"] = (
+                f"operational_logical_history/{interval}/BTCUSDT-{interval}-{eff_month}.parquet"
+                if eff_month else "operational_logical_history"
+            )
+            return HTTPStatus.OK, res
 
         from coin_behavior_engine.product.dataset_manager import DatasetManager
         dm = DatasetManager.get_instance()
@@ -3144,6 +3204,11 @@ class ProductDashboardApiService:
             "status": "success",
             "available": True,
             "symbol": "BTCUSDT",
+            "source": "frozen",
+            "dataset_identity": "cbe-manifest-v2-73a6212acca3",
+            "dataset_label_tr": "Sabit Bilimsel Araştırma Arşivi (Değişmez Veri Seti)",
+            "segment_source": "IMMUTABLE_SCIENTIFIC_SNAPSHOT",
+            "freshness_status": "FROZEN_IMMUTABLE_SNAPSHOT",
             "interval": interval,
             "month": month,
             "available_months": available_months,
@@ -3808,9 +3873,55 @@ class ProductDashboardApiService:
         """Return available years, months, days, and latest candle for UI controls."""
         params = params or {}
         interval = params.get("interval", ["5m"])[0].lower()
+        source = params.get("source", ["frozen"])[0].strip().lower()
+        if source == "operational":
+            from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+            st = OperationalMarketDataAdapter.get_archive_status(source="operational", interval=interval)
+            months = [m["month"] for m in st.get("months", [])]
+            years_dict: Dict[str, List[str]] = {}
+            for m in months:
+                years_dict.setdefault(m[:4], []).append(m)
+            latest_utc = st.get("latest_closed_candle_open_utc") or st.get("latest_closed_candle_utc")
+            return {
+                "status": st.get("status", "unavailable"),
+                "availability_status": st.get("availability_status", "NOT_AVAILABLE"),
+                "source": "operational",
+                "dataset_identity": st.get("dataset_identity"),
+                "dataset_label_tr": st.get("dataset_label_tr"),
+                "interval": st.get("interval", interval),
+                "total_months": len(months),
+                "available_years": sorted(list(years_dict.keys())),
+                "available_months": months,
+                "months_detail": st.get("months", []),
+                "months_by_year": years_dict,
+                "earliest_month": months[0] if months else None,
+                "latest_month": st.get("latest_month"),
+                "latest_available_candle": (
+                    {
+                        "timestamp_utc": latest_utc,
+                        "close_timestamp_utc": st.get("latest_closed_candle_close_utc"),
+                        "expected_closed_open_utc": st.get("latest_expected_closed_candle_open_utc"),
+                        "timestamp_tr": st.get("latest_closed_candle_tr"),
+                    }
+                    if latest_utc else None
+                ),
+                "freshness_status": st.get("freshness_status"),
+                "missing_candle_delay_seconds": st.get("missing_candle_delay_seconds"),
+                "missing_closed_candles_count": st.get("missing_closed_candles_count"),
+                "archive_refresh_age_seconds": st.get("archive_refresh_age_seconds"),
+                "last_successful_refresh_utc": st.get("last_successful_refresh_utc"),
+                "auto_refresh_status": st.get("auto_refresh_status"),
+                "generation_consistent": st.get("generation_consistent"),
+                "logical_history_lineage": st.get("logical_history_lineage"),
+                "manifest_version": st.get("manifest_revision"),
+            }
         from coin_behavior_engine.product.dataset_manager import DatasetManager
         dm = DatasetManager.get_instance()
-        return dm.get_available_dates(interval)
+        res = dm.get_available_dates(interval)
+        res["source"] = "frozen"
+        res["dataset_identity"] = "cbe-manifest-v2-73a6212acca3"
+        res["freshness_status"] = "FROZEN_IMMUTABLE_SNAPSHOT"
+        return res
 
     # -------------------------------------------------------------------------
     # 13. Market Regime Analytics Center (Sprint 04)

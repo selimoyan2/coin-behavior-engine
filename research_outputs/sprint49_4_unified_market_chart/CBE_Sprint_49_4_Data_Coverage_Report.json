@@ -1,0 +1,63 @@
+{
+  "sprint": "49.4",
+  "title": "Unified Historical & Live Market Chart — Data Coverage & Logical History Lineage Report",
+  "generated_utc": "2026-12-28T23:25:00Z",
+  "branch": "feature/sprint49-4-unified-market-chart",
+  "production_base_commit": "720ce63523b0e0fed2728560445a3de82ffbe8b2",
+  "coverage_architecture": {
+    "root_cause_prior_2_month_limit": "bootstrap_archive_from_snapshot() in sprint39_1_refresh_service.py intentionally seeds only the tail months (2026-11, 2026-12+) into the mutable operational archive directory while keeping 2022-01..2026-11-15 inside the immutable scientific archive.",
+    "resolution_strategy": "READ_ONLY_LOGICAL_UNIFIED_HISTORY",
+    "physical_mutation_of_immutable_datasets": false,
+    "overlap_month": "2026-11",
+    "overlap_precedence": "OPERATIONAL_REFRESHED_ARCHIVE_OVER_PARTIAL_FROZEN",
+    "overlap_rationale": "Operational 2026-11 contains the complete verified full month (01-30 Nov) whereas immutable scientific snapshot 2026-11 terminates at 2026-11-15T21:15:00Z.",
+    "historical_base_segment_source": "IMMUTABLE_SCIENTIFIC_HISTORICAL_BASE",
+    "operational_tail_segment_source": "OPERATIONAL_REFRESHED_ARCHIVE"
+  },
+  "datasets_preserved_strictly_separate": {
+    "frozen_scientific_snapshot": {
+      "dataset_identity": "cbe-manifest-v2-73a6212acca3",
+      "coverage": "2022-01 through 2026-11-15T21:15:00Z",
+      "immutable_verified": true,
+      "freshness_status": "FROZEN_IMMUTABLE_SNAPSHOT"
+    },
+    "sprint39_accepted_snapshot": {
+      "dataset_identity": "cbe_btcusdt_spot_v2026_12_s39",
+      "immutable_verified": true
+    },
+    "operational_refreshed_archive": {
+      "dataset_identity": "cbe_btcusdt_spot_refreshed_archive",
+      "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
+      "legacy_obsolete_classification_removed": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+      "logical_unified_coverage": "2022-01 through latest verified operational closed candle (dynamically includes 2026-12, 2027-01, and future years/months)",
+      "supported_intervals": ["5m", "15m", "1h", "4h", "1d"]
+    }
+  },
+  "freshness_and_time_semantics": {
+    "fields_separated": [
+      "latest_closed_candle_open_utc",
+      "latest_closed_candle_close_utc",
+      "latest_expected_closed_candle_open_utc",
+      "missing_candle_delay_seconds",
+      "missing_closed_candles_count",
+      "archive_refresh_age_seconds"
+    ],
+    "healthy_1h_bar_example": {
+      "candle_open_utc": "2026-12-28T22:00:00Z",
+      "candle_close_utc": "2026-12-28T22:59:59Z",
+      "checked_at_utc": "2026-12-28T23:05:30Z",
+      "expected_closed_open_utc": "2026-12-28T22:00:00Z",
+      "missing_candle_delay_seconds": 0,
+      "missing_closed_candles_count": 0,
+      "archive_refresh_age_seconds": 30,
+      "freshness_status": "CURRENT"
+    }
+  },
+  "regime_safety_policy": {
+    "policy": "VALIDATED_HISTORICAL_ONLY_NO_FABRICATION",
+    "unverified_operational_candle_regime": null,
+    "unverified_operational_candle_regime_available": false,
+    "unverified_operational_candle_label_tr": "Rejim bilgisi mevcut değil",
+    "live_model_inference_performed": false
+  }
+}
