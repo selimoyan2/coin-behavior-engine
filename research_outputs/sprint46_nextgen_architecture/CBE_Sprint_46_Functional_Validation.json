@@ -1,0 +1,51 @@
+{
+  "validation_id": "CBE_SPRINT_46_FUNCTIONAL_VALIDATION_V1",
+  "sprint": "46",
+  "validation_scope": "FUNCTIONAL_INTEGRATION_ONLY",
+  "scientific_predictive_validity_claimed": false,
+  "directional_predictive_validity": "NOT_ESTABLISHED",
+  "economic_trading_validity": "NOT_ESTABLISHED",
+  "test_suite": "tests/test_sprint46_nextgen_architecture.py + tests/test_freeze_v2.py",
+  "test_groups_verified": {
+    "A_protected_timestamp_rejection": "PASSED",
+    "B_feature_prefix_invariance": "PASSED (atol=1e-12)",
+    "C_feature_target_separation": "PASSED",
+    "D_target_availability_and_right_censoring": "PASSED",
+    "E_single_bar_regime_context_correctness": "PASSED",
+    "F_batch_streaming_regime_parity": "PASSED (100% exact)",
+    "G_missing_target_training_rejection": "PASSED (FAILED_MISSING_REQUIRED_TARGET)",
+    "H_empty_fitted_model_rejection": "PASSED",
+    "I_fitted_parameter_validation": "PASSED",
+    "J_complete_artifact_serialization": "PASSED",
+    "K_artifact_checksum_verification": "PASSED",
+    "L_corrupted_artifact_rejection": "PASSED (ARTIFACT_CHECKSUM_MISMATCH)",
+    "M_feature_schema_mismatch_rejection": "PASSED (FEATURE_SCHEMA_VERSION_MISMATCH)",
+    "N_independent_process_reload_parity": "PASSED (subprocess exact match, atol=1e-10)",
+    "O_batch_streaming_forecast_parity": "PASSED (atol=1e-10)",
+    "P_no_silent_fallback_output": "PASSED",
+    "Q_unavailable_module_provenance": "PASSED",
+    "R_canonical_freeze_verification": "PASSED (29/29)",
+    "S_sprint45_artifact_preservation": "PASSED (SHA-256 verified)"
+  },
+  "bounded_30day_real_historical_development_integration": {
+    "status": "FUNCTIONAL_INTEGRATION_ONLY",
+    "dataset_identity": "BTCUSDT_1H_2026_09_TO_2026_10_DEV_SLICE",
+    "total_bars_loaded": 864,
+    "training_sample_count": 620,
+    "max_real_research_timestamp_accessed_utc": "2026-10-31T23:00:00Z",
+    "max_training_feature_timestamp_utc": "2026-10-22T19:00:00Z",
+    "max_training_outcome_timestamp_utc": "2026-10-23T00:00:00Z",
+    "model_artifact_checksum_sha256": "a547784105cf7c17d5b6519f65d77b9b2a2cdaea24cab8b09e68385bcee20e40",
+    "baseline_common_mask_aligned": true
+  },
+  "post_sprint44_1_archive_refresh_metadata": {
+    "latest_successful_refresh_utc": "2026-12-28T13:05:14Z",
+    "post_sprint44_1_cron_run_verified": true,
+    "cron_active": true,
+    "wrapper_image_available": true,
+    "lock_status": "NO_LOCK",
+    "stale_lock_recovered": false,
+    "last_error": null,
+    "archive_checksum_sha256": "bf068aada9a9b26c827b62517fe8e51f9de99d15933f7e2ae3e08244e8d75964"
+  }
+}

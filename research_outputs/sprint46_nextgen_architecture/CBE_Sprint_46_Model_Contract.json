@@ -1,0 +1,44 @@
+{
+  "contract_id": "CBE_SPRINT_46_NEXTGEN_MODEL_CONTRACT_V1",
+  "model_identity": "CBE-NG-0.1.0-DEV",
+  "model_version": "0.1.0-dev",
+  "model_status": "ARCHITECTURE_DEVELOPMENT_ONLY",
+  "package_path": "src/coin_behavior_engine/research/nextgen/",
+  "supported_market": "BINANCE_SPOT_BTCUSDT_1H",
+  "feature_schema_version": "NG-FEAT-1.0.0",
+  "feature_schema_checksum": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+  "feature_columns": [
+    "log_return_1h",
+    "realized_vol_6h_ann_pct",
+    "realized_vol_24h_ann_pct",
+    "vol_compression_6h_24h",
+    "parkinson_vol_24h_ann_pct",
+    "momentum_24h_pct",
+    "relative_volume_24h"
+  ],
+  "target_identity": "fwd_realized_vol_4h_ann_pct",
+  "target_units": "annualized_pct",
+  "forecast_horizon_hours": 4,
+  "development_estimator_type": "RIDGE_STANDARDIZED (alpha=100.0, StandardScaler, seed=42)",
+  "artifact_format": "NON_EXECUTABLE_ATOMIC_JSON_WITH_SHA256 (CBE-NG-ARTIFACT-V1.0)",
+  "module_capability_registry": {
+    "VOLATILITY_4H": "FUNCTIONAL_DEVELOPMENT_ESTIMATOR",
+    "VOLATILITY_12H": "NOT_IMPLEMENTED_INTERFACE_ONLY",
+    "TAIL_RISK": "NOT_IMPLEMENTED_TARGET_DEFINITION_PENDING",
+    "JUMP_RISK": "NOT_IMPLEMENTED_TARGET_DEFINITION_PENDING",
+    "DIRECTIONAL_PROBABILITY": "NOT_AVAILABLE_NOT_VALIDATED",
+    "ECONOMIC_TRADING_SIGNAL": "PERMANENTLY_DISABLED"
+  },
+  "output_provenance_invariants": {
+    "research_label": "RESEARCH_DEVELOPMENT_ONLY",
+    "is_live_prediction": false,
+    "production_approved": false,
+    "silent_fallbacks_present": false
+  },
+  "protected_data_guard": {
+    "protected_holdout_start_utc": "2026-12-14T20:00:00Z",
+    "max_allowed_real_bar_open_utc": "2026-12-14T19:00:00Z",
+    "max_allowed_real_bar_close_utc": "2026-12-14T19:59:59.999Z",
+    "enforcement_stage": "BEFORE_FEATURE_TARGET_AND_TRAINING_EXECUTION"
+  }
+}

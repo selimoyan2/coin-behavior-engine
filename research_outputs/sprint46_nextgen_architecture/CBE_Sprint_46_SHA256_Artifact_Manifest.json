@@ -1,0 +1,70 @@
+{
+  "manifest_id": "CBE_SPRINT_46_SHA256_ARTIFACT_MANIFEST_V1",
+  "sprint": "46",
+  "generated_at_utc": "2026-12-28T13:09:09Z",
+  "branch": "research/sprint46-nextgen-architecture",
+  "scientific_base_commit": "dbc75ccb398398a2fd1a73905ca32cbbcce09943",
+  "accepted_production_reference": "ea4daaec7f3dd9bed5d7e0e19111ed7152368a66",
+  "artifacts": {
+    "research_outputs/sprint46_nextgen_architecture/CBE_Sprint_46_Architecture_Report.md": {
+      "sha256": "a1a8c274eb80478f1d9a4883c69a8b3dab273ff622a7f703bb31692892a6c2c6",
+      "size_bytes": 3541
+    },
+    "research_outputs/sprint46_nextgen_architecture/CBE_Sprint_46_Model_Contract.json": {
+      "sha256": "30b116556f543cddd2b3b0597fc5148384ece5cfb9791f7e6c89a81cb8d2b9b5",
+      "size_bytes": 1844
+    },
+    "research_outputs/sprint46_nextgen_architecture/CBE_Sprint_46_Functional_Validation.json": {
+      "sha256": "bd79d9443be83358603ce21cf708196530c3a424b889c751b9cb11fb078da24f",
+      "size_bytes": 2566
+    },
+    "research_outputs/sprint46_nextgen_architecture/CBE_Sprint_46_Protocol_Review_Addendum.md": {
+      "sha256": "0723f6ec8f385de08a47a17d04c27e5425c2e827637bb93fce7ea49156377257",
+      "size_bytes": 4293
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\__init__.py": {
+      "sha256": "35be0292447f7f351af4cae15b9b34a840482ccde7f7368753ad1da7eb41cf04",
+      "size_bytes": 3057
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\baselines.py": {
+      "sha256": "c622f38d3c22ca9353547a8d2c27f56e1937eca31334d3beeaf299d6c6a296d7",
+      "size_bytes": 2691
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\contracts.py": {
+      "sha256": "51410ac38b2939f7b74474dcaab0679fdf87eafd3068fa7278449030171ace1f",
+      "size_bytes": 4688
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\data_guard.py": {
+      "sha256": "d3afaf558cdb11bfaed8ba754de71b7635b597ced912a3e78b5e1579ac475604",
+      "size_bytes": 2719
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\features.py": {
+      "sha256": "35f52b34279d3336f444e49b1b34091cab73027d590113748e68e472222c1073",
+      "size_bytes": 6014
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\inference.py": {
+      "sha256": "b3953f5ae0f768554185e788f26a6313bc6120483f3d7a437392bd3c10e126d4",
+      "size_bytes": 8670
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\persistence.py": {
+      "sha256": "32c213a04beb1592134811c43cdba1f3880016a6cb57b4264de30397f8028637",
+      "size_bytes": 7598
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\regimes.py": {
+      "sha256": "addcc6babfe952390589b6ca6a2cc189359a47ee60d83d187ceb617acbf05256",
+      "size_bytes": 8868
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\targets.py": {
+      "sha256": "582fd0df6b6bd24a83f352cad02abe49813c815eda2eecd6094c5ea0be0efa15",
+      "size_bytes": 3030
+    },
+    "src\\coin_behavior_engine\\research\\nextgen\\training.py": {
+      "sha256": "5ad839612b54ba28383ce1adb52f18c7321a22f6b48138d759354fe091e67e7a",
+      "size_bytes": 10621
+    },
+    "tests/test_sprint46_nextgen_architecture.py": {
+      "sha256": "8e1c8949ee12701f261bc64282ba9b31584b26025dc2c3d273cd21d3c799ed7c",
+      "size_bytes": 15922
+    }
+  }
+}
