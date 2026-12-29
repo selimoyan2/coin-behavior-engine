@@ -1,0 +1,11 @@
+{
+  "status": "PROPOSED_PENDING_OPERATOR_APPROVAL",
+  "operational_backup_cadence": "DAILY_UTC_00_15",
+  "governance_checkpoint_cadence": "AFTER_EVERY_WEEKLY_REBALANCE_AND_DAILY",
+  "observation_evidence_retention_days": 730,
+  "scientific_protocol_retention_days": 1825,
+  "rpo_hours": 24,
+  "rto_hours": 4,
+  "restore_verification_cadence": "MONTHLY_ISOLATED_TEMP_RESTORE",
+  "external_backup_failure_policy": "FAIL_CLOSED_PAUSE_OBSERVATION_IF_MANDATORY_CHECKPOINT_UPLOAD_FAILS"
+}

@@ -1,0 +1,70 @@
+{
+  "inherited_findings_total": 6,
+  "resolved_count": 1,
+  "open_count": 5,
+  "external_dependencies": [
+    "F-64-06"
+  ],
+  "governance_dependencies": [
+    "F-64-01",
+    "F-64-02",
+    "F-64-03",
+    "F-64-04"
+  ],
+  "findings": [
+    {
+      "id": "F-64-01",
+      "topic": "Prospective execution timing",
+      "implementation": "COMPLETE_LOCAL_V3",
+      "local_verification": "PASSED",
+      "production_verification": "PENDING_S70_DEPLOY",
+      "governance_approval": "PENDING_OPERATOR",
+      "closure_status": "OPEN_PENDING_APPROVAL_AND_DEPLOY"
+    },
+    {
+      "id": "F-64-02",
+      "topic": "Protocol completeness & binding",
+      "implementation": "COMPLETE_DRAFT_V3",
+      "local_verification": "PASSED",
+      "production_verification": "NOT_APPLICABLE_PRE_LOCK",
+      "governance_approval": "PENDING_OPERATOR",
+      "closure_status": "OPEN_PENDING_APPROVAL_AND_LOCK"
+    },
+    {
+      "id": "F-64-03",
+      "topic": "Persistence concurrency & G10 durability",
+      "implementation": "COMPLETE_LOCAL_CHECKPOINT_AND_MOCK_WORM",
+      "local_verification": "PASSED",
+      "production_verification": "WAL_VERIFIED_EXTERNAL_WORM_PENDING",
+      "governance_approval": "PENDING_OPERATOR",
+      "closure_status": "OPEN_PENDING_EXTERNAL_WORM"
+    },
+    {
+      "id": "F-64-04",
+      "topic": "Cross-protocol scientific isolation (Option B)",
+      "implementation": "COMPLETE_LOCAL_10_CONTROLS",
+      "local_verification": "PASSED",
+      "production_verification": "TECHNICAL_ISOLATION_VERIFIED",
+      "governance_approval": "PENDING_OPTION_B_SIGN_OFF",
+      "closure_status": "OPEN_PENDING_GOVERNANCE_SIGN_OFF"
+    },
+    {
+      "id": "F-64-05",
+      "topic": "Operational multi-asset data & warmup",
+      "implementation": "COMPLETE_PRODUCTION",
+      "local_verification": "PASSED",
+      "production_verification": "VERIFIED_340_COMMON_1H_BARS",
+      "governance_approval": "GRANTED_S67",
+      "closure_status": "RESOLVED"
+    },
+    {
+      "id": "F-64-06",
+      "topic": "Encrypted off-host governance backup",
+      "implementation": "COMPLETE_LOCAL_AES256GCM_AND_SETUP_GUIDE",
+      "local_verification": "PASSED_SYNTHETIC",
+      "production_verification": "BLOCKED_NO_DEST_OR_KEY",
+      "governance_approval": "PENDING_EXTERNAL_PROVISIONING",
+      "closure_status": "OPEN_EXTERNAL_DEPENDENCY"
+    }
+  ]
+}

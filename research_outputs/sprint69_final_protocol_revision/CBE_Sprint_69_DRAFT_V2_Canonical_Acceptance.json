@@ -1,0 +1,13 @@
+{
+  "status": "DRAFT_V2_CANONICAL_IDENTITY_OPERATOR_ACCEPTED",
+  "draft_v2_canonical_sha256": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e",
+  "canonical_bytes": 8446,
+  "encoding": "UTF-8",
+  "bom": false,
+  "line_endings": "LF",
+  "draft_v2_formally_approved": false,
+  "draft_v2_protocol_locked": false,
+  "draft_v2_execution_authorized": false,
+  "draft_v1_preserved_byte_for_byte": true,
+  "draft_v1_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e"
+}

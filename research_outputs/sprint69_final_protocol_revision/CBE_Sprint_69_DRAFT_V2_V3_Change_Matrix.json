@@ -1,0 +1,11 @@
+{
+  "from_draft": "DRAFT_V2 (cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e)",
+  "to_draft": "DRAFT_V3 (52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde)",
+  "changes": [
+    "Upgraded quote source requirement from REST bookTicker (no exchange TS) to WS Diff. Depth + REST Snapshot with matching-engine Event Time E.",
+    "Added conservative RTT clock-uncertainty causality check: (exchange_event_ms - clock_uncertainty_ms) > decision_completed_ms.",
+    "Added explicit Execution Contract V3 parameter register labeled PROPOSED_PENDING_OPERATOR_APPROVAL.",
+    "Formalized proposed cost model (ASK*1.0005 BUY / BID*0.9995 SELL + 10 bps commission) and fail-closed no-partial-fill liquidity cancellation.",
+    "Added Trusted Checkpoint (CBE-PAPER-TRUSTED-CHECKPOINT-0.1.0), Immutable Storage (CBE-GOVERNANCE-IMMUTABLE-STORAGE-0.1.0), and AES-256-GCM Backup (CBE-GOVERNANCE-BACKUP-0.1.0) bindings."
+  ]
+}

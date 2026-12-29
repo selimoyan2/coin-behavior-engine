@@ -1,0 +1,14 @@
+{
+  "contract_identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-DRAFT",
+  "status": "DRAFT_PENDING_OPERATOR_APPROVAL",
+  "buy_formula": "ask_price * (1 + 0.0005), commission = 0.001 * executed_notional",
+  "sell_formula": "bid_price * (1 - 0.0005), commission = 0.001 * executed_notional",
+  "spread_and_slippage_separated": true,
+  "historical_candle_fallback_allowed": false,
+  "causality_rule": "(exchange_event_ms - clock_uncertainty_ms) > decision_completed_ms",
+  "multi_asset_alternatives_for_operator": [
+    "OPTION_1_CANCEL_ENTIRE_REBALANCE_BEFORE_ANY_FILL",
+    "OPTION_2_EXECUTE_ELIGIBLE_LEGS_PRESERVE_CASH_INCOMPLETE_STATUS",
+    "OPTION_3_PAUSE_AND_REQUIRE_RECOVERY_REVIEW"
+  ]
+}

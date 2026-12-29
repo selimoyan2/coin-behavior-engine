@@ -1,0 +1,108 @@
+{
+  "status": "PROPOSED_PENDING_OPERATOR_APPROVAL",
+  "contract_identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-DRAFT",
+  "parameters": [
+    {
+      "id": "max_decision_to_acquisition_delay_ms",
+      "unit": "ms",
+      "proposed": 30000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_acquisition_duration_ms",
+      "unit": "ms",
+      "proposed": 10000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_quote_age_ms",
+      "unit": "ms",
+      "proposed": 5000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_clock_uncertainty_ms",
+      "unit": "ms",
+      "proposed": 2000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_execution_eligibility_window_ms",
+      "unit": "ms",
+      "proposed": 60000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_acceptable_spread_bps",
+      "unit": "bps",
+      "proposed": "50",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_book_sync_age_ms",
+      "unit": "ms",
+      "proposed": 5000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "max_retry_count",
+      "unit": "count",
+      "proposed": 2,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "retry_interval_ms",
+      "unit": "ms",
+      "proposed": 1000,
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "quote_reuse_policy",
+      "unit": "policy",
+      "proposed": "COMMON_ELIGIBLE_QUOTE_ACROSS_INDEPENDENT_COUNTERFACTUAL_PORTFOLIOS_AT_SAME_DECISION_TS",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "min_displayed_quantity_policy",
+      "unit": "policy",
+      "proposed": "REQUESTED_QTY_LTE_TOP_OF_BOOK_DISPLAYED_QTY",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "partial_fill_policy",
+      "unit": "policy",
+      "proposed": "NO_PARTIAL_FILLS_CANCEL_ON_INSUFFICIENT_LIQUIDITY",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "missing_quote_policy",
+      "unit": "policy",
+      "proposed": "CANCEL_EXECUTION_QUOTE_UNAVAILABLE_NO_HISTORICAL_FALLBACK",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "min_notional_usdt",
+      "unit": "USDT",
+      "proposed": "10",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "commission_bps",
+      "unit": "bps",
+      "proposed": "10",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "additional_modeled_slippage_bps",
+      "unit": "bps",
+      "proposed": "5 (additive beyond observed bid/ask reference)",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "multi_asset_rebalance_sequencing",
+      "unit": "policy",
+      "proposed": "SELLS_BEFORE_BUYS_DETERMINISTIC_ORDER_EXPLICIT_INCOMPLETE_REBALANCE_STATUS",
+      "status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+    }
+  ]
+}

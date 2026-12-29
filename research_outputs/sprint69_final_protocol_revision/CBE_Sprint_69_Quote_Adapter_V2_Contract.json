@@ -1,0 +1,16 @@
+{
+  "adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.2.0",
+  "module_path": "src/coin_behavior_engine/economic_engine/timestamped_quote_adapter.py",
+  "module_sha256": "64aa77160e6bfb71d8d4d187c345d3a98f793df54739cd3ab2e662f9a684ec69",
+  "default_flags": {
+    "QUOTE_ADAPTER_ENABLED": false,
+    "QUOTE_NETWORK_ENABLED": false,
+    "QUOTE_CONTINUOUS_COLLECTION_ENABLED": false,
+    "QUOTE_PRODUCTION_APPROVED": false
+  },
+  "exchange_timestamp_semantics": "BINANCE_MATCHING_ENGINE_EVENT_TIME_E",
+  "clock_uncertainty_model": "CONSERVATIVE_FULL_RTT_UPPER_BOUND_NO_SYMMETRY_ASSUMPTION",
+  "book_sync_contract": "SNAPSHOT_LAST_UPDATE_ID_BRIDGE_PLUS_STRICT_CONTIGUOUS_U_SEQ",
+  "no_network_on_import": true,
+  "no_order_submission_interface": true
+}

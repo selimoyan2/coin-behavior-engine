@@ -1,2 +1,4 @@
-# Narrow path-specific LF enforcement for canonical DRAFT_V2 protocol byte identity (Sprint 68)
+# Narrow path-specific LF enforcement for canonical DRAFT_V2 and DRAFT_V3 protocol byte identity
 research_outputs/sprint65_dashboard_v17/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V2.json text eol=lf
+research_outputs/sprint69_final_protocol_revision/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V3.json text eol=lf
+

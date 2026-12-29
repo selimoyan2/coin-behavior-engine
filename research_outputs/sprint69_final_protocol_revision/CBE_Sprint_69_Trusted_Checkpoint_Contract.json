@@ -1,0 +1,28 @@
+{
+  "identity": "CBE-PAPER-TRUSTED-CHECKPOINT-0.1.0",
+  "implementation_status": "TRUSTED_CHECKPOINT_FOUNDATION_LOCAL_READY",
+  "synthetic_verification": "PASSED",
+  "external_checkpoint_status": "NOT_YET_DEPLOYED_AWAITING_OFFHOST_PROVIDER",
+  "sample_synthetic_checkpoint": {
+    "backup_identity": "CBE-GOVERNANCE-BACKUP-0.1.0",
+    "checkpoint_id": "CP-SYN-0001",
+    "checkpoint_payload_hash": "a85b5a1e456a98c362b83030754678630a8a660ba0d2e62775c6ee72ea7f6a67",
+    "snapshot_sha256": "0ff4aff54d76bd3166a28d8fd66b7afc3fb25f6b8e95a4919c92c17d994d6fb0",
+    "encrypted_object_version_id": "mock-v0001",
+    "checkpoint_object_version_id": "mock-v0002",
+    "retention_metadata": {
+      "object_id": "backups/syn_snap.sqlite3.aesgcm",
+      "version_id": "mock-v0001",
+      "retention_mode": "COMPLIANCE",
+      "retain_until_utc": "2027-12-29T22:11:13Z",
+      "worm_enforced_mock": true
+    },
+    "restore_integrity_check": "ok",
+    "restore_checkpoint_verification": {
+      "valid": true,
+      "reason": "MATCHES_TRUSTED_CHECKPOINT",
+      "checked_seq": 1
+    },
+    "is_synthetic_mock_only": true
+  }
+}

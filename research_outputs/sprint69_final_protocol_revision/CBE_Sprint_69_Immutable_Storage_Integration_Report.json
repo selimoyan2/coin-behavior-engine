@@ -1,0 +1,8 @@
+{
+  "identity": "CBE-GOVERNANCE-IMMUTABLE-STORAGE-0.1.0",
+  "implementation_status": "IMMUTABLE_STORAGE_INTEGRATION_LOCAL_READY",
+  "mock_verification": "PASSED",
+  "actual_external_storage_retention_verified": false,
+  "storage_immutability_level": "APPLICATION_LEVEL_HASH_CHAIN_ONLY_NOT_STORAGE_ENFORCED",
+  "g10_status": "G10_EXTERNAL_STORAGE_VERIFICATION_PENDING"
+}

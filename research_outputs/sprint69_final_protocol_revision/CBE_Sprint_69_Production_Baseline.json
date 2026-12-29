@@ -1,0 +1,40 @@
+{
+  "verified_at_utc": "2026-12-29T22:10:52Z",
+  "mode": "READ_ONLY_VERIFICATION_ONLY",
+  "production_url": "https://coin.ozelweb.com.tr",
+  "production_main_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "actual_runtime_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "dashboard_version": "V17",
+  "health": {
+    "status": "healthy",
+    "service": "coin-behavior-engine",
+    "model_version": "CBE-0.7.0",
+    "model_status": "FROZEN",
+    "freeze_verified": true,
+    "worker_status": "DISABLED",
+    "worker_running": false,
+    "worker_configured_enabled": false,
+    "worker_state_source": "PRESERVED_HISTORICAL_STATE",
+    "worker_last_processed_bar": "2026-10-23T21:15:00Z",
+    "worker_status_label_tr": "Prospective Worker devre dışı",
+    "historical_worker_state_preserved": true,
+    "hash_chain_valid": true,
+    "last_processed_bar": "2026-10-23T21:15:00Z",
+    "last_prediction_age_sec": 5792152.8,
+    "prediction_count": 8432,
+    "timestamp": "2026-12-29T22:10:52Z",
+    "uptime_seconds": 12452.0
+  },
+  "paper_observation_active": false,
+  "actual_paper_transaction_count": 0,
+  "current_operational_data_readiness": {
+    "warmup_status": "MULTI_ASSET_OPERATIONAL_WARMUP_READY",
+    "common_contiguous_candle_count": 340,
+    "latest_closed_by_asset": {
+      "BTCUSDT": "2026-12-29T21:00:00Z",
+      "ETHUSDT": "2026-12-29T21:00:00Z",
+      "SOLUSDT": "2026-12-29T21:00:00Z",
+      "BNBUSDT": "2026-12-29T21:00:00Z"
+    }
+  }
+}

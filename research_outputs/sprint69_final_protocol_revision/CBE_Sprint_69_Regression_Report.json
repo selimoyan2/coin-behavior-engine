@@ -1,0 +1,7 @@
+{
+  "timestamped_connectivity_status": "TIMESTAMPED_EVENT_TIME_VERIFIED_SYNC_PARTIAL",
+  "http_requests_used": 9,
+  "ws_connections_used": 4,
+  "option_b_negative_controls_passed": 10,
+  "production_main_unchanged": true
+}

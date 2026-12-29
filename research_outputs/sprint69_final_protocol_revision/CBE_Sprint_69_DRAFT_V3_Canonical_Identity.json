@@ -1,0 +1,13 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V3",
+  "canonical_sha256": "52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde",
+  "byte_length": 4519,
+  "encoding": "UTF-8",
+  "bom": false,
+  "line_endings": "LF",
+  "ends_with_lf": true,
+  "has_crlf": false,
+  "gitattributes_narrow_rule": "research_outputs/sprint69_final_protocol_revision/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V3.json text eol=lf",
+  "formally_approved": false,
+  "protocol_locked": false
+}

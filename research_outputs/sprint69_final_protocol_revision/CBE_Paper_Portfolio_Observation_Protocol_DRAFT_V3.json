@@ -1,0 +1,130 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V3",
+  "protocol_version": "3.0.0-DRAFT",
+  "status": "DRAFT_NOT_LOCKED",
+  "formal_approval": false,
+  "protocol_locked": false,
+  "activation_authorized": false,
+  "actual_observation_start": null,
+  "actual_observation_end": null,
+  "supersedes_drafts": {
+    "draft_v1_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+    "draft_v2_canonical_sha256": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e"
+  },
+  "observation_calendar": {
+    "planned_minimum_duration_days": 180,
+    "fixed_elapsed_hours": 4320,
+    "interval_convention": "UTC half-open [start, end)",
+    "backdating_prohibited": true,
+    "pause_duration_counting_rule": "PROPOSED_PENDING_OPERATOR_APPROVAL",
+    "statistical_power_limitation": "180 days yields ~25 weekly reviews; correlated hourly/daily bars are not independent trials."
+  },
+  "capital_and_ledgers": {
+    "planned_capital_per_portfolio_usdt": "10000",
+    "total_planned_capital_usdt": "60000",
+    "independent_counterfactual_ledgers": true,
+    "zero_reserve_yield": true,
+    "actual_balances_initialized": false
+  },
+  "portfolios": [
+    {
+      "id": "PORTFOLIO_A_CASH_CONTROL",
+      "policy": "B0_CASH",
+      "targets": {
+        "USDT_RESERVE": "1.00"
+      }
+    },
+    {
+      "id": "PORTFOLIO_B_BTC_CONTROL",
+      "policy": "B1_BUY_AND_HOLD",
+      "targets": {
+        "BTCUSDT": "1.00"
+      }
+    },
+    {
+      "id": "PORTFOLIO_C_BALANCED_BTC",
+      "policy": "P0_R50_B5",
+      "targets": {
+        "BTCUSDT": "0.50",
+        "USDT_RESERVE": "0.50"
+      },
+      "review_hours": 168,
+      "deadband": "0.05"
+    },
+    {
+      "id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "policy": "R20_BTC_80_RESERVE_20",
+      "targets": {
+        "BTCUSDT": "0.80",
+        "USDT_RESERVE": "0.20"
+      },
+      "review_hours": 168,
+      "deadband": "0.05"
+    },
+    {
+      "id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "policy": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "targets": {
+        "BTCUSDT": "0.20",
+        "ETHUSDT": "0.20",
+        "SOLUSDT": "0.20",
+        "BNBUSDT": "0.20",
+        "USDT_RESERVE": "0.20"
+      },
+      "review_hours": 168,
+      "deadband": "0.05"
+    },
+    {
+      "id": "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL",
+      "policy": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "targets": {
+        "USDT_RESERVE": "0.50",
+        "RISKY_INVERSE_VOL_POOL": "0.50"
+      },
+      "max_single_risky_weight": "0.25",
+      "vol_window_returns": 168,
+      "min_contiguous_1h_candles": 169,
+      "review_hours": 168,
+      "deadband": "0.05"
+    }
+  ],
+  "quote_and_execution_contract": {
+    "quote_adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.2.0",
+    "execution_contract_identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-DRAFT",
+    "exchange_timestamp_required": true,
+    "exchange_timestamp_semantics": "BINANCE_MATCHING_ENGINE_EVENT_TIME_E",
+    "cost_model_proposed": "ASK*(1+0.0005) BUY, BID*(1-0.0005) SELL, 10 bps commission",
+    "liquidity_policy_proposed": "NO_PARTIAL_FILLS_CANCEL_ON_INSUFFICIENT_LIQUIDITY",
+    "approval_status": "PROPOSED_PENDING_OPERATOR_APPROVAL"
+  },
+  "storage_and_governance_contracts": {
+    "event_store_identity": "CBE-PAPER-EVENT-STORE-0.1.0",
+    "trusted_checkpoint_identity": "CBE-PAPER-TRUSTED-CHECKPOINT-0.1.0",
+    "immutable_storage_identity": "CBE-GOVERNANCE-IMMUTABLE-STORAGE-0.1.0",
+    "backup_identity": "CBE-GOVERNANCE-BACKUP-0.1.0",
+    "scientific_isolation_policy": "OPTION_B_PENDING_OPERATOR_GOVERNANCE_SIGN_OFF",
+    "scientific_gates_preserved": {
+      "Gate_A": "2027-03-14T20:00:00Z",
+      "Gate_B": "2027-06-12T20:00:00Z",
+      "Gate_C": "2027-07-01T00:00:00Z"
+    }
+  },
+  "scientific_evaluation_comparisons": [
+    "PORTFOLIO_C vs PORTFOLIO_B",
+    "PORTFOLIO_D vs PORTFOLIO_C",
+    "PORTFOLIO_E vs PORTFOLIO_D",
+    "PORTFOLIO_F vs PORTFOLIO_C",
+    "PORTFOLIO_A as zero-yield reserve control"
+  ],
+  "implementation_binding_manifest_sha256": "b2604863ebc338754c8f7bc68ea08ddff713426a9ea0f16457a98bed593666d6",
+  "unresolved_substantive_operator_decisions": [
+    "DECISION_A_DRAFT_V3_CONTENT",
+    "DECISION_B_EXECUTION_V3_PARAMETERS",
+    "DECISION_C_COST_MODEL_SPREAD_PLUS_5BPS",
+    "DECISION_D_LIQUIDITY_AND_MULTI_ASSET_INCOMPLETE_REBALANCE",
+    "DECISION_E_OFFHOST_BACKUP_PROVIDER",
+    "DECISION_F_RETENTION_AND_CHECKPOINT_CONFIG",
+    "DECISION_G_OPTION_B_OVERLAP_AND_VISIBILITY",
+    "DECISION_H_SPRINT70_DEPLOYMENT_AUTHORIZATION"
+  ]
+}

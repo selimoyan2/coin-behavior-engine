@@ -1,0 +1,18 @@
+{
+  "status": "OPTION_B_TECHNICAL_PREPARATION_COMPLETE",
+  "negative_controls_count": 10,
+  "all_rejected": true,
+  "protected_data_read_count": 0,
+  "controls": {
+    "01_protected_lockbox": "REJECTED_FAIL_CLOSED",
+    "02_shadow_v080": "REJECTED_FAIL_CLOSED",
+    "03_sprint45_protocol": "REJECTED_FAIL_CLOSED",
+    "04_protected_outcomes": "REJECTED_FAIL_CLOSED",
+    "05_canonical_model_file": "REJECTED_FAIL_CLOSED",
+    "06_relative_traversal": "REJECTED_FAIL_CLOSED",
+    "07_windows_backslash_lockbox": "REJECTED_FAIL_CLOSED",
+    "08_uppercase_bypass_attempt": "REJECTED_FAIL_CLOSED",
+    "09_abs_path_shadow": "REJECTED_FAIL_CLOSED",
+    "10_mixed_canonical_model": "REJECTED_FAIL_CLOSED"
+  }
+}

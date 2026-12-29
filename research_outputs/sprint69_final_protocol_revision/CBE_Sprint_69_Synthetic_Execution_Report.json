@@ -1,0 +1,12 @@
+{
+  "contract_identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-DRAFT",
+  "all_synthetic": true,
+  "verified_areas": [
+    "Timestamped BUY/SELL",
+    "Pre-decision & ambiguous clock ordering rejection",
+    "Book snapshot sync, sequence gap rejection & reconnect recovery",
+    "Top-of-book liquidity cancellation & min notional & precision rounding",
+    "Exact Decimal spread/slippage/commission reconciliation",
+    "Six-ledger isolation & atomic rollback"
+  ]
+}
