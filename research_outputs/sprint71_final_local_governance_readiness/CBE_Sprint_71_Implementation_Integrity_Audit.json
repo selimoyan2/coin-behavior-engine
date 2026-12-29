@@ -1,0 +1,161 @@
+{
+  "s70_binding_audit_count": 14,
+  "s70_audit_rows": [
+    {
+      "binding_key": "accounting_single_asset",
+      "path": "src/coin_behavior_engine/economic_engine/accounting.py",
+      "exists": true,
+      "s70_declared_sha256": "b4bc501d8098a06ac1bf5254b6822125545ad8ee055c7a6cd4735f872e44bbfe",
+      "current_working_sha256": "b4bc501d8098a06ac1bf5254b6822125545ad8ee055c7a6cd4735f872e44bbfe",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "accounting_multi_asset",
+      "path": "src/coin_behavior_engine/economic_engine/multi_asset.py",
+      "exists": true,
+      "s70_declared_sha256": "d521f1bd6779b131d117ab815806e19ddf3537b9dab7c8edeb431a27a903a3e4",
+      "current_working_sha256": "d521f1bd6779b131d117ab815806e19ddf3537b9dab7c8edeb431a27a903a3e4",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "da172e033713ae64a6bf9aa2f377ee5055d8b4c1",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "strategies_b0_b4",
+      "path": "src/coin_behavior_engine/economic_engine/strategies.py",
+      "exists": true,
+      "s70_declared_sha256": "0190e9ac2b13b4857ca397995350de74c07c316b8a4439f44d3220717697b55f",
+      "current_working_sha256": "0190e9ac2b13b4857ca397995350de74c07c316b8a4439f44d3220717697b55f",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "strategies_b5_e1_e5",
+      "path": "src/coin_behavior_engine/economic_engine/sprint59_strategies.py",
+      "exists": true,
+      "s70_declared_sha256": "735ad572c05d2a1e7cd9ca6039602bffc17feae2bf5d5ec1fcd616a914ddec4b",
+      "current_working_sha256": "735ad572c05d2a1e7cd9ca6039602bffc17feae2bf5d5ec1fcd616a914ddec4b",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "79314890baf349815d7f38980815fda762d78bd3",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "policies_p0_p4_r20_r50",
+      "path": "src/coin_behavior_engine/economic_engine/sprint62_runner.py",
+      "exists": true,
+      "s70_declared_sha256": "252b61d9e927f3386d663676a5ca5135f8a7b190bc54f2991b992992eef49cd9",
+      "current_working_sha256": "252b61d9e927f3386d663676a5ca5135f8a7b190bc54f2991b992992eef49cd9",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "b7d766881173d0c379daef091d8338a39b46b555",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "prospective_execution_v2",
+      "path": "src/coin_behavior_engine/economic_engine/paper_engine_v2.py",
+      "exists": true,
+      "s70_declared_sha256": "d9074b19ef2f43531941f00253ba149af03b6b860137cbc3f5c390cc79ad00b8",
+      "current_working_sha256": "d9074b19ef2f43531941f00253ba149af03b6b860137cbc3f5c390cc79ad00b8",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "77bc15c9ca1b227b1d567ab2da7f24bfaaccb7eb",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "event_store_v1",
+      "path": "src/coin_behavior_engine/economic_engine/paper_event_store.py",
+      "exists": true,
+      "s70_declared_sha256": "7384bfb85ca11aca1ec523899a53d143e36201a6f0c6cbbe7d6f53e2e18f31d8",
+      "current_working_sha256": "7384bfb85ca11aca1ec523899a53d143e36201a6f0c6cbbe7d6f53e2e18f31d8",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "77bc15c9ca1b227b1d567ab2da7f24bfaaccb7eb",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "public_spot_quote_adapter_v1",
+      "path": "src/coin_behavior_engine/economic_engine/public_spot_quote_adapter.py",
+      "exists": true,
+      "s70_declared_sha256": "43350b63b9447b011668256e43d5e8c213c487b57fa2b25cd2daf5356b3a102b",
+      "current_working_sha256": "3cb485ac32471dcdb53b6ee70f121b6c47dc89e0fd9781e078f1e121c4586952",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "174c5dc59a0a365a81e27b15675900ace640cfc9",
+      "present_in_prod_8105a93": true,
+      "classification": "UPDATED_IN_SPRINT71_CANDIDATE"
+    },
+    {
+      "binding_key": "timestamped_quote_adapter_v3_and_exec",
+      "path": "src/coin_behavior_engine/economic_engine/timestamped_quote_adapter.py",
+      "exists": true,
+      "s70_declared_sha256": "0ed20368ce68a79ec81fa052090ae5967c8ec96bb99f1e8d880cb93a1dfa9d20",
+      "current_working_sha256": "4e5e31132a27064cdf68c1065c7898ad289609975abda131ffa6b8e0999beb3f",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+      "present_in_prod_8105a93": true,
+      "classification": "UPDATED_IN_SPRINT71_CANDIDATE"
+    },
+    {
+      "binding_key": "governance_storage_checkpoint_backup",
+      "path": "src/coin_behavior_engine/economic_engine/governance_storage_foundation.py",
+      "exists": true,
+      "s70_declared_sha256": "b7e73e6865999745f9c9e183bc7737328c00a0ed707003669f9c5b76cac4f360",
+      "current_working_sha256": "274613192d7cecd0cd8afa735eeae90f5a4a14608687b1a7426318c4af794a1b",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+      "present_in_prod_8105a93": true,
+      "classification": "UPDATED_IN_SPRINT71_CANDIDATE"
+    },
+    {
+      "binding_key": "operational_collector_foundation",
+      "path": "src/coin_behavior_engine/economic_engine/operational_collector.py",
+      "exists": true,
+      "s70_declared_sha256": "847f7b711d118ccb2a48c80a7b4f3ede81135b1bf538264c8b166adde26caa16",
+      "current_working_sha256": "847f7b711d118ccb2a48c80a7b4f3ede81135b1bf538264c8b166adde26caa16",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "08ae8ffae9f9d50179aff4950fb976ee69582200",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "multi_asset_collector_job",
+      "path": "src/coin_behavior_engine/economic_engine/multi_asset_collector_job.py",
+      "exists": true,
+      "s70_declared_sha256": "0e80c989a8d5a091335cb10d5dd5ccc63b17ead8cb352ed3a516f302166af048",
+      "current_working_sha256": "0e80c989a8d5a091335cb10d5dd5ccc63b17ead8cb352ed3a516f302166af048",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "economic_contracts",
+      "path": "src/coin_behavior_engine/economic_engine/contracts.py",
+      "exists": true,
+      "s70_declared_sha256": "277710039ae4c523fca0058c4fe0ee2b3d0a1c9c5ca6cd2963dafdce8632aa14",
+      "current_working_sha256": "277710039ae4c523fca0058c4fe0ee2b3d0a1c9c5ca6cd2963dafdce8632aa14",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "present_in_prod_8105a93": true,
+      "classification": "UNCHANGED_MATCH"
+    },
+    {
+      "binding_key": "economic_api_option_b_guard",
+      "path": "src/coin_behavior_engine/product/economic_api.py",
+      "exists": true,
+      "s70_declared_sha256": "c218e51c969f628c430985f8fb721c6ba0a6d336b855edd5536916b3d254f0e7",
+      "current_working_sha256": "f6d42c92a6fc0622a217a6c958665c6126cbcb39dec6934e392b26c6aa37f578",
+      "s70_declared_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+      "actual_last_modifying_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+      "present_in_prod_8105a93": true,
+      "classification": "UPDATED_IN_SPRINT71_CANDIDATE"
+    }
+  ],
+  "v5_transitive_closure_count": 16,
+  "v5_all_64hex_valid": true
+}

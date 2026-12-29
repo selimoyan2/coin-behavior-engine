@@ -1,0 +1,232 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V5",
+  "protocol_version": "5.0.0-DRAFT",
+  "status": "DRAFT_NOT_LOCKED",
+  "formal_protocol_approval": false,
+  "protocol_locked": false,
+  "activation_authorized": false,
+  "actual_observation_start": null,
+  "actual_observation_end": null,
+  "actual_campaign_id": null,
+  "previous_draft_lineage": {
+    "DRAFT_V1": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+    "DRAFT_V2": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e",
+    "DRAFT_V3": "52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde",
+    "DRAFT_V4": "4544c1cd116e95cf188bc6981a8bfd6b4be40fa422c149327052d5be016aaa64"
+  },
+  "operator_authorizations": [
+    "A71-01",
+    "A71-02",
+    "A71-03",
+    "A71-04",
+    "A71-05",
+    "A71-06",
+    "A71-07"
+  ],
+  "storage_governance": {
+    "storage_governance_mode": "LOCAL_ONLY_OPERATOR_ACCEPTED_RESIDUAL_RISK",
+    "overall_durability_class": "LOCAL_DURABILITY_WITHOUT_INDEPENDENT_IMMUTABILITY",
+    "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+    "external_backup_required": false,
+    "external_backup_enabled": false,
+    "external_worm_available": false,
+    "independent_offhost_checkpoint_available": false,
+    "retention_days_target": 730,
+    "residual_risk_ids": [
+      "R71-01",
+      "R71-02",
+      "R71-03",
+      "R71-04",
+      "R71-05",
+      "R71-06",
+      "R71-07",
+      "R71-08"
+    ]
+  },
+  "observation_calendar": {
+    "planned_duration_days": 180,
+    "fixed_elapsed_hours": 4320,
+    "interval_convention": "[start, end)",
+    "internal_timezone": "UTC",
+    "display_timezone": "Europe/Istanbul",
+    "review_interval_hours": 168,
+    "per_asset_absolute_weight_deadband": "0.05",
+    "automatic_extension_allowed": false
+  },
+  "portfolios": [
+    {
+      "id": "PORTFOLIO_A_CASH_CONTROL",
+      "policy": "B0_CASH",
+      "capital_usdt": "10000",
+      "targets": {
+        "USDT": "1.00"
+      }
+    },
+    {
+      "id": "PORTFOLIO_B_BTC_CONTROL",
+      "policy": "B1_BUY_AND_HOLD",
+      "capital_usdt": "10000",
+      "targets": {
+        "BTCUSDT": "1.00"
+      }
+    },
+    {
+      "id": "PORTFOLIO_C_BALANCED_BTC",
+      "policy": "P0_R50_B5",
+      "capital_usdt": "10000",
+      "targets": {
+        "BTCUSDT": "0.50",
+        "USDT": "0.50"
+      }
+    },
+    {
+      "id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "policy": "R20_BTC_80_RESERVE_20",
+      "capital_usdt": "10000",
+      "targets": {
+        "BTCUSDT": "0.80",
+        "USDT": "0.20"
+      }
+    },
+    {
+      "id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "policy": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "capital_usdt": "10000",
+      "targets": {
+        "BTCUSDT": "0.20",
+        "ETHUSDT": "0.20",
+        "SOLUSDT": "0.20",
+        "BNBUSDT": "0.20",
+        "USDT": "0.20"
+      }
+    },
+    {
+      "id": "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL",
+      "policy": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "capital_usdt": "10000",
+      "targets": {
+        "USDT": "0.50",
+        "RISKY_INVERSE_VOL": "0.50"
+      },
+      "max_single_risky_weight": "0.25",
+      "vol_window_returns": 168,
+      "min_contiguous_1h_candles": 169
+    }
+  ],
+  "execution_contract": {
+    "identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-OPERATOR-APPROVED-PARAMS",
+    "quote_adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.3.0",
+    "parameters_17": {
+      "max_decision_to_acquisition_delay_ms": "30000",
+      "max_acquisition_duration_ms": "10000",
+      "max_quote_age_ms": "5000",
+      "max_clock_uncertainty_ms": "2000",
+      "max_execution_eligibility_window_ms": "60000",
+      "max_acceptable_spread_bps": "50",
+      "max_book_sync_age_ms": "5000",
+      "max_retry_count": "2",
+      "retry_interval_ms": "1000",
+      "quote_reuse_policy": "COMMON_ELIGIBLE_QUOTE_ACROSS_INDEPENDENT_COUNTERFACTUAL_PORTFOLIOS_AT_SAME_DECISION_TS",
+      "min_displayed_quantity_policy": "REQUESTED_QTY_LTE_TOP_OF_BOOK_DISPLAYED_QTY",
+      "partial_fill_policy": "NO_PARTIAL_FILLS_CANCEL_ON_INSUFFICIENT_LIQUIDITY",
+      "missing_quote_policy": "CANCEL_EXECUTION_QUOTE_UNAVAILABLE_NO_HISTORICAL_FALLBACK",
+      "min_notional_usdt": "10",
+      "commission_bps": "10",
+      "additional_modeled_slippage_bps": "5",
+      "multi_asset_rebalance_sequencing": "SELLS_BEFORE_BUYS_DETERMINISTIC_ORDER_EXPLICIT_INCOMPLETE_REBALANCE_STATUS"
+    },
+    "cost_model": "BUY ask*1.0005, SELL bid*0.9995, commission 10 bps"
+  },
+  "finalized_five_rules": [
+    "PRECISION_DECIMAL_ROUND_DOWN_VERIFIED_STEP",
+    "FAILED_INITIAL_ALLOCATION_STAYS_CASH_NO_CLOCK_RESET",
+    "INCOMPLETE_REBALANCE_NO_CATCHUP_WAIT_168H",
+    "MISSING_VALUATION_EXPLICIT_UNAVAILABLE_NO_STALE_SUB",
+    "FIXED_4320H_CALENDAR_NO_AUTO_EXTENSION"
+  ],
+  "statistical_evaluation_contract": {
+    "contract_identity": "CBE-FINAL-STATISTICAL-EVALUATION-CONTRACT-1.0.0-PROPOSED",
+    "evaluator_identity": "CBE-PROSPECTIVE-STATISTICAL-EVALUATOR-0.1.0",
+    "status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+    "primary_comparisons": [
+      {
+        "hypothesis_id": "H_C_VS_B",
+        "portfolio_a": "PORTFOLIO_C_BALANCED_BTC",
+        "portfolio_b": "PORTFOLIO_B_BTC_CONTROL"
+      },
+      {
+        "hypothesis_id": "H_D_VS_B",
+        "portfolio_a": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+        "portfolio_b": "PORTFOLIO_B_BTC_CONTROL"
+      },
+      {
+        "hypothesis_id": "H_E_VS_D",
+        "portfolio_a": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+        "portfolio_b": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE"
+      },
+      {
+        "hypothesis_id": "H_F_VS_C",
+        "portfolio_a": "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL",
+        "portfolio_b": "PORTFOLIO_C_BALANCED_BTC"
+      }
+    ],
+    "portfolio_a_role": "NOMINAL_CASH_REFERENCE_UNDEFINED_SHARPE_NULL",
+    "parameters": {
+      "return_sampling_frequency": "DAILY_UTC_00_00_TO_00_00",
+      "annualization_days": 365,
+      "risk_free_rate_annual": 0.0,
+      "primary_test_statistic": "PAIRED_ANNUALIZED_SHARPE_DIFFERENCE",
+      "alternative_hypothesis": "TWO_SIDED",
+      "alpha": 0.05,
+      "confidence_level": 0.95,
+      "multiplicity_correction": "HOLM_BONFERRONI",
+      "bootstrap_method": "PAIRED_CIRCULAR_BLOCK_BOOTSTRAP",
+      "bootstrap_replications": 2000,
+      "block_length_days": 7,
+      "random_seed": 20261230,
+      "practical_sharpe_diff_threshold": 0.15,
+      "min_valid_daily_valuations": 120,
+      "min_common_paired_daily_returns": 120,
+      "max_missing_data_proportion": 0.15,
+      "min_observation_coverage": 0.8,
+      "max_permitted_integrity_incidents": 0,
+      "approval_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL"
+    },
+    "outcome_taxonomy": [
+      "STATISTICALLY_AND_PRACTICALLY_SUPPORTED",
+      "STATISTICALLY_SUPPORTED_PRACTICALLY_INSUFFICIENT",
+      "DESCRIPTIVE_ADVANTAGE_WITHOUT_STATISTICAL_SUPPORT",
+      "NO_DEMONSTRATED_INCREMENTAL_ADVANTAGE",
+      "EVIDENCE_OF_COMPARATIVE_DISADVANTAGE",
+      "INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE",
+      "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+      "INTEGRITY_REVIEW_REQUIRED",
+      "PROTOCOL_DEVIATION"
+    ],
+    "access_control": "Requires completed 4320h window, locked protocol, separate explicit final evaluation authorization, and Option B release conditions.",
+    "synthetic_verification_summary": {
+      "portfolio_a_sharpe": null,
+      "portfolio_a_sharpe_status": "UNDEFINED_ZERO_VOLATILITY",
+      "primary_comparisons_count": 4
+    }
+  },
+  "option_b_scientific_isolation": {
+    "visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+    "scientific_gates_preserved": {
+      "Gate_A": "2027-03-14T20:00:00Z",
+      "Gate_B": "2027-06-12T20:00:00Z",
+      "Gate_C": "2027-07-01T00:00:00Z"
+    },
+    "final_governance_approval": false
+  },
+  "implementation_binding_manifest_sha256": "367877761da3b21a8b3abe814da243a48614769231a30a446a6c9a6c5ef8e497",
+  "outstanding_operator_decisions": [
+    "PASSIVE_SPRINT72_DEPLOYMENT_AUTHORIZATION",
+    "FINAL_STATISTICAL_CONTRACT_APPROVAL",
+    "PORTFOLIO_B_FAILED_INITIAL_ALLOCATION_POLICY",
+    "FINAL_DRAFT_V5_CONTENT_APPROVAL",
+    "OPTION_B_FINAL_GOVERNANCE_APPROVAL",
+    "FORMAL_PROTOCOL_LOCK_AUTHORIZATION",
+    "SEPARATE_OBSERVATION_ACTIVATION_AUTHORIZATION"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "overall_classification": "LOCAL_DURABILITY_WITHOUT_INDEPENDENT_IMMUTABILITY",
+  "storage_governance_mode": "LOCAL_ONLY_OPERATOR_ACCEPTED_RESIDUAL_RISK",
+  "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+  "operator_authorization": "A71-03",
+  "risks_count": 8,
+  "risks": [
+    {
+      "id": "R71-01",
+      "description": "Complete VPS loss may destroy both primary data and local backups.",
+      "affected": "Event store + local backups",
+      "mitigation": "Persistent ext4 volume surviving container replacement",
+      "limitation": "Single VPS failure domain",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": true
+    },
+    {
+      "id": "R71-02",
+      "description": "Physical disk failure may destroy all data stored on the same physical device.",
+      "affected": "Primary DB + local backups",
+      "mitigation": "Managed host storage health monitoring",
+      "limitation": "No off-host disk redundancy",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": true
+    },
+    {
+      "id": "R71-03",
+      "description": "Privileged host compromise may permit alteration or deletion of database and backups.",
+      "affected": "DB + backups + checkpoints",
+      "mitigation": "Application hash-chain + least-privilege container mounts",
+      "limitation": "Root host access can overwrite local files",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": true
+    },
+    {
+      "id": "R71-04",
+      "description": "A sufficiently privileged attacker may replace the entire hash chain and local checkpoints.",
+      "affected": "Event hash chain + local checkpoints",
+      "mitigation": "Chained local checkpoints detect partial/accidental corruption",
+      "limitation": "No independent off-host terminal commitment",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": true
+    },
+    {
+      "id": "R71-05",
+      "description": "Local retention is not provider-enforced WORM.",
+      "affected": "730-day retention policy",
+      "mitigation": "Dry-run-default retention allowlist",
+      "limitation": "Application/OS-level only, not WORM",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": false
+    },
+    {
+      "id": "R71-06",
+      "description": "A local restore test does not demonstrate off-host disaster recovery.",
+      "affected": "Disaster recovery assurance",
+      "mitigation": "14-point isolated local restore test verified",
+      "limitation": "Same-host recovery only",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": false
+    },
+    {
+      "id": "R71-07",
+      "description": "Local snapshots may share the same failure domain.",
+      "affected": "Daily backups & checkpoints",
+      "mitigation": "Separate persistent backups/ directory",
+      "limitation": "Same physical VPS host",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": true
+    },
+    {
+      "id": "R71-08",
+      "description": "Local encryption with a locally accessible key does not protect against full host compromise.",
+      "affected": "Optional local encryption",
+      "mitigation": "Optional X25519 public-key envelope preserves off-host decryption key option",
+      "limitation": "Local key does not defend against root host compromise",
+      "operator_auth": "A71-03",
+      "can_invalidate_campaign": false
+    }
+  ]
+}

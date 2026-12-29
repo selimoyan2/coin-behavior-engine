@@ -1,0 +1,54 @@
+{
+  "backup_result": {
+    "backup_id": "syn_bak_20261230_001",
+    "backup_path": "C:\\Users\\selim\\AppData\\Local\\Temp\\tmpwqoh38cf\\cbe_local_gov\\backups\\syn_bak_20261230_001.sqlite3",
+    "manifest_path": "C:\\Users\\selim\\AppData\\Local\\Temp\\tmpwqoh38cf\\cbe_local_gov\\manifests\\syn_bak_20261230_001.manifest.json",
+    "checkpoint_path": "C:\\Users\\selim\\AppData\\Local\\Temp\\tmpwqoh38cf\\cbe_local_gov\\checkpoints\\CP-syn_bak_20261230_001.json",
+    "database_sha256": "45cd1d50823f404c85a2d3322ff3ecc6c0b13cf950b933715e7dba6a2036a40c",
+    "checkpoint_sha256": "7863bdcc472f346cb6223e25a4920dcc0354004a58f700f93b76c124ba1428e6",
+    "elapsed_ms": 35.18,
+    "manifest": {
+      "backup_id": "syn_bak_20261230_001",
+      "created_at_utc": "2026-12-29T23:16:33Z",
+      "schema_version": 1,
+      "source_database_identity": "CBE-PAPER-EVENT-STORE-0.1.0",
+      "event_count": 3,
+      "last_event_seq": 3,
+      "last_event_hash": "a8e78995b262baab65ee3d41cff406e7578c3bc4e9bed39cd63d04a144c36233",
+      "database_sha256": "45cd1d50823f404c85a2d3322ff3ecc6c0b13cf950b933715e7dba6a2036a40c",
+      "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V5",
+      "implementation_binding_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "integrity_check": "ok",
+      "storage_governance_mode": "LOCAL_ONLY_OPERATOR_ACCEPTED_RESIDUAL_RISK",
+      "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY"
+    },
+    "checkpoint": {
+      "checkpoint_id": "CP-syn_bak_20261230_001",
+      "campaign_id": "SYN-S71",
+      "event_seq": 3,
+      "event_count": 3,
+      "last_event_hash": "a8e78995b262baab65ee3d41cff406e7578c3bc4e9bed39cd63d04a144c36233",
+      "previous_checkpoint_id": null,
+      "previous_checkpoint_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "database_sha256": "45cd1d50823f404c85a2d3322ff3ecc6c0b13cf950b933715e7dba6a2036a40c",
+      "created_at_utc": "2026-12-29T23:16:33Z",
+      "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V5",
+      "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+      "checkpoint_sha256": "7863bdcc472f346cb6223e25a4920dcc0354004a58f700f93b76c124ba1428e6"
+    }
+  },
+  "restore_result": {
+    "status": "LOCAL_SYNTHETIC_RESTORE_VERIFIED",
+    "backup_id": "syn_bak_20261230_001",
+    "restored_path": "C:\\Users\\selim\\AppData\\Local\\Temp\\tmpwqoh38cf\\cbe_local_gov\\recovery\\restored_syn_bak_20261230_001.sqlite3",
+    "integrity_check": "ok",
+    "schema_version": 1,
+    "events_verified": 3,
+    "head_hash": "a8e78995b262baab65ee3d41cff406e7578c3bc4e9bed39cd63d04a144c36233",
+    "elapsed_ms": 52.74,
+    "is_offhost_disaster_recovery": false
+  },
+  "classification": "LOCAL_SYNTHETIC_RESTORE_VERIFIED",
+  "production_recovery_verified": false,
+  "offhost_disaster_recovery_verified": false
+}

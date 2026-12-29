@@ -1,0 +1,27 @@
+{
+  "checkpoint": {
+    "checkpoint_id": "CP-syn_bak_20261230_001",
+    "campaign_id": "SYN-S71",
+    "event_seq": 3,
+    "event_count": 3,
+    "last_event_hash": "a8e78995b262baab65ee3d41cff406e7578c3bc4e9bed39cd63d04a144c36233",
+    "previous_checkpoint_id": null,
+    "previous_checkpoint_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "database_sha256": "45cd1d50823f404c85a2d3322ff3ecc6c0b13cf950b933715e7dba6a2036a40c",
+    "created_at_utc": "2026-12-29T23:16:33Z",
+    "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V5",
+    "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+    "checkpoint_sha256": "7863bdcc472f346cb6223e25a4920dcc0354004a58f700f93b76c124ba1428e6"
+  },
+  "retention_dry_run_plan": {
+    "dry_run": true,
+    "retention_days": 730,
+    "min_keep_copies": 3,
+    "eligible_for_deletion": [],
+    "kept_backups": [
+      "syn_bak_20261230_001.sqlite3"
+    ]
+  },
+  "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+  "attacker_limitation": "Full root host compromise can replace local DB, local backups, and local checkpoints simultaneously."
+}

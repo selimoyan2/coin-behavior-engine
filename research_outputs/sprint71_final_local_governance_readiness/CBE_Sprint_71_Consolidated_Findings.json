@@ -1,0 +1,44 @@
+{
+  "new_findings": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 0,
+    "P3": 0
+  },
+  "inherited_sprint64_findings": [
+    {
+      "id": "F64-01",
+      "status": "RESOLVED_TECHNICALLY_PENDING_PROTOCOL_LOCK"
+    },
+    {
+      "id": "F64-02",
+      "status": "DRAFT_V5_PREPARED_PENDING_FINAL_APPROVAL_AND_LOCK"
+    },
+    {
+      "id": "F64-03",
+      "status": "LOCAL_WAL_AND_CHECKPOINT_VERIFIED_G10_V2_PENDING_PROD"
+    },
+    {
+      "id": "F64-04",
+      "status": "OPTION_B_SERVER_SIDE_VERIFIED_PENDING_FINAL_GOVERNANCE_APPROVAL"
+    },
+    {
+      "id": "F64-05",
+      "status": "RESOLVED_PRODUCTION_341_COMMON_1H_BARS"
+    },
+    {
+      "id": "F64-06",
+      "status": "SUPERSEDED_BY_OPERATOR_APPROVED_LOCAL_ONLY_PROFILE_WITH_ACCEPTED_RESIDUAL_RISKS_R71_01_TO_R71_08"
+    }
+  ],
+  "accepted_residual_risks": [
+    "R71-01",
+    "R71-02",
+    "R71-03",
+    "R71-04",
+    "R71-05",
+    "R71-06",
+    "R71-07",
+    "R71-08"
+  ]
+}

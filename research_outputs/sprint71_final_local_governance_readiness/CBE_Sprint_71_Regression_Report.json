@@ -1,0 +1,6 @@
+{
+  "read_only_prod_audit_sec": 2.074,
+  "synthetic_backup_elapsed_ms": 35.18,
+  "synthetic_restore_elapsed_ms": 52.74,
+  "required_test_groups_implemented": 25
+}

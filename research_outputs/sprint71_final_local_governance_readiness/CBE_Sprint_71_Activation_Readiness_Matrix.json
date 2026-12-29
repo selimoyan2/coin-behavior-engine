@@ -1,0 +1,109 @@
+{
+  "actual_verified_gates_satisfied": "7/14",
+  "projected_gates_after_deploy_and_operator_approvals": "14/14 (conditional on passive deploy + G03/G04/G08/G10_V2/G11/G12_V2/G14)",
+  "overall_status": "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
+  "gates": [
+    {
+      "id": "G01",
+      "original_definition": "Bağımsız Ekonomik Mimari Denetimi (Sprint 64)",
+      "current_official_status": "PASSED_INTERNAL_AUDIT",
+      "met_currently": true
+    },
+    {
+      "id": "G02",
+      "original_definition": "Portföy Politika SHA-256 Hash Bağlaması",
+      "current_official_status": "VERIFIED_IN_DRAFT_V2",
+      "met_currently": true
+    },
+    {
+      "id": "G03",
+      "original_definition": "Gözlem Protokolü DRAFT_V2 Operatör Onayı",
+      "current_official_status": "AWAITING_OPERATOR_APPROVAL",
+      "met_currently": false,
+      "activation_gate_status": "BLOCKED_PENDING_SEPARATE_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "G04",
+      "original_definition": "Resmi Protokol Kilidi (Protocol Lock)",
+      "current_official_status": "NOT_LOCKED",
+      "met_currently": false,
+      "activation_gate_status": "BLOCKED_PENDING_SEPARATE_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "G05",
+      "original_definition": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni",
+      "current_official_status": "AUTHORIZED_AND_ACTIVE",
+      "met_currently": true
+    },
+    {
+      "id": "G06",
+      "original_definition": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)",
+      "current_official_status": "MULTI_ASSET_WARMUP_ACQUIRED",
+      "met_currently": true
+    },
+    {
+      "id": "G07",
+      "original_definition": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)",
+      "current_official_status": "COMMON_169H_WARMUP_VERIFIED",
+      "met_currently": true
+    },
+    {
+      "id": "G08",
+      "original_definition": "İleriye Dönük Yürütme Sözleşmesi V2 Onayı",
+      "current_official_status": "DRAFT_REMEDIATION_AWAITING_APPROVAL",
+      "met_currently": false,
+      "activation_gate_status": "BLOCKED_PENDING_SEPARATE_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "G09",
+      "original_definition": "Yerel İşlemsel Olay Deposu (SQLite WAL) Doğrulaması",
+      "current_official_status": "LOCAL_TRANSACTIONAL_STORE_VERIFIED",
+      "met_currently": true
+    },
+    {
+      "id": "G10",
+      "original_definition": "Kalıcı Gözlem Saklama Altyapısı",
+      "current_official_status": "APPLICATION_WRITE_ONCE_ONLY",
+      "met_currently": false,
+      "revised_candidate_id": "G10_V2_LOCAL_PERSISTENCE_AND_TAMPER_EVIDENCE",
+      "original_worm_status": "SUPERSEDED_BY_OPERATOR_APPROVED_LOCAL_ONLY_PROFILE",
+      "technical_test_status": "LOCAL_SYNTHETIC_PASSED",
+      "operator_risk_acceptance_status": "GRANTED_A71_03",
+      "production_verification_status": "LOCAL_VERIFIED_PRODUCTION_ACCEPTANCE_PENDING",
+      "activation_gate_status": "BLOCKED_PENDING_PASSIVE_DEPLOY_AND_FINAL_LOCK"
+    },
+    {
+      "id": "G11",
+      "original_definition": "Çapraz Protokol Bilimsel İzolasyon Yönetişim Onayı (Seçenek B)",
+      "current_official_status": "AWAITING_OPERATOR_GOVERNANCE_REVIEW",
+      "met_currently": false,
+      "activation_gate_status": "OPTION_B_FINAL_GOVERNANCE_APPROVAL_PENDING"
+    },
+    {
+      "id": "G12",
+      "original_definition": "Yönetişim Şifreli Dış Yedekleme (CBE_GOV_BACKUP_DEST/KEY)",
+      "current_official_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+      "met_currently": false,
+      "revised_candidate_id": "G12_V2_LOCAL_BACKUP_AND_RECOVERY",
+      "original_external_backup_status": "SUPERSEDED_BY_OPERATOR_APPROVED_LOCAL_ONLY_PROFILE",
+      "technical_test_status": "LOCAL_SYNTHETIC_PASSED",
+      "actual_offhost_backup": "NOT_PERFORMED",
+      "actual_offhost_restore": "NOT_PERFORMED",
+      "production_verification_status": "LOCAL_VERIFIED_PRODUCTION_ACCEPTANCE_PENDING",
+      "activation_gate_status": "BLOCKED_PENDING_PASSIVE_DEPLOY_AND_FINAL_LOCK"
+    },
+    {
+      "id": "G13",
+      "original_definition": "Üretim Dağıtım Yetkisi",
+      "current_official_status": "DEPLOYED_INACTIVE_V17",
+      "met_currently": true
+    },
+    {
+      "id": "G14",
+      "original_definition": "Sanal Portföy Gözlem Aktivasyon Yetkisi",
+      "current_official_status": "NOT_AUTHORIZED",
+      "met_currently": false,
+      "activation_gate_status": "BLOCKED_PENDING_SEPARATE_OPERATOR_APPROVAL"
+    }
+  ]
+}

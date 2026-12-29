@@ -1,0 +1,8 @@
+{
+  "adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.3.0",
+  "new_live_connectivity_run_in_sprint71": false,
+  "reused_sprint70_live_evidence": "4/4 PASS (BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT)",
+  "what_exchange_event_time_E_proves": "Exact Binance matching-engine timestamp when the diff-depth update event containing book changes was generated.",
+  "what_exchange_event_time_E_does_not_prove": "Does NOT prove that every unchanged price level carried forward from the initial snapshot was individually submitted at timestamp E.",
+  "per_level_timestamps_fabricated": false
+}

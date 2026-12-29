@@ -1,0 +1,12 @@
+{
+  "status": "OPTION_B_FINAL_GOVERNANCE_APPROVAL_PENDING",
+  "server_side_visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+  "scientific_gates_preserved": {
+    "Gate_A": "2027-03-14T20:00:00Z",
+    "Gate_B": "2027-06-12T20:00:00Z",
+    "Gate_C": "2027-07-01T00:00:00Z"
+  },
+  "protected_scientific_outcomes_accessed": false,
+  "overlapping_studies_independent": false,
+  "remaining_requirement": "Explicit final Option B governance sign-off by operator."
+}

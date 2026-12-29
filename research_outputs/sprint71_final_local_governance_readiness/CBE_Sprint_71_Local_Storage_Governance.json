@@ -1,0 +1,30 @@
+{
+  "identity": "CBE-LOCAL-PERSISTENCE-GOVERNANCE-0.1.0",
+  "storage_governance_mode": "LOCAL_ONLY_OPERATOR_ACCEPTED_RESIDUAL_RISK",
+  "overall_durability_class": "LOCAL_DURABILITY_WITHOUT_INDEPENDENT_IMMUTABILITY",
+  "security_label": "APPLICATION_LEVEL_TAMPER_EVIDENCE_LOCAL_ONLY",
+  "external_backup_required": false,
+  "external_backup_enabled": false,
+  "external_backup_verified": false,
+  "external_worm_available": false,
+  "independent_offhost_checkpoint_available": false,
+  "optional_external_vars_not_mandatory": [
+    "CBE_GOV_BACKUP_DEST",
+    "CBE_GOV_BACKUP_KEY_ID",
+    "CBE_GOV_BACKUP_ENDPOINT",
+    "CBE_GOV_BACKUP_REGION"
+  ],
+  "production_persistent_mount": "cbe_paper_event_store_rw (ext4)",
+  "managed_subdirs": [
+    "database",
+    "backups",
+    "checkpoints",
+    "manifests",
+    "recovery",
+    "quarantine"
+  ],
+  "retention_days_target": 730,
+  "retention_default_mode": "DRY_RUN_ONLY",
+  "local_backup_cadence": "DAILY_PLUS_POST_REBALANCE_CHECKPOINT",
+  "production_backup_cron_installed": false
+}

@@ -1,0 +1,49 @@
+{
+  "audited_at_utc": "2026-12-29T23:16:31Z",
+  "read_only_audit_duration_sec": 2.074,
+  "production_url": "https://coin.ozelweb.com.tr",
+  "production_main_sha": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "production_runtime_sha": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "runtime_matches_expected_8105a93": true,
+  "health": {
+    "status": "healthy",
+    "service": "coin-behavior-engine",
+    "model_version": "CBE-0.7.0",
+    "model_status": "FROZEN",
+    "freeze_verified": true,
+    "worker_status": "DISABLED",
+    "worker_running": false,
+    "worker_configured_enabled": false,
+    "worker_state_source": "PRESERVED_HISTORICAL_STATE",
+    "worker_last_processed_bar": "2026-10-23T21:15:00Z",
+    "worker_status_label_tr": "Prospective Worker devre dışı",
+    "historical_worker_state_preserved": true,
+    "hash_chain_valid": true,
+    "last_processed_bar": "2026-10-23T21:15:00Z",
+    "last_prediction_age_sec": 5796092.0,
+    "prediction_count": 8432,
+    "timestamp": "2026-12-29T23:16:32Z",
+    "uptime_seconds": 1658.6
+  },
+  "paper_observation_active": false,
+  "actual_transaction_count": 0,
+  "post_mutation_403": 403,
+  "trading_route_403": 403,
+  "operational_market_data": {
+    "warmup_status": "MULTI_ASSET_OPERATIONAL_WARMUP_READY",
+    "common_contiguous_candle_count": 341,
+    "latest_closed_by_asset": {
+      "BTCUSDT": "2026-12-29T22:00:00Z",
+      "ETHUSDT": "2026-12-29T22:00:00Z",
+      "SOLUSDT": "2026-12-29T22:00:00Z",
+      "BNBUSDT": "2026-12-29T22:00:00Z"
+    }
+  },
+  "previous_drafts_preserved": {
+    "DRAFT_V1": true,
+    "DRAFT_V2": true,
+    "DRAFT_V3": true,
+    "DRAFT_V4": true
+  },
+  "backblaze_guide_status": "SUPERSEDED_FOR_NEW_PAPER_PORTFOLIO_PROTOCOL"
+}

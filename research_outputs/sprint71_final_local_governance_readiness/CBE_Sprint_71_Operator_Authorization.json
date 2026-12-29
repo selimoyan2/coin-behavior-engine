@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-12-29T23:16:31Z",
+  "authorizations_granted": {
+    "A71-01": "Remove mandatory Backblaze B2 and Amazon S3 dependencies from NEW prospective paper portfolio protocol.",
+    "A71-02": "Use local backup and recovery infrastructure on existing VPS and persistent storage architecture.",
+    "A71-03": "Accept residual risk associated with absence of independent off-host immutable storage.",
+    "A71-04": "Finalize the five substantive protocol proposals introduced in DRAFT_V4.",
+    "A71-05": "Create DRAFT_V5 while preserving all previous drafts and verify implementation integrity.",
+    "A71-06": "Revise G10 and G12 requirements under approved local-only storage governance model; prepare Option B for final acceptance.",
+    "A71-07": "Complete prospective final statistical evaluation contract before any observation begins."
+  },
+  "prohibited": [
+    "EXTERNAL_ACCOUNT_CREATION",
+    "EXTERNAL_BACKUP_UPLOAD",
+    "FORMAL_PROTOCOL_APPROVAL",
+    "PROTOCOL_LOCK",
+    "PAPER_PORTFOLIO_ACTIVATION",
+    "PRODUCTION_DEPLOYMENT",
+    "MAIN_BRANCH_MERGE",
+    "LIVE_QUOTE_CONNECTIVITY_TEST",
+    "REAL_TRADING"
+  ]
+}

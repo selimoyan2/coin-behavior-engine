@@ -1,0 +1,44 @@
+{
+  "proposal_1_precision_and_rounding": {
+    "status": "FINALIZED_UNDER_A71_04",
+    "rule": "Decimal ROUND_DOWN to verified instrument qty_step; fail-closed INSTRUMENT_METADATA_UNAVAILABLE if metadata missing; fee-inclusive cash guard prevents negative cash; execution price retains full Decimal precision.",
+    "verified_instrument_specs": {
+      "BTCUSDT": {
+        "qty_step": "0.00001",
+        "price_decimals": 2,
+        "min_notional_usdt": "10"
+      },
+      "ETHUSDT": {
+        "qty_step": "0.0001",
+        "price_decimals": 2,
+        "min_notional_usdt": "10"
+      },
+      "SOLUSDT": {
+        "qty_step": "0.001",
+        "price_decimals": 2,
+        "min_notional_usdt": "10"
+      },
+      "BNBUSDT": {
+        "qty_step": "0.001",
+        "price_decimals": 2,
+        "min_notional_usdt": "10"
+      }
+    }
+  },
+  "proposal_2_failed_initial_allocation": {
+    "status": "FINALIZED_UNDER_A71_04_WITH_PORTFOLIO_B_DECISION_NOTE",
+    "rule": "INITIAL_ALLOCATION_INCOMPLETE; failed legs remain in cash; 4320h clock never resets; Portfolios C-F re-evaluated at next 168h review; Portfolio B failed initial BTC acquisition requires explicit operator decision before lock (no unscheduled retry)."
+  },
+  "proposal_3_incomplete_rebalance": {
+    "status": "FINALIZED_UNDER_A71_04",
+    "rule": "No unscheduled catch-up trade; deterministic sells-before-buys; cancel ineligible legs; preserve remaining cash; re-evaluate at next 168h review; accounting invariant breach enters paused integrity review."
+  },
+  "proposal_4_missing_valuation": {
+    "status": "FINALIZED_UNDER_A71_04",
+    "rule": "CURRENT_PORTFOLIO_VALUATION_UNAVAILABLE when any held asset lacks fresh valuation; no zero/stale/future/interpolated substitution; last-known stale valuation displayed separately with explicit stale status; cash-only USDT nominal valuation disclaimer."
+  },
+  "proposal_5_pause_and_fixed_calendar": {
+    "status": "FINALIZED_UNDER_A71_04",
+    "rule": "Fixed 4320h [start, end) UTC calendar; paused intervals recorded without automatic extension or retroactive fill; insufficient evidence classified INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE."
+  }
+}

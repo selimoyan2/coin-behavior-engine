@@ -1,0 +1,66 @@
+{
+  "contract_identity": "CBE-FINAL-STATISTICAL-EVALUATION-CONTRACT-1.0.0-PROPOSED",
+  "evaluator_identity": "CBE-PROSPECTIVE-STATISTICAL-EVALUATOR-0.1.0",
+  "status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+  "primary_comparisons": [
+    {
+      "hypothesis_id": "H_C_VS_B",
+      "portfolio_a": "PORTFOLIO_C_BALANCED_BTC",
+      "portfolio_b": "PORTFOLIO_B_BTC_CONTROL"
+    },
+    {
+      "hypothesis_id": "H_D_VS_B",
+      "portfolio_a": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "portfolio_b": "PORTFOLIO_B_BTC_CONTROL"
+    },
+    {
+      "hypothesis_id": "H_E_VS_D",
+      "portfolio_a": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "portfolio_b": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE"
+    },
+    {
+      "hypothesis_id": "H_F_VS_C",
+      "portfolio_a": "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL",
+      "portfolio_b": "PORTFOLIO_C_BALANCED_BTC"
+    }
+  ],
+  "portfolio_a_role": "NOMINAL_CASH_REFERENCE_UNDEFINED_SHARPE_NULL",
+  "parameters": {
+    "return_sampling_frequency": "DAILY_UTC_00_00_TO_00_00",
+    "annualization_days": 365,
+    "risk_free_rate_annual": 0.0,
+    "primary_test_statistic": "PAIRED_ANNUALIZED_SHARPE_DIFFERENCE",
+    "alternative_hypothesis": "TWO_SIDED",
+    "alpha": 0.05,
+    "confidence_level": 0.95,
+    "multiplicity_correction": "HOLM_BONFERRONI",
+    "bootstrap_method": "PAIRED_CIRCULAR_BLOCK_BOOTSTRAP",
+    "bootstrap_replications": 2000,
+    "block_length_days": 7,
+    "random_seed": 20261230,
+    "practical_sharpe_diff_threshold": 0.15,
+    "min_valid_daily_valuations": 120,
+    "min_common_paired_daily_returns": 120,
+    "max_missing_data_proportion": 0.15,
+    "min_observation_coverage": 0.8,
+    "max_permitted_integrity_incidents": 0,
+    "approval_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL"
+  },
+  "outcome_taxonomy": [
+    "STATISTICALLY_AND_PRACTICALLY_SUPPORTED",
+    "STATISTICALLY_SUPPORTED_PRACTICALLY_INSUFFICIENT",
+    "DESCRIPTIVE_ADVANTAGE_WITHOUT_STATISTICAL_SUPPORT",
+    "NO_DEMONSTRATED_INCREMENTAL_ADVANTAGE",
+    "EVIDENCE_OF_COMPARATIVE_DISADVANTAGE",
+    "INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE",
+    "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+    "INTEGRITY_REVIEW_REQUIRED",
+    "PROTOCOL_DEVIATION"
+  ],
+  "access_control": "Requires completed 4320h window, locked protocol, separate explicit final evaluation authorization, and Option B release conditions.",
+  "synthetic_verification_summary": {
+    "portfolio_a_sharpe": null,
+    "portfolio_a_sharpe_status": "UNDEFINED_ZERO_VOLATILITY",
+    "primary_comparisons_count": 4
+  }
+}

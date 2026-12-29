@@ -1,0 +1,29 @@
+{
+  "sprint": "MASTER_SPRINT_71",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T23:16:31Z",
+  "file_count": 21,
+  "files": {
+    "CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V5.json": "9280f716918d2269cf965f1db28d29f4729cc7a2d41e3009c27525450276ef9b",
+    "CBE_Sprint_71_Activation_Readiness_Matrix.json": "fd87f862bbaa4772695a5284daf68d122a6f61b47f0220bb356cd00d2a4f7c11",
+    "CBE_Sprint_71_Baseline_And_Production_Audit.json": "17162de354749f768e717e610adb3359b3da847421addb037867d986efcc501c",
+    "CBE_Sprint_71_Consolidated_Findings.json": "26b8be914b9c2f7079dfd4c165a72d78b9cf663ab398e7cffbdb9881e1375850",
+    "CBE_Sprint_71_DRAFT_V5_Change_And_Binding_Manifest.json": "c6f93c3450c74f0592fbc33ff2678a1da37f3f13ee916466f48ab61dfbd75ead",
+    "CBE_Sprint_71_Final_Report.md": "3ab36429b466c61f1d2470a7d5ebbcb981cc12b24bb9776c89af229799b3fc72",
+    "CBE_Sprint_71_Final_Statistical_Evaluation_Contract.json": "13be4a6cbeaf062d1b58dcb5bb865ebdcf62a4edb23d5cf4fdf2af696b5a1e92",
+    "CBE_Sprint_71_Implementation_Integrity_Audit.json": "8a3750893d2e565019b766c722be579d26bdfe783e4b3f0e7d40e211ed87d870",
+    "CBE_Sprint_71_Local_Backup_Restore_Verification.json": "5bee14df3747a20093e8de5174710b6e4649fbe063447dffe8d1dca3d2f899ea",
+    "CBE_Sprint_71_Local_Checkpoint_And_Retention_Audit.json": "0730727c921f5a391a0b78e109289e2e175965f7438a0d4f342b050ea2fb07f9",
+    "CBE_Sprint_71_Local_Storage_Governance.json": "e7aa502052d9f1a0b7a1c757ca0909a57479ef4f549c375853b1d4c617a2338a",
+    "CBE_Sprint_71_Operator_Authorization.json": "797c54d891f126693c438e72017ad11f45a8a8f8a8470dc19f968deb2e378f25",
+    "CBE_Sprint_71_Operator_Decision_Package_TR.md": "c9fa72506c2b55d3d9ccc665a9df5a430f1981a416fcab32b98771d24ed2a66f",
+    "CBE_Sprint_71_Option_B_Final_Readiness_Review.json": "e77097777e2c47541781fca5159c06573e79c8ba9b3bbd7393ef8f4a4886f47c",
+    "CBE_Sprint_71_Production_Release_Preparation.md": "bf37c3485cbb2cfeb1931d00fc75427dc73865227014c1ba54150c8be422f248",
+    "CBE_Sprint_71_Protocol_Rule_Finalization.json": "405fbf3b5593d099e19725c5643cd8102399b581800700e8c2bc3aa9db7ac9a0",
+    "CBE_Sprint_71_Quote_Timestamp_Semantics_Audit.json": "f4fdf8e936d79e740d098eacdfceb1be970d7d461675636fa6d7c8c78fce2ebc",
+    "CBE_Sprint_71_Regression_Report.json": "d2161fef1073df9badcb66489cc091da70eb6f7c8f1eec081ba43ba68552bb88",
+    "CBE_Sprint_71_Residual_Risk_Register.json": "d951db0ccba8bb02b01f07205401f2fb1cd2af32d835def2fc42a8af4a77e5de",
+    "CBE_Sprint_71_Statistical_Evaluation_Explanation_TR.md": "3e535ad784d8dc98b02e3a3e70f8f2765c25419e71493098bf82542e8056bc9a",
+    "CBE_Sprint_71_Storage_Capacity_And_Recovery_Plan.md": "cc25d5e8831935b42b7582c9cafaa798de0d1b395bc2a20d9246c31f360a0b31"
+  }
+}
