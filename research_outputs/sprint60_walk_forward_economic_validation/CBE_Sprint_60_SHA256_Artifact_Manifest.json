@@ -1,0 +1,30 @@
+{
+  "sprint": "MASTER_SPRINT_60",
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "generated_at_utc": "2026-12-29T11:19:46Z",
+  "file_count": 22,
+  "files": {
+    "CBE_Sprint_60_Cost_Breakeven.json": "012b2b99055dfef12d14e51c8d5ccfe2fb20c6820ee1ede8d11afa5bfce8e213",
+    "CBE_Sprint_60_Execution_Delay_Analysis.json": "f8865edb2bbe9716fe1c9ddd3ec816551c22f52e14e923f28a46e2994e3a72cc",
+    "CBE_Sprint_60_Exposure_Comparison.json": "191f4981803e00342040cd9f7e1d91d4df5605d23c8eb73f10ec324eb9506517",
+    "CBE_Sprint_60_Fixed_Strategy_Results.csv": "cb067d22efba2d3f6e229a2fb9c810e0d08727bf01c1e8dd089b9d51dce46395",
+    "CBE_Sprint_60_Fold_Definitions.json": "44d52c7f2daf02d9212ff00544a99ca4611274c0485f66faf3753791e14024e0",
+    "CBE_Sprint_60_Future_Research_Recommendation.md": "97c60d9fef7d0fd84c067003ee8c09d018279596ca8c7da231b78180e68d088a",
+    "CBE_Sprint_60_Model_Lineage_Audit.json": "1fd55ec46a8b959d25f602d8580a967eab13fe8760c28234702e7844a538fd43",
+    "CBE_Sprint_60_Nested_Selection_Results.csv": "494088bff89e015f856eadbee87da68a92ec678421a238dba460d19bb80da70a",
+    "CBE_Sprint_60_Parameter_Stability.json": "759370c84236318f2578051ba9e6469859a36104684386387e7b9b76b568031b",
+    "CBE_Sprint_60_Passive_Benchmark_Audit.json": "791bcc85bb8fe43fcd5a7e3ef9a4fb40bafb672ed458f75003bc9f6943b1e65f",
+    "CBE_Sprint_60_Research_Overfitting_Audit.json": "e44c131edbf2d8275a19698b852f18446051c0c916a5761f30ac22483f3fcf77",
+    "CBE_Sprint_60_Research_Report.md": "c9ed2286bac2f7bfb3b98c361fbaf8098fce97596a55420486bf523aab2a6fc4",
+    "CBE_Sprint_60_Statistical_Evidence.json": "d55f2fe1c84edb9fa96f51bd6487d0f67dfbcaa95582548008b5bd10a21b887f",
+    "CBE_Sprint_60_Strategy_Disposition_Proposal.json": "14b4a8398f81abb13cbdb05a35469a7bb4639a1463e03db6faecab403fb9f55b",
+    "CBE_Sprint_60_Strategy_Stability_Scorecard.json": "ced48dac7845c4cb441fbaa1c1e8f9173fff1c3456092b43f94542681a6353a9",
+    "CBE_Sprint_60_Validation_Evidence.json": "8e552caed3af3f3de572c7e23a5361b909279fe3bd4302450beeeaa8c367b940",
+    "CBE_Sprint_60_Walk_Forward_Protocol.json": "b1af170d0de9bd390f33da9248b1c4f5ad70ca65fbacbbead2eca05c7021cd6d",
+    "visualizations/chronological_fold_performance.png": "3eae08b4b056c5416d7a5e7fd7b8f29c34eb316b4fa83a05958cad4b57b6f0f5",
+    "visualizations/cost_breakeven.png": "b04fa3fdd7bed636700acfc6dcd179f9a8cdfaa2b29f1abe81559a767b61670c",
+    "visualizations/execution_delay_sensitivity.png": "fe5d1f9a798e01619ff84b28f9571cea6e038b76fe3a0bdb265b65cecbcd1d92",
+    "visualizations/parameter_stability.png": "635f7fbd903214bf0b8236947ae8c068658d27031e4dae695cbe4e43da341eb8",
+    "visualizations/passive_vs_active_risk_return.png": "e807c9594745309fac706ece2fdb5b447a7a3e27bf41063635726a9830513f72"
+  }
+}

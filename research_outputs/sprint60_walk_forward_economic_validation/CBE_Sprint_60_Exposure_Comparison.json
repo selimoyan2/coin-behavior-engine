@@ -1,0 +1,187 @@
+{
+  "track_b_continuous_chained_2023_2026": {
+    "metrics": {
+      "INITIAL_CAPITAL": 10000.0,
+      "FINAL_MARKED_EQUITY": 25629.29,
+      "FINAL_LIQUIDATION_EQUIVALENT_EQUITY": 25629.29,
+      "TOTAL_RETURN": 1.562929,
+      "NET_RETURN": 1.562929,
+      "GROSS_RETURN": 1.912175,
+      "REALIZED_PNL": 15629.29,
+      "UNREALIZED_PNL": 0.0,
+      "TOTAL_COMMISSION": 2328.3,
+      "TOTAL_SLIPPAGE_IMPACT": 1164.16,
+      "TOTAL_EXECUTION_COST": 3492.46,
+      "MAXIMUM_DRAWDOWN": -0.373594,
+      "DRAWDOWN_PEAK_UTC": "2025-10-06T18:00:00Z",
+      "DRAWDOWN_TROUGH_UTC": "2026-06-25T13:00:00Z",
+      "DRAWDOWN_RECOVERY_UTC": null,
+      "DRAWDOWN_DURATION_HOURS": 9723,
+      "TIME_BELOW_PEAK_PCT": 0.990989,
+      "WORST_DAILY_RETURN": -0.076748,
+      "WORST_CLOSED_POSITION_PNL": -3939.85,
+      "ANNUALIZED_RETURN": 0.274803,
+      "ANNUALIZED_VOLATILITY": 0.294438,
+      "SHARPE_RATIO": 0.9695,
+      "SORTINO_RATIO": 1.3892,
+      "CALMAR_RATIO": 0.7356,
+      "PROFIT_FACTOR": 1.9909,
+      "CLOSED_POSITION_WIN_RATE": 0.4444,
+      "AVERAGE_WIN": 2616.81,
+      "AVERAGE_LOSS": -1051.5,
+      "EXPECTANCY_PER_CLOSED_POSITION": 578.86,
+      "ORDER_COUNT": 123,
+      "FILL_COUNT": 123,
+      "CLOSED_POSITION_COUNT": 27,
+      "PORTFOLIO_TURNOVER": 104.7812,
+      "TIME_IN_MARKET": 0.8549,
+      "AVERAGE_HOLDING_DURATION_HOURS": 1075.26,
+      "BENCHMARK_EXCESS_RETURN": null,
+      "RISK_FREE_RATE_ASSUMPTION": 0.0,
+      "ANNUALIZATION_CALENDAR_DAYS": 365,
+      "undefined_metric_reasons": {},
+      "AVERAGE_EXPOSURE": 0.559
+    },
+    "switching_events": [
+      {
+        "fold_id": "FOLD_2_2024",
+        "switch_timestamp_utc": "2024-01-01T00:00:00Z",
+        "from_strategy": "B5_STATIC_50PCT_BTC",
+        "to_strategy": "E1_TH_010",
+        "cash_before_switch": "8373.50478694",
+        "btc_before_switch": "0.19123877"
+      },
+      {
+        "fold_id": "FOLD_3_2025",
+        "switch_timestamp_utc": "2025-01-01T00:00:00Z",
+        "from_strategy": "E1_TH_010",
+        "to_strategy": "E2_VOL_50",
+        "cash_before_switch": "28746.53465398",
+        "btc_before_switch": "0E-8"
+      },
+      {
+        "fold_id": "FOLD_4_2026H1",
+        "switch_timestamp_utc": "2026-01-01T00:00:00Z",
+        "from_strategy": "E2_VOL_50",
+        "to_strategy": "B5_STATIC_50PCT_BTC",
+        "cash_before_switch": "0.00076651",
+        "btc_before_switch": "0.28886779"
+      },
+      {
+        "fold_id": "FOLD_5_2026_ASSESS",
+        "switch_timestamp_utc": "2026-07-01T00:00:00Z",
+        "from_strategy": "B5_STATIC_50PCT_BTC",
+        "to_strategy": "E1_TH_020",
+        "cash_before_switch": "11203.61656329",
+        "btc_before_switch": "0.16604364"
+      }
+    ]
+  },
+  "continuous_b5_2023_2026": {
+    "INITIAL_CAPITAL": 10000.0,
+    "FINAL_MARKED_EQUITY": 21543.37,
+    "FINAL_LIQUIDATION_EQUIVALENT_EQUITY": 21527.75,
+    "TOTAL_RETURN": 1.154337,
+    "NET_RETURN": 1.154337,
+    "GROSS_RETURN": 1.157012,
+    "REALIZED_PNL": 6439.41,
+    "UNREALIZED_PNL": 5103.96,
+    "TOTAL_COMMISSION": 17.83,
+    "TOTAL_SLIPPAGE_IMPACT": 8.92,
+    "TOTAL_EXECUTION_COST": 26.75,
+    "MAXIMUM_DRAWDOWN": -0.303474,
+    "DRAWDOWN_PEAK_UTC": "2025-10-06T18:00:00Z",
+    "DRAWDOWN_TROUGH_UTC": "2026-06-25T13:00:00Z",
+    "DRAWDOWN_RECOVERY_UTC": null,
+    "DRAWDOWN_DURATION_HOURS": 9723,
+    "TIME_BELOW_PEAK_PCT": 0.988986,
+    "WORST_DAILY_RETURN": -0.060881,
+    "WORST_CLOSED_POSITION_PNL": null,
+    "ANNUALIZED_RETURN": 0.21895,
+    "ANNUALIZED_VOLATILITY": 0.232272,
+    "SHARPE_RATIO": 0.9667,
+    "SORTINO_RATIO": 1.5039,
+    "CALMAR_RATIO": 0.7215,
+    "PROFIT_FACTOR": null,
+    "CLOSED_POSITION_WIN_RATE": null,
+    "AVERAGE_WIN": null,
+    "AVERAGE_LOSS": null,
+    "EXPECTANCY_PER_CLOSED_POSITION": null,
+    "ORDER_COUNT": 11,
+    "FILL_COUNT": 11,
+    "CLOSED_POSITION_COUNT": 0,
+    "PORTFOLIO_TURNOVER": 0.8589,
+    "TIME_IN_MARKET": 1.0,
+    "AVERAGE_HOLDING_DURATION_HOURS": null,
+    "BENCHMARK_EXCESS_RETURN": null,
+    "RISK_FREE_RATE_ASSUMPTION": 0.0,
+    "ANNUALIZATION_CALENDAR_DAYS": 365,
+    "undefined_metric_reasons": {
+      "closed_position_win_rate": "NO_CLOSED_POSITIONS",
+      "profit_factor": "NO_CLOSED_POSITIONS"
+    },
+    "cancelled_gap_orders_count": 0,
+    "execution_delay_bars": 0,
+    "cost_scenario": "SCENARIO_BASE_COST",
+    "strategy_identity": "B5_STATIC_50PCT_BTC",
+    "strategy_version": "1.0.0",
+    "simulation_id": "S60_CONT_B5_2023_2026"
+  },
+  "fold_exposure_summary": {
+    "B1_BUY_AND_HOLD": {
+      "mean_fold_exposure": 0.9998,
+      "median_fold_return_pct": 10.74,
+      "worst_fold_drawdown_pct": -40.31
+    },
+    "B4_VOLATILITY_CONTROL": {
+      "mean_fold_exposure": 0.8925,
+      "median_fold_return_pct": 6.59,
+      "worst_fold_drawdown_pct": -38.04
+    },
+    "B5_STATIC_50PCT_BTC": {
+      "mean_fold_exposure": 0.5075,
+      "median_fold_return_pct": 6.84,
+      "worst_fold_drawdown_pct": -21.97
+    },
+    "P25_INITIAL_25PCT_BTC": {
+      "mean_fold_exposure": 0.2955,
+      "median_fold_return_pct": 2.69,
+      "worst_fold_drawdown_pct": -11.82
+    },
+    "P50_INITIAL_50PCT_BTC": {
+      "mean_fold_exposure": 0.5516,
+      "median_fold_return_pct": 5.37,
+      "worst_fold_drawdown_pct": -21.21
+    },
+    "P75_INITIAL_75PCT_BTC": {
+      "mean_fold_exposure": 0.7833,
+      "median_fold_return_pct": 8.06,
+      "worst_fold_drawdown_pct": -31.0
+    },
+    "E1_TREND_HYSTERESIS": {
+      "mean_fold_exposure": 0.5352,
+      "median_fold_return_pct": 3.01,
+      "worst_fold_drawdown_pct": -33.48
+    },
+    "E2_TREND_VOLATILITY_EXPOSURE": {
+      "mean_fold_exposure": 0.5371,
+      "median_fold_return_pct": 3.34,
+      "worst_fold_drawdown_pct": -25.52
+    },
+    "E3_MULTI_HORIZON_CONFIRMATION": {
+      "mean_fold_exposure": 0.3981,
+      "median_fold_return_pct": -1.5,
+      "worst_fold_drawdown_pct": -44.31
+    },
+    "E4_SELECTIVE_PARTICIPATION": {
+      "mean_fold_exposure": 0.4453,
+      "median_fold_return_pct": 5.01,
+      "worst_fold_drawdown_pct": -28.68
+    },
+    "E5_FORECAST_AWARE_EXPOSURE": {
+      "mean_fold_exposure": 0.9487,
+      "median_fold_return_pct": -2.24,
+      "worst_fold_drawdown_pct": -37.94
+    }
+  }
+}

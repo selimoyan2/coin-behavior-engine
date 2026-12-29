@@ -1,0 +1,46 @@
+{
+  "outer_folds": [
+    {
+      "fold_id": "FOLD_1_2023",
+      "inner_val_start_utc": "2022-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2023-01-01T00:00:00Z",
+      "outer_start_utc": "2023-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2024-01-01T00:00:00Z",
+      "e5_eligible": false,
+      "e5_ineligibility_reason": "E5_NOT_ELIGIBLE_IN_FOLD (earliest Sprint 59 chronological Ridge replica cutoff is 2024-01-01T00:00:00Z)"
+    },
+    {
+      "fold_id": "FOLD_2_2024",
+      "inner_val_start_utc": "2023-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2024-01-01T00:00:00Z",
+      "outer_start_utc": "2024-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2025-01-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_3_2025",
+      "inner_val_start_utc": "2024-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2025-01-01T00:00:00Z",
+      "outer_start_utc": "2025-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-01-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_4_2026H1",
+      "inner_val_start_utc": "2025-07-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2026-01-01T00:00:00Z",
+      "outer_start_utc": "2026-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-07-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_5_2026_ASSESS",
+      "inner_val_start_utc": "2026-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2026-07-01T00:00:00Z",
+      "outer_start_utc": "2026-07-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-11-15T22:00:00Z",
+      "e5_eligible": true
+    }
+  ],
+  "total_outer_folds": 5
+}
