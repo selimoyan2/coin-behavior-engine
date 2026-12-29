@@ -1,0 +1,67 @@
+{
+  "protocol_id": "CBE_SPRINT_61_MULTI_ASSET_CAPITAL_ALLOCATION_PROTOCOL_V1",
+  "sprint": "MASTER_SPRINT_61",
+  "engine_identity": "CBE-MULTI-ASSET-PORTFOLIO-0.1.0-RESEARCH",
+  "scientific_base_commit": "56c426d03bc903d8538da3b22943782fbccdc226",
+  "evidence_classification": "RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE",
+  "historical_reuse_disclosure": "BTCUSDT and Sprint 41 cross-asset series (ETHUSDT, SOLUSDT, BNBUSDT) through 2026-11-15T21:00:00Z were previously available in earlier sprints. Results are retrospective portfolio research and do NOT constitute independent prospective validation or proof of future profitability.",
+  "safety_invariants": {
+    "REAL_TRADING": "PERMANENTLY_PROHIBITED",
+    "SIMULATION_ONLY": true,
+    "LIVE_MODEL_INFERENCE": false,
+    "PRODUCTION_DEPLOYMENT": "STRICTLY_NOT_DEPLOYED",
+    "MAIN_BRANCH_MERGE": "NOT_AUTHORIZED",
+    "PROTECTED_OUTCOME_INSPECTION": "STRICTLY_NONE"
+  },
+  "universe": {
+    "assets": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT"],
+    "market_type": "SPOT_ONLY",
+    "quote_currency": "USDT",
+    "leverage_allowed": false,
+    "shorting_allowed": false,
+    "interest_or_staking_yield": 0.0,
+    "stablecoin_disclaimer": "USDT is a simulated quote-currency reserve, NOT risk-free cash or guaranteed USD.",
+    "selection_and_survivorship_bias_disclosure": "Fixed 4-asset large-cap crypto universe selected retrospectively; subject to survivorship and selection bias."
+  },
+  "physical_read_boundary": {
+    "max_allowed_candle_open_utc": "2026-11-15T21:00:00Z",
+    "exclusive_physical_read_boundary_utc": "2026-11-15T22:00:00Z",
+    "filter_enforced_at_parquet_read": true,
+    "synthetic_gap_repair_allowed": false
+  },
+  "allocation_constraints": {
+    "sum_weights_plus_reserve": 1.0,
+    "min_weight": 0.0,
+    "max_single_risky_asset_weight_multi_asset": 0.40,
+    "standard_reserve": 0.20,
+    "conservative_reserve": 0.50,
+    "p0_b5_exempt_from_multi_asset_cap": true,
+    "infeasible_allocation_behavior": "RETURN_INFEASIBLE_ALLOCATION_NEVER_SILENTLY_RELAX"
+  },
+  "rebalancing_and_execution": {
+    "initial_capital_usdt": 10000.0,
+    "primary_rebalance_interval_hours": 168,
+    "monthly_diagnostic_interval_hours": 720,
+    "deadband_type": "PER_ASSET_ABSOLUTE_WEIGHT_DEVIATION",
+    "deadband_threshold": 0.05,
+    "execution_timing": "NEXT_ELIGIBLE_CANDLE_OPEN_T_PLUS_1",
+    "simultaneous_rebalance_ordering": "SELLS_BEFORE_BUYS_DETERMINISTIC_ALPHABETICAL",
+    "missing_executable_price_policy": "CANCEL_ASSET_ORDER_NO_STALE_FILL",
+    "cost_scenarios": ["SCENARIO_ZERO_COST", "SCENARIO_LOW_COST", "SCENARIO_BASE_COST", "SCENARIO_STRESS_COST"]
+  },
+  "portfolio_policy_family": {
+    "P0_BTC_CASH_REFERENCE": "Exact B5_STATIC_50PCT_BTC convention (50% BTC, 50% USDT, weekly 168h, 0.05 deadband).",
+    "P1_MULTI_ASSET_EQUAL_WEIGHT": "20% USDT reserve + 20% each in BTC, ETH, SOL, BNB (weekly 168h, 0.05 per-asset deadband).",
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": "20% USDT reserve + 80% inverse 168h causal volatility weights capped at 40% per asset (weekly 168h, 0.05 deadband).",
+    "P3_MULTI_ASSET_RISK_BUDGET": "20% USDT reserve + 80% covariance-aware ERC risk budget on shrunk (lambda=0.20) 168h causal covariance capped at 40% per asset (weekly 168h, 0.05 deadband).",
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": "50% USDT reserve + 50% inverse 168h causal volatility weights capped at 25% per asset (exposure-matched 50% risky reserve vs P0/B5; weekly 168h, 0.05 deadband)."
+  },
+  "evaluation_windows": {
+    "FULL_ELIGIBLE_HISTORY": ["2022-01-08T00:00:00Z", "2026-11-15T22:00:00Z"],
+    "COMMON_ASSESSMENT": ["2026-07-01T00:00:00Z", "2026-11-15T22:00:00Z"],
+    "CALENDAR_SUBPERIODS": ["2022", "2023", "2024", "2025", "2026_YTD_NOV15"]
+  },
+  "primary_benchmark": "P0_BTC_CASH_REFERENCE",
+  "primary_metric": "DAILY_RETURN_SHARPE_AND_MAX_DRAWDOWN_UNDER_BASE_COST",
+  "statistical_policy": "Paired moving-block bootstrap on aligned daily portfolio returns (B=2000, L=10 days, seed=61001) with Holm-Bonferroni correction across P1-P4 vs P0_BTC_CASH_REFERENCE."
+}

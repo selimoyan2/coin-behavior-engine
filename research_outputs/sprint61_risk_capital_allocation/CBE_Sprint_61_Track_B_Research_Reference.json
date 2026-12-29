@@ -1,0 +1,38 @@
+{
+  "reference_identity": "CBE-DYNAMIC-SELECTION-0.1.0-RESEARCH-REFERENCE",
+  "source_sprint": "MASTER_SPRINT_60",
+  "source_commit": "56c426d03bc903d8538da3b22943782fbccdc226",
+  "evidence_classification": "RETROSPECTIVE_ADAPTIVE_WALK_FORWARD_RESEARCH",
+  "promoted": false,
+  "production_approved": false,
+  "simulation_only": true,
+  "continuous_period_utc": ["2023-01-01T00:00:00Z", "2026-11-15T22:00:00Z"],
+  "initial_capital_usdt": 10000.0,
+  "dynamic_selection_chained_metrics": {
+    "net_return_pct": 156.29,
+    "sharpe": 0.9695,
+    "max_drawdown_pct": -37.36,
+    "fills": 123,
+    "total_modeled_execution_costs_usdt": 3492.46
+  },
+  "b5_continuous_comparator_metrics": {
+    "net_return_pct": 115.43,
+    "sharpe": 0.9667,
+    "max_drawdown_pct": -30.35,
+    "fills": 11,
+    "total_modeled_execution_costs_usdt": 26.75
+  },
+  "preserved_fold_selection_decisions": {
+    "FOLD_1_2023": "B5_STATIC_50PCT_BTC (NO_ELIGIBLE_ACTIVE_STRATEGY_FALLBACK_B5)",
+    "FOLD_2_2024": "E1_TH_010",
+    "FOLD_3_2025": "E2_VOL_50",
+    "FOLD_4_2026H1": "B5_STATIC_50PCT_BTC (NO_ELIGIBLE_ACTIVE_STRATEGY_FALLBACK_B5)",
+    "FOLD_5_2026_ASSESS": "E1_TH_020"
+  },
+  "documented_limitations": [
+    "Higher observed net return (+156.29% vs +115.43%) but near-identical Sharpe (0.9695 vs 0.9667).",
+    "Materially worse maximum drawdown (-37.36% vs -30.35%) and 130x higher transaction costs ($3,492.46 vs $26.75).",
+    "High selection instability: no active candidate selected more than once, and 2 of 5 folds fell back to passive B5.",
+    "Retrospective adaptive research reuse; NOT validated dynamic selection superiority."
+  ]
+}
