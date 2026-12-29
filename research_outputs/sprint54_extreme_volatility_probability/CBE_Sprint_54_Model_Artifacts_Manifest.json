@@ -1,0 +1,29 @@
+{
+  "sprint": "54",
+  "models": {
+    "H4": {
+      "model_identity": "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint54_extreme_volatility_probability/models/CBE-NG-PROB-H4-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "1abb7e74867603afd3d25af76272115ad035c3065b8340b81d8c491d645a99ba",
+      "subprocess_reload_verified": true,
+      "max_abs_diff_p90": 0.0,
+      "max_abs_diff_p95": 0.0
+    },
+    "H12": {
+      "model_identity": "CBE-NG-PROB-H12-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint54_extreme_volatility_probability/models/CBE-NG-PROB-H12-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "bfa10522ccbad7a83a2231c65f8b6c04e70e46827d7485980a4ed57a4bef3d4a",
+      "subprocess_reload_verified": true,
+      "max_abs_diff_p90": 0.0,
+      "max_abs_diff_p95": 0.0
+    },
+    "H24": {
+      "model_identity": "CBE-NG-PROB-H24-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint54_extreme_volatility_probability/models/CBE-NG-PROB-H24-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "3e5619c97fa069d01dc8bb08c693a2a21eb03236d85323a0752e6d7da6aff907",
+      "subprocess_reload_verified": true,
+      "max_abs_diff_p90": 0.0,
+      "max_abs_diff_p95": 0.0
+    }
+  }
+}

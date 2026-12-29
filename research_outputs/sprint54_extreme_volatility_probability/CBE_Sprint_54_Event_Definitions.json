@@ -1,0 +1,73 @@
+{
+  "sprint": "54",
+  "quantile_interpolation_method": "linear",
+  "threshold_estimation_scope": "PURGED_TRAINING_2022_01_01_TO_2026_01_01_EXCL",
+  "horizons": {
+    "H4": {
+      "target_column": "fwd_realized_vol_4h_ann_pct",
+      "horizon_hours": 4,
+      "units": "annualized_pct",
+      "T90": 66.613048,
+      "T95": 88.510404,
+      "train_events": {
+        "E90": 3362,
+        "E95": 1681,
+        "n": 33615
+      },
+      "calibration_events": {
+        "E90": 336,
+        "E95": 148,
+        "n": 4340
+      },
+      "assessment_events": {
+        "E90": 131,
+        "E95": 65,
+        "n": 3306
+      }
+    },
+    "H12": {
+      "target_column": "fwd_realized_vol_12h_ann_pct",
+      "horizon_hours": 12,
+      "units": "annualized_pct",
+      "T90": 72.652281,
+      "T95": 90.878058,
+      "train_events": {
+        "E90": 3360,
+        "E95": 1680,
+        "n": 33599
+      },
+      "calibration_events": {
+        "E90": 295,
+        "E95": 146,
+        "n": 4332
+      },
+      "assessment_events": {
+        "E90": 84,
+        "E95": 36,
+        "n": 3298
+      }
+    },
+    "H24": {
+      "target_column": "fwd_realized_vol_24h_ann_pct",
+      "horizon_hours": 24,
+      "units": "annualized_pct",
+      "T90": 72.765912,
+      "T95": 90.579049,
+      "train_events": {
+        "E90": 3358,
+        "E95": 1679,
+        "n": 33575
+      },
+      "calibration_events": {
+        "E90": 304,
+        "E95": 129,
+        "n": 4320
+      },
+      "assessment_events": {
+        "E90": 68,
+        "E95": 50,
+        "n": 3286
+      }
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+  "sprint": "54",
+  "horizons": {
+    "H4": {
+      "E90": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.065782
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.065697
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.064557
+            }
+          },
+          "raw_assess_brier": 0.037591
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.066593
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.066567
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.065535
+            }
+          },
+          "raw_assess_brier": 0.037505
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.064828
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.064778
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.063663
+            }
+          },
+          "raw_assess_brier": 0.036887
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.064933
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.064779
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.063594
+            }
+          },
+          "raw_assess_brier": 0.03677
+        },
+        "pre_assessment_selected_candidate": "P2_F2_STACKED_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "E95": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.029805
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.029687
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.02873
+            }
+          },
+          "raw_assess_brier": 0.019051
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.030272
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.030215
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.029185
+            }
+          },
+          "raw_assess_brier": 0.019122
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.029249
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.028993
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.028217
+            }
+          },
+          "raw_assess_brier": 0.019032
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.028946
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.028885
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.027948
+            }
+          },
+          "raw_assess_brier": 0.019022
+        },
+        "pre_assessment_selected_candidate": "P2_F2_STACKED_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "coherence_selected": {
+        "raw_violation_count": 0,
+        "raw_violation_rate": 0.0,
+        "max_raw_violation": 0.0,
+        "final_violation_count": 0
+      },
+      "coherence_har_rv": {
+        "raw_violation_count": 0,
+        "raw_violation_rate": 0.0,
+        "max_raw_violation": 0.0,
+        "final_violation_count": 0
+      }
+    },
+    "H12": {
+      "E90": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.05277
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.052287
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.051159
+            }
+          },
+          "raw_assess_brier": 0.026367
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.05406
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.053787
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.051622
+            }
+          },
+          "raw_assess_brier": 0.025471
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.052915
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.052565
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.051401
+            }
+          },
+          "raw_assess_brier": 0.025063
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.052554
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.052463
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.051182
+            }
+          },
+          "raw_assess_brier": 0.025065
+        },
+        "pre_assessment_selected_candidate": "P2_F2_STACKED_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "E95": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.029519
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.029498
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.028352
+            }
+          },
+          "raw_assess_brier": 0.010981
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.030137
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.030187
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.028909
+            }
+          },
+          "raw_assess_brier": 0.010869
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.028356
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.028182
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.027396
+            }
+          },
+          "raw_assess_brier": 0.010711
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.027884
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.027846
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.026823
+            }
+          },
+          "raw_assess_brier": 0.010597
+        },
+        "pre_assessment_selected_candidate": "P2_F2_STACKED_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "coherence_selected": {
+        "raw_violation_count": 810,
+        "raw_violation_rate": 0.245603,
+        "max_raw_violation": 0.025679,
+        "final_violation_count": 0
+      },
+      "coherence_har_rv": {
+        "raw_violation_count": 69,
+        "raw_violation_rate": 0.020922,
+        "max_raw_violation": 0.016533,
+        "final_violation_count": 0
+      }
+    },
+    "H24": {
+      "E90": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.056015
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.056085
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.05366
+            }
+          },
+          "raw_assess_brier": 0.020774
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.05913
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.059311
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.055881
+            }
+          },
+          "raw_assess_brier": 0.020389
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.056472
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.056585
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.054826
+            }
+          },
+          "raw_assess_brier": 0.020194
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.056022
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.055921
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.053741
+            }
+          },
+          "raw_assess_brier": 0.020477
+        },
+        "pre_assessment_selected_candidate": "P2_F2_STACKED_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "E95": {
+        "B1_EWMA_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.025399
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.025692
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.023378
+            }
+          },
+          "raw_assess_brier": 0.014412
+        },
+        "B2_HAR_RV_PROB": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.026152
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.026401
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.024424
+            }
+          },
+          "raw_assess_brier": 0.014599
+        },
+        "P1_F2_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.023822
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.023529
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.022243
+            }
+          },
+          "raw_assess_brier": 0.014658
+        },
+        "P2_F2_STACKED_LOGIT": {
+          "selected": "C2_ISOTONIC",
+          "calibration_scores": {
+            "C0_UNCALIBRATED": {
+              "eligible": true,
+              "calibration_brier": 0.023654
+            },
+            "C1_SIGMOID_PLATT": {
+              "eligible": true,
+              "calibration_brier": 0.0235
+            },
+            "C2_ISOTONIC": {
+              "eligible": true,
+              "calibration_brier": 0.022357
+            }
+          },
+          "raw_assess_brier": 0.014704
+        },
+        "pre_assessment_selected_candidate": "P1_F2_LOGIT+C2_ISOTONIC",
+        "selection_basis": "CALIBRATION_PARTITION_BRIER_SCORE_ONLY"
+      },
+      "coherence_selected": {
+        "raw_violation_count": 14,
+        "raw_violation_rate": 0.00426,
+        "max_raw_violation": 0.012593,
+        "final_violation_count": 0
+      },
+      "coherence_har_rv": {
+        "raw_violation_count": 81,
+        "raw_violation_rate": 0.02465,
+        "max_raw_violation": 0.012132,
+        "final_violation_count": 0
+      }
+    }
+  }
+}

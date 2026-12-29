@@ -1,0 +1,83 @@
+{
+  "sprint": "54",
+  "horizons": {
+    "H4": {
+      "SIDEWAYS": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BULL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BEAR": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "HIGH_VOLATILITY": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "POSSIBLE_REVERSAL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "UNCERTAIN": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      }
+    },
+    "H12": {
+      "SIDEWAYS": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BULL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BEAR": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "HIGH_VOLATILITY": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "POSSIBLE_REVERSAL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "UNCERTAIN": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      }
+    },
+    "H24": {
+      "SIDEWAYS": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BULL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "TRENDING_BEAR": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "HIGH_VOLATILITY": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "POSSIBLE_REVERSAL": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      },
+      "UNCERTAIN": {
+        "n": 0,
+        "status": "SMALL_SAMPLE_DESCRIPTIVE_ONLY"
+      }
+    }
+  }
+}

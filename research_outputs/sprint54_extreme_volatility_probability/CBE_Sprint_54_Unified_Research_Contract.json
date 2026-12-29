@@ -1,0 +1,93 @@
+{
+  "contract_schema_version": "CBE_UNIFIED_PROBABILISTIC_RESEARCH_CONTRACT_1.0",
+  "scope": "OFFLINE_RESEARCH_ONLY_NOT_EXPOSED_IN_PRODUCTION_API_OR_DASHBOARD",
+  "is_live_prediction": false,
+  "production_approved": false,
+  "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+  "samples_by_horizon": {
+    "H4": {
+      "model_identity": "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+      "model_checksum": "1abb7e74867603afd3d25af76272115ad035c3065b8340b81d8c491d645a99ba",
+      "feature_schema": "NG-FEAT-2.0.0",
+      "forecast_horizon_hours": 4,
+      "forecast_origin_utc": "2026-11-15T17:00:00Z",
+      "target_definition": "fwd_realized_vol_4h_ann_pct",
+      "point_volatility_forecast": null,
+      "quantile_lower": 16.658377,
+      "quantile_upper": 89.062443,
+      "conformal_lower": 17.386731,
+      "conformal_upper": 88.334089,
+      "nominal_interval_coverage": 0.8,
+      "extreme_threshold_90": 66.613048,
+      "extreme_threshold_95": 88.510404,
+      "probability_exceedance_90": 0.097944,
+      "probability_exceedance_95": 0.0625,
+      "calibration_identity": {
+        "E90": "C2_ISOTONIC",
+        "E95": "C2_ISOTONIC",
+        "conformal": "SPLIT_CONFORMAL_CALIBRATION_2026_01_TO_06"
+      },
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "availability_status": "OFFLINE_RESEARCH_CONTRACT_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    },
+    "H12": {
+      "model_identity": "CBE-NG-PROB-H12-0.1.0-RESEARCH",
+      "model_checksum": "bfa10522ccbad7a83a2231c65f8b6c04e70e46827d7485980a4ed57a4bef3d4a",
+      "feature_schema": "NG-FEAT-2.0.0",
+      "forecast_horizon_hours": 12,
+      "forecast_origin_utc": "2026-11-15T09:00:00Z",
+      "target_definition": "fwd_realized_vol_12h_ann_pct",
+      "point_volatility_forecast": null,
+      "quantile_lower": 30.659877,
+      "quantile_upper": 101.991821,
+      "conformal_lower": 31.890349,
+      "conformal_upper": 100.761349,
+      "nominal_interval_coverage": 0.8,
+      "extreme_threshold_90": 72.652281,
+      "extreme_threshold_95": 90.878058,
+      "probability_exceedance_90": 0.3125,
+      "probability_exceedance_95": 0.15,
+      "calibration_identity": {
+        "E90": "C2_ISOTONIC",
+        "E95": "C2_ISOTONIC",
+        "conformal": "SPLIT_CONFORMAL_CALIBRATION_2026_01_TO_06"
+      },
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "availability_status": "OFFLINE_RESEARCH_CONTRACT_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    },
+    "H24": {
+      "model_identity": "CBE-NG-PROB-H24-0.1.0-RESEARCH",
+      "model_checksum": "3e5619c97fa069d01dc8bb08c693a2a21eb03236d85323a0752e6d7da6aff907",
+      "feature_schema": "NG-FEAT-2.0.0",
+      "forecast_horizon_hours": 24,
+      "forecast_origin_utc": "2026-11-14T21:00:00Z",
+      "target_definition": "fwd_realized_vol_24h_ann_pct",
+      "point_volatility_forecast": null,
+      "quantile_lower": 28.264761,
+      "quantile_upper": 90.452696,
+      "conformal_lower": 29.963328,
+      "conformal_upper": 88.754129,
+      "nominal_interval_coverage": 0.8,
+      "extreme_threshold_90": 72.765912,
+      "extreme_threshold_95": 90.579049,
+      "probability_exceedance_90": 0.170807,
+      "probability_exceedance_95": 0.060514,
+      "calibration_identity": {
+        "E90": "C2_ISOTONIC",
+        "E95": "C2_ISOTONIC",
+        "conformal": "SPLIT_CONFORMAL_CALIBRATION_2026_01_TO_06"
+      },
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "availability_status": "OFFLINE_RESEARCH_CONTRACT_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    }
+  }
+}

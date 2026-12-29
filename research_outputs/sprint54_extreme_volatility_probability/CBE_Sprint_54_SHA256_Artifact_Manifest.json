@@ -1,0 +1,93 @@
+{
+  "sprint": "54",
+  "generated_at_utc": "2026-12-29T07:06:17Z",
+  "artifact_count": 20,
+  "phase_timings_sec": {
+    "phase1_data_and_features_sec": 15.722,
+    "phase2_modeling_calibration_conformal_sec": 677.154,
+    "phase3_plots_sec": 0.958,
+    "total_sec": 694.79
+  },
+  "artifacts": {
+    "CBE_Sprint_54_Research_Report.md": {
+      "sha256": "da7d52bb5b6c59c20255facb18076a5597ac81616a654fe8ff490484b8f26852",
+      "size_bytes": 2704
+    },
+    "CBE_Sprint_54_Research_Protocol.json": {
+      "sha256": "fca07e3034d5aed0e917ab9940e83cb8f64ebe8a471f20b0355ef2b08e23cef2",
+      "size_bytes": 8724
+    },
+    "CBE_Sprint_54_Event_Definitions.json": {
+      "sha256": "420220ddbd2e14bc89e9232383233499353079c572f29915d1b0f6bf82e7e709",
+      "size_bytes": 1637
+    },
+    "CBE_Sprint_54_Data_Lineage.json": {
+      "sha256": "4840976a7b52c10de863761b8b88e42d086a8aa06c981dddd13ccb704469d12f",
+      "size_bytes": 1722
+    },
+    "CBE_Sprint_54_Probability_Model_Comparison.csv": {
+      "sha256": "b67ea31adb885e906f18852e55b898b8083b9731b481a77d8fdfeaaa7004a932",
+      "size_bytes": 6573
+    },
+    "CBE_Sprint_54_Probability_Calibration.json": {
+      "sha256": "bdd2f3f9653d2af55de2c77515682ae32acbf724d2ab46617e05c3d8005c835e",
+      "size_bytes": 15433
+    },
+    "CBE_Sprint_54_Reliability_Diagnostics.json": {
+      "sha256": "a7ab9013075ccf3ac0f79ef28d4364a93d43aa23f71cc85bbe3ce9e044d532ac",
+      "size_bytes": 14266
+    },
+    "CBE_Sprint_54_Statistical_Evidence.json": {
+      "sha256": "9c927619a9810ebf993e46ad59e2eef61458e6387cbf89629fcefc7d03a290bb",
+      "size_bytes": 15652
+    },
+    "CBE_Sprint_54_Conformal_Interval_Comparison.csv": {
+      "sha256": "b125fc86fa82696cc454f93990533c719de80b4ec99bdaad550e4b0e7ade99a1",
+      "size_bytes": 1017
+    },
+    "CBE_Sprint_54_Conformal_Calibration_Report.json": {
+      "sha256": "fab953f07dfe09d3ef331ab274d81a2beab70b5c6df119ee6145f1013f90230b",
+      "size_bytes": 7152
+    },
+    "CBE_Sprint_54_Regime_Robustness.json": {
+      "sha256": "dd6953abb48902acf1ddab68affbdd4ae25c2f6e1c1fadb58fcde82674bebce1",
+      "size_bytes": 1969
+    },
+    "CBE_Sprint_54_Model_Artifacts_Manifest.json": {
+      "sha256": "209501c3bb1e40f8fca0da12beb57c492cb2377472fba5fe99ed7882cd25a811",
+      "size_bytes": 1263
+    },
+    "CBE_Sprint_54_Unified_Research_Contract.json": {
+      "sha256": "7196400f198da6296b25bd2a88f25f86bd37d3eaa9019eb942936f1971fdb426",
+      "size_bytes": 3861
+    },
+    "CBE_Sprint_54_Prospective_Protocol_Draft.json": {
+      "sha256": "cb8955445076f83bb3444a83f9c4b944c374fe4cae0e2e3a17fec04085022080",
+      "size_bytes": 2770
+    },
+    "CBE_Sprint_54_Governance_Durability_Review.json": {
+      "sha256": "648a07bf207a89f2a018a1f6428bc7e0dc4b65daa5c149716ff3b0147a4838cb",
+      "size_bytes": 1279
+    },
+    "plots/01_reliability_curves.png": {
+      "sha256": "8abe35e13c2d9b32c2e4bbe07743a2c3c912b4fd92fc6073fead4dd5b4cca660",
+      "size_bytes": 148308
+    },
+    "plots/02_bss_comparison.png": {
+      "sha256": "54f3e243de9992a13db75638af965c89223301260231806d39ade39bbb1d0913",
+      "size_bytes": 39899
+    },
+    "plots/03_probability_distributions.png": {
+      "sha256": "40aa526eba8b2845e3009b3fd5f44ca7f8695ee38d75361fb41f8135e7f050e1",
+      "size_bytes": 48264
+    },
+    "plots/04_interval_coverage_vs_width.png": {
+      "sha256": "7a7c8807232e7cc50ae41bde04efe1d79c2126b00456fd98c2516507b4cfe850",
+      "size_bytes": 74749
+    },
+    "plots/05_paired_loss_confidence_intervals.png": {
+      "sha256": "b0ea54d863d6fb4d735604b28d164ac7ec47f29d2f724aa003d470ae24796b26",
+      "size_bytes": 39302
+    }
+  }
+}

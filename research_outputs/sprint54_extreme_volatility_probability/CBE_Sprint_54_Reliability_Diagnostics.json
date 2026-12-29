@@ -1,0 +1,491 @@
+{
+  "sprint": "54",
+  "horizons": {
+    "H4": {
+      "E90": {
+        "ece": 0.006681,
+        "mean_predicted_prob": 0.040902,
+        "observed_prevalence": 0.039625,
+        "sharpness_std": 0.037881,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 1042,
+            "positive_count": 9,
+            "mean_predicted_prob": 0.015507,
+            "observed_frequency": 0.008637,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 1770,
+            "positive_count": 69,
+            "mean_predicted_prob": 0.037,
+            "observed_frequency": 0.038983,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 441,
+            "positive_count": 38,
+            "mean_predicted_prob": 0.095309,
+            "observed_frequency": 0.086168,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 33,
+            "positive_count": 8,
+            "mean_predicted_prob": 0.147807,
+            "observed_frequency": 0.242424,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 15,
+            "positive_count": 6,
+            "mean_predicted_prob": 0.261995,
+            "observed_frequency": 0.4,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 2,
+            "positive_count": 1,
+            "mean_predicted_prob": 0.384615,
+            "observed_frequency": 0.5,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 3,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.655123,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          }
+        ]
+      },
+      "E95": {
+        "ece": 0.012581,
+        "mean_predicted_prob": 0.01211,
+        "observed_prevalence": 0.019661,
+        "sharpness_std": 0.025456,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 2755,
+            "positive_count": 40,
+            "mean_predicted_prob": 0.003965,
+            "observed_frequency": 0.014519,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 458,
+            "positive_count": 14,
+            "mean_predicted_prob": 0.044637,
+            "observed_frequency": 0.030568,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 79,
+            "positive_count": 9,
+            "mean_predicted_prob": 0.062265,
+            "observed_frequency": 0.113924,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 10,
+            "positive_count": 2,
+            "mean_predicted_prob": 0.187941,
+            "observed_frequency": 0.2,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 2,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.310345,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 2,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.625,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          }
+        ]
+      }
+    },
+    "H12": {
+      "E90": {
+        "ece": 0.018069,
+        "mean_predicted_prob": 0.024068,
+        "observed_prevalence": 0.02547,
+        "sharpness_std": 0.041041,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 2187,
+            "positive_count": 39,
+            "mean_predicted_prob": 0.005367,
+            "observed_frequency": 0.017833,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 710,
+            "positive_count": 26,
+            "mean_predicted_prob": 0.030685,
+            "observed_frequency": 0.03662,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 40,
+            "positive_count": 2,
+            "mean_predicted_prob": 0.072022,
+            "observed_frequency": 0.05,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 344,
+            "positive_count": 15,
+            "mean_predicted_prob": 0.108419,
+            "observed_frequency": 0.043605,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 14,
+            "positive_count": 1,
+            "mean_predicted_prob": 0.283824,
+            "observed_frequency": 0.071429,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 1,
+            "positive_count": 1,
+            "mean_predicted_prob": 0.368421,
+            "observed_frequency": 1.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 1,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.5,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 1,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.833333,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          }
+        ]
+      },
+      "E95": {
+        "ece": 0.006933,
+        "mean_predicted_prob": 0.012825,
+        "observed_prevalence": 0.010916,
+        "sharpness_std": 0.021023,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 2423,
+            "positive_count": 16,
+            "mean_predicted_prob": 0.003184,
+            "observed_frequency": 0.006603,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 567,
+            "positive_count": 8,
+            "mean_predicted_prob": 0.024611,
+            "observed_frequency": 0.014109,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 297,
+            "positive_count": 11,
+            "mean_predicted_prob": 0.062413,
+            "observed_frequency": 0.037037,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 5,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.134444,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 6,
+            "positive_count": 1,
+            "mean_predicted_prob": 0.236111,
+            "observed_frequency": 0.166667,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          }
+        ]
+      }
+    },
+    "H24": {
+      "E90": {
+        "ece": 0.011445,
+        "mean_predicted_prob": 0.02828,
+        "observed_prevalence": 0.020694,
+        "sharpness_std": 0.043549,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 2285,
+            "positive_count": 23,
+            "mean_predicted_prob": 0.007291,
+            "observed_frequency": 0.010066,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 618,
+            "positive_count": 16,
+            "mean_predicted_prob": 0.038196,
+            "observed_frequency": 0.02589,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 86,
+            "positive_count": 7,
+            "mean_predicted_prob": 0.084383,
+            "observed_frequency": 0.081395,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 295,
+            "positive_count": 22,
+            "mean_predicted_prob": 0.151534,
+            "observed_frequency": 0.074576,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 2,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.352113,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          }
+        ]
+      },
+      "E95": {
+        "ece": 0.008537,
+        "mean_predicted_prob": 0.007132,
+        "observed_prevalence": 0.015216,
+        "sharpness_std": 0.019125,
+        "bins": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.02,
+            "count": 2874,
+            "positive_count": 18,
+            "mean_predicted_prob": 0.000159,
+            "observed_frequency": 0.006263,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.02,
+            "bin_upper": 0.05,
+            "count": 81,
+            "positive_count": 5,
+            "mean_predicted_prob": 0.039125,
+            "observed_frequency": 0.061728,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.05,
+            "bin_upper": 0.1,
+            "count": 326,
+            "positive_count": 27,
+            "mean_predicted_prob": 0.058486,
+            "observed_frequency": 0.082822,
+            "sparse_bin": false
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "count": 5,
+            "positive_count": 0,
+            "mean_predicted_prob": 0.148938,
+            "observed_frequency": 0.0,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.35,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.35,
+            "bin_upper": 0.5,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.75,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          },
+          {
+            "bin_lower": 0.75,
+            "bin_upper": 1.0,
+            "count": 0,
+            "positive_count": 0,
+            "mean_predicted_prob": null,
+            "observed_frequency": null,
+            "sparse_bin": true
+          }
+        ]
+      }
+    }
+  }
+}
