@@ -153,10 +153,19 @@ def _load_btc_1h_from_operational_archive(btc_archive_dir: Optional[Path], now_m
         recent_files = files[-2:]
         dfs = [pd.read_parquet(f) for f in recent_files]
         df = pd.concat(dfs, ignore_index=True)
-        ts_col = "timestamp" if "timestamp" in df.columns else ("open_time" if "open_time" in df.columns else None)
-        if ts_col is None or "close" not in df.columns:
+        if "datetime" in df.columns:
+            ts = pd.to_datetime(df["datetime"], utc=True)
+        elif "timestamp" in df.columns:
+            ts = pd.to_datetime(df["timestamp"], utc=True)
+        elif "open_time" in df.columns:
+            if pd.api.types.is_integer_dtype(df["open_time"]):
+                ts = pd.to_datetime(df["open_time"], unit="ms", utc=True)
+            else:
+                ts = pd.to_datetime(df["open_time"], utc=True)
+        else:
             return []
-        ts = pd.to_datetime(df[ts_col], utc=True)
+        if "close" not in df.columns:
+            return []
         df = df.assign(_ts=ts).sort_values("_ts").drop_duplicates(subset=["_ts"])
         df = df.set_index("_ts")
         # Resample 5m bars to closed 1h bars (requires 12 bars per closed hour)
