@@ -1,0 +1,11 @@
+{
+  "dashboard_version": "V17",
+  "v16_modules_preserved": 25,
+  "new_v17_economic_workspace_module": "economic-platform (#economic-platform)",
+  "economic_workspace_views_count": 10,
+  "default_locale": "tr-TR",
+  "default_timezone": "Europe/Istanbul",
+  "internal_timezone": "UTC",
+  "simulation_only": true,
+  "observation_active": false
+}

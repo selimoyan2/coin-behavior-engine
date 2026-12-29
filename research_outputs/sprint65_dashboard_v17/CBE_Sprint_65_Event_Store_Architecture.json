@@ -1,0 +1,7 @@
+{
+  "identity": "CBE-PAPER-EVENT-STORE-0.1.0",
+  "schema_version": 1,
+  "storage_engine": "SQLite WAL (local filesystem only)",
+  "decimal_precision": "EXACT_TEXT_SERIALIZATION",
+  "append_only_hash_chain": true
+}

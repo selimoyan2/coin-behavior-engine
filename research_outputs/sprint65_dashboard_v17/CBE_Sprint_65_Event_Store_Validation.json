@@ -1,0 +1,13 @@
+{
+  "event_store_identity": "CBE-PAPER-EVENT-STORE-0.1.0",
+  "schema_version": 1,
+  "journal_mode": "WAL",
+  "decimal_text_serialization": true,
+  "atomic_commit_hash": "dd1355fad8c38eabde7f7b0a46764941dd1e16eed45c18078224dce7866e8ea6",
+  "duplicate_fill_rejected": true,
+  "rollback_verified": true,
+  "restart_recovery_chain_valid": true,
+  "synthetic_backup_sha256": "d8e185674af05260f21afbbc38f8c346cb0fd82606ae6300691fc875cba9ac0e",
+  "synthetic_restore_chain_valid": true,
+  "overall_status": "LOCAL_TRANSACTIONAL_STORE_VERIFIED"
+}

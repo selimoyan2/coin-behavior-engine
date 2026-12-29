@@ -1,0 +1,123 @@
+{
+  "count": 6,
+  "planned_total_usdt": 60000.0,
+  "balances_initialized": false,
+  "portfolios": [
+    {
+      "portfolio_id": "PORTFOLIO_A_CASH_CONTROL",
+      "display_name_tr": "Portföy A — Nakit Kontrol (100% USDT)",
+      "policy_ref": "B0_CASH",
+      "policy_hash_key": "strategies_b0_b4",
+      "description_tr": "%100 sanal USDT rezervi; sıfır faiz, sıfır getiri, periyodik işlem yok.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 1.0,
+        "BTCUSDT": 0.0,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "NONE (Periyodik işlem yok)",
+      "max_single_risky_cap": 0.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+      "display_name_tr": "Portföy B — BTC Al-ve-Tut Kontrol",
+      "policy_ref": "B1_BUY_AND_HOLD",
+      "policy_hash_key": "strategies_b0_b4",
+      "description_tr": "%100 BTCUSDT başlangıç spot girişi; ücret-duyarlı giriş, periyodik yeniden dengeleme yok.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.0,
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "NONE (Tek başlangıç girişi)",
+      "max_single_risky_cap": 1.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_C_BALANCED_BTC",
+      "display_name_tr": "Portföy C — Dengeli BTC / USDT (%50 / %50)",
+      "policy_ref": "P0_BTC_CASH_REFERENCE (R50 / B5)",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%50 BTCUSDT + %50 sanal USDT rezervi; 168 saatlik haftalık kontrol, %5 ölü bant.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.5,
+        "BTCUSDT": 0.5,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 ölü bant",
+      "max_single_risky_cap": 0.5
+    },
+    {
+      "portfolio_id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "display_name_tr": "Portföy D — Yüksek BTC Ağırlıklı (%80 / %20)",
+      "policy_ref": "R20_BTC_80_RESERVE_20",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%80 BTCUSDT + %20 sanal USDT rezervi; 168 saatlik haftalık kontrol, %5 ölü bant.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.2,
+        "BTCUSDT": 0.8,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 ölü bant",
+      "max_single_risky_cap": 0.8
+    },
+    {
+      "portfolio_id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "display_name_tr": "Portföy E — Eşit Ağırlıklı Çoklu Varlık",
+      "policy_ref": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%20 USDT rezervi + BTC, ETH, SOL, BNB için %20'şer eşit ağırlık; 168 saatlik haftalık kontrol.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.2,
+        "BTCUSDT": 0.2,
+        "ETHUSDT": 0.2,
+        "SOLUSDT": 0.2,
+        "BNBUSDT": 0.2
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 varlık başı ölü bant",
+      "max_single_risky_cap": 0.4
+    },
+    {
+      "portfolio_id": "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET",
+      "display_name_tr": "Portföy F — Muhafazakâr Ters-Volatilite Çoklu Varlık",
+      "policy_ref": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%50 sabit USDT rezervi + %50 nedensel 168 saatlik ters-volatilite dağılımı (varlık başı azami %25 tavan).",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "DYNAMIC_CAUSAL_INVERSE_VOL",
+      "target_weights": {
+        "USDT_RESERVE": 0.5,
+        "DYNAMIC_RISKY_POOL": 0.5,
+        "BTCUSDT": null,
+        "ETHUSDT": null,
+        "SOLUSDT": null,
+        "BNBUSDT": null
+      },
+      "target_weights_note_tr": "Riskli varlık ağırlıkları nedensel 168 saatlik volatilite verisi hazır olmadan hesaplanmaz (eşit ağırlık yerine konmaz).",
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 varlık başı ölü bant",
+      "max_single_risky_cap": 0.25
+    }
+  ]
+}

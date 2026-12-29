@@ -32,6 +32,19 @@ MODULE_REGISTRY: List[Dict[str, Any]] = [
         "order": 10,
         "description": "BTCUSDT tarihsel mum grafiği, rejim tespiti ve temel araştırma özeti.",
     },
+    {
+        "id": "economic-platform",
+        "name": "Ekonomik Yönetim",
+        "icon": "💼",
+        "group": "genel_bakis",
+        "group_name": "A. GENEL BAKIŞ",
+        "hash": "#economic-platform",
+        "enabled": True,
+        "auth_required": False,
+        "order": 15,
+        "description": "Dashboard V17 Pasif Simülasyon Odaklı Ekonomik Yönetim Platformu (6 Sanal Portföy, DRAFT_V2 Protokolü, Kanıt Kayıt Defteri ve Aktivasyon Kapısı).",
+        "aliases": ["economic", "ekonomik-yonetim", "paper-portfolios"],
+    },
 
     # B. PİYASA VERİLERİ (piyasa_verileri)
     {

@@ -1,0 +1,20 @@
+{
+  "base_prefix": "/api/economic/v1",
+  "http_methods_allowed": [
+    "GET"
+  ],
+  "write_or_activation_endpoints": 0,
+  "endpoints": [
+    "GET /api/economic/v1/status",
+    "GET /api/economic/v1/portfolios",
+    "GET /api/economic/v1/portfolios/{id}",
+    "GET /api/economic/v1/transactions",
+    "GET /api/economic/v1/performance",
+    "GET /api/economic/v1/risk",
+    "GET /api/economic/v1/costs",
+    "GET /api/economic/v1/evidence",
+    "GET /api/economic/v1/protocol",
+    "GET /api/economic/v1/data-readiness",
+    "GET /api/economic/v1/activation-readiness"
+  ]
+}

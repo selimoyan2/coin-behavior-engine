@@ -1,0 +1,198 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V2",
+  "protocol_version": "2.0.0-DRAFT",
+  "status": "DRAFT_NOT_LOCKED",
+  "protocol_locked": false,
+  "observation_active": false,
+  "actual_observation_start": "NOT_STARTED",
+  "supersedes_draft": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V1 (preserved byte-for-byte)",
+  "draft_v1_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+  "proposed_minimum_duration_days": 180,
+  "initial_capital_per_portfolio_usdt": 10000.0,
+  "total_proposed_virtual_capital_usdt": 60000.0,
+  "independent_ledgers": 6,
+  "portfolios": [
+    {
+      "portfolio_id": "PORTFOLIO_A_CASH_CONTROL",
+      "display_name_tr": "Portföy A — Nakit Kontrol (100% USDT)",
+      "policy_ref": "B0_CASH",
+      "policy_hash_key": "strategies_b0_b4",
+      "description_tr": "%100 sanal USDT rezervi; sıfır faiz, sıfır getiri, periyodik işlem yok.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 1.0,
+        "BTCUSDT": 0.0,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "NONE (Periyodik işlem yok)",
+      "max_single_risky_cap": 0.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+      "display_name_tr": "Portföy B — BTC Al-ve-Tut Kontrol",
+      "policy_ref": "B1_BUY_AND_HOLD",
+      "policy_hash_key": "strategies_b0_b4",
+      "description_tr": "%100 BTCUSDT başlangıç spot girişi; ücret-duyarlı giriş, periyodik yeniden dengeleme yok.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.0,
+        "BTCUSDT": 1.0,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "NONE (Tek başlangıç girişi)",
+      "max_single_risky_cap": 1.0
+    },
+    {
+      "portfolio_id": "PORTFOLIO_C_BALANCED_BTC",
+      "display_name_tr": "Portföy C — Dengeli BTC / USDT (%50 / %50)",
+      "policy_ref": "P0_BTC_CASH_REFERENCE (R50 / B5)",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%50 BTCUSDT + %50 sanal USDT rezervi; 168 saatlik haftalık kontrol, %5 ölü bant.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.5,
+        "BTCUSDT": 0.5,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 ölü bant",
+      "max_single_risky_cap": 0.5
+    },
+    {
+      "portfolio_id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "display_name_tr": "Portföy D — Yüksek BTC Ağırlıklı (%80 / %20)",
+      "policy_ref": "R20_BTC_80_RESERVE_20",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%80 BTCUSDT + %20 sanal USDT rezervi; 168 saatlik haftalık kontrol, %5 ölü bant.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.2,
+        "BTCUSDT": 0.8,
+        "ETHUSDT": 0.0,
+        "SOLUSDT": 0.0,
+        "BNBUSDT": 0.0
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 ölü bant",
+      "max_single_risky_cap": 0.8
+    },
+    {
+      "portfolio_id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "display_name_tr": "Portföy E — Eşit Ağırlıklı Çoklu Varlık",
+      "policy_ref": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%20 USDT rezervi + BTC, ETH, SOL, BNB için %20'şer eşit ağırlık; 168 saatlik haftalık kontrol.",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "STATIC_FIXED",
+      "target_weights": {
+        "USDT_RESERVE": 0.2,
+        "BTCUSDT": 0.2,
+        "ETHUSDT": 0.2,
+        "SOLUSDT": 0.2,
+        "BNBUSDT": 0.2
+      },
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 varlık başı ölü bant",
+      "max_single_risky_cap": 0.4
+    },
+    {
+      "portfolio_id": "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET",
+      "display_name_tr": "Portföy F — Muhafazakâr Ters-Volatilite Çoklu Varlık",
+      "policy_ref": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "policy_hash_key": "policies_p0_p4_r20_r50",
+      "description_tr": "%50 sabit USDT rezervi + %50 nedensel 168 saatlik ters-volatilite dağılımı (varlık başı azami %25 tavan).",
+      "evidence_classification": "PORTFOLIO_POLICY_DEFINITION",
+      "planned_initial_capital_usdt": 10000.0,
+      "target_allocation_mode": "DYNAMIC_CAUSAL_INVERSE_VOL",
+      "target_weights": {
+        "USDT_RESERVE": 0.5,
+        "DYNAMIC_RISKY_POOL": 0.5,
+        "BTCUSDT": null,
+        "ETHUSDT": null,
+        "SOLUSDT": null,
+        "BNBUSDT": null
+      },
+      "target_weights_note_tr": "Riskli varlık ağırlıkları nedensel 168 saatlik volatilite verisi hazır olmadan hesaplanmaz (eşit ağırlık yerine konmaz).",
+      "rebalance_schedule": "168 saat (Haftalık) — 0.05 varlık başı ölü bant",
+      "max_single_risky_cap": 0.25
+    }
+  ],
+  "policy_and_engine_sha256_bindings": {
+    "accounting_single_asset": {
+      "path": "src/coin_behavior_engine/economic_engine/accounting.py",
+      "sha256": "71168b8722c413d47e42f1095f956bba310b41c4e259e397a08fe3730a25d7cf"
+    },
+    "accounting_multi_asset": {
+      "path": "src/coin_behavior_engine/economic_engine/multi_asset.py",
+      "sha256": "e7ac7f939a37218cad09922e99e9c149f18bc4d88f3d019a8a385a96452a7892"
+    },
+    "strategies_b0_b4": {
+      "path": "src/coin_behavior_engine/economic_engine/strategies.py",
+      "sha256": "5d25991016fe6a435722346255ca82d017465947cc4a5191a10a94ba423aadbc"
+    },
+    "strategies_b5_e1_e5": {
+      "path": "src/coin_behavior_engine/economic_engine/sprint59_strategies.py",
+      "sha256": "9bb11c717d9f748c846333537b95bbc27ed3eaff9891a714a5eb2dd115c3d0f0"
+    },
+    "policies_p0_p4_r20_r50": {
+      "path": "src/coin_behavior_engine/economic_engine/sprint62_runner.py",
+      "sha256": "a15971e583e070743be216bfc875162b871f0e8b6a4e433af0d6e57e5d47f9c2"
+    },
+    "prospective_execution_v2": {
+      "path": "src/coin_behavior_engine/economic_engine/paper_engine_v2.py",
+      "sha256": "4350edc8cd742489a506435c306f7cf4f837a7ef1af313d357696ab6477cd090"
+    },
+    "event_store_v1": {
+      "path": "src/coin_behavior_engine/economic_engine/paper_event_store.py",
+      "sha256": "d9fd997e23ad6d07e856d90165a3dc4aee612182ecd20066fa11962d6e203ad1"
+    }
+  },
+  "prospective_execution_contract_v2": {
+    "decision_inputs": "Only market observations actually available at decision_time.",
+    "execution_reference": "First eligible post-decision public best bid/ask quote (BUY->ask, SELL->bid).",
+    "retrospective_t_plus_1_open_prohibited": true,
+    "max_quote_age_sec": 30.0,
+    "max_execution_window_sec": 300.0,
+    "clock_tolerance_sec": 2.0,
+    "spread_vs_slippage": "Observed half-spread explicitly separated from modeled slippage; zero double-counting.",
+    "missing_or_stale_quote_action": "CANCEL_VIRTUAL_ORDER_NO_BACKFILL"
+  },
+  "portfolio_f_warmup_requirements": {
+    "min_contiguous_closed_1h_candles": 169,
+    "valid_hourly_returns_required": 168,
+    "missing_interval_tolerance_in_warmup": 0,
+    "protected_scientific_data_prohibited": true,
+    "current_status": "PAPER_PORTFOLIO_WARMUP_NOT_READY"
+  },
+  "rebalancing_schedule": {
+    "primary_interval_hours": 168,
+    "per_asset_deadband": 0.05,
+    "ordering": "SELLS_BEFORE_BUYS"
+  },
+  "cost_scenario_primary": "SCENARIO_BASE_COST (10 bps comm + 5 bps slip per side)",
+  "event_store_contract": {
+    "identity": "CBE-PAPER-EVENT-STORE-0.1.0",
+    "schema_version": 1,
+    "mode": "SQLITE_WAL_LOCAL_ONLY"
+  },
+  "scientific_isolation": {
+    "option": "OPTION_B_PARTIAL_OVERLAP_REQUIRES_CONTROLS_AND_GOVERNANCE_SIGN_OFF",
+    "gates": {
+      "Gate_A": "2027-03-14T20:00:00Z",
+      "Gate_B": "2027-06-12T20:00:00Z",
+      "Gate_C": "2027-07-01T00:00:00Z"
+    }
+  }
+}

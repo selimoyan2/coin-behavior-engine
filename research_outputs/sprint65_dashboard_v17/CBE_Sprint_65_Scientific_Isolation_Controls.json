@@ -1,0 +1,6 @@
+{
+  "status": "TECHNICAL_CONTROLS_IMPLEMENTED",
+  "governance_sign_off": "AWAITING_OPERATOR_GOVERNANCE_REVIEW",
+  "protected_data_read_count": 0,
+  "path_allowlist_enforced": true
+}

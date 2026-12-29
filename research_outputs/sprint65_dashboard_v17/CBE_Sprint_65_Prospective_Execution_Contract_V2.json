@@ -1,0 +1,10 @@
+{
+  "decision_inputs": "Only market observations actually available at decision_time.",
+  "execution_reference": "First eligible post-decision public best bid/ask quote (BUY->ask, SELL->bid).",
+  "retrospective_t_plus_1_open_prohibited": true,
+  "max_quote_age_sec": 30.0,
+  "max_execution_window_sec": 300.0,
+  "clock_tolerance_sec": 2.0,
+  "spread_vs_slippage": "Observed half-spread explicitly separated from modeled slippage; zero double-counting.",
+  "missing_or_stale_quote_action": "CANCEL_VIRTUAL_ORDER_NO_BACKFILL"
+}

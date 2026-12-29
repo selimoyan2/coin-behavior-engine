@@ -1,0 +1,6 @@
+{
+  "test_suite": "tests/test_sprint65_dashboard_v17.py",
+  "scenarios_covered": 25,
+  "event_store_validation": "LOCAL_TRANSACTIONAL_STORE_VERIFIED",
+  "browser_verification": "PASSED"
+}

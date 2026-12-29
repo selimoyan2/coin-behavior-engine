@@ -26,6 +26,7 @@ from urllib.parse import parse_qs, urlparse
 
 from coin_behavior_engine.product.dashboard_api import ProductDashboardApiService
 from coin_behavior_engine.product.dashboard_ui import render_product_dashboard_html
+from coin_behavior_engine.product.economic_api import EconomicApiService
 from coin_behavior_engine.product.intelligence_api import MarketIntelligenceApiService
 from coin_behavior_engine.product.research_evidence_api import ResearchEvidenceApiService
 from coin_behavior_engine.product.ui import (
@@ -1386,6 +1387,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_html(HTTPStatus.OK, html)
             return
 
+        if url_path.startswith("/api/economic/v1"):
+            status_code, response_data = EconomicApiService.handle_request(url_path, query_params, method="GET")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/research"):
             status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="GET")
             self._send_response_json(status_code, response_data)
@@ -1550,6 +1556,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_json(HTTPStatus.BAD_REQUEST, {"error": "Bad Request", "message": f"Malformed JSON: {e}"})
             return
 
+        if url_path.startswith("/api/economic/v1"):
+            status_code, response_data = EconomicApiService.handle_request(url_path, query_params, method="POST")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/research"):
             status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")
             self._send_response_json(status_code, response_data)
@@ -1588,6 +1599,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_json(HTTPStatus.BAD_REQUEST, {"error": "Bad Request", "message": f"Malformed JSON: {e}"})
             return
 
+        if url_path.startswith("/api/economic/v1"):
+            status_code, response_data = EconomicApiService.handle_request(url_path, query_params, method="PATCH")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/research"):
             status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")
             self._send_response_json(status_code, response_data)
@@ -1607,6 +1623,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
         parsed_url = urlparse(self.path)
         url_path = parsed_url.path
         query_params = parse_qs(parsed_url.query)
+
+        if url_path.startswith("/api/economic/v1"):
+            status_code, response_data = EconomicApiService.handle_request(url_path, query_params, method="DELETE")
+            self._send_response_json(status_code, response_data)
+            return
 
         if url_path.startswith("/api/v1/research"):
             status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")

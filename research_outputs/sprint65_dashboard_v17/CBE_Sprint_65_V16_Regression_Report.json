@@ -1,0 +1,10 @@
+{
+  "v16_regression_checks": {
+    "dashboard_title": "Coin Behavior Engine | Araştırma Portalı & Piyasa İstihbaratı V17",
+    "v17_in_title": true,
+    "istanbul_tz_present": true,
+    "ohlc_canvas_present": true
+  },
+  "canonical_freeze": "29/29",
+  "status": "PASSED"
+}

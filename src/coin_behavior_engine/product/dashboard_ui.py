@@ -15,7 +15,7 @@ Provides a unified, responsive, dark-mode research workspace:
 from __future__ import annotations
 
 
-DASHBOARD_VERSION = "V16"
+DASHBOARD_VERSION = "V17"
 
 
 def render_product_dashboard_html() -> str:
@@ -9341,6 +9341,12 @@ def render_product_dashboard_html() -> str:
         render_operational_market_scripts,
         render_operational_market_styles,
     )
+    from coin_behavior_engine.product.economic_v17_ui import (
+        render_v17_economic_html,
+        render_v17_economic_nav_tab,
+        render_v17_economic_scripts,
+        render_v17_economic_styles,
+    )
 
     # Inject Navigation System V2 styles and dropdown contents
     html = html.replace("</style>", render_navigation_system_v2_styles() + "\n  </style>", 1)
@@ -9382,6 +9388,12 @@ def render_product_dashboard_html() -> str:
     strip_hook = "<!-- SPRINT49_4_UNIFIED_STRIP_HOOK -->"
     html = html.replace(strip_hook, render_operational_market_html(), 1)
     html = html.replace("</script>\n</body>", render_operational_market_scripts() + "\n</script>\n</body>", 1)
+
+    # Inject Sprint 65 Dashboard V17 Economic Intelligence Workspace (Inactive Simulation-Only)
+    html = html.replace("</style>", render_v17_economic_styles() + "\n  </style>", 1)
+    html = html.replace(pv_nav_hook, render_v17_economic_nav_tab() + "\n    " + pv_nav_hook, 1)
+    html = html.replace(main_hook, render_v17_economic_html() + "\n  " + main_hook, 1)
+    html = html.replace("</script>\n</body>", render_v17_economic_scripts() + "\n</script>\n</body>", 1)
 
     # Inject Navigation System V2 scripts
     html = html.replace("</script>\n</body>", render_navigation_system_v2_scripts() + "\n</script>\n</body>", 1)

@@ -1,0 +1,47 @@
+{
+  "evidence_type": "OPERATIONAL_METADATA",
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "collector_enabled": false,
+  "network_fetch_enabled": false,
+  "multi_asset_operational_data_ready": false,
+  "warmup_status": "PAPER_PORTFOLIO_WARMUP_NOT_READY",
+  "portfolio_f_min_contiguous_1h_candles": 169,
+  "instruments": [
+    {
+      "symbol": "BTCUSDT",
+      "timeframe": "1h",
+      "collector_status": "EXISTING_5MIN_INCREMENTAL_ARCHIVE",
+      "activated": true,
+      "network_fetch": true,
+      "warmup_ready": true,
+      "freshness": "OPERATIONAL_ARCHIVE_AVAILABLE"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "timeframe": "1h",
+      "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED",
+      "activated": false,
+      "network_fetch": false,
+      "warmup_ready": false,
+      "freshness": "NOT_INITIALIZED"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "timeframe": "1h",
+      "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED",
+      "activated": false,
+      "network_fetch": false,
+      "warmup_ready": false,
+      "freshness": "NOT_INITIALIZED"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "timeframe": "1h",
+      "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED",
+      "activated": false,
+      "network_fetch": false,
+      "warmup_ready": false,
+      "freshness": "NOT_INITIALIZED"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "read_only_api_enforced": true,
+  "parameterized_sql_queries": true,
+  "portfolio_id_allowlist_enforced": true,
+  "xss_html_escaping_applied": true,
+  "filesystem_paths_redacted": true,
+  "real_trading_403_preserved": true,
+  "status": "PASSED"
+}
