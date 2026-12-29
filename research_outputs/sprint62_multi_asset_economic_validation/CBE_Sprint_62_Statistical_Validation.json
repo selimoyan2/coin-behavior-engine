@@ -1,0 +1,199 @@
+{
+  "method": "paired_moving_block_bootstrap",
+  "replicates": 2000,
+  "seed": 62001,
+  "hypotheses": {
+    "H1": {
+      "label": "P2_MONTHLY_30D_vs_P2_WEEKLY",
+      "primary_L10": {
+        "n_days": 1414,
+        "block_len_days": 10,
+        "obs_ann_return_diff": 0.033007,
+        "ci95_ann_return_diff": [
+          -0.010054,
+          0.070932
+        ],
+        "raw_p_return_diff": 0.11644,
+        "obs_sharpe_diff": 0.0841,
+        "ci95_sharpe_diff": [
+          -0.0233,
+          0.1716
+        ],
+        "raw_p_sharpe_diff": 0.09895
+      },
+      "sensitivity_L20": {
+        "n_days": 1414,
+        "block_len_days": 20,
+        "obs_ann_return_diff": 0.033007,
+        "ci95_ann_return_diff": [
+          -0.008917,
+          0.06856
+        ],
+        "raw_p_return_diff": 0.09695,
+        "obs_sharpe_diff": 0.0841,
+        "ci95_sharpe_diff": [
+          -0.0172,
+          0.1678
+        ],
+        "raw_p_sharpe_diff": 0.07246
+      },
+      "outer_fold_sharpe_diffs": [
+        0.2607,
+        -0.0618,
+        0.0509,
+        0.0624,
+        0.0681
+      ],
+      "median_outer_fold_sharpe_diff": 0.0624,
+      "superiority_folds_of_5": 4,
+      "practical_acceptance": false,
+      "holm_adjusted_p_value": 0.3958,
+      "statistical_acceptance": false,
+      "overall_supported": false
+    },
+    "H2": {
+      "label": "P3_MONTHLY_30D_vs_P3_WEEKLY",
+      "primary_L10": {
+        "n_days": 1414,
+        "block_len_days": 10,
+        "obs_ann_return_diff": 0.005118,
+        "ci95_ann_return_diff": [
+          -0.040746,
+          0.042598
+        ],
+        "raw_p_return_diff": 0.81059,
+        "obs_sharpe_diff": 0.0041,
+        "ci95_sharpe_diff": [
+          -0.1106,
+          0.0983
+        ],
+        "raw_p_sharpe_diff": 0.94403
+      },
+      "sensitivity_L20": {
+        "n_days": 1414,
+        "block_len_days": 20,
+        "obs_ann_return_diff": 0.005118,
+        "ci95_ann_return_diff": [
+          -0.03638,
+          0.044281
+        ],
+        "raw_p_return_diff": 0.8096,
+        "obs_sharpe_diff": 0.0041,
+        "ci95_sharpe_diff": [
+          -0.1011,
+          0.0913
+        ],
+        "raw_p_sharpe_diff": 0.94103
+      },
+      "outer_fold_sharpe_diffs": [
+        0.0969,
+        0.0512,
+        0.1566,
+        0.0431,
+        -0.0738
+      ],
+      "median_outer_fold_sharpe_diff": 0.0512,
+      "superiority_folds_of_5": 4,
+      "practical_acceptance": false,
+      "holm_adjusted_p_value": 1.0,
+      "statistical_acceptance": false,
+      "overall_supported": false
+    },
+    "H3": {
+      "label": "P4_WEEKLY_vs_R50_WEEKLY",
+      "primary_L10": {
+        "n_days": 1414,
+        "block_len_days": 10,
+        "obs_ann_return_diff": -6.8e-05,
+        "ci95_ann_return_diff": [
+          -0.109936,
+          0.102692
+        ],
+        "raw_p_return_diff": 0.998,
+        "obs_sharpe_diff": -0.0524,
+        "ci95_sharpe_diff": [
+          -0.5004,
+          0.3695
+        ],
+        "raw_p_sharpe_diff": 0.81559
+      },
+      "sensitivity_L20": {
+        "n_days": 1414,
+        "block_len_days": 20,
+        "obs_ann_return_diff": -6.8e-05,
+        "ci95_ann_return_diff": [
+          -0.104177,
+          0.096584
+        ],
+        "raw_p_return_diff": 0.9985,
+        "obs_sharpe_diff": -0.0524,
+        "ci95_sharpe_diff": [
+          -0.481,
+          0.3492
+        ],
+        "raw_p_sharpe_diff": 0.8046
+      },
+      "outer_fold_sharpe_diffs": [
+        -0.0662,
+        -0.2287,
+        0.2651,
+        -0.2722,
+        -0.0028
+      ],
+      "median_outer_fold_sharpe_diff": -0.0662,
+      "superiority_folds_of_5": 1,
+      "practical_acceptance": false,
+      "holm_adjusted_p_value": 1.0,
+      "statistical_acceptance": false,
+      "overall_supported": false
+    },
+    "H4": {
+      "label": "P1_WEEKLY_vs_R20_WEEKLY",
+      "primary_L10": {
+        "n_days": 1414,
+        "block_len_days": 10,
+        "obs_ann_return_diff": 0.029369,
+        "ci95_ann_return_diff": [
+          -0.165141,
+          0.208136
+        ],
+        "raw_p_return_diff": 0.77611,
+        "obs_sharpe_diff": -0.0141,
+        "ci95_sharpe_diff": [
+          -0.5062,
+          0.4051
+        ],
+        "raw_p_sharpe_diff": 0.95052
+      },
+      "sensitivity_L20": {
+        "n_days": 1414,
+        "block_len_days": 20,
+        "obs_ann_return_diff": 0.029369,
+        "ci95_ann_return_diff": [
+          -0.180369,
+          0.188008
+        ],
+        "raw_p_return_diff": 0.76812,
+        "obs_sharpe_diff": -0.0141,
+        "ci95_sharpe_diff": [
+          -0.5029,
+          0.3669
+        ],
+        "raw_p_sharpe_diff": 0.95152
+      },
+      "outer_fold_sharpe_diffs": [
+        0.3102,
+        -0.2393,
+        0.2207,
+        -0.1156,
+        -0.3448
+      ],
+      "median_outer_fold_sharpe_diff": -0.1156,
+      "superiority_folds_of_5": 2,
+      "practical_acceptance": false,
+      "holm_adjusted_p_value": 1.0,
+      "statistical_acceptance": false,
+      "overall_supported": false
+    }
+  }
+}

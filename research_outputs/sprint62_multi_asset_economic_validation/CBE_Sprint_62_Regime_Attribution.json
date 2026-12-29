@@ -1,0 +1,310 @@
+{
+  "P0_BTC_CASH_REFERENCE": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 5666.75,
+      "mean_reserve_pct": 51.51
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -7841.71,
+      "mean_reserve_pct": 49.74
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 2324.6,
+      "mean_reserve_pct": 50.59
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 2404.06,
+      "mean_reserve_pct": 48.9
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3789.33,
+      "mean_reserve_pct": 48.34
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 5200.35,
+      "mean_reserve_pct": 48.52
+    }
+  },
+  "R20_BTC_80_RESERVE_20": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 14143.1,
+      "mean_reserve_pct": 19.43
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -20911.98,
+      "mean_reserve_pct": 18.8
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 5851.47,
+      "mean_reserve_pct": 18.51
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 5645.77,
+      "mean_reserve_pct": 18.15
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 7381.37,
+      "mean_reserve_pct": 17.37
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 10056.58,
+      "mean_reserve_pct": 17.77
+    }
+  },
+  "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 16100.74,
+      "mean_reserve_pct": 25.88
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -30016.66,
+      "mean_reserve_pct": 24.8
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 4935.77,
+      "mean_reserve_pct": 25.24
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": -80.47,
+      "mean_reserve_pct": 23.32
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 9875.41,
+      "mean_reserve_pct": 23.7
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 23177.76,
+      "mean_reserve_pct": 23.06
+    }
+  },
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 11971.52,
+      "mean_reserve_pct": 22.11
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -24547.55,
+      "mean_reserve_pct": 20.82
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3829.7,
+      "mean_reserve_pct": 21.01
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 868.42,
+      "mean_reserve_pct": 20.33
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 8185.02,
+      "mean_reserve_pct": 19.7
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 14823.58,
+      "mean_reserve_pct": 19.52
+    }
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 12493.64,
+      "mean_reserve_pct": 22.76
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -25407.86,
+      "mean_reserve_pct": 20.73
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3939.45,
+      "mean_reserve_pct": 21.28
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 1684.36,
+      "mean_reserve_pct": 20.66
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 8300.55,
+      "mean_reserve_pct": 19.58
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 16332.61,
+      "mean_reserve_pct": 19.38
+    }
+  },
+  "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 5363.17,
+      "mean_reserve_pct": 52.95
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -9724.49,
+      "mean_reserve_pct": 52.27
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 1798.16,
+      "mean_reserve_pct": 51.77
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 1757.55,
+      "mean_reserve_pct": 51.12
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 4316.57,
+      "mean_reserve_pct": 48.9
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 7722.24,
+      "mean_reserve_pct": 49.56
+    }
+  },
+  "RISK_MATCHED_BTC_TO_P4": {
+    "NEGATIVE_TREND__HIGH_VOL": {
+      "hours": 2979,
+      "days": 124.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 7281.64,
+      "mean_reserve_pct": 46.23
+    },
+    "NEGATIVE_TREND__LOW_VOL": {
+      "hours": 7477,
+      "days": 311.5,
+      "sparse_warning": false,
+      "net_pnl_usdt": -10876.58,
+      "mean_reserve_pct": 44.06
+    },
+    "NEUTRAL_TREND__HIGH_VOL": {
+      "hours": 1558,
+      "days": 64.9,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3245.43,
+      "mean_reserve_pct": 44.32
+    },
+    "NEUTRAL_TREND__LOW_VOL": {
+      "hours": 9866,
+      "days": 411.1,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3441.89,
+      "mean_reserve_pct": 44.13
+    },
+    "POSITIVE_TREND__HIGH_VOL": {
+      "hours": 3744,
+      "days": 156.0,
+      "sparse_warning": false,
+      "net_pnl_usdt": 3867.28,
+      "mean_reserve_pct": 45.11
+    },
+    "POSITIVE_TREND__LOW_VOL": {
+      "hours": 8333,
+      "days": 347.2,
+      "sparse_warning": false,
+      "net_pnl_usdt": 6403.82,
+      "mean_reserve_pct": 43.39
+    }
+  }
+}

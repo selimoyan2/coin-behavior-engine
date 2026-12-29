@@ -1,0 +1,24 @@
+{
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+    "weekly_zero_cost_return_pct": 154.4191,
+    "monthly_zero_cost_return_pct": 187.6811,
+    "weekly_base_cost_return_pct": 151.3069,
+    "monthly_base_cost_return_pct": 185.8078,
+    "total_net_return_diff_monthly_minus_weekly_pct": 34.5009,
+    "gross_path_rebalancing_timing_contribution_pct": 33.262,
+    "direct_cost_savings_pct_of_initial_capital": 1.4338,
+    "compounding_and_path_interaction_residual_pct": -0.1949,
+    "lower_turnover_alone_explains_improvement": false
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET": {
+    "weekly_zero_cost_return_pct": 176.7509,
+    "monthly_zero_cost_return_pct": 178.8637,
+    "weekly_base_cost_return_pct": 173.4274,
+    "monthly_base_cost_return_pct": 177.1773,
+    "total_net_return_diff_monthly_minus_weekly_pct": 3.7499,
+    "gross_path_rebalancing_timing_contribution_pct": 2.1128,
+    "direct_cost_savings_pct_of_initial_capital": 1.5943,
+    "compounding_and_path_interaction_residual_pct": 0.0428,
+    "lower_turnover_alone_explains_improvement": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schedules": [
+    "WEEKLY (168h)",
+    "MONTHLY_30D (720h fixed 30-day)"
+  ],
+  "continuous_comparison": {
+    "P0_BTC_CASH_REFERENCE": {
+      "weekly_net_return_pct": 115.4337,
+      "monthly_net_return_pct": 116.4048,
+      "weekly_sharpe": 0.9667,
+      "monthly_sharpe": 0.9748,
+      "weekly_costs_usdt": 26.75,
+      "monthly_costs_usdt": 26.21,
+      "weekly_fills": 11,
+      "monthly_fills": 10
+    },
+    "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+      "weekly_net_return_pct": 239.9254,
+      "monthly_net_return_pct": 258.2826,
+      "weekly_sharpe": 0.9712,
+      "monthly_sharpe": 0.9895,
+      "weekly_costs_usdt": 73.56,
+      "monthly_costs_usdt": 71.45,
+      "weekly_fills": 26,
+      "monthly_fills": 20
+    },
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+      "weekly_net_return_pct": 151.3069,
+      "monthly_net_return_pct": 185.8078,
+      "weekly_sharpe": 0.7982,
+      "monthly_sharpe": 0.8823,
+      "weekly_costs_usdt": 310.8,
+      "monthly_costs_usdt": 167.42,
+      "weekly_fills": 108,
+      "monthly_fills": 53
+    },
+    "P3_MULTI_ASSET_RISK_BUDGET": {
+      "weekly_net_return_pct": 173.4274,
+      "monthly_net_return_pct": 177.1773,
+      "weekly_sharpe": 0.8531,
+      "monthly_sharpe": 0.8572,
+      "weekly_costs_usdt": 308.47,
+      "monthly_costs_usdt": 149.04,
+      "weekly_fills": 109,
+      "monthly_fills": 49
+    },
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+      "weekly_net_return_pct": 112.332,
+      "monthly_net_return_pct": 106.3894,
+      "weekly_sharpe": 0.9143,
+      "monthly_sharpe": 0.8839,
+      "weekly_costs_usdt": 99.09,
+      "monthly_costs_usdt": 64.25,
+      "weekly_fills": 53,
+      "monthly_fills": 31
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "p0_r50_exact_parity": true,
+  "prefix_invariance": "PASSED",
+  "future_perturbation_invariance": "PASSED",
+  "reproducibility_bit_identical": true,
+  "reproducibility_hash": "ae9bfe3e308db8d10704f970c50dd048f9c5ee6074eee0d3c655e2c9eb3d2a8f",
+  "canonical_hashes_verified": "29/29",
+  "phase_times_sec": {
+    "phase1_data_and_lineage_sec": 0.27,
+    "phase2_continuous_and_outer_folds_sec": 17.4,
+    "phase3_cost_delay_and_attribution_sec": 193.28,
+    "phase4_stats_regimes_audit_and_charts_sec": 17.7
+  },
+  "total_execution_seconds": 228.65
+}

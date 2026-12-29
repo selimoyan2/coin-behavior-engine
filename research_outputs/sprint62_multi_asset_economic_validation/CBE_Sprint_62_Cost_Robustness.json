@@ -1,0 +1,306 @@
+{
+  "P0_BTC_CASH_REFERENCE__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 21930.32,
+      "net_return_pct": 119.3032,
+      "sharpe": 0.9874,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 13
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 21562.91,
+      "net_return_pct": 115.6291,
+      "sharpe": 0.9673,
+      "total_costs_usdt": 12.49,
+      "commission_usdt": 8.92,
+      "slippage_usdt": 3.57,
+      "fills": 11
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 21543.37,
+      "net_return_pct": 115.4337,
+      "sharpe": 0.9667,
+      "total_costs_usdt": 26.75,
+      "commission_usdt": 17.83,
+      "slippage_usdt": 8.92,
+      "fills": 11
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 21482.49,
+      "net_return_pct": 114.8249,
+      "sharpe": 0.9649,
+      "total_costs_usdt": 71.16,
+      "commission_usdt": 35.58,
+      "slippage_usdt": 35.58,
+      "fills": 11
+    }
+  },
+  "R20_BTC_80_RESERVE_20__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 32224.29,
+      "net_return_pct": 222.2429,
+      "sharpe": 0.9857,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 8
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 32197.22,
+      "net_return_pct": 221.9722,
+      "sharpe": 0.9855,
+      "total_costs_usdt": 14.11,
+      "commission_usdt": 10.08,
+      "slippage_usdt": 4.03,
+      "fills": 8
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 32166.32,
+      "net_return_pct": 221.6632,
+      "sharpe": 0.9853,
+      "total_costs_usdt": 30.21,
+      "commission_usdt": 20.14,
+      "slippage_usdt": 10.07,
+      "fills": 8
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 32070.06,
+      "net_return_pct": 220.7006,
+      "sharpe": 0.9846,
+      "total_costs_usdt": 80.35,
+      "commission_usdt": 40.18,
+      "slippage_usdt": 40.17,
+      "fills": 8
+    }
+  },
+  "P1_MULTI_ASSET_EQUAL_WEIGHT__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 34107.78,
+      "net_return_pct": 241.0778,
+      "sharpe": 0.9726,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 26
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 34053.94,
+      "net_return_pct": 240.5394,
+      "sharpe": 0.972,
+      "total_costs_usdt": 34.38,
+      "commission_usdt": 24.56,
+      "slippage_usdt": 9.82,
+      "fills": 26
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 33992.54,
+      "net_return_pct": 239.9254,
+      "sharpe": 0.9712,
+      "total_costs_usdt": 73.56,
+      "commission_usdt": 49.04,
+      "slippage_usdt": 24.52,
+      "fills": 26
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 33801.63,
+      "net_return_pct": 238.0163,
+      "sharpe": 0.9688,
+      "total_costs_usdt": 195.26,
+      "commission_usdt": 97.63,
+      "slippage_usdt": 97.63,
+      "fills": 26
+    }
+  },
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 25441.91,
+      "net_return_pct": 154.4191,
+      "sharpe": 0.8055,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 108
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 25296.13,
+      "net_return_pct": 152.9613,
+      "sharpe": 0.8021,
+      "total_costs_usdt": 145.68,
+      "commission_usdt": 104.05,
+      "slippage_usdt": 41.62,
+      "fills": 108
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 25130.69,
+      "net_return_pct": 151.3069,
+      "sharpe": 0.7982,
+      "total_costs_usdt": 310.8,
+      "commission_usdt": 207.2,
+      "slippage_usdt": 103.6,
+      "fills": 108
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 24621.46,
+      "net_return_pct": 146.2146,
+      "sharpe": 0.7859,
+      "total_costs_usdt": 817.6,
+      "commission_usdt": 408.81,
+      "slippage_usdt": 408.79,
+      "fills": 108
+    }
+  },
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY__MONTHLY_30D": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 28768.11,
+      "net_return_pct": 187.6811,
+      "sharpe": 0.8858,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 53
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 28680.49,
+      "net_return_pct": 186.8049,
+      "sharpe": 0.8842,
+      "total_costs_usdt": 78.34,
+      "commission_usdt": 55.95,
+      "slippage_usdt": 22.38,
+      "fills": 53
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 28580.78,
+      "net_return_pct": 185.8078,
+      "sharpe": 0.8823,
+      "total_costs_usdt": 167.42,
+      "commission_usdt": 111.61,
+      "slippage_usdt": 55.81,
+      "fills": 53
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 28272.0,
+      "net_return_pct": 182.72,
+      "sharpe": 0.8765,
+      "total_costs_usdt": 442.75,
+      "commission_usdt": 221.38,
+      "slippage_usdt": 221.37,
+      "fills": 53
+    }
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 27675.09,
+      "net_return_pct": 176.7509,
+      "sharpe": 0.8603,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 109
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 27519.41,
+      "net_return_pct": 175.1941,
+      "sharpe": 0.8569,
+      "total_costs_usdt": 144.6,
+      "commission_usdt": 103.29,
+      "slippage_usdt": 41.31,
+      "fills": 109
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 27342.74,
+      "net_return_pct": 173.4274,
+      "sharpe": 0.8531,
+      "total_costs_usdt": 308.47,
+      "commission_usdt": 205.65,
+      "slippage_usdt": 102.82,
+      "fills": 109
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 26692.06,
+      "net_return_pct": 166.9206,
+      "sharpe": 0.8412,
+      "total_costs_usdt": 780.32,
+      "commission_usdt": 390.17,
+      "slippage_usdt": 390.15,
+      "fills": 104
+    }
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET__MONTHLY_30D": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 27886.37,
+      "net_return_pct": 178.8637,
+      "sharpe": 0.8604,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 49
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 27807.5,
+      "net_return_pct": 178.075,
+      "sharpe": 0.8589,
+      "total_costs_usdt": 69.73,
+      "commission_usdt": 49.81,
+      "slippage_usdt": 19.92,
+      "fills": 49
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 27717.73,
+      "net_return_pct": 177.1773,
+      "sharpe": 0.8572,
+      "total_costs_usdt": 149.04,
+      "commission_usdt": 99.36,
+      "slippage_usdt": 49.68,
+      "fills": 49
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 27439.58,
+      "net_return_pct": 174.3958,
+      "sharpe": 0.8519,
+      "total_costs_usdt": 394.33,
+      "commission_usdt": 197.17,
+      "slippage_usdt": 197.16,
+      "fills": 49
+    }
+  },
+  "P4_CONSERVATIVE_MULTI_ASSET_RESERVE__WEEKLY": {
+    "SCENARIO_ZERO_COST": {
+      "final_equity": 21344.92,
+      "net_return_pct": 113.4492,
+      "sharpe": 0.9191,
+      "total_costs_usdt": 0.0,
+      "commission_usdt": 0.0,
+      "slippage_usdt": 0.0,
+      "fills": 53
+    },
+    "SCENARIO_LOW_COST": {
+      "final_equity": 21292.68,
+      "net_return_pct": 112.9268,
+      "sharpe": 0.9169,
+      "total_costs_usdt": 46.34,
+      "commission_usdt": 33.1,
+      "slippage_usdt": 13.24,
+      "fills": 53
+    },
+    "SCENARIO_BASE_COST": {
+      "final_equity": 21233.2,
+      "net_return_pct": 112.332,
+      "sharpe": 0.9143,
+      "total_costs_usdt": 99.09,
+      "commission_usdt": 66.06,
+      "slippage_usdt": 33.03,
+      "fills": 53
+    },
+    "SCENARIO_STRESS_COST": {
+      "final_equity": 21048.81,
+      "net_return_pct": 110.4881,
+      "sharpe": 0.9063,
+      "total_costs_usdt": 262.44,
+      "commission_usdt": 131.22,
+      "slippage_usdt": 131.23,
+      "fills": 53
+    }
+  }
+}

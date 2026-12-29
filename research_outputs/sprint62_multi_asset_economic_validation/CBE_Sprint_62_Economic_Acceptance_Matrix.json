@@ -1,0 +1,29 @@
+{
+  "economic_evidence_verdict": "NO_STABLE_INCREMENTAL_ECONOMIC_VALUE_DEMONSTRATED",
+  "hypotheses": {
+    "H1": {
+      "practical": false,
+      "statistical": false,
+      "overall": false,
+      "holm_p": 0.3958
+    },
+    "H2": {
+      "practical": false,
+      "statistical": false,
+      "overall": false,
+      "holm_p": 1.0
+    },
+    "H3": {
+      "practical": false,
+      "statistical": false,
+      "overall": false,
+      "holm_p": 1.0
+    },
+    "H4": {
+      "practical": false,
+      "statistical": false,
+      "overall": false,
+      "holm_p": 1.0
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "datasets": {
+    "BTCUSDT": {
+      "dataset_id": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+      "market_type": "SPOT",
+      "exchange": "Binance",
+      "timeframe": "1h",
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_permitted_timestamp_utc": "2026-11-15T21:00:00Z",
+      "bars": 42717,
+      "sha256_64hex": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+      "immutable": true,
+      "eligible": true
+    },
+    "BNBUSDT": {
+      "dataset_id": "BNBUSDT_1H_SPRINT41_IMMUTABLE_FILTERED_TO_2026_11_15",
+      "source_file": "data/versioned_datasets/sprint41_cross_asset_1h/BNBUSDT-1h-2022-01_to_2026-12.parquet",
+      "market_type": "SPOT",
+      "exchange": "Binance",
+      "timeframe": "1h",
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_permitted_timestamp_utc": "2026-11-15T21:00:00Z",
+      "bars": 42717,
+      "sha256_64hex": "22279c308d1e67edffeae8da448dc36928d9c2e95f3c6688f023467b380fce64",
+      "immutable": true,
+      "eligible": true
+    },
+    "ETHUSDT": {
+      "dataset_id": "ETHUSDT_1H_SPRINT41_IMMUTABLE_FILTERED_TO_2026_11_15",
+      "source_file": "data/versioned_datasets/sprint41_cross_asset_1h/ETHUSDT-1h-2022-01_to_2026-12.parquet",
+      "market_type": "SPOT",
+      "exchange": "Binance",
+      "timeframe": "1h",
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_permitted_timestamp_utc": "2026-11-15T21:00:00Z",
+      "bars": 42717,
+      "sha256_64hex": "5b8f35315c07e1aa6254ead2263a89cf74a6f4982213f554271c43e88946bc57",
+      "immutable": true,
+      "eligible": true
+    },
+    "SOLUSDT": {
+      "dataset_id": "SOLUSDT_1H_SPRINT41_IMMUTABLE_FILTERED_TO_2026_11_15",
+      "source_file": "data/versioned_datasets/sprint41_cross_asset_1h/SOLUSDT-1h-2022-01_to_2026-12.parquet",
+      "market_type": "SPOT",
+      "exchange": "Binance",
+      "timeframe": "1h",
+      "first_timestamp_utc": "2022-01-01T00:00:00Z",
+      "last_permitted_timestamp_utc": "2026-11-15T21:00:00Z",
+      "bars": 42717,
+      "sha256_64hex": "07314dff7da2983361a255ad2d583b0c81df45cacd2717d49a8669605033cb41",
+      "immutable": true,
+      "eligible": true
+    }
+  },
+  "common_calendar": {
+    "total_common_timestamps": 42717,
+    "first_utc": "2022-01-01T00:00:00Z",
+    "last_utc": "2026-11-15T21:00:00Z",
+    "missing_observations_by_asset": {
+      "BNBUSDT": 0,
+      "BTCUSDT": 0,
+      "ETHUSDT": 0,
+      "SOLUSDT": 0
+    },
+    "synthetic_gap_repair": false,
+    "duplicate_timestamps": 0
+  },
+  "expected_continuous_1h_grid_bars": 42718,
+  "actual_common_bars": 42717,
+  "missing_grid_timestamps_count": 1,
+  "sprint41_lineage_verified_for_eth_sol_bnb": true,
+  "protected_data_read_count": 0
+}

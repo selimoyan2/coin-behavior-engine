@@ -1,0 +1,178 @@
+{
+  "P0_BTC_CASH_REFERENCE__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 115.4337,
+      "sharpe": 0.9667,
+      "max_drawdown_pct": -30.3474,
+      "fills": 11
+    },
+    "delay_1_bars": {
+      "net_return_pct": 115.649,
+      "sharpe": 0.969,
+      "max_drawdown_pct": -30.2749,
+      "fills": 11
+    },
+    "delay_2_bars": {
+      "net_return_pct": 118.6345,
+      "sharpe": 0.9857,
+      "max_drawdown_pct": -30.2761,
+      "fills": 13
+    },
+    "delta_1bar_pct": 0.2153,
+    "delta_2bar_pct": 3.2008
+  },
+  "R20_BTC_80_RESERVE_20__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 221.6632,
+      "sharpe": 0.9853,
+      "max_drawdown_pct": -45.0738,
+      "fills": 8
+    },
+    "delay_1_bars": {
+      "net_return_pct": 221.3103,
+      "sharpe": 0.9852,
+      "max_drawdown_pct": -45.0726,
+      "fills": 8
+    },
+    "delay_2_bars": {
+      "net_return_pct": 221.3291,
+      "sharpe": 0.9854,
+      "max_drawdown_pct": -45.0763,
+      "fills": 8
+    },
+    "delta_1bar_pct": -0.3529,
+    "delta_2bar_pct": -0.3341
+  },
+  "P1_MULTI_ASSET_EQUAL_WEIGHT__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 239.9254,
+      "sharpe": 0.9712,
+      "max_drawdown_pct": -52.1628,
+      "fills": 26
+    },
+    "delay_1_bars": {
+      "net_return_pct": 239.6005,
+      "sharpe": 0.972,
+      "max_drawdown_pct": -52.0914,
+      "fills": 26
+    },
+    "delay_2_bars": {
+      "net_return_pct": 237.2702,
+      "sharpe": 0.9698,
+      "max_drawdown_pct": -51.4835,
+      "fills": 28
+    },
+    "delta_1bar_pct": -0.3249,
+    "delta_2bar_pct": -2.6552
+  },
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 151.3069,
+      "sharpe": 0.7982,
+      "max_drawdown_pct": -51.6739,
+      "fills": 108
+    },
+    "delay_1_bars": {
+      "net_return_pct": 147.6168,
+      "sharpe": 0.7884,
+      "max_drawdown_pct": -51.7143,
+      "fills": 113
+    },
+    "delay_2_bars": {
+      "net_return_pct": 150.9953,
+      "sharpe": 0.797,
+      "max_drawdown_pct": -51.7329,
+      "fills": 114
+    },
+    "delta_1bar_pct": -3.6901,
+    "delta_2bar_pct": -0.3116
+  },
+  "P2_MULTI_ASSET_INVERSE_VOLATILITY__MONTHLY_30D": {
+    "delay_0_bars": {
+      "net_return_pct": 185.8078,
+      "sharpe": 0.8823,
+      "max_drawdown_pct": -50.2197,
+      "fills": 53
+    },
+    "delay_1_bars": {
+      "net_return_pct": 186.6104,
+      "sharpe": 0.8855,
+      "max_drawdown_pct": -50.1741,
+      "fills": 53
+    },
+    "delay_2_bars": {
+      "net_return_pct": 192.7981,
+      "sharpe": 0.8972,
+      "max_drawdown_pct": -49.5427,
+      "fills": 53
+    },
+    "delta_1bar_pct": 0.8026,
+    "delta_2bar_pct": 6.9903
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 173.4274,
+      "sharpe": 0.8531,
+      "max_drawdown_pct": -50.9361,
+      "fills": 109
+    },
+    "delay_1_bars": {
+      "net_return_pct": 175.8794,
+      "sharpe": 0.859,
+      "max_drawdown_pct": -50.9233,
+      "fills": 103
+    },
+    "delay_2_bars": {
+      "net_return_pct": 174.0362,
+      "sharpe": 0.8527,
+      "max_drawdown_pct": -50.9787,
+      "fills": 102
+    },
+    "delta_1bar_pct": 2.452,
+    "delta_2bar_pct": 0.6088
+  },
+  "P3_MULTI_ASSET_RISK_BUDGET__MONTHLY_30D": {
+    "delay_0_bars": {
+      "net_return_pct": 177.1773,
+      "sharpe": 0.8572,
+      "max_drawdown_pct": -49.2397,
+      "fills": 49
+    },
+    "delay_1_bars": {
+      "net_return_pct": 180.5172,
+      "sharpe": 0.8669,
+      "max_drawdown_pct": -49.2955,
+      "fills": 51
+    },
+    "delay_2_bars": {
+      "net_return_pct": 179.9773,
+      "sharpe": 0.8655,
+      "max_drawdown_pct": -49.2836,
+      "fills": 51
+    },
+    "delta_1bar_pct": 3.3399,
+    "delta_2bar_pct": 2.8
+  },
+  "P4_CONSERVATIVE_MULTI_ASSET_RESERVE__WEEKLY": {
+    "delay_0_bars": {
+      "net_return_pct": 112.332,
+      "sharpe": 0.9143,
+      "max_drawdown_pct": -31.7466,
+      "fills": 53
+    },
+    "delay_1_bars": {
+      "net_return_pct": 101.5122,
+      "sharpe": 0.8676,
+      "max_drawdown_pct": -34.4981,
+      "fills": 52
+    },
+    "delay_2_bars": {
+      "net_return_pct": 97.1805,
+      "sharpe": 0.8552,
+      "max_drawdown_pct": -34.5153,
+      "fills": 54
+    },
+    "delta_1bar_pct": -10.8198,
+    "delta_2bar_pct": -15.1515
+  }
+}
