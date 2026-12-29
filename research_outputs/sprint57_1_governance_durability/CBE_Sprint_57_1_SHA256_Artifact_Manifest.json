@@ -1,0 +1,47 @@
+{
+  "sprint": "57.1",
+  "generated_at_utc": "2026-12-29T10:42:32Z",
+  "artifact_count": 10,
+  "artifacts": {
+    "CBE_Sprint_57_1_Governance_Report.md": {
+      "sha256": "f991a8e2cf8cd7c3771edb96961adcbcc1c07d2bef9b80cc95334e5492d67fca",
+      "size_bytes": 1079
+    },
+    "CBE_Sprint_57_1_Operator_Authorization_Record.json": {
+      "sha256": "91844fd4f4758dd688b9dfc67b9880c76e55bfbba2ccf805109f1554e2382477",
+      "size_bytes": 712
+    },
+    "CBE_Sprint_57_1_Backup_Manifest.json": {
+      "sha256": "40841ed3b5a1c87b72adcb53170f87d1be955ff69ac588d0049fa6293b605569",
+      "size_bytes": 886
+    },
+    "CBE_Sprint_57_1_Backup_Restore_Evidence.json": {
+      "sha256": "1bad9bb6d22732b16b775848be34c98f87eb37e36612da86378ca24bd1886ddf",
+      "size_bytes": 318
+    },
+    "CBE_Sprint_57_1_Model_Archival_Dispositions.json": {
+      "sha256": "4a8bd9c58653e81ba652d789a70bb27073cb0889457b73dd68abf2b39d0dc0c0",
+      "size_bytes": 1680
+    },
+    "CBE_Sprint_57_1_Scientific_Registry_Update.json": {
+      "sha256": "f51bab789b09040208cb67c5f60b9b26009deb6fbfe4f53eb2871c802200e8b4",
+      "size_bytes": 43058
+    },
+    "CBE_Sprint_57_1_Observation_Retention_Contract.json": {
+      "sha256": "6e08b724b1ed5720047ee81e97602a6dd0f021186250319cb446fd82cd6a15c9",
+      "size_bytes": 1082
+    },
+    "CBE_Sprint_57_1_Storage_Immutability_Evidence.json": {
+      "sha256": "e35bacd89bc7087b01c5f0697d82deed4549da981e808fa91b57a4ab36388e88",
+      "size_bytes": 652
+    },
+    "CBE_Sprint_57_1_Gate_ABC_Runbook.md": {
+      "sha256": "034a28e92e2b67b24a2e825e898a34cb35df798a5627d5f16f01d987d24e2b58",
+      "size_bytes": 1666
+    },
+    "CBE_Sprint_57_1_Validation_Evidence.json": {
+      "sha256": "f2b34b120d1e06e9c5fb751ad1a0e124912f8b8fe2279b1bba074611b5850b0c",
+      "size_bytes": 372
+    }
+  }
+}

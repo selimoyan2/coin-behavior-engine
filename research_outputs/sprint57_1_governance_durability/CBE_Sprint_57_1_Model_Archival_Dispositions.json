@@ -1,0 +1,42 @@
+{
+  "sprint": "57.1",
+  "status": "FINALIZED_OPERATOR_APPROVED",
+  "deletion_performed": false,
+  "original_artifacts_preserved": true,
+  "negative_evidence_preserved": true,
+  "sprint54_probability_models": {
+    "identities": [
+      "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+      "CBE-NG-PROB-H12-0.1.0-RESEARCH",
+      "CBE-NG-PROB-H24-0.1.0-RESEARCH"
+    ],
+    "final_disposition": "ARCHIVED_EXPLORATORY_NEGATIVE_EVIDENCE",
+    "result_summary": "0/6 Holm significant vs calibrated HAR-RV; raw H12=810, H24=14 coherence violations preserved.",
+    "default_output_policy": {
+      "extreme_probability_90": null,
+      "extreme_probability_95": null,
+      "reason": "NO_VALIDATED_INCREMENTAL_PROBABILITY_MODEL"
+    }
+  },
+  "sprint54_conformal_intervals": {
+    "final_disposition": "ARCHIVED_INSUFFICIENT_DEMONSTRATED_VALUE",
+    "reference_interval_preserved": "Sprint 53 original Q10/Q90"
+  },
+  "sprint56_relative_volatility_models": {
+    "H4": {
+      "identity": "CBE-NG-REL-H4-0.1.0-RESEARCH",
+      "final_disposition": "ARCHIVED_INCONCLUSIVE_EVIDENCE",
+      "evidence": "+1.62% RMSE vs B3_LOG_HAR_DIRECT, p_holm=0.0838, CLASS_C, low-denom -1.79%"
+    },
+    "H12": {
+      "identity": "CBE-NG-REL-H12-0.1.0-RESEARCH",
+      "final_disposition": "ARCHIVED_NEGATIVE_INCREMENTAL_EVIDENCE",
+      "evidence": "-0.82% RMSE vs B3_LOG_HAR_DIRECT, p_holm=1.0000, CLASS_D, low-denom -7.68%"
+    },
+    "H24": {
+      "identity": "CBE-NG-REL-H24-0.1.0-RESEARCH",
+      "final_disposition": "ARCHIVED_NEGATIVE_INCREMENTAL_EVIDENCE",
+      "evidence": "-4.91% RMSE vs B3_LOG_HAR_DIRECT, p_holm=1.0000, CLASS_D, low-denom -25.80%"
+    }
+  }
+}

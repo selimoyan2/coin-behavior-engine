@@ -1,0 +1,22 @@
+{
+  "component_identity": "CBE-OBSERVATION-RETENTION-1.0.0",
+  "storage_immutability_level": "APPLICATION_WRITE_ONCE",
+  "actual_worm_backend_verified": false,
+  "actual_protected_snapshot_created": false,
+  "synthetic_storage_verification_passed": true,
+  "scenarios": {
+    "atomic_create_and_restore": {
+      "passed": true,
+      "content_id": "SYNTH-GATE-C__a7900adbc1199e19",
+      "errors": []
+    },
+    "unauthorized_creation_rejected": true,
+    "premature_creation_rejected": true,
+    "corrupted_snapshot_rejected": {
+      "rejected": true,
+      "errors": [
+        "CORRUPTED_DATA_FILE_CHECKSUM"
+      ]
+    }
+  }
+}

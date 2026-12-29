@@ -1,0 +1,10 @@
+{
+  "sprint": "57.1",
+  "decision": "SPRINT57_1_ACCEPTED_WITH_EXTERNAL_DEPENDENCY",
+  "backup_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "registry_version": "CBE-SCIENTIFIC-EVIDENCE-REGISTRY-1.1.0",
+  "registered_model_count": 21,
+  "synthetic_storage_verification_passed": true,
+  "canonical_hashes_verified": 29,
+  "execution_seconds": 0.156
+}

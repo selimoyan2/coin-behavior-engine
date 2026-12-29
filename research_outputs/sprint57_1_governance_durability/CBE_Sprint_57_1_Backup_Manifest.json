@@ -1,0 +1,19 @@
+{
+  "sprint": "57.1",
+  "backup_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "actual_backup_created": false,
+  "backup_off_host_verified": false,
+  "backup_privacy_verified": false,
+  "backup_encryption_verified": false,
+  "backup_checksum": null,
+  "missing_external_requirements": [
+    "Authorized private off-host destination URI/storage target (CBE_GOV_BACKUP_DEST not configured).",
+    "Operator-controlled authenticated encryption key/recipient outside repository (CBE_GOV_BACKUP_KEY_ID not configured)."
+  ],
+  "local_governance_verified": {
+    "branch": "research/sprint53-1-formal-protocol-lock",
+    "commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+    "s45_lock_sha256": "155f116d4f5e8dfc00491b655c94d9705aa435b935888f826da704ddb4cd6af2",
+    "ng_lock_sha256": "754f970dd6c1b39a8b78dcb28985f431eafd3971d763f1941150089191653678"
+  }
+}

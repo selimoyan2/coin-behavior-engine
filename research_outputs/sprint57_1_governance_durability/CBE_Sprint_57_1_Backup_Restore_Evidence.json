@@ -1,0 +1,6 @@
+{
+  "sprint": "57.1",
+  "backup_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "actual_restore_verified": false,
+  "reason": "Off-host encrypted backup creation blocked awaiting authorized private off-host destination and operator-controlled encryption key; local-only backup was NOT substituted."
+}

@@ -1,0 +1,35 @@
+{
+  "component_identity": "CBE-OBSERVATION-RETENTION-1.0.0",
+  "status": "IMPLEMENTED_OFFLINE_RESEARCH_ONLY_DISABLED_FOR_PRODUCTION",
+  "storage_immutability_level": "APPLICATION_WRITE_ONCE",
+  "immutability_hierarchy": [
+    "READ_ONLY_MOUNT",
+    "CONTENT_CHECKSUM_VERIFIED",
+    "APPLICATION_WRITE_ONCE",
+    "STORAGE_ENFORCED_IMMUTABILITY",
+    "DURABLE_OFF_HOST_BACKUP"
+  ],
+  "calendar_utc_and_istanbul": {
+    "NEXTGEN_START": {
+      "utc": "2027-01-01T00:00:00Z",
+      "istanbul": "2027-01-01 03:00 TSİ"
+    },
+    "GATE_A": {
+      "utc": "2027-03-14T20:00:00Z",
+      "istanbul": "2027-03-14 23:00 TSİ",
+      "expected_raw_hourly_grid": 2160
+    },
+    "GATE_B": {
+      "utc": "2027-06-12T20:00:00Z",
+      "istanbul": "2027-06-12 23:00 TSİ",
+      "expected_raw_hourly_grid": 4320
+    },
+    "GATE_C": {
+      "utc": "2027-07-01T00:00:00Z",
+      "istanbul": "2027-07-01 03:00 TSİ",
+      "expected_raw_hourly_grid": 4344
+    }
+  },
+  "production_snapshot_scheduler_enabled": false,
+  "actual_protected_snapshot_created": false
+}
