@@ -1,0 +1,9 @@
+{
+  "decision": "DASHBOARD_V17_IMPLEMENTATION_READY",
+  "scope_restriction": "INACTIVE_SIMULATION_ONLY_UI_NO_ACTIVATION_NO_BACKTEST_AS_LIVE",
+  "dashboard_v17_implemented": false,
+  "p0_findings": 0,
+  "p1_findings": 0,
+  "pre_start_null_display_verified": true,
+  "default_timezone": "Europe/Istanbul"
+}

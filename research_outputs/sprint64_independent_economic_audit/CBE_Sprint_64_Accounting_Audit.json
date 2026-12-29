@@ -1,0 +1,26 @@
+{
+  "overall_status": "PASSED",
+  "checks": {
+    "A_AND_I_INDEPENDENT_ROUND_TRIP_FEE_INCLUSIVE": {
+      "method": "INDEPENDENT_REFERENCE_CALCULATION",
+      "expected_final_cash": "11964.05393701",
+      "actual_final_cash": "11964.05393701",
+      "expected_realized_pnl": "1964.05393701",
+      "actual_realized_pnl": "1964.05393701",
+      "passed": true
+    },
+    "B_C_MULTI_ENTRY_AND_PARTIAL_CONSERVATION": {
+      "method": "INDEPENDENT_REFERENCE_CALCULATION",
+      "balance_conservation_diff": "0E-8",
+      "passed": true
+    },
+    "SIX_INDEPENDENT_LEDGER_ISOLATION": {
+      "method": "SYNTHETIC_INTEGRATION_VERIFICATION",
+      "passed": true
+    },
+    "MUTATION_NEGATIVE_CONTROL_FEE_DOUBLE_COUNT_DETECTED": {
+      "method": "MUTATION_NEGATIVE_CONTROL",
+      "passed": true
+    }
+  }
+}

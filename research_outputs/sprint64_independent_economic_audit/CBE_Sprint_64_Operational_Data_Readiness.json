@@ -1,0 +1,10 @@
+{
+  "btc_operational_status": "AVAILABLE_5MIN_INCREMENTAL_ARCHIVE",
+  "eth_operational_status": "OFFLINE_FOUNDATION_ONLY_NOT_ACTIVATED",
+  "sol_operational_status": "OFFLINE_FOUNDATION_ONLY_NOT_ACTIVATED",
+  "bnb_operational_status": "OFFLINE_FOUNDATION_ONLY_NOT_ACTIVATED",
+  "multi_asset_operational_data_ready": false,
+  "multi_asset_warmup_ready": false,
+  "warmup_status": "PAPER_PORTFOLIO_WARMUP_NOT_READY",
+  "portfolio_f_minimum_closed_1h_candles": 169
+}

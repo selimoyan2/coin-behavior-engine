@@ -1,0 +1,72 @@
+{
+  "audit_methodology": [
+    "INDEPENDENT_REFERENCE_CALCULATION",
+    "CODE_REVIEW",
+    "EXISTING_TEST_REPRODUCTION",
+    "SYNTHETIC_INTEGRATION_VERIFICATION",
+    "MUTATION_NEGATIVE_CONTROL"
+  ],
+  "external_third_party_audit_performed": false,
+  "counts": {
+    "P0_CRITICAL": 0,
+    "P1_HIGH": 0,
+    "P2_MEDIUM": 5,
+    "P3_LOW": 1
+  },
+  "findings": [
+    {
+      "finding_id": "F-64-01",
+      "severity": "P2_MEDIUM",
+      "category": "PROSPECTIVE_EXECUTION_TIMING",
+      "affected_file": "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V1.json",
+      "evidence": "Historical replay executes at exact candle t+1 open. In live paper observation, candle t ingestion may arrive seconds/minutes after t+1 has already opened, making exact t+1 open non-executable without lookahead.",
+      "recommended_remediation": "PROSPECTIVE_EXECUTION_CONTRACT_REVISION_REQUIRED: Revise future DRAFT_V2 to bind execution reference price to the first observable post-decision closed 1m/5m or ticker quote within a bounded ingestion-delay window, cancelling orders when ingestion delay exceeds threshold.",
+      "resolution_status": "OPEN_PROPOSAL_DOCUMENTED_DRAFT_V1_PRESERVED_UNCHANGED"
+    },
+    {
+      "finding_id": "F-64-02",
+      "severity": "P2_MEDIUM",
+      "category": "PROTOCOL_COMPLETENESS",
+      "affected_file": "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V1.json",
+      "evidence": "DRAFT_V1 does not yet embed cryptographic SHA-256 hashes of the 6 policy implementation files or the explicit >=169 closed 1h candle pre-start warmup requirement for Portfolio F (168 hourly returns).",
+      "recommended_remediation": "PAPER_PROTOCOL_REVISION_REQUIRED: Add exact policy file SHA-256 bindings and explicit 169-bar operational warmup gate in future DRAFT_V2 prior to any formal lock.",
+      "resolution_status": "OPEN_PROPOSAL_DOCUMENTED_DRAFT_V1_PRESERVED_UNCHANGED"
+    },
+    {
+      "finding_id": "F-64-03",
+      "severity": "P2_MEDIUM",
+      "category": "PERSISTENCE_CONCURRENCY",
+      "affected_file": "src/coin_behavior_engine/economic_engine/paper_portfolio_design.py",
+      "evidence": "Append-only JSONL + SHA-256 hash chain is verified for single-writer offline scenarios, but lacks multi-process transactional locking for future concurrent operational readers/writers.",
+      "recommended_remediation": "Adopt SQLite WAL transactional event store (preserving SHA-256 hash chaining) before activating live paper observation.",
+      "resolution_status": "OPEN_ARCHITECTURE_RECOMMENDATION"
+    },
+    {
+      "finding_id": "F-64-04",
+      "severity": "P2_MEDIUM",
+      "category": "CROSS_PROTOCOL_SCIENTIFIC_ISOLATION",
+      "affected_file": "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Sprint_63_Scientific_Isolation_Assessment.json",
+      "evidence": "Proposed paper observation overlaps locked Sprint 45 / NextGen scientific gates (Gate A: 2027-03-14, Gate B: 2027-06-12, Gate C: 2027-07-01) on shared underlying BTCUSDT spot prices.",
+      "recommended_remediation": "Recommendation B: Partial overlap requires explicit operator controls (strictly separate storage, zero scientific error calculation on paper UI, and independent governance sign-off) prior to activation.",
+      "resolution_status": "OPEN_GOVERNANCE_DECISION_REQUIRED"
+    },
+    {
+      "finding_id": "F-64-05",
+      "severity": "P2_MEDIUM",
+      "category": "OPERATIONAL_MULTI_ASSET_DATA_AND_WARMUP",
+      "affected_file": "src/coin_behavior_engine/economic_engine/operational_collector.py",
+      "evidence": "Live operational 1h archive exists for BTCUSDT only; ETHUSDT, SOLUSDT, BNBUSDT collector is implemented offline only (COLLECTOR_ENABLED=False, NETWORK_FETCH_ENABLED=False), and 169h operational warmup is not yet collected.",
+      "recommended_remediation": "PAPER_PORTFOLIO_WARMUP_NOT_READY: Authorize future collector deployment and 169h pre-start operational warmup collection separately before activation.",
+      "resolution_status": "OPEN_EXTERNAL_ACTIVATION_DEPENDENCY"
+    },
+    {
+      "finding_id": "F-64-06",
+      "severity": "P3_LOW",
+      "category": "GOVERNANCE_BACKUP_DEPENDENCY",
+      "affected_file": "research_outputs/sprint57_1_governance_durability/CBE_Sprint_57_1_Backup_Manifest.json",
+      "evidence": "CBE_GOV_BACKUP_DEST and CBE_GOV_BACKUP_KEY_ID remain unconfigured in runtime environment.",
+      "recommended_remediation": "Operator configures private off-host destination URI and external encryption key ID (or records explicit operator exception).",
+      "resolution_status": "OPEN_EXTERNAL_DEPENDENCY"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "locked_scientific_gates": {
+    "Gate_A": "2027-03-14T20:00:00Z",
+    "Gate_B": "2027-06-12T20:00:00Z",
+    "Gate_C": "2027-07-01T00:00:00Z"
+  },
+  "protected_data_read_count": 0,
+  "cross_protocol_contamination_decision": "OPTION_B_PARTIAL_OVERLAP_REQUIRES_ADDITIONAL_CONTROLS_AND_GOVERNANCE_SIGN_OFF",
+  "separate_storage_alone_sufficient": false
+}

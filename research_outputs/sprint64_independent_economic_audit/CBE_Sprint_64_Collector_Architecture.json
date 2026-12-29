@@ -1,0 +1,24 @@
+{
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "allowed_symbols": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "market_type": "SPOT_ONLY",
+  "timeframe": "1h_closed",
+  "defaults": {
+    "COLLECTOR_ENABLED": false,
+    "NETWORK_FETCH_ENABLED": false,
+    "PRODUCTION_APPROVED": false
+  },
+  "private_credentials_or_trading_methods": false,
+  "example_config_without_secrets": {
+    "public_endpoint": "https://data-api.binance.vision/api/v3/klines",
+    "storage_root": "/var/lib/cbe/operational_multi_asset_1h",
+    "collector_enabled": false,
+    "network_fetch_enabled": false,
+    "max_retries": 2,
+    "request_timeout_sec": 10.0
+  }
+}

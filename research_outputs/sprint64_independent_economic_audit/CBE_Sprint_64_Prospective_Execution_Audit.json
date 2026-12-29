@@ -1,0 +1,16 @@
+{
+  "status": "PROSPECTIVE_EXECUTION_CONTRACT_REVISION_REQUIRED",
+  "finding_ref": "F-64-01",
+  "eight_timestamps_audited": [
+    "MARKET_EVENT_TIME",
+    "MARKET_DATA_AVAILABLE_TIME",
+    "INGESTION_TIME",
+    "DECISION_TIME",
+    "VIRTUAL_ORDER_CREATED_TIME",
+    "EXECUTION_REFERENCE_AVAILABLE_TIME",
+    "VIRTUAL_FILL_TIME",
+    "PERSISTENCE_TIME"
+  ],
+  "draft_v1_preserved_byte_for_byte": true,
+  "revision_proposal": "Use first observable post-decision reference price within bounded ingestion-delay window; cancel if late; never execute retrospectively at past t+1 open."
+}

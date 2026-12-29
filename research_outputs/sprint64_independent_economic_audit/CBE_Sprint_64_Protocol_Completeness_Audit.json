@@ -1,0 +1,11 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V1",
+  "protocol_sha256_verified": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+  "protocol_locked": false,
+  "revision_required_before_lock": true,
+  "gaps_identified": [
+    "Exact policy implementation SHA-256 bindings",
+    "Explicit >=169-bar operational warmup gate for Portfolio F",
+    "Prospective post-decision execution timing rule (F-64-01)"
+  ]
+}

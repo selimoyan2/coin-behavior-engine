@@ -1,0 +1,15 @@
+{
+  "registry_identity": "CBE-ECONOMIC-EVIDENCE-REGISTRY-1.0.0",
+  "entries_verified": 18,
+  "operator_addendum_2026_12_29_preserved": true,
+  "archival_dispositions_verified": {
+    "E1_TREND_HYSTERESIS": "ARCHIVED_INCONCLUSIVE_EVIDENCE",
+    "E2_TREND_VOLATILITY_EXPOSURE": "ARCHIVED_INCONCLUSIVE_EVIDENCE",
+    "E3_MULTI_HORIZON_CONFIRMATION": "ARCHIVED_NEGATIVE_ECONOMIC_EVIDENCE",
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": "FURTHER_OPTIMIZATION_STOPPED",
+    "P3_MULTI_ASSET_RISK_BUDGET": "FURTHER_OPTIMIZATION_STOPPED"
+  },
+  "negative_evidence_preserved": true,
+  "retrospective_not_misrepresented_as_prospective": true,
+  "status": "PASSED"
+}

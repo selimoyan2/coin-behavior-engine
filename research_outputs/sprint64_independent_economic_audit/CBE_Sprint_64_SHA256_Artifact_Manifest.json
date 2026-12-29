@@ -1,0 +1,27 @@
+{
+  "sprint": "MASTER_SPRINT_64",
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T15:48:18Z",
+  "file_count": 18,
+  "files": {
+    "CBE_Sprint_64_Accounting_Audit.json": "9cfed766ba18b359baa1b0033a68f7b2f33ed4ce0ecc6d60001dbb43facc8a89",
+    "CBE_Sprint_64_Activation_Readiness_Matrix.json": "9cc77dd4d790a641a72d20c9843b1b371770c7255fd388be0343ab17108d88be",
+    "CBE_Sprint_64_Audit_Findings.json": "abf87ef1b354c53359f76e7d3ca07960ad6b0fc1da65672e76c0b8a4eacb74f3",
+    "CBE_Sprint_64_Backup_Retention_Status.json": "9e62c4236b86c6e2d02da9500b88e6d83ab9e54df2af482ebd3a2800d9c2d155",
+    "CBE_Sprint_64_Collector_Architecture.json": "a4957e82d33d4ccb4beacd62618c3de1e918d6d20a18767316aae6d30c411bca",
+    "CBE_Sprint_64_Collector_Validation.json": "47c9222b5ac603673da9d0c02f35e42f513638bdef5a3e0946571caa21f3e0f5",
+    "CBE_Sprint_64_Dashboard_V17_Readiness.json": "087ac5d9f3139839b734e2b5763b0dbffef314047aeab75823b9933ae08f52de",
+    "CBE_Sprint_64_Economic_Evidence_Audit.json": "8fac51c062796f9174a6207e74e8be365e4d9b7fa376ac5e00405551a3fb40a5",
+    "CBE_Sprint_64_Future_Roadmap.md": "b5e69fa9eb43ad8b6af754219ce65ec39465b29e909a688e3370cb1b99c6e37a",
+    "CBE_Sprint_64_Independent_Audit_Report.md": "fddb0e43bc452dc42ec1c6cc41e875aad602a61cd3587ffb1aec5bc38b791e61",
+    "CBE_Sprint_64_Operational_Data_Readiness.json": "cb618c89df9bb70bd4b4040fd1ca877fc56dcab3f6de03ac3a563dbaa002addb",
+    "CBE_Sprint_64_Persistence_Recovery_Audit.json": "e6f02914cd05578b19686f4de1972d04731fea9677379e41ef5d543d17645735",
+    "CBE_Sprint_64_Portfolio_Policy_Parity.json": "479e460c01ef7f56ef1b5b0dfe7e5cec70f5717d0631eda7c415bccc10511083",
+    "CBE_Sprint_64_Prospective_Execution_Audit.json": "674a1068c260833d5765d76785361cf51ac551b0740f0395a9dd022e362b8aef",
+    "CBE_Sprint_64_Protocol_Completeness_Audit.json": "0a2fb4dce0e7d71fbf8422f93bf8047f40b30d8d3fa7b2ce38a3372cb0e33d47",
+    "CBE_Sprint_64_Real_Execution_Safety_Audit.json": "e8e7118b026369db96f1c53feea7d8a338f42442e091b0ae106f83ddac3b9e7c",
+    "CBE_Sprint_64_Remediation_Report.md": "8270ee03ebc6d2e247893ff18644cd8f204ac156c12530483fe381f56b3c669e",
+    "CBE_Sprint_64_Scientific_Isolation_Audit.json": "f28070a032f80e188472c921d275e5d8d733def671d5e36fcf226d302b2e40ff"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "actual_governance_backup_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "actual_backup_restore_status": "NOT_PERFORMED_NO_AUTHORIZED_OFF_HOST_BACKUP",
+  "observation_retention_identity": "CBE-OBSERVATION-RETENTION-1.0.0",
+  "storage_immutability_level": "APPLICATION_WRITE_ONCE",
+  "operator_setup_instructions": "Set CBE_GOV_BACKUP_DEST (private off-host URI) and CBE_GOV_BACKUP_KEY_ID (external encryption recipient key) in operator environment outside repo, then run approved Sprint 57.1 encrypted backup & restore verification."
+}

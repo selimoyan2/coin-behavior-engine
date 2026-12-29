@@ -1,0 +1,14 @@
+{
+  "paper_observation_activation_readiness": "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
+  "paper_observation_active": false,
+  "actual_observation_start": "NOT_STARTED",
+  "blocking_items": [
+    "F-64-01 Prospective execution timing revision",
+    "F-64-02 Protocol DRAFT_V2 policy hashes & 169h warmup",
+    "F-64-03 Transactional persistence",
+    "F-64-04 Cross-protocol governance sign-off",
+    "F-64-05 Multi-asset collector deployment & 169h warmup",
+    "F-64-06 Governance backup or explicit operator exception",
+    "Separate protocol lock, deployment & activation authorizations"
+  ]
+}

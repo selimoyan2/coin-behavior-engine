@@ -1,0 +1,70 @@
+{
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "overall_status": "ALL_20_SYNTHETIC_COLLECTOR_SCENARIOS_PASSED",
+  "scenarios_passed": 20,
+  "scenarios_total": 20,
+  "real_market_data_downloaded": false,
+  "collector_activated": false,
+  "scenarios": {
+    "01_VALID_CLOSED_HOURLY_CANDLE": {
+      "passed": true
+    },
+    "02_OPEN_CANDLE_REJECTION": {
+      "passed": true
+    },
+    "03_UNEXPECTED_SYMBOL_REJECTION": {
+      "passed": true
+    },
+    "04_INVALID_OHLC_REJECTION": {
+      "passed": true
+    },
+    "05_NEGATIVE_VOLUME_REJECTION": {
+      "passed": true
+    },
+    "06_DUPLICATE_IDENTICAL_CANDLE": {
+      "passed": true
+    },
+    "07_DUPLICATE_CONFLICTING_CANDLE": {
+      "passed": true
+    },
+    "08_MISSING_TIMESTAMP_DETECTION": {
+      "passed": true
+    },
+    "09_OUT_OF_ORDER_RESPONSE": {
+      "passed": true
+    },
+    "10_PAGINATION_BOUNDARY": {
+      "passed": true
+    },
+    "11_HTTP_TIMEOUT": {
+      "passed": true
+    },
+    "12_HTTP_RATE_LIMIT_RESPONSE": {
+      "passed": true
+    },
+    "13_MALFORMED_RESPONSE_NO_WATERMARK_ADVANCE": {
+      "passed": true
+    },
+    "14_INTERRUPTED_ATOMIC_WRITE": {
+      "passed": true
+    },
+    "15_RESTART_AND_WATERMARK_RECOVERY": {
+      "passed": true
+    },
+    "16_CONCURRENT_WRITER_CONFLICT": {
+      "passed": true
+    },
+    "17_STORAGE_PATH_ESCAPE_REJECTION": {
+      "passed": true
+    },
+    "18_UNAUTHORIZED_NETWORK_FETCH_REJECTION": {
+      "passed": true
+    },
+    "19_UNAUTHORIZED_COLLECTOR_ACTIVATION_REJECTION": {
+      "passed": true
+    },
+    "20_NO_PRIVATE_TRADING_INTERFACE": {
+      "passed": true
+    }
+  }
+}

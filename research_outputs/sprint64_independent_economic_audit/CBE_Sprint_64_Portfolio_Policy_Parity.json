@@ -1,0 +1,7 @@
+{
+  "six_portfolio_policy_parity": "VERIFIED",
+  "p4_allocation_parity": "VERIFIED_CAUSAL_168H_INVERSE_VOL_50PCT_RESERVE_25PCT_CAP_NOT_EQUAL_WEIGHT",
+  "rebalancing_parity": "VERIFIED_168H_WEEKLY_0.05_PER_ASSET_DEADBAND_SELLS_BEFORE_BUYS",
+  "b0_zero_trades_verified": true,
+  "b1_single_entry_verified": true
+}

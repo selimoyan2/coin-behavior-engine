@@ -1,0 +1,11 @@
+{
+  "real_trading_enabled": false,
+  "simulation_only": true,
+  "real_execution_allowed": false,
+  "live_model_inference_enabled": false,
+  "production_approved": false,
+  "observation_active": false,
+  "collector_private_trading_interface_present": false,
+  "unauthorized_activation_rejected": true,
+  "status": "PASSED_PERMANENTLY_PROHIBITED"
+}
