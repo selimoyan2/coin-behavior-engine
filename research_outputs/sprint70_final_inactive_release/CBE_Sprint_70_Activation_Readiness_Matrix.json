@@ -1,0 +1,94 @@
+{
+  "overall_status": "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
+  "previous_gates_met": 7,
+  "current_gates_met": 7,
+  "gates_total": 14,
+  "gates_blocked": 7,
+  "change_reason": "P1 4/4 live WS-buffer-first sync resolved, 17/17 execution parameters implemented, DRAFT_V4 prepared, asymmetric X25519 envelope encryption & Option B server-side guard implemented; G03/G04/G08/G10/G11/G12/G14 remain truthfully blocked pending formal protocol lock, Backblaze B2 provisioning, and separate activation authorization.",
+  "gates": [
+    {
+      "id": "G01",
+      "name_tr": "Bağımsız Ekonomik Mimari Denetimi (Sprint 64)",
+      "met": true,
+      "status": "PASSED_INTERNAL_AUDIT"
+    },
+    {
+      "id": "G02",
+      "name_tr": "Portföy Politika SHA-256 Hash Bağlaması",
+      "met": true,
+      "status": "VERIFIED_IN_DRAFT_V2"
+    },
+    {
+      "id": "G03",
+      "name_tr": "Gözlem Protokolü DRAFT_V2 Operatör Onayı",
+      "met": false,
+      "status": "AWAITING_OPERATOR_APPROVAL"
+    },
+    {
+      "id": "G04",
+      "name_tr": "Resmi Protokol Kilidi (Protocol Lock)",
+      "met": false,
+      "status": "NOT_LOCKED"
+    },
+    {
+      "id": "G05",
+      "name_tr": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni",
+      "met": true,
+      "status": "AUTHORIZED_AND_ACTIVE"
+    },
+    {
+      "id": "G06",
+      "name_tr": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)",
+      "met": true,
+      "status": "MULTI_ASSET_WARMUP_ACQUIRED"
+    },
+    {
+      "id": "G07",
+      "name_tr": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)",
+      "met": true,
+      "status": "COMMON_169H_WARMUP_VERIFIED"
+    },
+    {
+      "id": "G08",
+      "name_tr": "İleriye Dönük Yürütme Sözleşmesi V2 Onayı",
+      "met": false,
+      "status": "DRAFT_REMEDIATION_AWAITING_APPROVAL"
+    },
+    {
+      "id": "G09",
+      "name_tr": "Yerel İşlemsel Olay Deposu (SQLite WAL) Doğrulaması",
+      "met": true,
+      "status": "LOCAL_TRANSACTIONAL_STORE_VERIFIED"
+    },
+    {
+      "id": "G10",
+      "name_tr": "Kalıcı Gözlem Saklama Altyapısı",
+      "met": false,
+      "status": "APPLICATION_WRITE_ONCE_ONLY"
+    },
+    {
+      "id": "G11",
+      "name_tr": "Çapraz Protokol Bilimsel İzolasyon Yönetişim Onayı (Seçenek B)",
+      "met": false,
+      "status": "AWAITING_OPERATOR_GOVERNANCE_REVIEW"
+    },
+    {
+      "id": "G12",
+      "name_tr": "Yönetişim Şifreli Dış Yedekleme (CBE_GOV_BACKUP_DEST/KEY)",
+      "met": false,
+      "status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY"
+    },
+    {
+      "id": "G13",
+      "name_tr": "Üretim Dağıtım Yetkisi",
+      "met": true,
+      "status": "DEPLOYED_INACTIVE_V17"
+    },
+    {
+      "id": "G14",
+      "name_tr": "Sanal Portföy Gözlem Aktivasyon Yetkisi",
+      "met": false,
+      "status": "NOT_AUTHORIZED"
+    }
+  ]
+}

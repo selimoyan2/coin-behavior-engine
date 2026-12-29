@@ -1,0 +1,5 @@
+# CBE Sprint 70 — P1 Live Order-Book Synchronization Remediation Report
+
+- **Root Cause:** Sprint 69 fetched the REST `/api/v3/depth` snapshot *before* establishing the WebSocket diff-depth connection, allowing fast Binance Spot books (`BTCUSDT`, `ETHUSDT`, `SOLUSDT`, `BNBUSDT`) to advance past `snapshot.lastUpdateId + 1` during TLS/WS handshake (`SNAPSHOT_BRIDGE_MISMATCH`).
+- **Remediation Implemented (`CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.3.0`):** Implemented official Binance Spot **WebSocket-buffer-first** synchronization: (1) establish TLS WebSocket `wss://data-stream.binance.vision/ws/<symbol>@depth@100ms` in a bounded reader thread, (2) buffer incoming `depthUpdate` events and record `first_U`, (3) fetch REST `/api/v3/depth?limit=100` AFTER buffer establishment (retrying up to 2x if `lastUpdateId < first_U`), (4) discard `u <= lastUpdateId`, (5) bridge `U <= lastUpdateId + 1 <= u`, (6) apply contiguous `U == prev_u + 1` updates, and close WS cleanly.
+- **Live 4-Asset Verification Result:** `P1_TIMESTAMPED_ORDER_BOOK_SYNC_RESOLVED` (`BTC=PASS`, `ETH=PASS`, `SOL=PASS`, `BNB=PASS`, HTTP `5/32`, WS `4/8`, `10.608s/120s`, `35/4000` msgs).

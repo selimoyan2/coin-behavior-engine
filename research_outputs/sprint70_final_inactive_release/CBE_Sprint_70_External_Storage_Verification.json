@@ -1,0 +1,12 @@
+{
+  "primary_provider": "Backblaze B2 Object Lock",
+  "fallback_provider": "Amazon S3 Object Lock",
+  "backup_destination_configured": false,
+  "backup_key_id_configured": false,
+  "status": "OFFHOST_BACKUP_BLOCKED_AWAITING_OPERATOR_SETUP",
+  "actual_external_upload_status": "NOT_EXECUTED_AWAITING_OPERATOR_SETUP",
+  "actual_uploaded_object_count": 0,
+  "actual_uploaded_bytes": 0,
+  "actual_storage_enforced_worm_verified": false,
+  "actual_offhost_restore_status": "NOT_EXECUTED_BLOCKED"
+}

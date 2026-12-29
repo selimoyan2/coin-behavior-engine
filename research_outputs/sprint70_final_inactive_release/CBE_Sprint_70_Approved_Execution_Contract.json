@@ -1,0 +1,25 @@
+{
+  "contract_identity": "CBE-PAPER-EXECUTION-CONTRACT-0.3.0-OPERATOR-APPROVED-PARAMS",
+  "operator_parameter_approval": "17/17",
+  "parameters": {
+    "max_decision_to_acquisition_delay_ms": "30000",
+    "max_acquisition_duration_ms": "10000",
+    "max_quote_age_ms": "5000",
+    "max_clock_uncertainty_ms": "2000",
+    "max_execution_eligibility_window_ms": "60000",
+    "max_acceptable_spread_bps": "50",
+    "max_book_sync_age_ms": "5000",
+    "max_retry_count": "2",
+    "retry_interval_ms": "1000",
+    "quote_reuse_policy": "COMMON_ELIGIBLE_QUOTE_ACROSS_INDEPENDENT_COUNTERFACTUAL_PORTFOLIOS_AT_SAME_DECISION_TS",
+    "min_displayed_quantity_policy": "REQUESTED_QTY_LTE_TOP_OF_BOOK_DISPLAYED_QTY",
+    "partial_fill_policy": "NO_PARTIAL_FILLS_CANCEL_ON_INSUFFICIENT_LIQUIDITY",
+    "missing_quote_policy": "CANCEL_EXECUTION_QUOTE_UNAVAILABLE_NO_HISTORICAL_FALLBACK",
+    "min_notional_usdt": "10",
+    "commission_bps": "10",
+    "additional_modeled_slippage_bps": "5",
+    "multi_asset_rebalance_sequencing": "SELLS_BEFORE_BUYS_DETERMINISTIC_ORDER_EXPLICIT_INCOMPLETE_REBALANCE_STATUS"
+  },
+  "formal_protocol_approved": false,
+  "protocol_locked": false
+}

@@ -1,0 +1,6 @@
+{
+  "decision_h_authorized": true,
+  "p1_live_sync_4_of_4_passed": true,
+  "release_gate_status": "ELIGIBLE_FOR_INACTIVE_SOFTWARE_RELEASE",
+  "external_backup_note": "Inactive software release does not endanger authoritative state or activate paper observation; G10 & G12 remain truthfully BLOCKED until operator provisions Backblaze B2."
+}

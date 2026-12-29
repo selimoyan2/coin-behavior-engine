@@ -1,0 +1,32 @@
+{
+  "encryption_format": "X25519_HKDF_SHA256_AES256_GCM_ENVELOPE_V1 (public recipient on host, private decryption key strictly off-host)",
+  "private_key_separation_verified": true,
+  "state_machine_history": [
+    "BACKUP_NOT_STARTED",
+    "SNAPSHOT_CREATED",
+    "SNAPSHOT_VERIFIED",
+    "CHECKPOINT_CREATED",
+    "ENCRYPTION_COMPLETE",
+    "UPLOAD_PENDING",
+    "UPLOAD_COMPLETE",
+    "RETENTION_VERIFICATION_PENDING",
+    "RETENTION_VERIFIED",
+    "INDEPENDENT_CHECKPOINT_VERIFIED",
+    "BACKUP_VERIFIED"
+  ],
+  "synthetic_backup_status": "PASSED",
+  "synthetic_restore_status": "PASSED",
+  "synthetic_checkpoint_verification": {
+    "valid": true,
+    "reason": "MATCHES_TRUSTED_CHECKPOINT",
+    "checked_seq": 1
+  },
+  "mock_retention_metadata": {
+    "object_id": "backups/s70_syn.sqlite3.cbeenv1",
+    "version_id": "mock-v0001",
+    "retention_mode": "COMPLIANCE",
+    "retain_until_utc": "2028-12-28T22:46:46Z",
+    "worm_enforced_mock": true
+  },
+  "is_actual_offhost_verification": false
+}

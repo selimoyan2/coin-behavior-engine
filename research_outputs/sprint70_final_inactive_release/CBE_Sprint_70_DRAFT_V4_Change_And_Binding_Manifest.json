@@ -1,0 +1,102 @@
+{
+  "draft_v4_canonical_sha256": "4544c1cd116e95cf188bc6981a8bfd6b4be40fa422c149327052d5be016aaa64",
+  "from_draft_v3_sha256": "52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde",
+  "changes": [
+    "Closed P1 with WS-buffer-first live 4/4 order-book synchronization.",
+    "Incorporated all 17 operator-approved execution parameters (Decisions B, C, D).",
+    "Upgraded backup encryption to asymmetric X25519+AES-256-GCM envelope with off-host private decryption key separation (Decision F).",
+    "Enforced server-side Option B operational-only visibility policy in economic_api.py (Decision G).",
+    "Completed precision, initial-allocation, missing-valuation, and fixed-calendar pause proposals (labeled NEW_SUBSTANTIVE_PROPOSAL_PENDING_APPROVAL)."
+  ],
+  "implementation_bindings": {
+    "binding_count": 14,
+    "all_64hex_valid": true,
+    "implementation_binding_manifest_sha256": "b3b38459dd59686b48ad7036e6ed5e6954379b5196e0d8374f3f47955499cf6c",
+    "bindings": {
+      "accounting_single_asset": {
+        "path": "src/coin_behavior_engine/economic_engine/accounting.py",
+        "sha256": "b4bc501d8098a06ac1bf5254b6822125545ad8ee055c7a6cd4735f872e44bbfe",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "accounting_multi_asset": {
+        "path": "src/coin_behavior_engine/economic_engine/multi_asset.py",
+        "sha256": "d521f1bd6779b131d117ab815806e19ddf3537b9dab7c8edeb431a27a903a3e4",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "strategies_b0_b4": {
+        "path": "src/coin_behavior_engine/economic_engine/strategies.py",
+        "sha256": "0190e9ac2b13b4857ca397995350de74c07c316b8a4439f44d3220717697b55f",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "strategies_b5_e1_e5": {
+        "path": "src/coin_behavior_engine/economic_engine/sprint59_strategies.py",
+        "sha256": "735ad572c05d2a1e7cd9ca6039602bffc17feae2bf5d5ec1fcd616a914ddec4b",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "policies_p0_p4_r20_r50": {
+        "path": "src/coin_behavior_engine/economic_engine/sprint62_runner.py",
+        "sha256": "252b61d9e927f3386d663676a5ca5135f8a7b190bc54f2991b992992eef49cd9",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "prospective_execution_v2": {
+        "path": "src/coin_behavior_engine/economic_engine/paper_engine_v2.py",
+        "sha256": "d9074b19ef2f43531941f00253ba149af03b6b860137cbc3f5c390cc79ad00b8",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "event_store_v1": {
+        "path": "src/coin_behavior_engine/economic_engine/paper_event_store.py",
+        "sha256": "7384bfb85ca11aca1ec523899a53d143e36201a6f0c6cbbe7d6f53e2e18f31d8",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "EXISTING_VERIFIED"
+      },
+      "public_spot_quote_adapter_v1": {
+        "path": "src/coin_behavior_engine/economic_engine/public_spot_quote_adapter.py",
+        "sha256": "43350b63b9447b011668256e43d5e8c213c487b57fa2b25cd2daf5356b3a102b",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "timestamped_quote_adapter_v3_and_exec": {
+        "path": "src/coin_behavior_engine/economic_engine/timestamped_quote_adapter.py",
+        "sha256": "0ed20368ce68a79ec81fa052090ae5967c8ec96bb99f1e8d880cb93a1dfa9d20",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "governance_storage_checkpoint_backup": {
+        "path": "src/coin_behavior_engine/economic_engine/governance_storage_foundation.py",
+        "sha256": "b7e73e6865999745f9c9e183bc7737328c00a0ed707003669f9c5b76cac4f360",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "operational_collector_foundation": {
+        "path": "src/coin_behavior_engine/economic_engine/operational_collector.py",
+        "sha256": "847f7b711d118ccb2a48c80a7b4f3ede81135b1bf538264c8b166adde26caa16",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "multi_asset_collector_job": {
+        "path": "src/coin_behavior_engine/economic_engine/multi_asset_collector_job.py",
+        "sha256": "0e80c989a8d5a091335cb10d5dd5ccc63b17ead8cb352ed3a516f302166af048",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "economic_contracts": {
+        "path": "src/coin_behavior_engine/economic_engine/contracts.py",
+        "sha256": "277710039ae4c523fca0058c4fe0ee2b3d0a1c9c5ca6cd2963dafdce8632aa14",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      },
+      "economic_api_option_b_guard": {
+        "path": "src/coin_behavior_engine/product/economic_api.py",
+        "sha256": "c218e51c969f628c430985f8fb721c6ba0a6d336b855edd5536916b3d254f0e7",
+        "git_commit": "b2350f294075666c56fe389c448694a6deb77bd8",
+        "category": "SPRINT70_CANDIDATE"
+      }
+    }
+  }
+}

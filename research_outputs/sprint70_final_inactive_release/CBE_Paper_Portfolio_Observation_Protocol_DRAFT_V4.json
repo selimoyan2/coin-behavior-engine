@@ -1,0 +1,84 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V4",
+  "protocol_version": "4.0.0-DRAFT",
+  "status": "DRAFT_NOT_LOCKED",
+  "formal_protocol_approval": false,
+  "protocol_locked": false,
+  "activation_authorized": false,
+  "actual_observation_start": null,
+  "actual_observation_end": null,
+  "preserved_historical_drafts": {
+    "draft_v1_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+    "draft_v2_canonical_sha256": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e",
+    "draft_v3_canonical_sha256": "52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde"
+  },
+  "operator_approved_components": {
+    "classification": "OPERATOR_APPROVED_COMPONENT",
+    "decisions_approved": [
+      "DECISION_A",
+      "DECISION_B",
+      "DECISION_C",
+      "DECISION_D",
+      "DECISION_E",
+      "DECISION_F",
+      "DECISION_G",
+      "DECISION_H"
+    ],
+    "execution_parameters_17": {
+      "max_decision_to_acquisition_delay_ms": "30000",
+      "max_acquisition_duration_ms": "10000",
+      "max_quote_age_ms": "5000",
+      "max_clock_uncertainty_ms": "2000",
+      "max_execution_eligibility_window_ms": "60000",
+      "max_acceptable_spread_bps": "50",
+      "max_book_sync_age_ms": "5000",
+      "max_retry_count": "2",
+      "retry_interval_ms": "1000",
+      "quote_reuse_policy": "COMMON_ELIGIBLE_QUOTE_ACROSS_INDEPENDENT_COUNTERFACTUAL_PORTFOLIOS_AT_SAME_DECISION_TS",
+      "min_displayed_quantity_policy": "REQUESTED_QTY_LTE_TOP_OF_BOOK_DISPLAYED_QTY",
+      "partial_fill_policy": "NO_PARTIAL_FILLS_CANCEL_ON_INSUFFICIENT_LIQUIDITY",
+      "missing_quote_policy": "CANCEL_EXECUTION_QUOTE_UNAVAILABLE_NO_HISTORICAL_FALLBACK",
+      "min_notional_usdt": "10",
+      "commission_bps": "10",
+      "additional_modeled_slippage_bps": "5",
+      "multi_asset_rebalance_sequencing": "SELLS_BEFORE_BUYS_DETERMINISTIC_ORDER_EXPLICIT_INCOMPLETE_REBALANCE_STATUS"
+    },
+    "cost_model": "OBSERVED_BID_ASK_SPREAD + 5_BPS_ADVERSE_SLIPPAGE + 10_BPS_COMMISSION_NO_DOUBLE_COUNT",
+    "incomplete_rebalance_policy": "NO_PARTIAL_FILLS_SELLS_BEFORE_BUYS_CANCEL_INELIGIBLE_PRESERVE_CASH_NO_REDISTRIBUTION_PAUSE_ON_ACCOUNTING_ERROR",
+    "backup_provider_primary": "Backblaze B2 Object Lock",
+    "backup_provider_fallback": "Amazon S3 Object Lock",
+    "retention_days_minimum": 730,
+    "option_b_visibility": "OPERATIONAL_HEALTH_ONLY_ECONOMIC_PERFORMANCE_RESTRICTED"
+  },
+  "existing_preserved_definitions": {
+    "classification": "EXISTING_PRESERVED_DEFINITION",
+    "planned_duration_days": 180,
+    "fixed_elapsed_hours": 4320,
+    "interval_convention": "UTC half-open [start, end)",
+    "display_timezone": "Europe/Istanbul",
+    "planned_capital_per_portfolio_usdt": "10000",
+    "total_planned_capital_usdt": "60000",
+    "review_interval_hours": 168,
+    "per_asset_weight_deadband": "0.05",
+    "portfolio_f_warmup_candles": 169,
+    "portfolio_f_warmup_returns": 168,
+    "portfolio_f_max_single_risky_weight": "0.25",
+    "portfolios": [
+      "PORTFOLIO_A_CASH_CONTROL",
+      "PORTFOLIO_B_BTC_CONTROL",
+      "PORTFOLIO_C_BALANCED_BTC",
+      "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL"
+    ]
+  },
+  "new_substantive_proposals_pending_approval": {
+    "classification": "NEW_SUBSTANTIVE_PROPOSAL_PENDING_APPROVAL",
+    "precision_and_rounding": "Decimal ROUND_DOWN to verified instrument qty step preventing cash deficits",
+    "initial_allocation_failure": "Preserve failed initial allocation as cash without resetting 4320h observation clock",
+    "incomplete_rebalance_catchup": "No unscheduled catch-up trade; re-evaluate at next 168h scheduled review",
+    "missing_valuation": "Mark unavailable explicitly; never treat stale valuation as current",
+    "observation_pause_calendar": "Fixed 4320h elapsed calendar; paused intervals recorded without automatic extension"
+  },
+  "implementation_binding_manifest_sha256": "b3b38459dd59686b48ad7036e6ed5e6954379b5196e0d8374f3f47955499cf6c"
+}

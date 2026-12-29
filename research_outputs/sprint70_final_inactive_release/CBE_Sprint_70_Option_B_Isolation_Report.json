@@ -1,0 +1,9 @@
+{
+  "operator_policy_approved": true,
+  "visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+  "restricted_performance_transmitted_status_api": false,
+  "restricted_performance_transmitted_perf_api": false,
+  "local_technical_isolation_status": "VERIFIED_SERVER_SIDE_ENFORCED",
+  "protected_outcome_read_count": 0,
+  "residual_risk": "MODERATE_HUMAN_BEHAVIORAL_CONTAMINATION_REQUIRES_COMMITMENT"
+}

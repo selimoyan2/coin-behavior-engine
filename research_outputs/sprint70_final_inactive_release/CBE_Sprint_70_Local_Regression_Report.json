@@ -1,0 +1,6 @@
+{
+  "p1_live_sync_status": "P1_TIMESTAMPED_ORDER_BOOK_SYNC_RESOLVED",
+  "approved_parameters_verified": "17/17",
+  "asymmetric_envelope_verified": true,
+  "option_b_server_side_guard_verified": true
+}

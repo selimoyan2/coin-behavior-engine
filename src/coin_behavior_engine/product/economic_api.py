@@ -196,6 +196,11 @@ class EconomicApiService:
                 "event_store_schema_version": SCHEMA_VERSION,
                 "campaign_state": CURRENT_CAMPAIGN_STATE,
                 "campaign_state_tr": "DRAFT / Başlatılmadı",
+                "visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+                "restricted_performance_transmitted": False,
+                "approved_execution_parameters_count": 17,
+                "p1_order_book_sync_remediated": True,
+                "latest_protocol_candidate": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V4",
                 "simulation_only": SIMULATION_ONLY,
                 "real_trading_enabled": REAL_TRADING_ENABLED,
                 "real_execution_allowed": REAL_EXECUTION_ALLOWED,
@@ -252,6 +257,8 @@ class EconomicApiService:
         if url_path == "/api/economic/v1/performance":
             return 200, {
                 "evidence_type": "HISTORICAL_AND_PROSPECTIVE_SEPARATED",
+                "visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+                "restricted_performance_transmitted": False,
                 "historical_research": {
                     "evidence_type": "HISTORICAL_RESEARCH",
                     "classification": "RETROSPECTIVE_ADAPTIVE_WALK_FORWARD_RESEARCH",
@@ -432,6 +439,7 @@ class EconomicApiService:
                 "evidence_type": "OPERATIONAL_METADATA",
                 "overall_status": "ACTIVATION_BLOCKED",
                 "automatic_activation_allowed": False,
+                "option_b_visibility_policy": "OPERATIONAL_HEALTH_ONLY_ECONOMIC_PERFORMANCE_RESTRICTED",
                 "scientific_gates": {"Gate_A": "2027-03-14T20:00:00Z", "Gate_B": "2027-06-12T20:00:00Z", "Gate_C": "2027-07-01T00:00:00Z"},
                 "gates": gates,
             }

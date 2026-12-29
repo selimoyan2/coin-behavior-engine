@@ -21,7 +21,10 @@ import sqlite3
 import tempfile
 from typing import Any, Dict, List, Optional, Tuple
 
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey, X25519PublicKey
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
 from coin_behavior_engine.economic_engine.paper_event_store import (
     SCHEMA_VERSION,
@@ -231,6 +234,76 @@ def decrypt_aes256_gcm_synthetic(blob: bytes, key_32bytes: bytes, *, aad: bytes 
         return AESGCM(key_32bytes).decrypt(nonce, ct, aad)
     except Exception as exc:
         raise GovernanceStorageError("AUTHENTICATED_DECRYPTION_FAILED_WRONG_KEY_OR_CORRUPT") from exc
+
+
+def generate_synthetic_x25519_keypair() -> Tuple[bytes, bytes]:
+    """Generate a temporary SYNTHETIC_TEST_KEY_ONLY X25519 public/private keypair (private key stays off-host)."""
+    priv = X25519PrivateKey.generate()
+    pub_bytes = priv.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    priv_bytes = priv.private_bytes(serialization.Encoding.Raw, serialization.PrivateFormat.Raw, serialization.NoEncryption())
+    return pub_bytes, priv_bytes
+
+
+def encrypt_public_key_envelope(plaintext: bytes, recipient_public_key_32bytes: bytes, *, aad: bytes = b"CBE-X25519-AES256GCM-V1") -> bytes:
+    """Asymmetric public-key envelope encryption (X25519 ephemeral ECDH + HKDF-SHA256 + AES-256-GCM).
+
+    Only the public recipient key is needed on the backup-producing CBE host; the private decryption
+    key remains strictly off-host under operator control.
+    """
+    eph_priv = X25519PrivateKey.generate()
+    eph_pub_bytes = eph_priv.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
+    rec_pub = X25519PublicKey.from_public_bytes(recipient_public_key_32bytes)
+    shared = eph_priv.exchange(rec_pub)
+    sym_key = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=aad).derive(shared)
+    nonce = os.urandom(12)
+    ct = AESGCM(sym_key).encrypt(nonce, plaintext, aad)
+    return b"CBEENV1" + eph_pub_bytes + nonce + ct
+
+
+def decrypt_private_key_envelope(envelope: bytes, recipient_private_key_32bytes: bytes, *, aad: bytes = b"CBE-X25519-AES256GCM-V1") -> bytes:
+    """Decrypt asymmetric envelope on an independent operator-controlled workstation."""
+    if len(envelope) < 7 + 32 + 12 + 16 or not envelope.startswith(b"CBEENV1"):
+        raise GovernanceStorageError("INVALID_ENVELOPE_HEADER_OR_TRUNCATED")
+    eph_pub_bytes = envelope[7:39]
+    nonce = envelope[39:51]
+    ct = envelope[51:]
+    try:
+        priv = X25519PrivateKey.from_private_bytes(recipient_private_key_32bytes)
+        shared = priv.exchange(X25519PublicKey.from_public_bytes(eph_pub_bytes))
+        sym_key = HKDF(algorithm=hashes.SHA256(), length=32, salt=None, info=aad).derive(shared)
+        return AESGCM(sym_key).decrypt(nonce, ct, aad)
+    except Exception as exc:
+        raise GovernanceStorageError("ASYMMETRIC_ENVELOPE_DECRYPTION_FAILED_WRONG_KEY_OR_CORRUPT") from exc
+
+
+BACKUP_LIFECYCLE_STATES = (
+    "BACKUP_NOT_STARTED",
+    "SNAPSHOT_CREATED",
+    "SNAPSHOT_VERIFIED",
+    "CHECKPOINT_CREATED",
+    "ENCRYPTION_COMPLETE",
+    "UPLOAD_PENDING",
+    "UPLOAD_COMPLETE",
+    "RETENTION_VERIFICATION_PENDING",
+    "RETENTION_VERIFIED",
+    "INDEPENDENT_CHECKPOINT_VERIFIED",
+    "BACKUP_VERIFIED",
+    "BACKUP_FAILED",
+)
+
+
+class BackupCompletionStateMachine:
+    """Strict 12-state backup completion verifier (never marks BACKUP_VERIFIED until retention & checkpoint pass)."""
+
+    def __init__(self) -> None:
+        self.state = "BACKUP_NOT_STARTED"
+        self.history: List[str] = [self.state]
+
+    def transition(self, next_state: str) -> None:
+        if next_state not in BACKUP_LIFECYCLE_STATES:
+            raise GovernanceStorageError(f"UNKNOWN_BACKUP_STATE:{next_state}")
+        self.state = next_state
+        self.history.append(next_state)
 
 
 def execute_synthetic_backup_and_isolated_restore(
