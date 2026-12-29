@@ -34,6 +34,22 @@ import urllib.request
 
 import pandas as pd
 
+from coin_behavior_engine.product.timezone_utils import (
+    DEFAULT_DISPLAY_TIMEZONE,
+    INTERNAL_TIMEZONE,
+    TIME_SLOT_BOUNDS,
+    discover_local_calendar_months,
+    format_candle_interval_display,
+    format_display_timestamp,
+    format_utc_iso,
+    get_timezone_display_label,
+    local_day_to_utc_range,
+    local_month_to_utc_range,
+    normalize_display_timezone,
+    parse_utc_iso,
+    utc_months_spanning_range,
+)
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 FROZEN_SCIENTIFIC_DIR = REPO_ROOT / "data" / "binance_spot_multiyear"
 DEFAULT_OPERATIONAL_ARCHIVE_DIR = Path("/app/data/refreshed_archive/cbe_btcusdt_spot_refreshed_archive")
@@ -43,31 +59,17 @@ INTERVAL_MINUTES = {"5m": 5, "15m": 15, "1h": 60, "4h": 240, "1d": 1440}
 INTERVAL_MS = {k: v * 60 * 1000 for k, v in INTERVAL_MINUTES.items()}
 PARTITION_RE = re.compile(r"^BTCUSDT-(5m|15m|1h|4h|1d)-(\d{4}-\d{2})\.parquet$")
 
-TURKEY_TZ = timezone(timedelta(hours=3))
-
-TIME_SLOT_BOUNDS = {
-    "00-06": (0, 6),
-    "06-12": (6, 12),
-    "12-18": (12, 18),
-    "18-24": (18, 24),
-}
-
 
 def _iso_utc(dt: datetime) -> str:
-    return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return format_utc_iso(dt)
 
 
 def _iso_tr(dt: datetime) -> str:
-    return dt.astimezone(TURKEY_TZ).strftime("%Y-%m-%d %H:%M:%S TRT")
+    return format_display_timestamp(dt, DEFAULT_DISPLAY_TIMEZONE, include_seconds=True) or ""
 
 
 def _parse_utc(ts: Optional[str]) -> Optional[datetime]:
-    if not ts:
-        return None
-    try:
-        return datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(timezone.utc)
-    except Exception:
-        return None
+    return parse_utc_iso(ts)
 
 
 def get_operational_archive_dir() -> Path:
@@ -364,11 +366,15 @@ class OperationalMarketDataAdapter:
         *,
         source: str = "operational",
         interval: str = "1h",
+        tz: str = DEFAULT_DISPLAY_TIMEZONE,
         now_utc: Optional[datetime] = None,
     ) -> Dict[str, Any]:
         iv = interval if interval in SUPPORTED_INTERVALS else "1h"
+        norm_tz = normalize_display_timezone(tz)
         norm_source, base_dir, default_id = cls._resolve_source_dir(source)
         now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        server_time_utc = _iso_utc(now)
+        server_time_display = format_display_timestamp(now, norm_tz, include_seconds=True)
 
         if not base_dir.exists():
             return {
@@ -385,6 +391,11 @@ class OperationalMarketDataAdapter:
                 "symbol": "BTCUSDT",
                 "interval": iv,
                 "supported_intervals": list(SUPPORTED_INTERVALS),
+                "internal_timezone": INTERNAL_TIMEZONE,
+                "display_timezone": norm_tz,
+                "display_timezone_label": get_timezone_display_label(norm_tz),
+                "server_time_utc": server_time_utc,
+                "server_time_display": server_time_display,
                 "freshness_status": "NOT_AVAILABLE",
                 "data_lag_seconds": None,
                 "missing_candle_delay_seconds": None,
@@ -393,12 +404,16 @@ class OperationalMarketDataAdapter:
                 "latest_closed_candle_utc": None,
                 "latest_closed_candle_open_utc": None,
                 "latest_closed_candle_close_utc": None,
+                "latest_closed_candle_exclusive_end_utc": None,
                 "latest_expected_closed_candle_open_utc": None,
                 "latest_closed_candle_tr": None,
+                "latest_closed_candle_display": None,
                 "last_successful_refresh_utc": None,
+                "last_successful_refresh_display": None,
                 "auto_refresh_status": "NOT_AVAILABLE",
                 "years": [],
                 "months": [],
+                "utc_partition_months": [],
                 "latest_month": None,
                 "manifest_revision": "NOT_AVAILABLE",
                 "generation_consistent": False,
@@ -455,14 +470,16 @@ class OperationalMarketDataAdapter:
                 "reason": "OPERATIONAL_PARTITIONS_EMPTY",
             }
 
-        months_list: List[Dict[str, Any]] = []
+        utc_months_list: List[Dict[str, Any]] = []
         for ym in sorted(resolved_map.keys()):
             pq, seg_src = resolved_map[ym]
-            months_list.append(cls._inspect_parquet_partition(pq, iv, ym, segment_source=seg_src))
+            utc_months_list.append(cls._inspect_parquet_partition(pq, iv, ym, segment_source=seg_src))
 
-        years_sorted = sorted({m["year"] for m in months_list}, reverse=True)
-        latest_month = months_list[-1]["month"] if months_list else None
-        latest_open_utc = months_list[-1]["last_open_utc"] if months_list else None
+        local_months_list = discover_local_calendar_months(utc_months_list, INTERVAL_MS[iv], norm_tz)
+        years_sorted = sorted({m["year"] for m in local_months_list}, reverse=True)
+        latest_month = local_months_list[-1]["month"] if local_months_list else None
+        latest_utc_month = utc_months_list[-1]["month"] if utc_months_list else None
+        latest_open_utc = utc_months_list[-1]["last_open_utc"] if utc_months_list else None
         latest_dt = _parse_utc(latest_open_utc)
 
         cadence_min = int(
@@ -486,6 +503,13 @@ class OperationalMarketDataAdapter:
         )
         freshness = "FROZEN_IMMUTABLE_SNAPSHOT" if norm_source == "frozen" else fmetrics["freshness_status"]
 
+        latest_candle_display_info: Optional[Dict[str, Any]] = None
+        latest_exclusive_end_utc: Optional[str] = None
+        if latest_dt is not None:
+            latest_open_ms = int(latest_dt.timestamp() * 1000)
+            latest_candle_display_info = format_candle_interval_display(latest_open_ms, INTERVAL_MS[iv], norm_tz)
+            latest_exclusive_end_utc = latest_candle_display_info["exclusive_end_utc"]
+
         last_err = status_data.get("last_error") or manifest_data.get("last_error")
         auto_status = (
             "FROZEN_STATIC"
@@ -503,13 +527,13 @@ class OperationalMarketDataAdapter:
         if norm_source == "operational" and manifest_iv_latest and latest_open_utc:
             generation_consistent = (manifest_iv_latest == latest_open_utc)
 
-        missing_months = sum(1 for m in months_list if m["missing_internal_candles"] > 0)
-        complete_months = sum(1 for m in months_list if m["status_code"] == "COMPLETE_VERIFIED")
-        partial_months = sum(1 for m in months_list if m["status_code"] == "PARTIAL_VERIFIED")
+        missing_months = sum(1 for m in utc_months_list if m["missing_internal_candles"] > 0)
+        complete_months = sum(1 for m in utc_months_list if m["status_code"] == "COMPLETE_VERIFIED")
+        partial_months = sum(1 for m in utc_months_list if m["status_code"] == "PARTIAL_VERIFIED")
 
         return {
             "status": "success",
-            "availability_status": "AVAILABLE" if months_list else "NOT_AVAILABLE",
+            "availability_status": "AVAILABLE" if utc_months_list else "NOT_AVAILABLE",
             "source": norm_source,
             "dataset_identity": manifest_data.get("archive_id") or default_id,
             "archive_classification": (
@@ -525,6 +549,11 @@ class OperationalMarketDataAdapter:
             "symbol": "BTCUSDT",
             "interval": iv,
             "supported_intervals": list(SUPPORTED_INTERVALS),
+            "internal_timezone": INTERNAL_TIMEZONE,
+            "display_timezone": norm_tz,
+            "display_timezone_label": get_timezone_display_label(norm_tz),
+            "server_time_utc": server_time_utc,
+            "server_time_display": server_time_display,
             "freshness_status": freshness,
             "data_lag_seconds": fmetrics["missing_candle_delay_seconds"],
             "missing_candle_delay_seconds": fmetrics["missing_candle_delay_seconds"],
@@ -533,9 +562,12 @@ class OperationalMarketDataAdapter:
             "latest_closed_candle_utc": latest_open_utc,
             "latest_closed_candle_open_utc": fmetrics["latest_closed_candle_open_utc"],
             "latest_closed_candle_close_utc": fmetrics["latest_closed_candle_close_utc"],
+            "latest_closed_candle_exclusive_end_utc": latest_exclusive_end_utc,
             "latest_expected_closed_candle_open_utc": fmetrics["latest_expected_closed_candle_open_utc"],
             "latest_closed_candle_tr": _iso_tr(latest_dt) if latest_dt else None,
+            "latest_closed_candle_display": latest_candle_display_info,
             "last_successful_refresh_utc": last_refresh,
+            "last_successful_refresh_display": format_display_timestamp(last_refresh, norm_tz, include_seconds=True),
             "last_error": last_err,
             "auto_refresh_status": auto_status,
             "cadence_minutes": cadence_min,
@@ -544,16 +576,21 @@ class OperationalMarketDataAdapter:
             "logical_history_lineage": lineage_info,
             "integrity_status": "VERIFIED_NO_INTERNAL_GAPS" if missing_months == 0 else "INTERNAL_GAPS_DETECTED",
             "coverage": {
-                "earliest_month": months_list[0]["month"] if months_list else None,
-                "latest_month": latest_month,
-                "total_months": len(months_list),
+                "completeness_scope": "UTC_ARCHIVE_PARTITION",
+                "earliest_month": utc_months_list[0]["month"] if utc_months_list else None,
+                "latest_month": latest_utc_month,
+                "local_earliest_month": local_months_list[0]["month"] if local_months_list else None,
+                "local_latest_month": latest_month,
+                "total_months": len(utc_months_list),
                 "complete_months": complete_months,
                 "partial_months": partial_months,
                 "missing_data_months": missing_months,
             },
             "years": years_sorted,
-            "months": months_list,
+            "months": local_months_list,
+            "utc_partition_months": utc_months_list,
             "latest_month": latest_month,
+            "latest_utc_month": latest_utc_month,
             "regime_overlay_policy": "VALIDATED_HISTORICAL_ONLY_NO_FABRICATION",
             "is_live_prediction": False,
         }
@@ -567,15 +604,17 @@ class OperationalMarketDataAdapter:
         month: Optional[str] = None,
         day: Optional[str] = None,
         time_slot: Optional[str] = None,
+        tz: str = DEFAULT_DISPLAY_TIMEZONE,
         limit: int = 300,
         offset: int = 0,
         regime_map: Optional[Dict[int, str]] = None,
         now_utc: Optional[datetime] = None,
     ) -> Dict[str, Any]:
         iv = interval if interval in SUPPORTED_INTERVALS else "1h"
+        norm_tz = normalize_display_timezone(tz)
         lim = max(1, min(int(limit), 1000))
         off = max(0, int(offset))
-        status_meta = cls.get_archive_status(source=source, interval=iv, now_utc=now_utc)
+        status_meta = cls.get_archive_status(source=source, interval=iv, tz=norm_tz, now_utc=now_utc)
         if status_meta["availability_status"] != "AVAILABLE":
             return {
                 "status": "unavailable",
@@ -585,6 +624,7 @@ class OperationalMarketDataAdapter:
                 "dataset_identity": status_meta["dataset_identity"],
                 "dataset_label_tr": status_meta["dataset_label_tr"],
                 "interval": iv,
+                "query_timezone": norm_tz,
                 "month": month,
                 "available_months": [],
                 "candles": [],
@@ -592,6 +632,7 @@ class OperationalMarketDataAdapter:
                 "total_in_month": 0,
                 "offset": off,
                 "limit": lim,
+                "reaggregated": False,
                 "regime_label_tr": "Rejim bilgisi mevcut değil",
                 "is_live_prediction": False,
                 "message": "Operasyonel piyasa arşivi şu anda kullanılamıyor (NOT_AVAILABLE).",
@@ -607,17 +648,86 @@ class OperationalMarketDataAdapter:
                 "source": status_meta["source"],
                 "dataset_identity": status_meta["dataset_identity"],
                 "interval": iv,
+                "query_timezone": norm_tz,
                 "month": target_month,
                 "available_months": available_months,
                 "candles": [],
                 "count": 0,
                 "total_in_month": 0,
+                "reaggregated": False,
                 "message": "Invalid month format (expected YYYY-MM).",
             }
 
+        req_y, req_m = int(target_month[:4]), int(target_month[5:7])
+        if req_m < 1 or req_m > 12:
+            return {
+                "status": "error",
+                "available": False,
+                "availability_status": "NOT_AVAILABLE",
+                "source": status_meta["source"],
+                "dataset_identity": status_meta["dataset_identity"],
+                "interval": iv,
+                "query_timezone": norm_tz,
+                "month": target_month,
+                "available_months": available_months,
+                "candles": [],
+                "count": 0,
+                "total_in_month": 0,
+                "reaggregated": False,
+                "message": "Invalid month number.",
+            }
+
+        # Convert local calendar selection into half-open UTC range [start_utc_ms, end_utc_ms)
+        if day and day != "all" and day.isdigit():
+            req_d = int(day)
+            max_day = calendar.monthrange(req_y, req_m)[1]
+            if req_d < 1 or req_d > max_day:
+                return {
+                    "status": "no_data",
+                    "available": False,
+                    "availability_status": "NOT_AVAILABLE",
+                    "source": status_meta["source"],
+                    "dataset_identity": status_meta["dataset_identity"],
+                    "dataset_label_tr": status_meta["dataset_label_tr"],
+                    "interval": iv,
+                    "query_timezone": norm_tz,
+                    "month": target_month,
+                    "day": day,
+                    "time_slot": time_slot or None,
+                    "available_months": available_months,
+                    "candles": [],
+                    "count": 0,
+                    "total_in_month": 0,
+                    "offset": off,
+                    "limit": lim,
+                    "reaggregated": False,
+                    "regime_label_tr": "Rejim bilgisi mevcut değil",
+                    "is_live_prediction": False,
+                    "message": f"{target_month}-{req_d:02d} geçerli bir takvim günü değildir.",
+                }
+            start_utc_ms, end_utc_ms = local_day_to_utc_range(req_y, req_m, req_d, norm_tz)
+        else:
+            start_utc_ms, end_utc_ms = local_month_to_utc_range(req_y, req_m, norm_tz)
+
+        # Query all adjacent UTC Parquet partitions overlapping [start_utc_ms, end_utc_ms)
+        utc_partitions_needed = utc_months_spanning_range(start_utc_ms, end_utc_ms)
         resolved_map, _ = cls._resolve_logical_partitions(status_meta["source"], iv)
-        entry = resolved_map.get(target_month)
-        if entry is None:
+
+        dfs: List[pd.DataFrame] = []
+        queried_partitions: List[str] = []
+        segment_sources_used: List[str] = []
+        for utc_ym in utc_partitions_needed:
+            entry = resolved_map.get(utc_ym)
+            if entry is None:
+                continue
+            pq_path, seg_src = entry
+            part_df = pd.read_parquet(pq_path, columns=["open_time", "open", "high", "low", "close", "volume"])
+            dfs.append(part_df)
+            queried_partitions.append(utc_ym)
+            if seg_src not in segment_sources_used:
+                segment_sources_used.append(seg_src)
+
+        if not dfs:
             return {
                 "status": "no_data",
                 "available": False,
@@ -626,31 +736,39 @@ class OperationalMarketDataAdapter:
                 "dataset_identity": status_meta["dataset_identity"],
                 "dataset_label_tr": status_meta["dataset_label_tr"],
                 "interval": iv,
+                "query_timezone": norm_tz,
+                "query_utc_start": format_utc_iso(datetime.fromtimestamp(start_utc_ms / 1000.0, tz=timezone.utc)),
+                "query_utc_end_exclusive": format_utc_iso(datetime.fromtimestamp(end_utc_ms / 1000.0, tz=timezone.utc)),
+                "utc_partitions_queried": queried_partitions,
                 "month": target_month,
                 "available_months": available_months,
                 "latest_available_month": status_meta["latest_month"],
                 "candles": [],
                 "count": 0,
                 "total_in_month": 0,
+                "reaggregated": False,
                 "regime_label_tr": "Rejim bilgisi mevcut değil",
                 "is_live_prediction": False,
                 "message": f"{target_month} için doğrulanmış mum verisi bulunamadı. Sistem sahte veya sentetik mum üretmez.",
             }
 
-        pq_path, segment_source = entry
-        df = pd.read_parquet(pq_path, columns=["open_time", "open", "high", "low", "close", "volume"])
+        df = pd.concat(dfs, ignore_index=True)
         df = df.drop_duplicates(subset=["open_time"]).sort_values("open_time").reset_index(drop=True)
+        # Strict half-open UTC boundary filtering (zero candle reaggregation!)
+        df = df[(df["open_time"] >= start_utc_ms) & (df["open_time"] < end_utc_ms)].reset_index(drop=True)
 
-        # Optional day and time_slot filtering (preserves existing advanced chart controls)
-        if (day and day != "all") or (time_slot and time_slot != "all"):
-            dt_series = pd.to_datetime(df["open_time"], unit="ms", utc=True)
-            mask = pd.Series(True, index=df.index)
-            if day and day != "all" and day.isdigit():
-                mask &= dt_series.dt.day == int(day)
-            if time_slot and time_slot in TIME_SLOT_BOUNDS:
-                h_start, h_end = TIME_SLOT_BOUNDS[time_slot]
-                mask &= (dt_series.dt.hour >= h_start) & (dt_series.dt.hour < h_end)
+        # Optional local time_slot filtering using IANA tz_convert (never manual +3h)
+        if time_slot and time_slot in TIME_SLOT_BOUNDS and len(df) > 0:
+            dt_local_series = pd.to_datetime(df["open_time"], unit="ms", utc=True).dt.tz_convert(norm_tz)
+            h_start, h_end = TIME_SLOT_BOUNDS[time_slot]
+            mask = (dt_local_series.dt.hour >= h_start) & (dt_local_series.dt.hour < h_end)
             df = df.loc[mask].reset_index(drop=True)
+
+        segment_source = (
+            "OPERATIONAL_REFRESHED_ARCHIVE"
+            if "OPERATIONAL_REFRESHED_ARCHIVE" in segment_sources_used
+            else (segment_sources_used[0] if segment_sources_used else "IMMUTABLE_SCIENTIFIC_HISTORICAL_BASE")
+        )
 
         total_records = int(len(df))
         if total_records == 0:
@@ -663,6 +781,10 @@ class OperationalMarketDataAdapter:
                 "dataset_label_tr": status_meta["dataset_label_tr"],
                 "segment_source": segment_source,
                 "interval": iv,
+                "query_timezone": norm_tz,
+                "query_utc_start": format_utc_iso(datetime.fromtimestamp(start_utc_ms / 1000.0, tz=timezone.utc)),
+                "query_utc_end_exclusive": format_utc_iso(datetime.fromtimestamp(end_utc_ms / 1000.0, tz=timezone.utc)),
+                "utc_partitions_queried": queried_partitions,
                 "month": target_month,
                 "day": day or None,
                 "time_slot": time_slot or None,
@@ -672,9 +794,10 @@ class OperationalMarketDataAdapter:
                 "total_in_month": 0,
                 "offset": off,
                 "limit": lim,
+                "reaggregated": False,
                 "regime_label_tr": "Rejim bilgisi mevcut değil",
                 "is_live_prediction": False,
-                "message": f"{target_month} (gün={day or 'tümü'}, saat={time_slot or 'tümü'}) için doğrulanmış mum bulunamadı.",
+                "message": f"{target_month} (gün={day or 'tümü'}, saat={time_slot or 'tümü'}, saat dilimi={norm_tz}) için doğrulanmış mum bulunamadı.",
             }
 
         # Slice from latest backwards when offset=0 (matches existing DatasetManager semantics)
@@ -683,11 +806,13 @@ class OperationalMarketDataAdapter:
         df_slice = df.iloc[start_idx:end_idx]
 
         reg_lookup = regime_map or {}
+        iv_ms = INTERVAL_MS[iv]
         candles: List[Dict[str, Any]] = []
         for row in df_slice.itertuples(index=False):
             ot_ms = int(row.open_time)
             dt = datetime.fromtimestamp(ot_ms / 1000.0, tz=timezone.utc)
             iso_ts = _iso_utc(dt)
+            disp_info = format_candle_interval_display(ot_ms, iv_ms, norm_tz)
             # Only attach validated historical regime if explicitly present in verified regime_map
             # Never fabricate or default to SIDEWAYS on unverified operational timestamps
             reg_val = reg_lookup.get(ot_ms)
@@ -705,6 +830,10 @@ class OperationalMarketDataAdapter:
                 "open_time_ms": ot_ms,
                 "timestamp_utc": iso_ts,
                 "datetime_utc": iso_ts,
+                "exclusive_end_utc": disp_info["exclusive_end_utc"],
+                "display_timezone": norm_tz,
+                "display_timestamp": disp_info["open_display"],
+                "interval_display": disp_info["interval_display"],
                 "open": round(float(row.open), 2),
                 "high": round(float(row.high), 2),
                 "low": round(float(row.low), 2),
@@ -725,6 +854,11 @@ class OperationalMarketDataAdapter:
             "dataset_label_tr": status_meta["dataset_label_tr"],
             "segment_source": segment_source,
             "interval": iv,
+            "query_timezone": norm_tz,
+            "query_utc_start": format_utc_iso(datetime.fromtimestamp(start_utc_ms / 1000.0, tz=timezone.utc)),
+            "query_utc_end_exclusive": format_utc_iso(datetime.fromtimestamp(end_utc_ms / 1000.0, tz=timezone.utc)),
+            "utc_partitions_queried": queried_partitions,
+            "reaggregated": False,
             "month": target_month,
             "day": day or None,
             "time_slot": time_slot or None,
@@ -735,6 +869,7 @@ class OperationalMarketDataAdapter:
             "offset": off,
             "limit": lim,
             "latest_closed_candle_utc": candles[-1]["timestamp_utc"] if candles else None,
+            "latest_closed_candle_display": candles[-1]["interval_display"] if candles else None,
             "freshness_status": status_meta["freshness_status"],
             "missing_candle_delay_seconds": status_meta["missing_candle_delay_seconds"],
             "archive_refresh_age_seconds": status_meta["archive_refresh_age_seconds"],
@@ -783,11 +918,14 @@ class CurrentBtcPriceAdapter:
         *,
         fetcher: Optional[Callable[[], float]] = None,
         force_refresh: bool = False,
+        tz: str = DEFAULT_DISPLAY_TIMEZONE,
     ) -> Dict[str, Any]:
         fn = fetcher or cls._default_fetcher
+        norm_tz = normalize_display_timezone(tz)
         with cls._lock:
             now_mono = time.monotonic()
             now_dt = datetime.now(timezone.utc)
+            server_time_utc = _iso_utc(now_dt)
             if not force_refresh and cls._last_verified_price is not None and (now_mono - cls._last_fetch_mono) < cls.CACHE_TTL_SECONDS:
                 return {
                     "status": "success",
@@ -795,6 +933,9 @@ class CurrentBtcPriceAdapter:
                     "price": cls._last_verified_price,
                     "source": "Binance Spot Public Ticker",
                     "observation_timestamp_utc": cls._last_verified_utc,
+                    "observation_timestamp_display": format_display_timestamp(cls._last_verified_utc, norm_tz, include_seconds=True),
+                    "server_time_utc": server_time_utc,
+                    "display_timezone": norm_tz,
                     "freshness_status": "LIVE",
                     "connection_status": "CONNECTED_CACHED",
                     "cache_ttl_seconds": cls.CACHE_TTL_SECONDS,
@@ -814,6 +955,9 @@ class CurrentBtcPriceAdapter:
                     "price": price,
                     "source": "Binance Spot Public Ticker",
                     "observation_timestamp_utc": cls._last_verified_utc,
+                    "observation_timestamp_display": format_display_timestamp(cls._last_verified_utc, norm_tz, include_seconds=True),
+                    "server_time_utc": server_time_utc,
+                    "display_timezone": norm_tz,
                     "freshness_status": "LIVE",
                     "connection_status": "CONNECTED",
                     "cache_ttl_seconds": cls.CACHE_TTL_SECONDS,
@@ -829,6 +973,9 @@ class CurrentBtcPriceAdapter:
                         "price": cls._last_verified_price,
                         "source": "Binance Spot Public Ticker (Last Verified)",
                         "observation_timestamp_utc": cls._last_verified_utc,
+                        "observation_timestamp_display": format_display_timestamp(cls._last_verified_utc, norm_tz, include_seconds=True),
+                        "server_time_utc": server_time_utc,
+                        "display_timezone": norm_tz,
                         "freshness_status": "STALE",
                         "connection_status": "PROVIDER_UNREACHABLE",
                         "last_error": cls._last_error,
@@ -841,6 +988,9 @@ class CurrentBtcPriceAdapter:
                     "price": None,
                     "source": "Binance Spot Public Ticker",
                     "observation_timestamp_utc": None,
+                    "observation_timestamp_display": None,
+                    "server_time_utc": server_time_utc,
+                    "display_timezone": norm_tz,
                     "freshness_status": "NOT_AVAILABLE",
                     "connection_status": "PROVIDER_UNREACHABLE",
                     "last_error": cls._last_error,

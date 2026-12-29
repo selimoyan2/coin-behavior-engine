@@ -322,7 +322,8 @@ class ProductDashboardApiService:
                 from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
                 src = query_params.get("source", ["operational"])[0]
                 iv = query_params.get("interval", ["1h"])[0]
-                return HTTPStatus.OK, OperationalMarketDataAdapter.get_archive_status(source=src, interval=iv)
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_archive_status(source=src, interval=iv, tz=tz_p)
             elif sub_path == "operational-market/candles":
                 from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
                 src = query_params.get("source", ["operational"])[0]
@@ -330,14 +331,16 @@ class ProductDashboardApiService:
                 m = query_params.get("month", [None])[0]
                 day_p = query_params.get("day", [None])[0]
                 slot_p = query_params.get("time_slot", [None])[0]
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
                 lim = int(query_params.get("limit", ["300"])[0])
                 off = int(query_params.get("offset", ["0"])[0])
                 return HTTPStatus.OK, OperationalMarketDataAdapter.get_candles(
-                    source=src, interval=iv, month=m, day=day_p, time_slot=slot_p, limit=lim, offset=off
+                    source=src, interval=iv, month=m, day=day_p, time_slot=slot_p, tz=tz_p, limit=lim, offset=off
                 )
             elif sub_path == "operational-market/ticker":
                 from coin_behavior_engine.product.operational_market_adapter import CurrentBtcPriceAdapter
-                return HTTPStatus.OK, CurrentBtcPriceAdapter.get_current_price()
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
+                return HTTPStatus.OK, CurrentBtcPriceAdapter.get_current_price(tz=tz_p)
             elif sub_path in ("candle-quality-audit", "quality/candle-audit"):
                 return HTTPStatus.OK, cls.get_candle_quality_audit_api()
             elif sub_path in ("market-behavior/regimes", "regimes/analytics-v2"):
@@ -3033,7 +3036,8 @@ class ProductDashboardApiService:
             }
 
         source = params.get("source", ["frozen"])[0].strip().lower()
-        if source == "operational":
+        tz_param = params.get("tz", ["Europe/Istanbul"])[0].strip() or "Europe/Istanbul"
+        if source == "operational" or (source == "frozen" and tz_param.upper() not in ("UTC", "ETC/UTC") and not params.get("start") and not params.get("end")):
             from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
 
             req_month = params.get("month", [""])[0].strip() or None
@@ -3051,16 +3055,19 @@ class ProductDashboardApiService:
                 all_events = cls._cached_macro_reactions or []
 
             res = OperationalMarketDataAdapter.get_candles(
-                source="operational",
+                source="operational" if source == "operational" else "frozen",
                 interval=interval,
                 month=req_month,
                 day=day_param,
                 time_slot=slot_param,
+                tz=tz_param,
                 limit=limit,
                 offset=offset,
                 regime_map=reg_map,
             )
             eff_month = res.get("month") or ""
+            q_start_iso = res.get("query_utc_start") or ""
+            q_end_iso = res.get("query_utc_end_exclusive") or ""
             month_events = [
                 {
                     "event_id": e["event_id"],
@@ -3074,12 +3081,13 @@ class ProductDashboardApiService:
                     "ret_post_24h_pct": e["ret_post_24h_pct"],
                 }
                 for e in all_events
-                if eff_month and e["published_at_utc"].startswith(eff_month)
+                if (q_start_iso and q_end_iso and q_start_iso <= e["published_at_utc"] < q_end_iso)
+                or (not q_start_iso and eff_month and e["published_at_utc"].startswith(eff_month))
             ]
             res["month_events"] = month_events
             res["event_markers"] = month_events
             res["provenance"] = (
-                f"operational_logical_history/{interval}/BTCUSDT-{interval}-{eff_month}.parquet"
+                f"{'operational_logical_history' if source == 'operational' else 'frozen_scientific_archive'}/{interval}/BTCUSDT-{interval}-{eff_month}.parquet"
                 if eff_month else "operational_logical_history"
             )
             return HTTPStatus.OK, res
@@ -3874,9 +3882,10 @@ class ProductDashboardApiService:
         params = params or {}
         interval = params.get("interval", ["5m"])[0].lower()
         source = params.get("source", ["frozen"])[0].strip().lower()
+        tz_param = params.get("tz", ["Europe/Istanbul"])[0].strip() or "Europe/Istanbul"
         if source == "operational":
             from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
-            st = OperationalMarketDataAdapter.get_archive_status(source="operational", interval=interval)
+            st = OperationalMarketDataAdapter.get_archive_status(source="operational", interval=interval, tz=tz_param)
             months = [m["month"] for m in st.get("months", [])]
             years_dict: Dict[str, List[str]] = {}
             for m in months:
@@ -3889,10 +3898,14 @@ class ProductDashboardApiService:
                 "dataset_identity": st.get("dataset_identity"),
                 "dataset_label_tr": st.get("dataset_label_tr"),
                 "interval": st.get("interval", interval),
+                "display_timezone": st.get("display_timezone"),
+                "display_timezone_label": st.get("display_timezone_label"),
+                "server_time_utc": st.get("server_time_utc"),
                 "total_months": len(months),
                 "available_years": sorted(list(years_dict.keys())),
                 "available_months": months,
                 "months_detail": st.get("months", []),
+                "utc_partition_months": st.get("utc_partition_months", []),
                 "months_by_year": years_dict,
                 "earliest_month": months[0] if months else None,
                 "latest_month": st.get("latest_month"),
@@ -3900,8 +3913,10 @@ class ProductDashboardApiService:
                     {
                         "timestamp_utc": latest_utc,
                         "close_timestamp_utc": st.get("latest_closed_candle_close_utc"),
+                        "exclusive_end_utc": st.get("latest_closed_candle_exclusive_end_utc"),
                         "expected_closed_open_utc": st.get("latest_expected_closed_candle_open_utc"),
                         "timestamp_tr": st.get("latest_closed_candle_tr"),
+                        "display": st.get("latest_closed_candle_display"),
                     }
                     if latest_utc else None
                 ),
@@ -3910,17 +3925,25 @@ class ProductDashboardApiService:
                 "missing_closed_candles_count": st.get("missing_closed_candles_count"),
                 "archive_refresh_age_seconds": st.get("archive_refresh_age_seconds"),
                 "last_successful_refresh_utc": st.get("last_successful_refresh_utc"),
+                "last_successful_refresh_display": st.get("last_successful_refresh_display"),
                 "auto_refresh_status": st.get("auto_refresh_status"),
                 "generation_consistent": st.get("generation_consistent"),
                 "logical_history_lineage": st.get("logical_history_lineage"),
                 "manifest_version": st.get("manifest_revision"),
             }
         from coin_behavior_engine.product.dataset_manager import DatasetManager
+        from coin_behavior_engine.product.timezone_utils import format_display_timestamp, normalize_display_timezone
         dm = DatasetManager.get_instance()
         res = dm.get_available_dates(interval)
+        norm_tz = normalize_display_timezone(tz_param)
         res["source"] = "frozen"
+        res["display_timezone"] = norm_tz
         res["dataset_identity"] = "cbe-manifest-v2-73a6212acca3"
         res["freshness_status"] = "FROZEN_IMMUTABLE_SNAPSHOT"
+        if isinstance(res.get("latest_available_candle"), dict) and res["latest_available_candle"].get("timestamp_utc"):
+            res["latest_available_candle"]["timestamp_display"] = format_display_timestamp(
+                res["latest_available_candle"]["timestamp_utc"], norm_tz, include_seconds=False
+            )
         return res
 
     # -------------------------------------------------------------------------

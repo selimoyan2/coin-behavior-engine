@@ -1,0 +1,85 @@
+{
+  "sprint": "49.6",
+  "generated_at_utc": "2026-12-29T01:06:40Z",
+  "operator_screenshot_reconciliation": {
+    "now_utc": "2026-12-29T00:20:00Z",
+    "now_istanbul": "29.12.2026 03:20:00 TSİ",
+    "ticker_utc": "2026-12-29T00:19:47Z",
+    "ticker_istanbul": "29.12.2026 03:19:47 TSİ",
+    "refresh_utc": "2026-12-29T00:15:11Z",
+    "refresh_istanbul": "29.12.2026 03:15:11 TSİ",
+    "latest_1h_candle": {
+      "display_timezone": "Europe/Istanbul",
+      "open_utc": "2026-12-28T23:00:00Z",
+      "exclusive_end_utc": "2026-12-29T00:00:00Z",
+      "binance_close_time_utc": "2026-12-28T23:59:59Z",
+      "open_display": "29.12.2026 02:00 TSİ",
+      "exclusive_end_display": "29.12.2026 03:00 TSİ",
+      "interval_display": "29.12.2026 02:00 – 03:00 TSİ"
+    },
+    "freshness_metrics": {
+      "freshness_status": "CURRENT",
+      "latest_closed_candle_open_utc": "2026-12-28T23:00:00Z",
+      "latest_closed_candle_close_utc": "2026-12-28T23:59:59Z",
+      "latest_expected_closed_candle_open_utc": "2026-12-28T23:00:00Z",
+      "missing_candle_delay_seconds": 0,
+      "missing_closed_candles_count": 0,
+      "archive_refresh_age_seconds": 289,
+      "data_lag_seconds": 0
+    }
+  },
+  "boundary_conversions": {
+    "istanbul_day_2026_12_29": {
+      "utc_start": "2026-12-28T21:00:00Z",
+      "utc_end_exclusive": "2026-12-29T21:00:00Z",
+      "utc_partitions": [
+        "2026-12"
+      ]
+    },
+    "istanbul_year_rollover_2027_01": {
+      "utc_start": "2026-12-31T21:00:00Z",
+      "utc_end_exclusive": "2027-01-31T21:00:00Z",
+      "utc_partitions": [
+        "2026-12",
+        "2027-01"
+      ]
+    },
+    "istanbul_leap_day_2024_02_29": {
+      "utc_start": "2024-02-28T21:00:00Z",
+      "utc_end_exclusive": "2024-02-29T21:00:00Z"
+    },
+    "historical_iana_tzdata_check": {
+      "2015_01_15_offset_hours": 2.0,
+      "2026_01_15_offset_hours": 3.0
+    },
+    "scientific_calendar_equivalents": {
+      "sprint45_look_1": {
+        "utc": "2027-03-14T20:00:00Z",
+        "istanbul": "14.03.2027 23:00 TSİ"
+      },
+      "sprint45_look_2": {
+        "utc": "2027-06-12T20:00:00Z",
+        "istanbul": "12.06.2027 23:00 TSİ"
+      },
+      "nextgen_start": {
+        "utc": "2027-01-01T00:00:00Z",
+        "istanbul": "01.01.2027 03:00 TSİ"
+      },
+      "nextgen_end": {
+        "utc": "2027-07-01T00:00:00Z",
+        "istanbul": "01.07.2027 03:00 TSİ"
+      }
+    }
+  },
+  "pytest_results": {
+    "suites": [
+      "tests/test_sprint49_6_istanbul_timezone.py",
+      "tests/test_sprint49_4_unified_chart.py",
+      "tests/test_sprint49_dashboard_v16.py",
+      "tests/test_freeze_v2.py"
+    ],
+    "passed": 39,
+    "failed": 0,
+    "skipped": 0
+  }
+}

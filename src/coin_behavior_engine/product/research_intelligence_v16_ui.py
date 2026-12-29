@@ -560,11 +560,21 @@ def render_v16_research_scripts() -> str:
       const cards = document.getElementById("v16-prospective-cards");
       if (cards) {
         const a = prosp.research_a, b = prosp.research_b;
+        const fmtCal = (iso) => {
+          if (!iso) return "Veri Mevcut Değil";
+          if (window.CBETimezone) {
+            const localStr = window.CBETimezone.formatTimestamp(iso, { includeSeconds: false });
+            const tz = window.CBETimezone.getTz();
+            return tz === "UTC" ? localStr : `${localStr} (${iso})`;
+          }
+          return iso;
+        };
         cards.innerHTML = `
           <div class="v16-card">
             <h3><span>Araştırma A — ${v16Esc(a.research_id)}</span><span class="v16-badge v16-badge-warn">${v16Esc(a.status_label_tr)}</span></h3>
             <div class="v16-mono">Model: ${v16Esc(a.model_identity)}</div>
-            <div class="v16-mono">Başlangıç: ${v16Esc(a.protected_start_utc)} | Bakış 1: ${v16Esc(a.look_1_utc)} | Bakış 2: ${v16Esc(a.look_2_utc)}</div>
+            <div class="v16-mono">Başlangıç: ${v16Esc(fmtCal(a.protected_start_utc))}</div>
+            <div class="v16-mono">Bakış 1: ${v16Esc(fmtCal(a.look_1_utc))} | Bakış 2: ${v16Esc(fmtCal(a.look_2_utc))}</div>
             <div class="v16-mono">Orijinal SHA: ${v16Esc(a.original_protocol_checksum.slice(0,16))}… | Değişiklik SHA: ${v16Esc(a.amendment_checksum.slice(0,16))}…</div>
             <div style="font-size:12.5px;color:#cbd5e1;margin-top:8px;">
               Önerilen Politika: <strong>${v16Esc(a.proposed_amendment_policy)}</strong> (Bakış 1 α=${a.look_1_alpha}, Bakış 2 α=${a.look_2_alpha})<br/>
@@ -577,7 +587,7 @@ def render_v16_research_scripts() -> str:
           <div class="v16-card">
             <h3><span>Araştırma B — ${v16Esc(b.research_id)}</span><span class="v16-badge v16-badge-warn">${v16Esc(b.status_label_tr)}</span></h3>
             <div class="v16-mono">Model: ${v16Esc(b.model_identity)}</div>
-            <div class="v16-mono">Önerilen Dönem: ${v16Esc(b.proposed_start_utc)} → ${v16Esc(b.proposed_end_utc)} (${b.planned_duration_days} gün, ${b.planned_raw_hourly_bars} ham saatlik mum)</div>
+            <div class="v16-mono">Önerilen Dönem: ${v16Esc(fmtCal(b.proposed_start_utc))} → ${v16Esc(fmtCal(b.proposed_end_utc))} (${b.planned_duration_days} gün, ${b.planned_raw_hourly_bars} ham saatlik mum)</div>
             <div class="v16-mono">Taslak SHA: ${v16Esc(b.draft_protocol_checksum.slice(0,16))}… | Ara Bakış: ${b.interim_looks} | Kıyaslama: ${v16Esc(b.benchmarks.join(' & '))}</div>
             <div style="font-size:12.5px;color:#cbd5e1;margin-top:8px;">
               Taslak Durumu: <strong>${v16Esc(b.draft_status)}</strong><br/>

@@ -1,0 +1,39 @@
+{
+  "sprint": "49.6",
+  "generated_at_utc": "2026-12-29T01:06:40Z",
+  "artifact_count": 8,
+  "artifacts": {
+    "CBE_Sprint_49_6_Timezone_Report.md": {
+      "sha256": "18b83c9f6d7f9cf4fd87b57720b6ec0fea529674087d9a09a5ba6c41b7b45fa9",
+      "size_bytes": 3314
+    },
+    "CBE_Sprint_49_6_Timezone_Contract.json": {
+      "sha256": "48adcb78aa374bc7561acce442dab57728e6cdc023819c143836efa3a5d1b6a9",
+      "size_bytes": 1948
+    },
+    "CBE_Sprint_49_6_Module_Audit.json": {
+      "sha256": "4c9632b7373baf72bf53dce02653879f48be3aa8fde57894697dc80b2995f010",
+      "size_bytes": 12411
+    },
+    "CBE_Sprint_49_6_Boundary_Test_Evidence.json": {
+      "sha256": "8c40c05c03d6341010b5abb92000c1356b1ec2eeb8a522fb68f23e0b3b12a9d2",
+      "size_bytes": 2770
+    },
+    "CBE_Sprint_49_6_Staging_Acceptance.json": {
+      "sha256": "300afe51940bd5b63cccc9b0750f4bd79d3175d8a7e0ad08e188094b2f60bf41",
+      "size_bytes": 1825
+    },
+    "CBE_Sprint_49_6_Production_Release_Plan.md": {
+      "sha256": "05f2a895696d49bdefd777ad2765d9c26d4f2c3647c819197a39001138d3ba98",
+      "size_bytes": 1269
+    },
+    "staging_desktop_1440x900_istanbul.png": {
+      "sha256": "700976b033966689d19a52038b033158abab211ef087dc2b028a0872468a87d4",
+      "size_bytes": 127266
+    },
+    "staging_mobile_390x844_istanbul.png": {
+      "sha256": "074bdfff8565a2ba6977febaf4d0dbd97c9cdf6077886f73357e69af216c28bd",
+      "size_bytes": 54149
+    }
+  }
+}

@@ -539,8 +539,13 @@ def render_product_dashboard_html() -> str:
       <span class="badge badge-frozen">CBE-0.7.0 DONDURULDU</span>
       <span class="badge badge-info" id="hdr-git-pill">Build: <code class="dyn-git-rev-short">-</code></span>
       <span class="badge" style="background:#1e293b; color:#38bdf8; border:1px solid #0284c7;" id="hdr-dataset-pill">Manifest: <code class="dyn-dataset-version">-</code></span>
-      <span class="badge" style="background:#0f172a; color:#34d399; border:1px solid #059669;" id="hdr-candle-pill">Güncel Piyasa Son Mumu: <code class="dyn-op-latest-candle">Yükleniyor...</code></span>
-      <span class="badge" style="background:#111827; color:#cbd5e1; border:1px solid #334155;" id="hdr-frozen-candle-pill">Sabit Bilimsel Arşiv Kesim: <code class="dyn-latest-candle">2026-11-15 21:15 UTC</code></span>
+      <span class="badge tz-clock-pill" id="hdr-tz-clock-pill"><span id="hdr-tz-label">Türkiye — İstanbul (UTC+3)</span> • <code id="hdr-live-clock">—</code></span>
+      <select id="global-tz-select" class="tz-select-pill" aria-label="Saat Dilimi Seçimi" onchange="if(window.setGlobalDisplayTimezone) window.setGlobalDisplayTimezone(this.value);">
+        <option value="Europe/Istanbul" selected>🇹🇷 Türkiye — İstanbul (TSİ / UTC+3)</option>
+        <option value="UTC">🌐 UTC (Evrensel Saat)</option>
+      </select>
+      <span class="badge" style="background:#0f172a; color:#34d399; border:1px solid #059669;" id="hdr-candle-pill">Güncel Piyasa Son Mumu: <code class="dyn-op-latest-candle" data-utc="">Yükleniyor...</code></span>
+      <span class="badge" style="background:#111827; color:#cbd5e1; border:1px solid #334155;" id="hdr-frozen-candle-pill">Sabit Bilimsel Arşiv Kesim: <code class="dyn-latest-candle" data-utc="2026-11-15T21:15:00Z">16.11.2026 00:15 TSİ</code></span>
       <span class="badge badge-danger">TECHNICAL NO-GO</span>
     </div>
     <div class="header-badges">
@@ -985,10 +990,10 @@ def render_product_dashboard_html() -> str:
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Saat:</span>
             <select id="candle-slot-select" class="select-dropdown" onchange="changeCandleSlot(this.value)">
               <option value="all" selected>Tüm Saatler</option>
-              <option value="00-06">00:00 - 06:00 UTC</option>
-              <option value="06-12">06:00 - 12:00 UTC</option>
-              <option value="12-18">12:00 - 18:00 UTC</option>
-              <option value="18-24">18:00 - 24:00 UTC</option>
+              <option value="00-06">00:00 - 06:00 TSİ</option>
+              <option value="06-12">06:00 - 12:00 TSİ</option>
+              <option value="12-18">12:00 - 18:00 TSİ</option>
+              <option value="18-24">18:00 - 24:00 TSİ</option>
             </select>
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Bar Sayısı:</span>
             <select id="candle-limit-select" class="select-dropdown" onchange="changeCandleLimit(this.value)">
@@ -1174,10 +1179,10 @@ def render_product_dashboard_html() -> str:
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Saat:</span>
             <select id="candle-slot-select-2" class="select-dropdown" onchange="changeCandleSlot(this.value)">
               <option value="all" selected>Tüm Saatler</option>
-              <option value="00-06">00:00 - 06:00 UTC</option>
-              <option value="06-12">06:00 - 12:00 UTC</option>
-              <option value="12-18">12:00 - 18:00 UTC</option>
-              <option value="18-24">18:00 - 24:00 UTC</option>
+              <option value="00-06">00:00 - 06:00 TSİ</option>
+              <option value="06-12">06:00 - 12:00 TSİ</option>
+              <option value="12-18">12:00 - 18:00 TSİ</option>
+              <option value="18-24">18:00 - 24:00 TSİ</option>
             </select>
             <span style="font-size: 12px; color: var(--text-muted); font-weight: 600;">Bar:</span>
             <select id="candle-limit-select-2" class="select-dropdown" onchange="changeCandleLimit(this.value)">
@@ -4447,11 +4452,12 @@ def render_product_dashboard_html() -> str:
     // Module 1: Overview
     async function loadOverview() {
       try {
+        const activeTz = (window.CBETimezone ? window.CBETimezone.getTz() : "Europe/Istanbul");
         const [ovRes, buildRes, opDateRes, frozenDateRes, covRes] = await Promise.all([
           fetch("/api/v1/product/overview"),
           fetch("/api/v1/product/runtime-build").catch(() => null),
-          fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`).catch(() => null),
-          fetch("/api/v1/product/available-dates?interval=5m&source=frozen").catch(() => null),
+          fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}&tz=${encodeURIComponent(activeTz)}`).catch(() => null),
+          fetch(`/api/v1/product/available-dates?interval=5m&source=frozen&tz=${encodeURIComponent(activeTz)}`).catch(() => null),
           fetch("/api/v1/product/central-coverage").catch(() => null),
         ]);
 
@@ -4485,15 +4491,26 @@ def render_product_dashboard_html() -> str:
         if (frozenDateRes && frozenDateRes.ok) {
           const fData = await frozenDateRes.json();
           if (fData.latest_available_candle && fData.latest_available_candle.timestamp_utc) {
-            document.querySelectorAll(".dyn-latest-candle").forEach(el => el.innerText = fData.latest_available_candle.timestamp_utc.replace("T", " ").replace("Z", " UTC"));
+            const rawUtc = fData.latest_available_candle.timestamp_utc;
+            const fmtStr = window.CBETimezone ? window.CBETimezone.formatTimestamp(rawUtc, { includeSeconds: false }) : rawUtc.replace("T", " ").replace("Z", " UTC");
+            document.querySelectorAll(".dyn-latest-candle").forEach(el => {
+              el.setAttribute("data-utc", rawUtc);
+              el.innerText = fmtStr;
+            });
           }
         }
 
         if (opDateRes && opDateRes.ok) {
           const dData = await opDateRes.json();
+          if (dData.server_time_utc && window.CBETimezone) window.CBETimezone.syncServerTime(dData.server_time_utc);
           applyAvailableDatesPayload(dData, false);
           if (dData.source === "operational" && dData.latest_available_candle && dData.latest_available_candle.timestamp_utc) {
-            document.querySelectorAll(".dyn-op-latest-candle").forEach(el => el.innerText = dData.latest_available_candle.timestamp_utc.replace("T", " ").replace("Z", " UTC"));
+            const rawUtc = dData.latest_available_candle.timestamp_utc;
+            const fmtStr = window.CBETimezone ? window.CBETimezone.formatTimestamp(rawUtc, { includeSeconds: false }) : rawUtc.replace("T", " ").replace("Z", " UTC");
+            document.querySelectorAll(".dyn-op-latest-candle").forEach(el => {
+              el.setAttribute("data-utc", rawUtc);
+              el.innerText = fmtStr;
+            });
           }
         }
       } catch (e) {
@@ -4554,7 +4571,8 @@ def render_product_dashboard_html() -> str:
       }
 
       try {
-        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        const activeTz = (window.CBETimezone ? window.CBETimezone.getTz() : "Europe/Istanbul");
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}&tz=${encodeURIComponent(activeTz)}`);
         if (res.ok) {
           const dData = await res.json();
           candleMonth = dData.latest_month || "";
@@ -4735,7 +4753,8 @@ def render_product_dashboard_html() -> str:
       candleTimeSlot = 'all';
       candleOffset = 0;
       try {
-        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        const activeTz = (window.CBETimezone ? window.CBETimezone.getTz() : "Europe/Istanbul");
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}&tz=${encodeURIComponent(activeTz)}`);
         if (res.ok) {
           const dData = await res.json();
           candleMonth = dData.latest_month || latestAvailableMonth || "";
@@ -4787,7 +4806,8 @@ def render_product_dashboard_html() -> str:
       });
       if (btn) btn.classList.add("active");
       try {
-        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}`);
+        const activeTz = (window.CBETimezone ? window.CBETimezone.getTz() : "Europe/Istanbul");
+        const res = await fetch(`/api/v1/product/available-dates?interval=${encodeURIComponent(candleInterval)}&source=${encodeURIComponent(candleSource)}&tz=${encodeURIComponent(activeTz)}`);
         if (res.ok) {
           const dData = await res.json();
           applyAvailableDatesPayload(dData, !candleFollowLatest);
@@ -4853,7 +4873,8 @@ def render_product_dashboard_html() -> str:
     async function loadHistoricalCandles() {
       showCandleStatus("Veriler yükleniyor...");
       try {
-        let url = `/api/v1/product/historical-candles?source=${encodeURIComponent(candleSource)}&interval=${encodeURIComponent(candleInterval)}&month=${encodeURIComponent(candleMonth || "")}&limit=${candleLimit}&offset=${candleOffset}`;
+        const activeTz = (window.CBETimezone ? window.CBETimezone.getTz() : "Europe/Istanbul");
+        let url = `/api/v1/product/historical-candles?source=${encodeURIComponent(candleSource)}&interval=${encodeURIComponent(candleInterval)}&month=${encodeURIComponent(candleMonth || "")}&limit=${candleLimit}&offset=${candleOffset}&tz=${encodeURIComponent(activeTz)}`;
         if (candleDay && candleDay !== 'all') url += `&day=${encodeURIComponent(candleDay)}`;
         if (candleTimeSlot && candleTimeSlot !== 'all') url += `&time_slot=${encodeURIComponent(candleTimeSlot)}`;
 
@@ -4945,7 +4966,9 @@ def render_product_dashboard_html() -> str:
         const el1 = document.getElementById(id1); if (el1) el1.innerText = val;
         const el2 = document.getElementById(id2); if (el2) el2.innerText = val;
       };
-      const dtStr = c.datetime_utc.replace("T", " ").replace("Z", " UTC");
+      const dtStr = (window.CBETimezone && c.datetime_utc)
+        ? window.CBETimezone.formatCandleRange(c.datetime_utc, candleInterval)
+        : c.datetime_utc.replace("T", " ").replace("Z", " UTC");
       const fmtMoney = (n) => "$" + n.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
       setBoth("hud-time", "hud-time-2", dtStr);
       setBoth("hud-open", "hud-open-2", fmtMoney(c.open));
@@ -5127,7 +5150,9 @@ def render_product_dashboard_html() -> str:
       for (let i = 0; i < n; i += timeInterval) {
         const c = candlesData[i];
         const x = padLeft + i * barW + barW / 2;
-        const label = c.datetime_utc.substring(5, 16).replace("T", " ");
+        const label = (window.CBETimezone && c.datetime_utc)
+          ? window.CBETimezone.formatAxisLabel(c.datetime_utc, candleInterval)
+          : c.datetime_utc.substring(5, 16).replace("T", " ");
         ctx.fillText(label, x, h - 8);
       }
 

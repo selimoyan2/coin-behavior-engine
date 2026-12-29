@@ -1,0 +1,234 @@
+{
+  "sprint": "49.6",
+  "dashboard_version": "V16",
+  "total_modules_audited": 25,
+  "expected_modules": 25,
+  "all_modules_preserved": true,
+  "modules": [
+    {
+      "module_id": "overview",
+      "name": "Araştırma Alanı",
+      "group": "genel_bakis",
+      "hash": "#overview",
+      "timezone_scope": "UNIFIED_CANDLESTICK_CHART_AND_OPERATIONAL_STRIP",
+      "audit_status": "STANDARDIZED_EUROPE_ISTANBUL_DEFAULT_WITH_UTC_SWITCH",
+      "notes": "Global header, live clock, operational status strip, X-axis, hover HUD, time-slot labels, and local-to-UTC cross-partition queries standardized to Europe/Istanbul."
+    },
+    {
+      "module_id": "quality",
+      "name": "Veri Kapsamı & Kalite",
+      "group": "piyasa_verileri",
+      "hash": "#quality",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "artifacts",
+      "name": "Kanıt Arşivi",
+      "group": "piyasa_verileri",
+      "hash": "#artifacts",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "events",
+      "name": "Makro Olaylar",
+      "group": "piyasa_verileri",
+      "hash": "#events",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "scenarios",
+      "name": "Senaryo Laboratuvarı",
+      "group": "piyasa_verileri",
+      "hash": "#scenarios",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "behavior",
+      "name": "Piyasa Davranışı",
+      "group": "piyasa_davranislari",
+      "hash": "#behavior",
+      "timezone_scope": "UNIFIED_CANDLESTICK_CHART_AND_OPERATIONAL_STRIP",
+      "audit_status": "STANDARDIZED_EUROPE_ISTANBUL_DEFAULT_WITH_UTC_SWITCH",
+      "notes": "Global header, live clock, operational status strip, X-axis, hover HUD, time-slot labels, and local-to-UTC cross-partition queries standardized to Europe/Istanbul."
+    },
+    {
+      "module_id": "regimes",
+      "name": "Rejim İstihbaratı",
+      "group": "piyasa_davranislari",
+      "hash": "#regimes",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "drift",
+      "name": "Rejim Dağılım & Değişim",
+      "group": "piyasa_davranislari",
+      "hash": "#drift",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "distribution",
+      "name": "Dağılım Laboratuvarı",
+      "group": "piyasa_davranislari",
+      "hash": "#distribution",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "patterns",
+      "name": "Tarihsel Örüntü Keşfi V2",
+      "group": "piyasa_davranislari",
+      "hash": "#patterns",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "studio",
+      "name": "Olay Adli İnceleme",
+      "group": "piyasa_davranislari",
+      "hash": "#studio",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "btc-timing",
+      "name": "BTC Zamanlama Analitiği",
+      "group": "piyasa_davranislari",
+      "hash": "#btc-timing",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "comparison",
+      "name": "Karşılaştırma Laboratuvarı",
+      "group": "piyasa_davranislari",
+      "hash": "#comparison",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "model-research-center",
+      "name": "Model Araştırma Merkezi",
+      "group": "model_arastirma",
+      "hash": "#model-research-center",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "unified-workspace",
+      "name": "Birleşik Araştırma Alanı V1",
+      "group": "model_arastirma",
+      "hash": "#unified-workspace",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "research-explorer",
+      "name": "Araştırma İstihbarat Gezgini V1",
+      "group": "model_arastirma",
+      "hash": "#research-explorer",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "builder",
+      "name": "Görsel Hipotez Oluşturucu",
+      "group": "model_arastirma",
+      "hash": "#builder",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "predictive-validity",
+      "name": "Tahmin Geçerliliği",
+      "group": "bilimsel_dogrulama",
+      "hash": "#predictive-validity",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "research",
+      "name": "Araştırma Bulguları",
+      "group": "bilimsel_dogrulama",
+      "hash": "#research",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "robustness",
+      "name": "Dayanıklılık Gezgini",
+      "group": "bilimsel_dogrulama",
+      "hash": "#robustness",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "reports",
+      "name": "Araştırma Raporları",
+      "group": "bilimsel_dogrulama",
+      "hash": "#reports",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "evidence",
+      "name": "Kanıt & Çoğaltım Merkezi",
+      "group": "bilimsel_dogrulama",
+      "hash": "#evidence",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "prospective-research",
+      "name": "Araştırma Takvimi",
+      "group": "arastirma_takvimi",
+      "hash": "#prospective-research",
+      "timezone_scope": "SCIENTIFIC_EVALUATION_CALENDAR",
+      "audit_status": "STANDARDIZED_DUAL_ISTANBUL_AND_CANONICAL_UTC_REFERENCE",
+      "notes": "Displays Istanbul equivalents (Look 1 23:00 TSİ, Look 2 23:00 TSİ, NextGen 03:00 TSİ) alongside canonical UTC ISO strings without modifying protocol JSON artifacts."
+    },
+    {
+      "module_id": "operations",
+      "name": "Sistem & Operasyon",
+      "group": "sistem_guvenlik",
+      "hash": "#operations",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    },
+    {
+      "module_id": "governance",
+      "name": "Yönetişim & Güvenlik",
+      "group": "sistem_guvenlik",
+      "hash": "#governance",
+      "timezone_scope": "GLOBAL_HEADER_AND_HISTORICAL_RESEARCH_SURFACE",
+      "audit_status": "VERIFIED_GLOBAL_TZ_COMPATIBLE_UTC_PROVENANCE_PRESERVED",
+      "notes": "Inherits Global Header Istanbul clock, timezone selector, and operational/frozen cutoff pills; underlying historical research artifacts remain immutable UTC."
+    }
+  ]
+}
