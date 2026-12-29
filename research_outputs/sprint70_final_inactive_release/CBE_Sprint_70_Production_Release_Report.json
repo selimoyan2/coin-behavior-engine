@@ -1,3 +1,35 @@
 {
-  "status": "PENDING_CONTROLLED_DEPLOY_EXECUTION"
+  "verified_at_utc": "2026-12-29T22:50:59Z",
+  "status": "SPRINT70_CONTROLLED_INACTIVE_PRODUCTION_RELEASE_ACCEPTED",
+  "production_url": "https://coin.ozelweb.com.tr",
+  "coolify_application_uuid": "6t63aehpaw0cw1bbt4zcm09g",
+  "coolify_deployment_uuid": "kxj9x52dqjpp3btb33d9ducr",
+  "container_id": "05b87292ba6c",
+  "deployed_sha": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "actual_runtime_sha": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "runtime_parity": true,
+  "health_status": "healthy",
+  "freeze_verified": true,
+  "worker_status": "DISABLED",
+  "option_b_production_visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+  "restricted_performance_transmitted": false,
+  "economic_api_endpoints_passed": "11/11",
+  "mutation_403_passed": "3/3",
+  "trading_prohibition_403_passed": "5/5",
+  "browser_views_verified": "10/10",
+  "browser_viewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "console_errors": 0,
+  "api_errors": 0,
+  "screenshots": [
+    "screenshots/prod_s70_1440x900_overview.png",
+    "screenshots/prod_s70_1440x900_readiness.png",
+    "screenshots/prod_s70_390x844_overview.png"
+  ],
+  "current_common_hourly_candles": 340,
+  "current_warmup_status": "MULTI_ASSET_OPERATIONAL_WARMUP_READY",
+  "rollback_identity": "cbe-rollback:sprint70-pre-eb5690ef",
+  "rollback_executed": false
 }
