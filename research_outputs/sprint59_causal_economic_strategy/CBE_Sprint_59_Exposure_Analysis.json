@@ -1,0 +1,50 @@
+{
+  "B5_STATIC_50PCT_BTC": {
+    "mean_exposure": 0.5126,
+    "median_exposure": 0.515,
+    "p10_exposure": 0.4943,
+    "p90_exposure": 0.5253,
+    "time_in_market_pct": 0.9997,
+    "mean_cash_allocation": 0.4874
+  },
+  "E1_TREND_HYSTERESIS": {
+    "mean_exposure": 0.5417,
+    "median_exposure": 1.0,
+    "p10_exposure": 0.0,
+    "p90_exposure": 1.0,
+    "time_in_market_pct": 0.5417,
+    "mean_cash_allocation": 0.4583
+  },
+  "E2_TREND_VOLATILITY_EXPOSURE": {
+    "mean_exposure": 0.5341,
+    "median_exposure": 0.2016,
+    "p10_exposure": 0.1958,
+    "p90_exposure": 1.0,
+    "time_in_market_pct": 0.9927,
+    "mean_cash_allocation": 0.4659
+  },
+  "E3_MULTI_HORIZON_CONFIRMATION": {
+    "mean_exposure": 0.3764,
+    "median_exposure": 0.0,
+    "p10_exposure": 0.0,
+    "p90_exposure": 1.0,
+    "time_in_market_pct": 0.4779,
+    "mean_cash_allocation": 0.6236
+  },
+  "E4_SELECTIVE_PARTICIPATION": {
+    "mean_exposure": 0.4304,
+    "median_exposure": 0.0,
+    "p10_exposure": 0.0,
+    "p90_exposure": 1.0,
+    "time_in_market_pct": 0.4471,
+    "mean_cash_allocation": 0.5696
+  },
+  "E5_FORECAST_AWARE_EXPOSURE": {
+    "mean_exposure": 0.9795,
+    "median_exposure": 1.0,
+    "p10_exposure": 1.0,
+    "p90_exposure": 1.0,
+    "time_in_market_pct": 0.9927,
+    "mean_cash_allocation": 0.0205
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "B5_STATIC_50PCT_BTC": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 0.5188,
+      "net_pnl_contribution_usdt": 39.57
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.495,
+      "net_pnl_contribution_usdt": -238.97
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.512,
+      "net_pnl_contribution_usdt": 344.44
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.5237,
+      "net_pnl_contribution_usdt": 538.71
+    }
+  },
+  "E1_TREND_HYSTERESIS": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 0.4856,
+      "net_pnl_contribution_usdt": -762.51
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.0819,
+      "net_pnl_contribution_usdt": 249.3
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.5752,
+      "net_pnl_contribution_usdt": 119.08
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.9713,
+      "net_pnl_contribution_usdt": 695.06
+    }
+  },
+  "E2_TREND_VOLATILITY_EXPOSURE": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 0.5362,
+      "net_pnl_contribution_usdt": -343.75
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.2249,
+      "net_pnl_contribution_usdt": -77.69
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.4832,
+      "net_pnl_contribution_usdt": -188.28
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.8701,
+      "net_pnl_contribution_usdt": 943.57
+    }
+  },
+  "E3_MULTI_HORIZON_CONFIRMATION": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 0.3018,
+      "net_pnl_contribution_usdt": -465.82
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.0079,
+      "net_pnl_contribution_usdt": -39.81
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.3306,
+      "net_pnl_contribution_usdt": -307.4
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.8305,
+      "net_pnl_contribution_usdt": 662.86
+    }
+  },
+  "E4_SELECTIVE_PARTICIPATION": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 0.3864,
+      "net_pnl_contribution_usdt": -325.82
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.0,
+      "net_pnl_contribution_usdt": 0.0
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.3669,
+      "net_pnl_contribution_usdt": 127.28
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.9326,
+      "net_pnl_contribution_usdt": 699.12
+    }
+  },
+  "E5_FORECAST_AWARE_EXPOSURE": {
+    "LOW_TRAILING_VOLATILITY": {
+      "bars": 766,
+      "sparse_warning": false,
+      "mean_exposure": 1.0,
+      "net_pnl_contribution_usdt": 104.64
+    },
+    "NEGATIVE_TREND": {
+      "bars": 757,
+      "sparse_warning": false,
+      "mean_exposure": 0.9503,
+      "net_pnl_contribution_usdt": -935.69
+    },
+    "NEUTRAL_TREND": {
+      "bars": 951,
+      "sparse_warning": false,
+      "mean_exposure": 0.9916,
+      "net_pnl_contribution_usdt": 677.25
+    },
+    "POSITIVE_TREND": {
+      "bars": 836,
+      "sparse_warning": false,
+      "mean_exposure": 0.9735,
+      "net_pnl_contribution_usdt": 817.45
+    }
+  }
+}

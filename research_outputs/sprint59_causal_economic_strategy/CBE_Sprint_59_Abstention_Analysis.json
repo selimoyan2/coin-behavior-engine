@@ -1,0 +1,134 @@
+{
+  "B5_STATIC_50PCT_BTC": {
+    "total_bars_evaluated": 3310,
+    "abstention_bars": 3308,
+    "abstention_frequency": 0.999396,
+    "semantic_action_counts": {
+      "INCREASE_EXPOSURE": 1,
+      "HOLD_EXISTING_EXPOSURE": 3308,
+      "REDUCE_EXPOSURE": 1
+    },
+    "decision_reason_counts": {
+      "STATIC_50PCT_REBALANCE_UP": 1,
+      "WEEKLY_REBALANCE_WAIT": 3290,
+      "WITHIN_DEADBAND": 18,
+      "STATIC_50PCT_REBALANCE_DOWN": 1
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -3.9053,
+    "cost_saved_vs_b2_usdt": 523.5,
+    "cost_saved_vs_b3_usdt": 1491.66
+  },
+  "E1_TREND_HYSTERESIS": {
+    "total_bars_evaluated": 3478,
+    "abstention_bars": 3464,
+    "abstention_frequency": 0.995975,
+    "semantic_action_counts": {
+      "NO_ACTION": 167,
+      "HOLD_EXISTING_EXPOSURE": 3297,
+      "INCREASE_EXPOSURE": 7,
+      "EXIT_TO_CASH": 7
+    },
+    "decision_reason_counts": {
+      "WARMUP_INCOMPLETE": 167,
+      "TREND_STATE_UNCHANGED": 1306,
+      "NEUTRAL_HYSTERESIS_BAND_HOLD": 1991,
+      "HYSTERESIS_UPPER_BREAK": 7,
+      "HYSTERESIS_LOWER_BREAK": 7
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -7.7336,
+    "cost_saved_vs_b2_usdt": 303.47,
+    "cost_saved_vs_b3_usdt": 1271.63
+  },
+  "E2_TREND_VOLATILITY_EXPOSURE": {
+    "total_bars_evaluated": 3479,
+    "abstention_bars": 3450,
+    "abstention_frequency": 0.991664,
+    "semantic_action_counts": {
+      "NO_ACTION": 168,
+      "INCREASE_EXPOSURE": 16,
+      "HOLD_EXISTING_EXPOSURE": 3282,
+      "REDUCE_EXPOSURE": 13
+    },
+    "decision_reason_counts": {
+      "WARMUP_INCOMPLETE": 168,
+      "TREND_VOL_INCREASE": 16,
+      "DAILY_REBALANCE_WAIT": 3173,
+      "BELOW_DEADBAND_HOLD": 109,
+      "TREND_VOL_REDUCE": 13
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -7.4042,
+    "cost_saved_vs_b2_usdt": 254.89,
+    "cost_saved_vs_b3_usdt": 1223.05
+  },
+  "E3_MULTI_HORIZON_CONFIRMATION": {
+    "total_bars_evaluated": 3479,
+    "abstention_bars": 3378,
+    "abstention_frequency": 0.970969,
+    "semantic_action_counts": {
+      "NO_ACTION": 168,
+      "HOLD_EXISTING_EXPOSURE": 3210,
+      "INCREASE_EXPOSURE": 53,
+      "REDUCE_EXPOSURE": 25,
+      "EXIT_TO_CASH": 23
+    },
+    "decision_reason_counts": {
+      "WARMUP_INCOMPLETE": 168,
+      "BELOW_DEADBAND_HOLD": 1738,
+      "SIGNAL_CONFLICT_2_OF_4_ABSTAIN": 532,
+      "MULTI_HORIZON_AGREE_3_OF_4": 22,
+      "COOLDOWN_ACTIVE": 940,
+      "MULTI_HORIZON_AGREE_4_OF_4": 31,
+      "MULTI_HORIZON_STEPDOWN_3_OF_4": 25,
+      "MULTI_HORIZON_BEARISH_EXIT": 23
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -12.2444,
+    "cost_saved_vs_b2_usdt": -299.55,
+    "cost_saved_vs_b3_usdt": 668.61
+  },
+  "E4_SELECTIVE_PARTICIPATION": {
+    "total_bars_evaluated": 3479,
+    "abstention_bars": 3453,
+    "abstention_frequency": 0.992527,
+    "semantic_action_counts": {
+      "NO_ACTION": 1645,
+      "HOLD_EXISTING_EXPOSURE": 1808,
+      "INCREASE_EXPOSURE": 13,
+      "EXIT_TO_CASH": 11,
+      "REDUCE_EXPOSURE": 2
+    },
+    "decision_reason_counts": {
+      "WARMUP_INCOMPLETE": 168,
+      "CASH_ABSTAIN_BEARISH": 1477,
+      "DESCRIPTOR_CONFLICT_ABSTAIN": 523,
+      "CONSTRUCTIVE_AGREEMENT_INCREASE": 13,
+      "COOLDOWN_ACTIVE": 282,
+      "BELOW_COST_DEADBAND": 1003,
+      "BEARISH_AGREEMENT_EXIT": 11,
+      "VOL_SCALING_REDUCE": 2
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -5.7369,
+    "cost_saved_vs_b2_usdt": 169.32,
+    "cost_saved_vs_b3_usdt": 1137.48
+  },
+  "E5_FORECAST_AWARE_EXPOSURE": {
+    "total_bars_evaluated": 4031,
+    "abstention_bars": 4012,
+    "abstention_frequency": 0.995287,
+    "semantic_action_counts": {
+      "NO_ACTION": 720,
+      "INCREASE_EXPOSURE": 10,
+      "HOLD_EXISTING_EXPOSURE": 3292,
+      "REDUCE_EXPOSURE": 9
+    },
+    "decision_reason_counts": {
+      "WARMUP_INCOMPLETE": 720,
+      "FORECAST_VOL_REBALANCE_UP": 10,
+      "DAILY_REBALANCE_WAIT": 3173,
+      "BELOW_DEADBAND_HOLD": 119,
+      "FORECAST_VOL_REBALANCE_DOWN": 9
+    },
+    "opportunity_cost_vs_b1_net_return_pct": -4.1063,
+    "cost_saved_vs_b2_usdt": 465.99,
+    "cost_saved_vs_b3_usdt": 1434.15
+  }
+}

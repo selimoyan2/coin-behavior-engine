@@ -1,0 +1,95 @@
+{
+  "partition": "ASSESSMENT",
+  "cost_scenario": "SCENARIO_BASE_COST",
+  "delay_bars": 1,
+  "strategies": {
+    "B0_CASH": {
+      "delay_0_net_return_pct": 0.0,
+      "delay_1_net_return_pct": 0.0,
+      "delta_net_return_pct": 0.0,
+      "delay_0_sharpe": null,
+      "delay_1_sharpe": null,
+      "delay_1_fills": 0
+    },
+    "B1_BUY_AND_HOLD": {
+      "delay_0_net_return_pct": 10.7428,
+      "delay_1_net_return_pct": 10.3761,
+      "delta_net_return_pct": -0.3667,
+      "delay_0_sharpe": 0.7291,
+      "delay_1_sharpe": 0.7291,
+      "delay_1_fills": 1
+    },
+    "B2_SMA_TREND": {
+      "delay_0_net_return_pct": -3.2649,
+      "delay_1_net_return_pct": 0.7687,
+      "delta_net_return_pct": 4.0336,
+      "delay_0_sharpe": -0.1442,
+      "delay_1_sharpe": 0.2043,
+      "delay_1_fills": 33
+    },
+    "B3_MOMENTUM": {
+      "delay_0_net_return_pct": -0.8654,
+      "delay_1_net_return_pct": -14.9495,
+      "delta_net_return_pct": -14.0841,
+      "delay_0_sharpe": 0.0593,
+      "delay_1_sharpe": -1.7297,
+      "delay_1_fills": 61
+    },
+    "B4_VOLATILITY_CONTROL": {
+      "delay_0_net_return_pct": 6.5936,
+      "delay_1_net_return_pct": 6.8343,
+      "delta_net_return_pct": 0.2407,
+      "delay_0_sharpe": 0.6304,
+      "delay_1_sharpe": 0.6455,
+      "delay_1_fills": 21
+    },
+    "B5_STATIC_50PCT_BTC": {
+      "delay_0_net_return_pct": 6.8375,
+      "delay_1_net_return_pct": 6.6648,
+      "delta_net_return_pct": -0.1727,
+      "delay_0_sharpe": 0.8212,
+      "delay_1_sharpe": 0.8228,
+      "delay_1_fills": 2
+    },
+    "E1_TREND_HYSTERESIS": {
+      "delay_0_net_return_pct": 3.0092,
+      "delay_1_net_return_pct": 3.7247,
+      "delta_net_return_pct": 0.7155,
+      "delay_0_sharpe": 0.4114,
+      "delay_1_sharpe": 0.4753,
+      "delay_1_fills": 14
+    },
+    "E2_TREND_VOLATILITY_EXPOSURE": {
+      "delay_0_net_return_pct": 3.3386,
+      "delay_1_net_return_pct": 3.2656,
+      "delta_net_return_pct": -0.073,
+      "delay_0_sharpe": 0.4469,
+      "delay_1_sharpe": 0.4397,
+      "delay_1_fills": 28
+    },
+    "E3_MULTI_HORIZON_CONFIRMATION": {
+      "delay_0_net_return_pct": -1.5016,
+      "delay_1_net_return_pct": -2.9069,
+      "delta_net_return_pct": -1.4053,
+      "delay_0_sharpe": -0.0245,
+      "delay_1_sharpe": -0.1396,
+      "delay_1_fills": 95
+    },
+    "E4_SELECTIVE_PARTICIPATION": {
+      "delay_0_net_return_pct": 5.0059,
+      "delay_1_net_return_pct": -5.4876,
+      "delta_net_return_pct": -10.4935,
+      "delay_0_sharpe": 0.5956,
+      "delay_1_sharpe": -0.3082,
+      "delay_1_fills": 25
+    },
+    "E5_FORECAST_AWARE_EXPOSURE": {
+      "delay_0_net_return_pct": 6.6365,
+      "delay_1_net_return_pct": 6.2738,
+      "delta_net_return_pct": -0.3627,
+      "delay_0_sharpe": 0.6316,
+      "delay_1_sharpe": 0.6083,
+      "delay_1_fills": 18
+    }
+  }
+}

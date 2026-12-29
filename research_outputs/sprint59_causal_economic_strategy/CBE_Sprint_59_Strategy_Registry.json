@@ -1,0 +1,314 @@
+{
+  "registry_id": "CBE-ECONOMIC-STRATEGY-REGISTRY-1.0.0",
+  "generated_at_utc": "2026-12-29T11:09:35Z",
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "automatic_promotion_enabled": false,
+  "strategies_count": 11,
+  "strategies": [
+    {
+      "strategy_identity": "B0_CASH",
+      "version": "1.0.0",
+      "parameters": {
+        "interest_rate": 0.0,
+        "stablecoin_disclaimer": "USDT is a stablecoin, not risk-free cash."
+      },
+      "warmup_bars": 1,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_E",
+      "assessment_base_net_return_pct": 0.0,
+      "assessment_base_sharpe": null,
+      "assessment_base_max_drawdown_pct": 0.0,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "B1_BUY_AND_HOLD",
+      "version": "1.0.0",
+      "parameters": {
+        "target_exposure": 1.0
+      },
+      "warmup_bars": 1,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_C",
+      "assessment_base_net_return_pct": 10.7428,
+      "assessment_base_sharpe": 0.7291,
+      "assessment_base_max_drawdown_pct": -28.1551,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "B2_SMA_TREND",
+      "version": "1.0.0",
+      "parameters": {
+        "fast_window_hours": 24,
+        "slow_window_hours": 168
+      },
+      "warmup_bars": 168,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_D",
+      "assessment_base_net_return_pct": -3.2649,
+      "assessment_base_sharpe": -0.1442,
+      "assessment_base_max_drawdown_pct": -18.4011,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "B3_MOMENTUM",
+      "version": "1.0.0",
+      "parameters": {
+        "lookback_hours": 168
+      },
+      "warmup_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_C",
+      "assessment_base_net_return_pct": -0.8654,
+      "assessment_base_sharpe": 0.0593,
+      "assessment_base_max_drawdown_pct": -15.1156,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "B4_VOLATILITY_CONTROL",
+      "version": "1.0.0",
+      "parameters": {
+        "vol_window_hours": 168,
+        "target_ann_vol_pct": 40.0,
+        "exposure_cap": 1.0,
+        "rebalance_hours": 24
+      },
+      "warmup_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_C",
+      "assessment_base_net_return_pct": 6.5936,
+      "assessment_base_sharpe": 0.6304,
+      "assessment_base_max_drawdown_pct": -27.7121,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "B5_STATIC_50PCT_BTC",
+      "version": "1.0.0",
+      "parameters": {
+        "target_exposure": 0.5,
+        "rebalance_hours": 168,
+        "deadband": 0.05
+      },
+      "warmup_bars": 1,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_B",
+      "assessment_base_net_return_pct": 6.8375,
+      "assessment_base_sharpe": 0.8212,
+      "assessment_base_max_drawdown_pct": -14.8038,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "E1_TREND_HYSTERESIS",
+      "version": "1.0.0",
+      "parameters": {
+        "fast_window_hours": 24,
+        "slow_window_hours": 168,
+        "enter_threshold": 0.015,
+        "exit_threshold": -0.015,
+        "min_holding_hours": 24
+      },
+      "warmup_bars": 168,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_B",
+      "assessment_base_net_return_pct": 3.0092,
+      "assessment_base_sharpe": 0.4114,
+      "assessment_base_max_drawdown_pct": -17.6652,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "E2_TREND_VOLATILITY_EXPOSURE",
+      "version": "1.0.0",
+      "parameters": {
+        "fast_window_hours": 24,
+        "slow_window_hours": 168,
+        "trend_hysteresis": 0.005,
+        "vol_window_hours": 168,
+        "target_ann_vol_pct": 40.0,
+        "defensive_scale": 0.2,
+        "extreme_vol_exit_pct": 80.0,
+        "rebalance_hours": 24,
+        "deadband": 0.05
+      },
+      "warmup_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_B",
+      "assessment_base_net_return_pct": 3.3386,
+      "assessment_base_sharpe": 0.4469,
+      "assessment_base_max_drawdown_pct": -17.5757,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "E3_MULTI_HORIZON_CONFIRMATION",
+      "version": "1.0.0",
+      "parameters": {
+        "mom_windows": [
+          24,
+          72,
+          168
+        ],
+        "sma_fast": 24,
+        "sma_slow": 168,
+        "cooldown_hours": 12,
+        "deadband": 0.1
+      },
+      "warmup_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_D",
+      "assessment_base_net_return_pct": -1.5016,
+      "assessment_base_sharpe": -0.0245,
+      "assessment_base_max_drawdown_pct": -16.4091,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "E4_SELECTIVE_PARTICIPATION",
+      "version": "1.0.0",
+      "parameters": {
+        "sma_fast": 24,
+        "sma_slow": 168,
+        "mom_window": 168,
+        "vol_window": 168,
+        "target_ann_vol_pct": 40.0,
+        "extreme_rv168_pct": 90.0,
+        "panic_rv24_pct": 120.0,
+        "cooldown_hours": 24,
+        "deadband": 0.1
+      },
+      "warmup_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_B",
+      "assessment_base_net_return_pct": 5.0059,
+      "assessment_base_sharpe": 0.5956,
+      "assessment_base_max_drawdown_pct": -15.3083,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    },
+    {
+      "strategy_identity": "E5_FORECAST_AWARE_EXPOSURE",
+      "version": "1.0.0",
+      "parameters": {
+        "estimator": "RIDGE_STANDARDIZED",
+        "ridge_alpha": 100.0,
+        "purge_hours": 4,
+        "target_ann_vol_pct": 40.0,
+        "exposure_cap": 1.0,
+        "rebalance_hours": 24,
+        "deadband": 0.02
+      },
+      "warmup_bars": 721,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ],
+      "evidence_classification": "CLASS_C",
+      "assessment_base_net_return_pct": 6.6365,
+      "assessment_base_sharpe": 0.6316,
+      "assessment_base_max_drawdown_pct": -27.6871,
+      "production_approved": false,
+      "live_execution_allowed": false,
+      "simulation_only": true,
+      "known_limitations": [
+        "Retrospective historical simulation only (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE).",
+        "Does not establish independent prospective validity or future profitability."
+      ]
+    }
+  ]
+}

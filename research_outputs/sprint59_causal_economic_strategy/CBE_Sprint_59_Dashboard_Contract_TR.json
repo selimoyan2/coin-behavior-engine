@@ -1,0 +1,21 @@
+{
+  "contract_id": "CBE_DASHBOARD_CONTRACT_TR_ECONOMIC_STRATEGIES_V1",
+  "implemented_in_dashboard": false,
+  "production_deployment": "STRICTLY_NOT_DEPLOYED",
+  "section_title_tr": "CBE Akıllı Ekonomik Stratejiler (Çevrimdışı Tarihsel Simülasyon)",
+  "mandatory_banner_tr": "SADECE ÇEVRİMDIŞI TARİHSEL SİMÜLASYON — CANLI İŞLEM VE YATIRIM TAVSİYESİ DEĞİLDİR",
+  "presentation_fields": {
+    "sanal_sermaye_usdt": "Initial and current marked virtual equity in USDT",
+    "guncel_sanal_pozisyon_btc": "Current simulated BTC quantity",
+    "btc_exposure_yuzdesi": "BTC exposure percentage (0-100%)",
+    "usdt_dagilimi_yuzdesi": "USDT cash allocation percentage (0-100%)",
+    "strateji_karari": "Semantic decision (NO_ACTION, HOLD_EXISTING_EXPOSURE, REDUCE_EXPOSURE, EXIT_TO_CASH, INCREASE_EXPOSURE)",
+    "karar_gerekcesi": "Deterministic causal decision reason code",
+    "cekinme_gerekcesi": "Explicit abstention reason code when holding/abstaining",
+    "net_ekonomik_performans": "Net return after simulated commission and slippage",
+    "referans_karsilastirmasi": "Comparison against B1_BUY_AND_HOLD and B5_STATIC_50PCT_BTC",
+    "risk_metrikleri": "Maximum drawdown, Sharpe, Sortino, Calmar",
+    "toplam_islem_maliyetleri": "Cumulative simulated commission + slippage impact (USDT)",
+    "tarihsel_kanit_siniflandirmasi": "CLASS_A through CLASS_E (RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE)"
+  }
+}
