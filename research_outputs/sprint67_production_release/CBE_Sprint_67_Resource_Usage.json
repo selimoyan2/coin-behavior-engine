@@ -1,0 +1,26 @@
+{
+  "baseline_v16": {
+    "cpu": "0.02%",
+    "memory": "319.3MiB / 7.755GiB"
+  },
+  "post_release_v17": {
+    "container_id": "294c57244c52",
+    "operational_storage_multi_asset": "336K",
+    "operational_storage_sqlite": "160K",
+    "collector_execution_duration_sec": 3.97,
+    "scheduler_overlap_status": "NO_OVERLAP_LOCK_VERIFIED",
+    "economic_api_response_times_ms": {
+      "/api/economic/v1/status": 285.99,
+      "/api/economic/v1/portfolios": 267.98,
+      "/api/economic/v1/portfolios/PORTFOLIO_A_CASH_CONTROL": 273.33,
+      "/api/economic/v1/transactions": 259.64,
+      "/api/economic/v1/performance": 278.1,
+      "/api/economic/v1/risk": 258.6,
+      "/api/economic/v1/costs": 280.29,
+      "/api/economic/v1/evidence": 273.03,
+      "/api/economic/v1/protocol": 266.21,
+      "/api/economic/v1/data-readiness": 278.36,
+      "/api/economic/v1/activation-readiness": 267.0
+    }
+  }
+}

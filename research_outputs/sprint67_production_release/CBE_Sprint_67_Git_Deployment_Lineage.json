@@ -1,0 +1,11 @@
+{
+  "previous_main_sha": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "release_candidate_sha": "eedcd1195d8aa697aa536abc1868921ae9b750a5",
+  "integration_commit_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "new_main_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "remote_main_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "actual_runtime_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+  "coolify_application_uuid": "6t63aehpaw0cw1bbt4zcm09g",
+  "coolify_deployment_uuid": "oesnqede0xi6dici0grqwg2f",
+  "deployment_status": "finished"
+}

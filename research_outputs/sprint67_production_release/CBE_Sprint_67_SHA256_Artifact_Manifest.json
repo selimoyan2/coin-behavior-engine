@@ -1,0 +1,33 @@
+{
+  "sprint": "MASTER_SPRINT_67",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T18:46:27Z",
+  "file_count": 25,
+  "files": {
+    "CBE_Sprint_67_Activation_Readiness_Matrix.json": "41abb12ac9c5ea6fc6aa7afb009d6ef00272ef529a8c627a6e9862f4b3dc4b6f",
+    "CBE_Sprint_67_Browser_Acceptance.md": "dc1e56adc2e5fc74d83e73d508562e510b9439e65391486e375d2b8b8487a4ed",
+    "CBE_Sprint_67_Collector_Installation.json": "22d0c7b6be9a7f4ab1b54fc74edb0d51453b21a4c414d06b076fe2d37721f47d",
+    "CBE_Sprint_67_Common_Warmup_Validation.json": "9643b7f232404e63581c398dfda98ceef6caeddb773a61ebb7ed3f7c73a35906",
+    "CBE_Sprint_67_Final_Report.md": "85e564fc88cc1c46c9a7c981aea8ce2f00eee4c23e391fe9f16e3c3d81a0a8f2",
+    "CBE_Sprint_67_Git_Deployment_Lineage.json": "afcd6bfa016c1a46029f41d224826450056f501f85cdbecff0ad20deec526473",
+    "CBE_Sprint_67_Operational_Data_Readiness.json": "f745682b21f2942a9bf6db6149727a633b9bbaec45cc632f8eefcbb4ed13e3c1",
+    "CBE_Sprint_67_Operational_Runbook.md": "f726b24699c1a37fa822d51e3b33b5bca0da4bacb791e88f148977eb1f663325",
+    "CBE_Sprint_67_Operator_Authorization.json": "ee576debd824a5d149d71dd7518f2e94fb7c7711781f31c084b32e1578dc081f",
+    "CBE_Sprint_67_Production_Baseline.json": "1828b8eb4dca33f189c60c38d71f6be94f6851446bf4e55a80ec63f3f109c9cf",
+    "CBE_Sprint_67_Production_Validation.json": "cfd8982db734158c26c45851aa5d4578a2362b2b57c716393bba016724a351f1",
+    "CBE_Sprint_67_Regression_Report.json": "ea3a48019fc5dfe02a4cc05e70bb033637c6402754071f005b73bcf66f2be65f",
+    "CBE_Sprint_67_Release_Integrity.json": "06eee89f8ff6ac0e3c600749c03c6dc2b515b205c02d21f017c6928f7de14089",
+    "CBE_Sprint_67_Resource_Usage.json": "ec3b79d90ea7202699365462d5299e86790a8e71cb2a4ff78dec6a4590406f12",
+    "CBE_Sprint_67_Rollback_Verification.json": "dbf0a856a5a630045e82fdedf946cb18fe352c6e06713764de546a1a47e5c872",
+    "CBE_Sprint_67_Scheduler_Verification.json": "973a4a9fe08e853ddeef5184756654b03236ec84428c7f87ebb098d3987e8d90",
+    "CBE_Sprint_67_Scientific_Isolation.json": "93068ce9d4a97763d0993ea7ca265d7b1b0a3e686f26c2f0b79e478acc041537",
+    "CBE_Sprint_67_SQLite_Persistence.json": "2b14ab7444e24f61a623d6ba67f4742f284d32e08b8aa809352f042cd31bad8c",
+    "screenshots/prod_v17_1280x800_overview.png": "fcd84abb5e07f49e317b4c10af89b16bb599879ecd6cff2f05c07844d1d5dca8",
+    "screenshots/prod_v17_1440x900_overview.png": "a9bb3c16bf9c0722a9ea67d85fbe5459f792d29aa7796ff91636ad0b437f922d",
+    "screenshots/prod_v17_1440x900_performance.png": "7cebfa64156b81b0d9aed53694a0f6c3b9a3ea4a357e7cef455b215f603c41d2",
+    "screenshots/prod_v17_1440x900_portfolios.png": "7a96a9444e1945cbc58907325757d8b3d8180928b3af3bd65c33a1bc425a26f6",
+    "screenshots/prod_v17_1440x900_protocol.png": "2331594541e91c3e5e5b71da60aad02321c6436efc8eb4a8f8dae7dda1ba0719",
+    "screenshots/prod_v17_1440x900_readiness.png": "7983006de15173df5dfcbeb56a71848675346f940ead3e46414df6c6d7c43abe",
+    "screenshots/prod_v17_390x844_overview.png": "0eeb2d77d2157428006479b546b5632f49f96800849a6b6d7ce9ef5cbb8c7f9f"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "captured_before_deploy": true,
+  "previous_main_sha": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "previous_dashboard_version": "V16",
+  "previous_container_id": "15284670255ddd24a87f9a2bc2cf8d9ca6c67caf5f1e6e548e16e0e4e4f02981",
+  "previous_image_id": "sha256:a3b429f976c8e6a263426affdb3b5cac9dc8b5d0b0bf1f6d21c544f23c79d577",
+  "previous_cpu": "0.02%",
+  "previous_memory": "319.3MiB / 7.755GiB",
+  "coolify_application_uuid": "6t63aehpaw0cw1bbt4zcm09g",
+  "btc_cron_preserved": "/etc/cron.d/cbe_market_data_refresh"
+}

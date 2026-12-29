@@ -1,0 +1,14 @@
+{
+  "status": "RELEASE_INTEGRITY_VERIFIED",
+  "draft_v1_actual_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+  "draft_v1_preserved": true,
+  "draft_v2_linux_canonical_lf_sha256": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e",
+  "draft_v2_windows_working_tree_crlf_sha256": "cff54188f61628bd08e6973075595eadc0772539dfea7510d289eb7141404251",
+  "draft_v2_digest_length_valid": true,
+  "draft_v2_unlocked": true,
+  "sprint66_manifest_sha256": "6a0bea66b18741930e5116d86976fd2ac34d351b7a74d729200ce554224224d9",
+  "canonical_model": "CBE-0.7.0",
+  "canonical_hashes_verified": "29/29",
+  "economic_evidence_entries_verified": "18/18",
+  "governance_commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f"
+}

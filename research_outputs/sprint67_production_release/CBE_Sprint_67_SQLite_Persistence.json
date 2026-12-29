@@ -1,0 +1,14 @@
+{
+  "status": "PERSISTENT_EXT4_WAL_SCHEMA_V1_EMPTY_VERIFIED",
+  "filesystem_type": "ext4",
+  "coolify_volume_name": "cbe_paper_event_store_rw",
+  "wal_mode": "WAL",
+  "integrity_check": "ok",
+  "schema_version": 1,
+  "empty_schema_initialized": true,
+  "actual_campaign_initialized": false,
+  "actual_portfolio_balances": "NOT_INITIALIZED",
+  "actual_paper_transaction_count": 0,
+  "hash_chain_events_checked": 0,
+  "database_size_bytes": 159744
+}

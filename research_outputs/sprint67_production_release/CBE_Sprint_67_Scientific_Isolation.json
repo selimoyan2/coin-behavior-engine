@@ -1,0 +1,15 @@
+{
+  "status": "TECHNICAL_ISOLATION_VERIFIED_GOVERNANCE_SIGNOFF_PENDING",
+  "governance_commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+  "scientific_gates": {
+    "Gate_A": "2027-03-14T20:00:00Z",
+    "Gate_B": "2027-06-12T20:00:00Z",
+    "Gate_C": "2027-07-01T00:00:00Z"
+  },
+  "cross_protocol_governance_sign_off": "PENDING_OPERATOR_SIGN_OFF",
+  "protected_data_read_count": 0,
+  "locked_protocols_preserved": true,
+  "governance_backup_status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "actual_backup_restore_status": "NOT_EXECUTED_BLOCKED",
+  "storage_immutability_level": "APPLICATION_LEVEL_HASH_CHAIN_ONLY_NOT_STORAGE_ENFORCED"
+}

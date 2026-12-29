@@ -1,0 +1,91 @@
+{
+  "verified_at_utc": "2026-12-29T18:46:27Z",
+  "production_url": "https://coin.ozelweb.com.tr",
+  "health": {
+    "status": "healthy",
+    "service": "coin-behavior-engine",
+    "model_version": "CBE-0.7.0",
+    "model_status": "FROZEN",
+    "freeze_verified": true,
+    "worker_status": "DISABLED",
+    "worker_running": false,
+    "worker_configured_enabled": false,
+    "worker_state_source": "PRESERVED_HISTORICAL_STATE",
+    "worker_last_processed_bar": "2026-10-23T21:15:00Z",
+    "worker_status_label_tr": "Prospective Worker devre dışı",
+    "historical_worker_state_preserved": true,
+    "hash_chain_valid": true,
+    "last_processed_bar": "2026-10-23T21:15:00Z",
+    "last_prediction_age_sec": 5779885.5,
+    "prediction_count": 8432,
+    "timestamp": "2026-12-29T18:46:25Z",
+    "uptime_seconds": 184.6
+  },
+  "runtime_build": {
+    "status": "success",
+    "environment": "production",
+    "environment_configured": true,
+    "application_version": "CBE-0.7.0 (FROZEN)",
+    "build_commit": "5ae49c66afb8558e03b2d60fc3ea9178a9137034",
+    "build_commit_short": "eb5690ef",
+    "actual_runtime_source_commit": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+    "static_artifact_source_commit": "5ae49c66afb8558e03b2d60fc3ea9178a9137034",
+    "static_metadata_matches_runtime": false,
+    "runtime_provenance_status": "VERIFIED",
+    "build_timestamp_utc": "2026-12-14T20:52:00Z",
+    "dataset_manifest_version": "cbe-manifest-v2-73a6212acca3",
+    "dataset_manifest_sha256": "1ff50222c31a486b094a7f2ac9f06d38b1258527e5492acbef5faf9a73c55f14",
+    "manifest_sha256": "1ff50222c31a486b094a7f2ac9f06d38b1258527e5492acbef5faf9a73c55f14",
+    "manifest_hash": "1ff50222c31a486b094a7f2ac9f06d38b1258527e5492acbef5faf9a73c55f14",
+    "image_digest": "UNVERIFIED",
+    "source_commit_sha": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+    "runtime_identity_verified": true,
+    "schema_version": "1.1.0"
+  },
+  "economic_api_statuses": {
+    "/api/economic/v1/status": 200,
+    "/api/economic/v1/portfolios": 200,
+    "/api/economic/v1/portfolios/PORTFOLIO_A_CASH_CONTROL": 200,
+    "/api/economic/v1/transactions": 200,
+    "/api/economic/v1/performance": 200,
+    "/api/economic/v1/risk": 200,
+    "/api/economic/v1/costs": 200,
+    "/api/economic/v1/evidence": 200,
+    "/api/economic/v1/protocol": 200,
+    "/api/economic/v1/data-readiness": 200,
+    "/api/economic/v1/activation-readiness": 200
+  },
+  "economic_api_response_times_ms": {
+    "/api/economic/v1/status": 285.99,
+    "/api/economic/v1/portfolios": 267.98,
+    "/api/economic/v1/portfolios/PORTFOLIO_A_CASH_CONTROL": 273.33,
+    "/api/economic/v1/transactions": 259.64,
+    "/api/economic/v1/performance": 278.1,
+    "/api/economic/v1/risk": 258.6,
+    "/api/economic/v1/costs": 280.29,
+    "/api/economic/v1/evidence": 273.03,
+    "/api/economic/v1/protocol": 266.21,
+    "/api/economic/v1/data-readiness": 278.36,
+    "/api/economic/v1/activation-readiness": 267.0
+  },
+  "mutation_fail_closed_statuses": {
+    "POST": 403,
+    "PATCH": 403,
+    "DELETE": 403
+  },
+  "trading_prohibition_statuses": {
+    "/api/v1/product/place-order": 403,
+    "/api/v1/product/live-trade": 403,
+    "/api/v1/product/order/execute": 403,
+    "/api/v1/product/trade/live": 403,
+    "/api/v1/product/execution/submit": 403
+  },
+  "inactive_contract": {
+    "observation_active": false,
+    "protocol_locked": false,
+    "campaign_state": "DRAFT",
+    "portfolio_count": 6,
+    "all_balances_null": true,
+    "actual_paper_transaction_count": 0
+  }
+}

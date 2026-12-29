@@ -1,0 +1,6 @@
+{
+  "rollback_image_reference": "cbe-rollback:sprint67-pre-f1c9f4cf",
+  "rollback_image_id": "sha256:a3b429f976c8e6a263426affdb3b5cac9dc8b5d0b0bf1f6d21c544f23c79d577",
+  "rollback_image_verified": true,
+  "rollback_executed": false
+}

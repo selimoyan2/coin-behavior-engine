@@ -1,0 +1,14 @@
+{
+  "status": "INSTALLED_AND_ACTIVE_5M_POLLING",
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "instruments": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "market": "PUBLIC_SPOT_1H_ONLY",
+  "wrapper_script": "/usr/local/bin/cbe_multi_asset_collector.sh",
+  "cron_file": "/etc/cron.d/cbe_multi_asset_collector",
+  "btc_collector_preserved": true,
+  "web_container_mount_mode": "READ_ONLY"
+}

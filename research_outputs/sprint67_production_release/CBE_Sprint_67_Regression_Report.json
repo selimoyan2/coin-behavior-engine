@@ -1,0 +1,6 @@
+{
+  "production_playwright_passed": true,
+  "production_api_endpoints_passed": "11/11",
+  "production_mutation_403_passed": "3/3",
+  "production_trading_prohibition_403_passed": "5/5"
+}

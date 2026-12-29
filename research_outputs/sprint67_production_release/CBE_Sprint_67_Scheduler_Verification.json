@@ -1,0 +1,12 @@
+{
+  "status": "MULTI_ASSET_SCHEDULER_EXECUTION_VERIFIED",
+  "polling_cadence": "*/5 * * * * (5 minutes)",
+  "candle_timeframe": "1h (closed candles only)",
+  "actual_scheduler_execution_verified": true,
+  "last_scheduled_execution_utc": "2026-12-29T18:45:10Z",
+  "last_execution_duration_sec": 3.97,
+  "last_exit_status": 0,
+  "lock_released": true,
+  "incremental_append_status": "INCREMENTAL_APPEND_PENDING_NEXT_HOURLY_CLOSE",
+  "btc_scheduler_preserved": true
+}
