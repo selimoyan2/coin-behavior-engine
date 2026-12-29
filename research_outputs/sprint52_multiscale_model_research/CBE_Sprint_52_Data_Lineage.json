@@ -1,0 +1,18 @@
+{
+  "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "raw_bar_count": 42717,
+  "historical_gaps": [
+    {
+      "before_utc": "2023-03-24T12:00:00Z",
+      "after_utc": "2023-03-24T14:00:00Z",
+      "missing_hours": 1
+    }
+  ],
+  "min_bar_open_utc": "2022-01-01T00:00:00Z",
+  "max_bar_open_utc": "2026-11-15T21:00:00Z",
+  "max_bar_close_utc": "2026-11-15T21:59:59Z",
+  "feature_available_count": 41231,
+  "feature_compute_seconds": 11.253,
+  "total_prepare_seconds": 16.427
+}

@@ -1,0 +1,72 @@
+{
+  "sprint": "52",
+  "training_only_cutoff": "2026-07-01T00:00:00Z",
+  "horizons": {
+    "H4": {
+      "F3_vs_F3_RED": {
+        "base_cols": 22,
+        "reduced_cols": 21,
+        "base_rank": 21,
+        "reduced_rank": 21,
+        "base_cond": 7086411975582275.0,
+        "reduced_cond": 57.86,
+        "base_dev_rmse": 23.000728,
+        "reduced_dev_rmse": 23.000784
+      },
+      "F4_vs_F4_RED": {
+        "base_cols": 26,
+        "reduced_cols": 24,
+        "base_rank": 25,
+        "reduced_rank": 24,
+        "base_cond": 7396552797609531.0,
+        "reduced_cond": 58.32,
+        "base_dev_rmse": 22.994086,
+        "reduced_dev_rmse": 23.00204
+      }
+    },
+    "H12": {
+      "F3_vs_F3_RED": {
+        "base_cols": 22,
+        "reduced_cols": 21,
+        "base_rank": 21,
+        "reduced_rank": 21,
+        "base_cond": 4862678053801642.0,
+        "reduced_cond": 57.85,
+        "base_dev_rmse": 20.207015,
+        "reduced_dev_rmse": 20.20705
+      },
+      "F4_vs_F4_RED": {
+        "base_cols": 26,
+        "reduced_cols": 24,
+        "base_rank": 25,
+        "reduced_rank": 24,
+        "base_cond": 4892616938084855.0,
+        "reduced_cond": 58.31,
+        "base_dev_rmse": 20.195845,
+        "reduced_dev_rmse": 20.214746
+      }
+    },
+    "H24": {
+      "F3_vs_F3_RED": {
+        "base_cols": 22,
+        "reduced_cols": 21,
+        "base_rank": 21,
+        "reduced_rank": 21,
+        "base_cond": 1.2429344855497136e+16,
+        "reduced_cond": 57.77,
+        "base_dev_rmse": 18.143801,
+        "reduced_dev_rmse": 18.143738
+      },
+      "F4_vs_F4_RED": {
+        "base_cols": 26,
+        "reduced_cols": 24,
+        "base_rank": 25,
+        "reduced_rank": 24,
+        "base_cond": 1.1902040758337658e+16,
+        "reduced_cond": 58.24,
+        "base_dev_rmse": 18.121018,
+        "reduced_dev_rmse": 18.139298
+      }
+    }
+  }
+}
