@@ -1,0 +1,13 @@
+{
+  "draft_v6_sha256_verified": "583337e0fea25e53a6f3db925e0b3a568a8160cde512a2b46c531adae9b66da9",
+  "formal_protocol_approval": false,
+  "formal_protocol_lock_id": null,
+  "formal_protocol_lock_timestamp_utc": null,
+  "implementation_binding_manifest_sha256_verified": "366ea01416fdb99dff7799aad97e385850be09ac479d8f9e310c8d8a0daee4c5",
+  "lock_status": "NOT_LOCKED_BLOCKED_AT_STAGE_A_MISSING_RUNTIME_WIRING",
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6",
+  "protocol_locked": false,
+  "reason": "Section 21 prohibits locking when runtime activation/scheduler implementation is not yet bound into the approved candidate.",
+  "recorded_at_utc": "2026-12-29T23:46:07Z",
+  "sprint": "72"
+}

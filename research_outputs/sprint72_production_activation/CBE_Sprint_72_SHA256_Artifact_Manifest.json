@@ -1,0 +1,15 @@
+{
+  "file_count": 7,
+  "files": {
+    "CBE_Sprint_72_Activation_And_Scheduler_Verification.json": "f1a2d028f10dad424c1807ce2e3c54fe34b58b5ff2e47be60bece1202431597d",
+    "CBE_Sprint_72_Final_Activation_Report.md": "1ed48a27588fcb4571c88278b2adfe2dec52d0d5f09b9eab71df183f3ab05ce2",
+    "CBE_Sprint_72_Final_Readiness_And_Regression.json": "86e43195b54b5e6fa4975a37cb396c43fb5b360849da2c79f93ba4b939774ca9",
+    "CBE_Sprint_72_Formal_Protocol_Lock.json": "59e1551b937c569e7d24422cbcd73466ce1208efed47c918040cb1fb8f114e62",
+    "CBE_Sprint_72_Operator_Authorization.json": "2c81d1c0a6a6411d4f55f4e065d8cac4ea9d529fbd665383b9cb500b033287f2",
+    "CBE_Sprint_72_Operator_Quick_Start_TR.md": "94511d67a82d6e984da885e246ab1c9c91e60c301e8f5ca2c84b555df21a5b83",
+    "CBE_Sprint_72_Production_Acceptance.json": "bb2ac2f16ce8d53163dfc9cc4dc37c647eeba24751790c3b8f6612ea269785e2"
+  },
+  "manifest_excludes_self": true,
+  "sprint": "72",
+  "total_deliverables_including_manifest": 8
+}

@@ -1,0 +1,52 @@
+{
+  "actual_campaign_created": false,
+  "actual_campaign_id": null,
+  "actual_observation_state": "INACTIVE_BLOCKED_AT_STAGE_A",
+  "continuous_quote_collection": "DISABLED",
+  "existing_predictive_worker": "DISABLED",
+  "last_scheduler_heartbeat_utc": null,
+  "next_scheduled_review_utc": null,
+  "paper_observation_active": false,
+  "paper_observation_scheduler": "NOT_IMPLEMENTED_IN_APPROVED_CANDIDATE",
+  "real_trading": "PERMANENTLY_PROHIBITED",
+  "sprint": "72",
+  "unresolved_p0_findings": [
+    {
+      "blocks": [
+        "STAGE_C_RELEASE_FOR_ACTIVATION",
+        "STAGE_G_PROTOCOL_LOCK",
+        "STAGE_I_ACTIVATION"
+      ],
+      "evidence": "paper_engine_v2.py (CBE-PAPER-PORTFOLIO-0.2.0-INACTIVE) hardcodes OBSERVATION_ACTIVE=False, PROTOCOL_LOCKED=False, CURRENT_CAMPAIGN_STATE=DRAFT, and unconditionally raises PaperPortfolioGovernanceError on attempt_activate() and attempt_lock_protocol(). No production runtime orchestrator exists to initialize 6 isolated SQLite ledgers and run causal post-decision initial allocation via timestamped_quote_adapter.py.",
+      "id": "P0-S72-01",
+      "title": "Missing Production Paper Observation Activation & Initial Allocation Engine"
+    },
+    {
+      "blocks": [
+        "STAGE_J_SCHEDULER",
+        "STAGE_L_POST_ACTIVATION"
+      ],
+      "evidence": "No dedicated paper_observation_scheduler.py or production cron/systemd job exists in commit a0cdb9118d616dc3d540232f38edf8aa07233056 for periodic heartbeats, daily UTC 00:00 valuations, 168-hour scheduled reviews (Portfolios C/D/E/F), restart-safe idempotent schedule recovery, and fixed 4320h [start, end) termination.",
+      "id": "P0-S72-02",
+      "title": "Missing Dedicated Production Paper Observation Scheduler"
+    },
+    {
+      "blocks": [
+        "STAGE_K_DASHBOARD_ACCEPTANCE"
+      ],
+      "evidence": "src/coin_behavior_engine/product/economic_api.py returns hardcoded OBSERVATION_ACTIVE=False, balances_initialized=False, campaign_state=DRAFT, total_count=0 instead of reading live SQLite campaign state and scheduler heartbeats under Option B isolation. Section 25 active-state Turkish labels are not yet wired to live state.",
+      "id": "P0-S72-03",
+      "title": "Hardcoded Inactive State in economic_api.py & Missing Active-State Dashboard V17 Wiring"
+    },
+    {
+      "blocks": [
+        "STAGE_C_RELEASE",
+        "STAGE_G_PROTOCOL_LOCK"
+      ],
+      "evidence": "Implementing P0-S72-01..03 requires modifying bound file economic_api.py and adding new behavior-critical runtime modules, which produces a materially different candidate than authorized commit a0cdb9118d616dc3d540232f38edf8aa07233056 and requires updating the 16-file implementation binding manifest (366ea014...) before formal protocol lock.",
+      "id": "P0-S72-04",
+      "title": "Approved Candidate & 16-File Implementation Binding Constraint (Sections 14 & 21)"
+    }
+  ],
+  "verified_at_utc": "2026-12-29T23:46:07Z"
+}

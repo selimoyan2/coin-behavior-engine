@@ -1,0 +1,19 @@
+{
+  "actual_production_runtime_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "approved_candidate_commit": "a0cdb9118d616dc3d540232f38edf8aa07233056",
+  "audited_at_utc": "2026-12-29T23:46:07Z",
+  "canonical_integrity": "29/29_STRICTLY_FROZEN",
+  "canonical_model": "CBE-0.7.0",
+  "live_market_data_verified": {
+    "collector_enabled": true,
+    "common_contiguous_closed_hourly_candles": 341,
+    "last_scheduled_execution_utc": "2026-12-29T23:45:07Z",
+    "scheduler_enabled": true,
+    "warmup_status": "MULTI_ASSET_OPERATIONAL_WARMUP_READY"
+  },
+  "main_commit_unchanged": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "production_acceptance": "NOT_DEPLOYED_BLOCKED_AT_STAGE_A",
+  "production_deployment_performed": false,
+  "production_url": "https://coin.ozelweb.com.tr",
+  "sprint": "72"
+}

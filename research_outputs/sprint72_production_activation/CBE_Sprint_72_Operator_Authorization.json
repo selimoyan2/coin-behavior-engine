@@ -1,0 +1,21 @@
+{
+  "authorizations_recorded": [
+    "A72-01",
+    "A72-02",
+    "A72-03",
+    "A72-04",
+    "A72-05",
+    "A72-06",
+    "A72-07",
+    "A72-08",
+    "A72-09"
+  ],
+  "conditional_and_sequential": true,
+  "paper_observation_activated": false,
+  "production_deployment_performed": false,
+  "protocol_locked": false,
+  "reason": "Stage A inspection identified 4 P0 missing runtime wiring defects in inactive candidate a0cdb9118d616dc3d540232f38edf8aa07233056. Per Sections 02, 14, 21, and 30, execution stopped before production release and formal protocol lock.",
+  "recorded_at_utc": "2026-12-29T23:46:07Z",
+  "sprint": "72",
+  "stopped_at_boundary": "STAGE_A_PRE_DEPLOYMENT_VERIFICATION"
+}
