@@ -1,0 +1,124 @@
+{
+  "protocol_id": "CBE_SPRINT_60_WALK_FORWARD_ECONOMIC_VALIDATION_PROTOCOL_V1",
+  "sprint": "MASTER_SPRINT_60",
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "scientific_base_commit": "79314890baf349815d7f38980815fda762d78bd3",
+  "evidence_classification": "RETROSPECTIVE_ADAPTIVE_WALK_FORWARD_RESEARCH",
+  "historical_reuse_disclosure": "All historical periods (2022-01-01 to 2026-11-15T22:00:00Z) were previously available during Sprints 58 and 59. Sprint 60 priorities are informed by Sprint 59 results. Chronological walk-forward simulation does NOT make previously inspected data untouched or constitute independent prospective validation.",
+  "safety_invariants": {
+    "REAL_TRADING": "PERMANENTLY_PROHIBITED",
+    "SIMULATION_ONLY": true,
+    "LIVE_MODEL_INFERENCE": false,
+    "PRODUCTION_DEPLOYMENT": "STRICTLY_NOT_DEPLOYED",
+    "MAIN_BRANCH_MERGE": "NOT_AUTHORIZED",
+    "PROTECTED_OUTCOME_INSPECTION": "STRICTLY_NONE"
+  },
+  "historical_dataset": {
+    "dataset_id": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "dataset_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "expected_bars": 42717,
+    "max_allowed_open_utc": "2026-11-15T21:00:00Z",
+    "exclusive_read_boundary_utc": "2026-11-15T22:00:00Z"
+  },
+  "chronological_outer_folds": [
+    {
+      "fold_id": "FOLD_1_2023",
+      "inner_val_start_utc": "2022-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2023-01-01T00:00:00Z",
+      "outer_start_utc": "2023-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2024-01-01T00:00:00Z",
+      "e5_eligible": false,
+      "e5_ineligibility_reason": "E5_NOT_ELIGIBLE_IN_FOLD (earliest Sprint 59 chronological Ridge replica cutoff is 2024-01-01T00:00:00Z)"
+    },
+    {
+      "fold_id": "FOLD_2_2024",
+      "inner_val_start_utc": "2023-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2024-01-01T00:00:00Z",
+      "outer_start_utc": "2024-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2025-01-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_3_2025",
+      "inner_val_start_utc": "2024-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2025-01-01T00:00:00Z",
+      "outer_start_utc": "2025-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-01-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_4_2026H1",
+      "inner_val_start_utc": "2025-07-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2026-01-01T00:00:00Z",
+      "outer_start_utc": "2026-01-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-07-01T00:00:00Z",
+      "e5_eligible": true
+    },
+    {
+      "fold_id": "FOLD_5_2026_ASSESS",
+      "inner_val_start_utc": "2026-01-01T00:00:00Z",
+      "inner_val_end_excl_utc": "2026-07-01T00:00:00Z",
+      "outer_start_utc": "2026-07-01T00:00:00Z",
+      "outer_end_excl_utc": "2026-11-15T22:00:00Z",
+      "e5_eligible": true
+    }
+  ],
+  "strategy_eligibility": {
+    "primary_references": ["B0_CASH", "B1_BUY_AND_HOLD", "B4_VOLATILITY_CONTROL", "B5_STATIC_50PCT_BTC"],
+    "bounded_passive_initial_allocations": ["P25_INITIAL_25PCT_BTC", "P50_INITIAL_50PCT_BTC", "P75_INITIAL_75PCT_BTC"],
+    "additional_diagnostic_references": ["B2_SMA_TREND", "B3_MOMENTUM"],
+    "active_strategies": ["E1_TREND_HYSTERESIS", "E2_TREND_VOLATILITY_EXPOSURE", "E3_MULTI_HORIZON_CONFIRMATION", "E4_SELECTIVE_PARTICIPATION", "E5_FORECAST_AWARE_EXPOSURE"],
+    "parameter_sensitivity_eligible": ["E1_TREND_HYSTERESIS", "E2_TREND_VOLATILITY_EXPOSURE"],
+    "e3_excluded_from_param_sensitivity": true,
+    "e4_retained_as_execution_delay_diagnostic": true
+  },
+  "parameter_neighborhoods": {
+    "E1_TREND_HYSTERESIS": {
+      "varied_parameter": "enter_exit_threshold_symmetric",
+      "lower": 0.010,
+      "center": 0.015,
+      "higher": 0.020
+    },
+    "E2_TREND_VOLATILITY_EXPOSURE": {
+      "varied_parameter": "target_ann_vol_pct",
+      "lower": 30.0,
+      "center": 40.0,
+      "higher": 50.0
+    }
+  },
+  "inner_selection_policy": {
+    "objective": "MAXIMIZE_DAILY_RETURN_SHARPE_UNDER_BASE_COST",
+    "eligibility_constraints": {
+      "min_net_return": 0.0,
+      "max_drawdown_floor": -0.35,
+      "min_fills": 4
+    },
+    "tie_breaking_policy": "Prefer center (original Sprint 59) parameter, then lower turnover, then lexicographical ID.",
+    "fallback_when_no_eligible_active": "NO_ELIGIBLE_ACTIVE_STRATEGY (fallback to B5_STATIC_50PCT_BTC in chained portfolio)"
+  },
+  "primary_comparison": {
+    "primary_benchmark": "B5_STATIC_50PCT_BTC",
+    "secondary_benchmarks": ["B1_BUY_AND_HOLD", "B4_VOLATILITY_CONTROL", "P50_INITIAL_50PCT_BTC"],
+    "primary_metric": "PAIRED_DAILY_RETURN_SHARPE_DIFFERENCE",
+    "practical_acceptance_thresholds": {
+      "positive_median_fold_return": true,
+      "min_median_sharpe_improvement_vs_b5": 0.10,
+      "majority_folds_positive_sharpe_diff": true,
+      "no_material_collapse_base_plus_1bar_delay_threshold_pct": -5.0,
+      "zero_causality_or_accounting_failures": true
+    }
+  },
+  "statistical_inference": {
+    "method": "paired_moving_block_bootstrap",
+    "bootstrap_replications": 2000,
+    "random_seed": 42,
+    "primary_block_length_days": 10,
+    "sensitivity_block_lengths_days": [5, 20],
+    "multiple_comparison_correction": "Holm-Bonferroni across eligible active strategies vs B5_STATIC_50PCT_BTC"
+  },
+  "cost_and_delay_scenarios": {
+    "cost_scenarios": ["SCENARIO_ZERO_COST", "SCENARIO_LOW_COST", "SCENARIO_BASE_COST", "SCENARIO_STRESS_COST"],
+    "cost_breakeven_sweep_bps_per_side": [0, 2, 5, 10, 15, 20, 30, 40, 50],
+    "execution_delays_bars": [0, 1, 2]
+  }
+}
