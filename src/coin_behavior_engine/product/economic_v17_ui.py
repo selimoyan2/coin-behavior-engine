@@ -438,13 +438,38 @@ def render_v17_economic_scripts() -> str:
         else if (view === 'readiness') {
           const dr = d.dataReadiness;
           const act = d.activation;
+          const fmtTs = (iso) => {
+            if (!iso) return '<span style="color:#64748b;">Beklemede</span>';
+            try {
+              const tz = (window.CBE_DISPLAY_TZ === 'UTC') ? 'UTC' : 'Europe/Istanbul';
+              const sfx = tz === 'UTC' ? 'UTC' : 'TSİ';
+              const dObj = new Date(iso);
+              if (isNaN(dObj.getTime())) return escHtml(iso);
+              return new Intl.DateTimeFormat('tr-TR', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(dObj) + ' ' + sfx;
+            } catch (e) { return escHtml(iso); }
+          };
           root.innerHTML = `
             <div class="econ-card">
               <h3>Operasyonel Veri Altyapısı Hazırlığı (${escHtml(dr.collector_identity)})</h3>
-              <div style="font-size:12px;color:#fbbf24;margin-bottom:10px;">Toplayıcı Aktif: <strong>HAYIR</strong> | Ağ Erişimi: <strong>KAPALI</strong> | Isınma Durumu: <code>${escHtml(dr.warmup_status)}</code> (Portföy F en az ${dr.portfolio_f_min_contiguous_1h_candles} saatlik mum gerektirir)</div>
+              <div style="font-size:12px;color:#fbbf24;margin-bottom:10px;">
+                Toplayıcı Aktif: <strong>${dr.collector_enabled ? 'EVET' : 'HAYIR'}</strong> |
+                Ağ Erişimi: <strong>${dr.network_fetch_enabled ? 'AÇIK (Public Spot 1h)' : 'KAPALI'}</strong> |
+                Isınma Durumu: <code>${escHtml(dr.warmup_status)}</code> (Portföy F en az ${dr.portfolio_f_min_contiguous_1h_candles} saatlik mum gerektirir) |
+                Teklif (Bid/Ask) Altyapısı: <code>${escHtml(dr.quote_infrastructure_readiness || 'CONTRACT_DEFINED_INACTIVE_NOT_COLLECTING')}</code>
+              </div>
               <div class="econ-table-wrap"><table class="econ-table">
-                <thead><tr><th>Enstrüman</th><th>Zaman Dilimi</th><th>Toplayıcı Durumu</th><th>Aktif</th><th>Isınma Hazır</th><th>Güncellik</th></tr></thead>
-                <tbody>${(dr.instruments||[]).map(i => `<tr><td><strong>${escHtml(i.symbol)}</strong></td><td>${escHtml(i.timeframe)}</td><td><code>${escHtml(i.collector_status)}</code></td><td>${i.activated?'<span class="badge badge-success">EVET</span>':'<span class="badge badge-danger">HAYIR</span>'}</td><td>${i.warmup_ready?'<span class="badge badge-success">EVET</span>':'<span class="badge badge-warn">HAYIR</span>'}</td><td><code>${escHtml(i.freshness)}</code></td></tr>`).join('')}</tbody>
+                <thead><tr><th>Enstrüman</th><th>Veri Kaynağı</th><th>Toplayıcı Durumu</th><th>Son Başarılı Güncelleme</th><th>Son Kapanmış Mum</th><th>Veri Güncelliği</th><th>Eksik Mum</th><th>Başlangıç Veri Yeterliliği</th><th>Zamanlayıcı</th></tr></thead>
+                <tbody>${(dr.instruments||[]).map(i => `<tr>
+                  <td><strong>${escHtml(i.symbol)}</strong></td>
+                  <td>${escHtml(i.data_source || 'Public Spot 1h')}</td>
+                  <td><code>${escHtml(i.collector_status)}</code></td>
+                  <td>${fmtTs(i.last_ingestion_utc)}</td>
+                  <td>${fmtTs(i.latest_closed_candle_open_utc)}</td>
+                  <td><code>${escHtml(i.freshness)}</code></td>
+                  <td>${i.missing_interval_count === null || i.missing_interval_count === undefined ? '—' : escHtml(i.missing_interval_count)}</td>
+                  <td>${i.warmup_ready?'<span class="badge badge-success">HAZIR</span>':'<span class="badge badge-warn">HAZIR DEĞİL</span>'}</td>
+                  <td><code>${escHtml(i.scheduler_status || (i.activated ? 'ACTIVE_5M_CRON' : 'DISABLED'))}</code></td>
+                </tr>`).join('')}</tbody>
               </table></div>
             </div>
             <div class="econ-card">

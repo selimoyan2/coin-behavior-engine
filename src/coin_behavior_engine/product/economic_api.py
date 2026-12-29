@@ -354,38 +354,78 @@ class EconomicApiService:
             }
 
         if url_path == "/api/economic/v1/data-readiness":
+            op_dir_env = os.environ.get("CBE_MULTI_ASSET_OPERATIONAL_DIR", "").strip()
+            meta_candidates = [Path(op_dir_env) / "operational_readiness_metadata.json"] if op_dir_env else []
+            meta_candidates.append(Path("/app/data/multi_asset_operational/operational_readiness_metadata.json"))
+            live_meta = None
+            for cand in meta_candidates:
+                if cand.exists():
+                    try:
+                        live_meta = json.loads(cand.read_text(encoding="utf-8"))
+                        break
+                    except Exception:
+                        live_meta = None
+            if live_meta:
+                return 200, {
+                    "evidence_type": "OPERATIONAL_METADATA",
+                    "collector_identity": live_meta.get("collector_identity", COLLECTOR_IDENTITY),
+                    "collector_enabled": bool(live_meta.get("collector_enabled", False)),
+                    "network_fetch_enabled": bool(live_meta.get("network_fetch_enabled", False)),
+                    "scheduler_enabled": bool(live_meta.get("scheduler_enabled", False)),
+                    "actual_scheduler_execution_verified": bool(live_meta.get("actual_scheduler_execution_verified", False)),
+                    "last_scheduled_execution_utc": live_meta.get("last_scheduled_execution_utc"),
+                    "incremental_append_status": live_meta.get("incremental_append_status", "INCREMENTAL_APPEND_PENDING_NEXT_HOURLY_CLOSE"),
+                    "multi_asset_operational_data_ready": bool(live_meta.get("multi_asset_warmup_ready", False)),
+                    "warmup_status": live_meta.get("warmup_status", "MULTI_ASSET_WARMUP_NOT_READY"),
+                    "common_contiguous_candle_count": live_meta.get("common_contiguous_candle_count", 0),
+                    "common_warmup_start_utc": live_meta.get("common_warmup_start_utc"),
+                    "common_warmup_end_utc": live_meta.get("common_warmup_end_utc"),
+                    "portfolio_f_min_contiguous_1h_candles": PORTFOLIO_F_MIN_CONTIGUOUS_CANDLES,
+                    "quote_infrastructure_readiness": "CONTRACT_DEFINED_INACTIVE_NOT_COLLECTING",
+                    "instruments": live_meta.get("instruments", []),
+                }
             return 200, {
                 "evidence_type": "OPERATIONAL_METADATA",
                 "collector_identity": COLLECTOR_IDENTITY,
                 "collector_enabled": COLLECTOR_ENABLED,
                 "network_fetch_enabled": NETWORK_FETCH_ENABLED,
+                "scheduler_enabled": False,
+                "actual_scheduler_execution_verified": False,
+                "last_scheduled_execution_utc": None,
+                "incremental_append_status": "NOT_STARTED",
                 "multi_asset_operational_data_ready": False,
                 "warmup_status": "PAPER_PORTFOLIO_WARMUP_NOT_READY",
                 "portfolio_f_min_contiguous_1h_candles": PORTFOLIO_F_MIN_CONTIGUOUS_CANDLES,
+                "quote_infrastructure_readiness": "CONTRACT_DEFINED_INACTIVE_NOT_COLLECTING",
                 "instruments": [
-                    {"symbol": "BTCUSDT", "timeframe": "1h", "collector_status": "EXISTING_5MIN_INCREMENTAL_ARCHIVE", "activated": True, "network_fetch": True, "warmup_ready": True, "freshness": "OPERATIONAL_ARCHIVE_AVAILABLE"},
-                    {"symbol": "ETHUSDT", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "warmup_ready": False, "freshness": "NOT_INITIALIZED"},
-                    {"symbol": "SOLUSDT", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "warmup_ready": False, "freshness": "NOT_INITIALIZED"},
-                    {"symbol": "BNBUSDT", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "warmup_ready": False, "freshness": "NOT_INITIALIZED"},
+                    {"symbol": "BTCUSDT", "data_source": "Mevcut BTC Operasyonel Arşivi", "timeframe": "1h", "collector_status": "EXISTING_5MIN_INCREMENTAL_ARCHIVE", "activated": True, "network_fetch": True, "last_ingestion_utc": None, "latest_closed_candle_open_utc": None, "missing_interval_count": 0, "warmup_ready": True, "freshness": "OPERATIONAL_ARCHIVE_AVAILABLE", "scheduler_status": "ACTIVE_5M_CRON"},
+                    {"symbol": "ETHUSDT", "data_source": "Binance Vision Public Spot 1h", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "last_ingestion_utc": None, "latest_closed_candle_open_utc": None, "missing_interval_count": None, "warmup_ready": False, "freshness": "NOT_INITIALIZED", "scheduler_status": "DISABLED"},
+                    {"symbol": "SOLUSDT", "data_source": "Binance Vision Public Spot 1h", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "last_ingestion_utc": None, "latest_closed_candle_open_utc": None, "missing_interval_count": None, "warmup_ready": False, "freshness": "NOT_INITIALIZED", "scheduler_status": "DISABLED"},
+                    {"symbol": "BNBUSDT", "data_source": "Binance Vision Public Spot 1h", "timeframe": "1h", "collector_status": "OFFLINE_FOUNDATION_IMPLEMENTED", "activated": False, "network_fetch": False, "last_ingestion_utc": None, "latest_closed_candle_open_utc": None, "missing_interval_count": None, "warmup_ready": False, "freshness": "NOT_INITIALIZED", "scheduler_status": "DISABLED"},
                 ],
             }
 
         if url_path == "/api/economic/v1/activation-readiness":
             backup_set = bool(os.environ.get("CBE_GOV_BACKUP_DEST")) and bool(os.environ.get("CBE_GOV_BACKUP_KEY_ID"))
+            _, dr_live = EconomicApiService.handle_request("/api/economic/v1/data-readiness", method="GET")
+            collector_auth_met = bool(dr_live.get("collector_enabled", False))
+            multi_data_met = bool(dr_live.get("multi_asset_operational_data_ready", False))
+            warmup_met = dr_live.get("warmup_status") == "MULTI_ASSET_OPERATIONAL_WARMUP_READY"
+            prod_deployed = os.environ.get("CBE_ENV", "").strip().lower() == "production"
             gates = [
                 {"id": "G01", "name_tr": "Bağımsız Ekonomik Mimari Denetimi (Sprint 64)", "met": True, "status": "PASSED_INTERNAL_AUDIT"},
                 {"id": "G02", "name_tr": "Portföy Politika SHA-256 Hash Bağlaması", "met": True, "status": "VERIFIED_IN_DRAFT_V2"},
                 {"id": "G03", "name_tr": "Gözlem Protokolü DRAFT_V2 Operatör Onayı", "met": False, "status": "AWAITING_OPERATOR_APPROVAL"},
                 {"id": "G04", "name_tr": "Resmi Protokol Kilidi (Protocol Lock)", "met": False, "status": "NOT_LOCKED"},
-                {"id": "G05", "name_tr": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni", "met": False, "status": "COLLECTOR_NOT_AUTHORIZED"},
-                {"id": "G06", "name_tr": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)", "met": False, "status": "MULTI_ASSET_DATA_NOT_READY"},
-                {"id": "G07", "name_tr": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)", "met": False, "status": "PAPER_PORTFOLIO_WARMUP_NOT_READY"},
+                {"id": "G05", "name_tr": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni", "met": collector_auth_met, "status": "AUTHORIZED_AND_ACTIVE" if collector_auth_met else "COLLECTOR_NOT_AUTHORIZED"},
+                {"id": "G06", "name_tr": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)", "met": multi_data_met, "status": "MULTI_ASSET_WARMUP_ACQUIRED" if multi_data_met else "MULTI_ASSET_DATA_NOT_READY"},
+                {"id": "G07", "name_tr": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)", "met": warmup_met, "status": "COMMON_169H_WARMUP_VERIFIED" if warmup_met else "PAPER_PORTFOLIO_WARMUP_NOT_READY"},
                 {"id": "G08", "name_tr": "İleriye Dönük Yürütme Sözleşmesi V2 Onayı", "met": False, "status": "DRAFT_REMEDIATION_AWAITING_APPROVAL"},
                 {"id": "G09", "name_tr": "Yerel İşlemsel Olay Deposu (SQLite WAL) Doğrulaması", "met": True, "status": "LOCAL_TRANSACTIONAL_STORE_VERIFIED"},
                 {"id": "G10", "name_tr": "Kalıcı Gözlem Saklama Altyapısı", "met": False, "status": "APPLICATION_WRITE_ONCE_ONLY"},
                 {"id": "G11", "name_tr": "Çapraz Protokol Bilimsel İzolasyon Yönetişim Onayı (Seçenek B)", "met": False, "status": "AWAITING_OPERATOR_GOVERNANCE_REVIEW"},
                 {"id": "G12", "name_tr": "Yönetişim Şifreli Dış Yedekleme (CBE_GOV_BACKUP_DEST/KEY)", "met": backup_set, "status": "READY" if backup_set else "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY"},
-                {"id": "G13", "name_tr": "Üretim Dağıtım Yetkisi", "met": False, "status": "NOT_AUTHORIZED"},
+                {"id": "G13", "name_tr": "Üretim Dağıtım Yetkisi", "met": prod_deployed, "status": "DEPLOYED_INACTIVE_V17" if prod_deployed else "NOT_AUTHORIZED"},
                 {"id": "G14", "name_tr": "Sanal Portföy Gözlem Aktivasyon Yetkisi", "met": False, "status": "NOT_AUTHORIZED"},
             ]
             return 200, {
