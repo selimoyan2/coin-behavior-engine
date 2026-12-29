@@ -1,0 +1,51 @@
+{
+  "sprint": "49.6",
+  "title": "Dashboard V16 — Istanbul Timezone Standardization Contract",
+  "generated_at_utc": "2026-12-29T01:06:40Z",
+  "base_production_commit": "992a85ab8f80d0334c83589901493d9673f541a7",
+  "branch": "feature/sprint49-6-istanbul-timezone",
+  "deployment_status": "STRICTLY_NOT_DEPLOYED",
+  "canonical_policy": {
+    "internal_timezone": "UTC",
+    "default_display_timezone": "Europe/Istanbul",
+    "default_display_locale": "tr-TR",
+    "default_display_timezone_label": "TSİ (UTC+3)",
+    "supported_display_timezones": [
+      "Europe/Istanbul",
+      "UTC"
+    ],
+    "persistence_storage_key": "cbe_display_timezone",
+    "python_library": "zoneinfo.ZoneInfo('Europe/Istanbul')",
+    "javascript_library": "Intl.DateTimeFormat('tr-TR', { timeZone })",
+    "manual_offset_arithmetic_prohibited": true,
+    "candle_reaggregation_prohibited": true,
+    "freshness_utc_epoch_invariant": true
+  },
+  "api_contract": {
+    "query_param": "tz",
+    "allowed_values": [
+      "Europe/Istanbul",
+      "UTC"
+    ],
+    "default_value": "Europe/Istanbul",
+    "endpoints_updated": [
+      "/api/v1/product/operational-market/status",
+      "/api/v1/product/operational-market/candles",
+      "/api/v1/product/operational-market/ticker",
+      "/api/v1/product/available-dates",
+      "/api/v1/product/historical-candles"
+    ],
+    "raw_utc_fields_preserved": true,
+    "local_to_utc_interval_rule": "Half-open [start_utc_ms, end_utc_ms) across adjacent UTC Parquet partitions without candle mutation.",
+    "completeness_separation": {
+      "utc_archive_partition": "UTC_ARCHIVE_PARTITION",
+      "local_calendar_window": "LOCAL_CALENDAR_WINDOW"
+    }
+  },
+  "invariants": {
+    "canonical_model": "CBE-0.7.0",
+    "canonical_hashes_verified": 29,
+    "live_trading_policy": "PERMANENTLY_PROHIBITED",
+    "protected_outcome_inspection": "NONE_SYNTHETIC_FIXTURES_ONLY"
+  }
+}

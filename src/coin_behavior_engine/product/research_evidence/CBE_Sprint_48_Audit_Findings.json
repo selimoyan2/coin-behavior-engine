@@ -1,0 +1,75 @@
+{
+  "document_id": "CBE_SPRINT_48_AUDIT_FINDINGS_V1",
+  "generated_at_utc": "2026-12-28T13:34:45Z",
+  "candidate_model_identity": "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+  "candidate_artifact_checksum": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+  "candidate_artifact_unchanged": true,
+  "git_chronology_verified": true,
+  "selection_tie_band_verified": true,
+  "sprint45_amendment_verified": {
+    "amendment_sha256": "3aa8668e537f32257b95b380afb81c56fd2876abe4d3768e3c1df7d71080f604",
+    "original_s45_sha256_preserved": true,
+    "policy_name": "FIXED_PER_LOOK_BONFERRONI",
+    "dynamic_t1_removed": true,
+    "formal_lock_status": "AWAITING_EXPLICIT_OPERATOR_APPROVAL"
+  },
+  "canonical_freeze_verified": {
+    "status": "FREEZE_VERIFIED",
+    "hashes_verified": "29/29",
+    "checksum": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9"
+  },
+  "stress_and_failure_checks": {
+    "missing_candle_marked_unavailable": true,
+    "duplicate_timestamp_marked_unavailable": true,
+    "out_of_order_sorted_and_consistent": true,
+    "nan_price_marked_unavailable": true,
+    "inf_price_marked_unavailable": true,
+    "negative_price_marked_unavailable": true,
+    "invalid_ohlc_marked_unavailable": true,
+    "insufficient_warmup_not_available": true,
+    "extreme_valid_return_finite_nonnegative": true,
+    "corrupted_artifact_rejected": true
+  },
+  "all_stress_checks_passed": true,
+  "findings": [
+    {
+      "finding_id": "S48-F01",
+      "severity": "P2",
+      "blocking": false,
+      "affected_component": "CBE-NG-0.2.0-RESEARCH-CANDIDATE calibration (Audit K)",
+      "evidence": "Mean signed error +1.9795% (mean pred 26.2918% vs realized 24.3123%); forecast std 8.9123% vs realized std 19.8529% shows mean-reversion compression in Q5 (39.8591% pred vs 35.8636% realized) and slight positive bias in Q1-Q4.",
+      "scientific_impact": "Non-blocking descriptive calibration characteristic typical of L2-regularized linear models; should be monitored in future prospective study without post-hoc intercept tuning.",
+      "reproduction_method": "Compare 5-quantile calibration bins in CBE_Sprint_48_Metric_Reproduction.json.",
+      "proposed_remediation": "Log calibration slope/intercept diagnostics in future prospective evaluation; do NOT recalibrate on historical data."
+    },
+    {
+      "finding_id": "S48-F02",
+      "severity": "P2",
+      "blocking": false,
+      "affected_component": "HAR-RV incremental comparison (Audit J)",
+      "evidence": "Candidate beats HAR-RV in RMSE by +2.014% (18.5090 vs 18.8894), paired squared-error diff d_bar=14.2275 with HAC 95% CI [-0.4389, 28.8939], while HAR-RV has virtually identical/slightly lower MAE (12.7761 vs 12.7811). Status: NOT_ESTABLISHED.",
+      "scientific_impact": "Demonstrates that most of the +17.02% gain over EWMA is shared with a simple causal HAR-RV baseline (+15.31% vs EWMA); future prospective protocol MUST include HAR-RV as a co-benchmark.",
+      "reproduction_method": "Audit J paired loss computation in CBE_Sprint_48_Baseline_Fairness.json.",
+      "proposed_remediation": "Included HAR-RV as an explicit benchmark in CBE_Sprint_48_Candidate_Prospective_Protocol_Draft.json."
+    },
+    {
+      "finding_id": "S48-F03",
+      "severity": "P3",
+      "blocking": false,
+      "affected_component": "features.py duplicate timestamp handling (Audit M)",
+      "evidence": "Duplicate consecutive timestamps set open_time delta == 0 != 3600000ms, marking the duplicate bar unavailable cleanly, though explicit deduplication warning could improve observability.",
+      "scientific_impact": "Zero leakage or silent invalid prediction; fail-closed behavior confirmed.",
+      "reproduction_method": "Audit M duplicate timestamp stress fixture.",
+      "proposed_remediation": "Optional future logging enhancement; non-blocking."
+    }
+  ],
+  "finding_counts": {
+    "P0": 0,
+    "P1": 0,
+    "P2": 2,
+    "P3": 1,
+    "blocking": 0,
+    "non_blocking": 3
+  },
+  "candidate_audit_decision": "SPRINT48_INDEPENDENT_CANDIDATE_AUDIT_ACCEPTED"
+}

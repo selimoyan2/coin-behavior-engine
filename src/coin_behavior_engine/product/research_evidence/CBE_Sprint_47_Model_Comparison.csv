@@ -1,0 +1,16 @@
+model_id,is_candidate,configuration,fold_1_rmse,fold_2_rmse,fold_3_rmse,equal_weight_fold_avg_rmse,pooled_rmse,relative_improvement_vs_ewma_pct,folds_beating_ewma,invalid_raw_pred_rate_pct,selection_status
+B0_UNCOND_MEAN,False,BASELINE,27.8664,24.9564,24.9579,25.9269,26.1635,5.9154,3,0.0,BASELINE
+B1_TRAILING_24H,False,BASELINE,30.8903,26.413,26.8039,28.0357,28.368,-2.0121,0,0.0,BASELINE
+B2_CAUSAL_EWMA,False,BASELINE,30.2388,25.9226,26.3128,27.4914,27.8085,0.0,0,0.0,BASELINE
+B3_S40_BINARY_REGIME,False,BASELINE,27.3774,23.7078,24.1259,25.0704,25.3232,8.9371,3,0.0,BASELINE
+B4_HAR_RV,False,BASELINE,25.9385,22.0599,22.5756,23.5247,23.7891,14.4537,3,0.0,BASELINE
+M1_RIDGE_A1,True,"{""ridge_alpha"": 1.0}",24.9918,21.4365,21.8871,22.7718,23.0141,17.2409,3,0.0,NOT_SELECTED
+M1_RIDGE_A10,True,"{""ridge_alpha"": 10.0}",24.9914,21.4353,21.8871,22.7713,23.0134,17.2433,3,0.0,NOT_SELECTED
+M1_RIDGE_A100,True,"{""ridge_alpha"": 100.0}",24.9901,21.4251,21.8873,22.7675,23.0091,17.2587,3,0.0,SELECTED_FOR_LOCKED_FINAL_ASSESSMENT
+M2_ENET_A001_L02,True,"{""alpha"": 0.01, ""l1_ratio"": 0.2, ""max_iter"": 5000, ""tol"": 1e-06}",24.9907,21.4169,21.8892,22.7656,23.0067,17.2674,3,0.0,NOT_SELECTED
+M2_ENET_A001_L05,True,"{""alpha"": 0.01, ""l1_ratio"": 0.5, ""max_iter"": 5000, ""tol"": 1e-06}",24.9905,21.4211,21.888,22.7665,23.008,17.2629,3,0.0,NOT_SELECTED
+M2_ENET_A010_L02,True,"{""alpha"": 0.1, ""l1_ratio"": 0.2, ""max_iter"": 5000, ""tol"": 1e-06}",25.026,21.4149,21.9337,22.7915,23.0297,17.1847,3,0.0,NOT_SELECTED
+M2_ENET_A010_L05,True,"{""alpha"": 0.1, ""l1_ratio"": 0.5, ""max_iter"": 5000, ""tol"": 1e-06}",25.0146,21.4057,21.9182,22.7795,23.0184,17.2253,3,0.0,NOT_SELECTED
+M3_GBDT_N50_D2,True,"{""n_estimators"": 50, ""max_depth"": 2, ""learning_rate"": 0.05}",25.1305,21.5408,22.0074,22.8929,23.1361,16.8021,3,0.0,NOT_SELECTED
+M3_GBDT_N100_D2,True,"{""n_estimators"": 100, ""max_depth"": 2, ""learning_rate"": 0.05}",24.8734,21.2304,21.7772,22.627,22.8649,17.7773,3,0.0,NOT_SELECTED
+M3_GBDT_N100_D3,True,"{""n_estimators"": 100, ""max_depth"": 3, ""learning_rate"": 0.05}",24.8439,21.1587,21.7016,22.5681,22.8111,17.9707,3,0.0,NOT_SELECTED

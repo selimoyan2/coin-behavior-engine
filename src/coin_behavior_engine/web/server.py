@@ -27,6 +27,7 @@ from urllib.parse import parse_qs, urlparse
 from coin_behavior_engine.product.dashboard_api import ProductDashboardApiService
 from coin_behavior_engine.product.dashboard_ui import render_product_dashboard_html
 from coin_behavior_engine.product.intelligence_api import MarketIntelligenceApiService
+from coin_behavior_engine.product.research_evidence_api import ResearchEvidenceApiService
 from coin_behavior_engine.product.ui import (
     get_intelligence_css,
     get_intelligence_js,
@@ -78,14 +79,15 @@ def format_age_tr(seconds: Optional[float]) -> str:
     return f"{hours} sa {rem_min} dk önce"
 
 
-def get_engine_state() -> Dict[str, Any]:
+def get_engine_state(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     """Retrieve engine status and prospective telemetry (machine-readable, UTC).
     
     HOT PATH AUDIT COMPLIANT:
     Reads ONLY small current_state.json (< 1 KB) or in-memory worker state.
     Does NOT scan historical Parquet files, does NOT load full JSONL, does NOT invoke inference.
     """
-    base_dir = Path(__file__).resolve().parents[3]
+    if base_dir is None:
+        base_dir = Path(__file__).resolve().parents[3]
     state_file = base_dir / "data" / "prospective" / "current_state.json"
     lockbox_path = base_dir / "data" / "prospective" / "lockbox_manifest.json"
     sprint07_dir = base_dir / "data" / "reports" / "sprint07"
@@ -166,7 +168,7 @@ def get_engine_state() -> Dict[str, Any]:
                     "freeze_violations": st.get("freeze_violations", 0),
                     "freeze_v2_verified_at": st.get("freeze_v2_verified_at", state["freeze_v2_verified_at"]),
                     "prospective_verified_runtime_start": st.get("prospective_verified_runtime_start", None),
-                    "worker_status": st.get("worker_status", "RUNNING"),
+                    "historical_worker_status": st.get("worker_status", "UNKNOWN"),
                     "last_worker_heartbeat": st.get("last_worker_heartbeat", ""),
                     "last_processed_bar": st.get("last_processed_bar", ""),
                     "last_prediction_id": st.get("last_prediction_id", ""),
@@ -191,9 +193,19 @@ def get_engine_state() -> Dict[str, Any]:
         except Exception as e:
             logger.warning(f"Error reading current_state.json: {e}")
 
-    # 2. Check active worker instance in memory if present
-    if ACTIVE_WORKER:
+    # 2. Determine truthful runtime worker status from process state and env flags (never trust stale RUNNING JSON)
+    start_worker_env = os.environ.get("START_WORKER", "false").strip().lower()
+    prospective_obs_env = os.environ.get("CBE_PROSPECTIVE_OBSERVATION_ENABLED", "false").strip().lower()
+    worker_configured_enabled = (start_worker_env in ("true", "1", "yes")) or (
+        prospective_obs_env in ("true", "1", "yes")
+    )
+    state["worker_configured_enabled"] = worker_configured_enabled
+    state["historical_worker_state_preserved"] = state_file.exists()
+
+    if ACTIVE_WORKER is not None:
         state["worker_status"] = ACTIVE_WORKER.worker_status
+        state["worker_running"] = ACTIVE_WORKER.worker_status == "RUNNING"
+        state["worker_state_source"] = "LIVE_PROCESS"
         state["freeze_verified"] = ACTIVE_WORKER.is_freeze_verified
         if ACTIVE_WORKER.last_processed_bar:
             state["last_processed_bar"] = ACTIVE_WORKER.last_processed_bar
@@ -201,6 +213,21 @@ def get_engine_state() -> Dict[str, Any]:
             state["last_record_hash"] = ACTIVE_WORKER.last_record_hash
             state["prediction_count"] = ACTIVE_WORKER.prediction_count
             state["phases"]["phase_b"]["bars"] = ACTIVE_WORKER.prediction_count
+    elif not worker_configured_enabled:
+        state["worker_status"] = "DISABLED"
+        state["worker_running"] = False
+        state["worker_state_source"] = "PRESERVED_HISTORICAL_STATE"
+    else:
+        state["worker_status"] = "UNKNOWN"
+        state["worker_running"] = False
+        state["worker_state_source"] = "UNVERIFIED_RUNTIME_STATE"
+
+    state["worker_last_processed_bar"] = state["last_processed_bar"]
+    state["worker_status_label_tr"] = (
+        "Prospective Worker devre dışı"
+        if state["worker_status"] == "DISABLED"
+        else ("Prospective Worker aktif" if state["worker_running"] else "Prospective Worker durumu bilinmiyor")
+    )
 
     # 3. Compute next expected 5m candle
     target_dt, _ = get_next_5m_target(now_dt, buffer_sec=0)
@@ -218,8 +245,8 @@ def get_engine_state() -> Dict[str, Any]:
 
             if not state["hash_chain_valid"]:
                 state["live_badge_status"] = "INTEGRITY_BREACH"
-            elif state["worker_status"] == "STOPPED":
-                state["live_badge_status"] = "STOPPED"
+            elif state["worker_status"] in ("DISABLED", "STOPPED"):
+                state["live_badge_status"] = state["worker_status"]
             elif age_sec <= 600:  # <= 10 min (last 2 candles)
                 state["live_badge_status"] = "LIVE_MONITORING"
             elif age_sec <= 1200:  # <= 20 min
@@ -1359,6 +1386,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_html(HTTPStatus.OK, html)
             return
 
+        if url_path.startswith("/api/v1/research"):
+            status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="GET")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/intelligence"):
             status_code, response_data = MarketIntelligenceApiService.handle_request(url_path, query_params)
             self._send_response_json(status_code, response_data)
@@ -1390,6 +1422,12 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
                     "model_status": state["model_status"],
                     "freeze_verified": state["freeze_verified"],
                     "worker_status": state["worker_status"],
+                    "worker_running": state["worker_running"],
+                    "worker_configured_enabled": state["worker_configured_enabled"],
+                    "worker_state_source": state["worker_state_source"],
+                    "worker_last_processed_bar": state["worker_last_processed_bar"],
+                    "worker_status_label_tr": state["worker_status_label_tr"],
+                    "historical_worker_state_preserved": state["historical_worker_state_preserved"],
                     "hash_chain_valid": state["hash_chain_valid"],
                     "last_processed_bar": state["last_processed_bar"],
                     "last_prediction_age_sec": state["last_prediction_age_sec"],
@@ -1512,6 +1550,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_json(HTTPStatus.BAD_REQUEST, {"error": "Bad Request", "message": f"Malformed JSON: {e}"})
             return
 
+        if url_path.startswith("/api/v1/research"):
+            status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/product") or url_path.startswith("/api/v1/operator"):
             status_code, response_data = ProductDashboardApiService.handle_post_request(url_path, query_params, body_json, headers=dict(self.headers))
             if isinstance(response_data, dict) and response_data.get("_binary_pdf"):
@@ -1545,6 +1588,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
             self._send_response_json(HTTPStatus.BAD_REQUEST, {"error": "Bad Request", "message": f"Malformed JSON: {e}"})
             return
 
+        if url_path.startswith("/api/v1/research"):
+            status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")
+            self._send_response_json(status_code, response_data)
+            return
+
         if url_path.startswith("/api/v1/product") or url_path.startswith("/api/v1/operator"):
             status_code, response_data = ProductDashboardApiService.handle_patch_request(url_path, query_params, body_json, headers=dict(self.headers))
             self._send_response_json(status_code, response_data)
@@ -1559,6 +1607,11 @@ class EngineRequestHandler(BaseHTTPRequestHandler):
         parsed_url = urlparse(self.path)
         url_path = parsed_url.path
         query_params = parse_qs(parsed_url.query)
+
+        if url_path.startswith("/api/v1/research"):
+            status_code, response_data = ResearchEvidenceApiService.handle_request(url_path, method="POST")
+            self._send_response_json(status_code, response_data)
+            return
 
         if url_path.startswith("/api/v1/product") or url_path.startswith("/api/v1/operator"):
             status_code, response_data = ProductDashboardApiService.handle_delete_request(url_path, query_params, headers=dict(self.headers))

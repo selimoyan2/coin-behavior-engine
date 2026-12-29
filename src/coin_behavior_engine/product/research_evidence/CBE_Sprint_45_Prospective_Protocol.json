@@ -1,0 +1,123 @@
+{
+  "protocol_id": "CBE_SPRINT_45_PROSPECTIVE_PROTOCOL_V1",
+  "sprint": "45",
+  "protocol_completion_status": "PROTOCOL_COMPLETED_AFTER_COLLECTION_START_BEFORE_PROTECTED_OUTCOME_INSPECTION",
+  "review_status": "PREREGISTRATION_COMPLETED_PENDING_REVIEW",
+  "protocol_lock_timestamp_utc": "2026-12-28T12:55:00Z",
+  "scientific_base_commit": "50a154a7c84b133ed80aa046ed61b8e2992d0c8f",
+  "accepted_production_reference": "ea4daaec7f3dd9bed5d7e0e19111ed7152368a66",
+  "branch": "research/sprint45-prospective-protocol-lock",
+  "prior_protocol_provenance": {
+    "CBE_Sprint_40_Preregistered_Protocol.json": "aa9d6655a89df4608b85d88d55826092537c33324530f7d539862c39f4660d3a",
+    "CBE_Sprint_41_Preregistered_Protocol.json": "feb15b95793f0fce49b6795548f50c5e119be745336bcffb7629cf3d9ed0cc20",
+    "CBE_Sprint_41_Prospective_Research_Plan.json": "32d67fae148706cdff034bc2c9e607d18eeb55ccf59d088317597be39a674386",
+    "CBE_Sprint_42_Model_Audit_Protocol.json": "e65e1b071758bc248caa038d14e774292334c87e0371b177513553e069b55b36",
+    "CBE_Sprint_43_Forensic_Findings.json": "ca5f192dedddcfd28725ab4cc352e52253048ea29e3d6111d22f383b6722741c",
+    "CBE_Sprint_43_Remediation_Plan.json": "802dd6a97ea8498fba9a6730a57eab4fcc08b6ffad850039ae8e2b8ef0569474",
+    "original_protocols_overwritten": false,
+    "conflicts_with_original_commitments": "NONE"
+  },
+  "data_access_and_no_peeking_attestation": {
+    "max_allowed_real_research_bar_open_utc": "2026-12-14T19:00:00Z",
+    "max_allowed_real_research_bar_close_utc": "2026-12-14T19:59:59.999Z",
+    "protected_outcome_inspection": false,
+    "protected_ohlcv_inspected": false,
+    "shadow_capture_inspected": false,
+    "prospective_lockbox_inspected": false
+  },
+  "protected_evaluation_windows": {
+    "asset": "BTCUSDT",
+    "exchange": "BINANCE",
+    "market_type": "SPOT",
+    "timeframe": "1h",
+    "interval_convention": "HALF_OPEN_UTC_[start, end)",
+    "protected_start_inclusive_utc": "2026-12-14T20:00:00Z",
+    "first_look_90d": {
+      "start_inclusive_utc": "2026-12-14T20:00:00Z",
+      "end_exclusive_utc": "2027-03-14T20:00:00Z",
+      "last_included_bar_open_utc": "2027-03-14T19:00:00Z",
+      "last_included_bar_close_utc": "2027-03-14T19:59:59.999Z",
+      "expected_raw_1h_bars": 2160
+    },
+    "final_look_180d": {
+      "start_inclusive_utc": "2026-12-14T20:00:00Z",
+      "end_exclusive_utc": "2027-06-12T20:00:00Z",
+      "last_included_bar_open_utc": "2027-06-12T19:00:00Z",
+      "last_included_bar_close_utc": "2027-06-12T19:59:59.999Z",
+      "expected_raw_1h_bars": 4320
+    },
+    "nested_windows": true,
+    "additional_interim_looks_permitted": false
+  },
+  "forecast_origin_and_censoring_policy": {
+    "bar_availability_rule": "A 1h bar with open_time t is strictly available for feature computation and forecast issuance ONLY after its close_time t + 59m59.999s (i.e., at forecast origin tau = t + 1h).",
+    "horizon_h_outcome_interval": "For forecast issued at close of bar t (origin tau = t + 1h), forward realized volatility over horizon h uses strictly future closed bars {t+1h, ..., t+h}, completing at (t + h) + 59m59.999s.",
+    "right_boundary_censoring": "An origin bar t is eligible at a look cutoff T_end ONLY if t + h <= T_end - 1h (so the final outcome bar closes strictly before T_end). For 4h at 90d (T_end=2027-03-14T20:00:00Z), last eligible origin open_time is 2027-03-14T15:00:00Z (max 2156 origins). For 12h at 90d, last eligible origin open_time is 2027-03-14T07:00:00Z (max 2148 origins).",
+    "left_boundary_warmup": "Causal rolling 24h features, expanding quantiles, and EWMA lambda=0.94 state are warmed up strictly on the pre-holdout history 2022-01-01T00:00:00Z..2026-12-14T19:00:00Z with zero refitting of frozen conditional means.",
+    "missing_data_policy": "Zero synthetic candle imputation. Any origin t where any required bar in [t-24h, t+h] is missing (timestamp delta != 3600s) is excluded from evaluation.",
+    "common_evaluation_mask": "All compared models (DERIVED_RESEARCH_CLASSIFIER_S40 and CAUSAL_EWMA_LAMBDA_0_94) MUST be evaluated on the exact intersection of eligible non-missing origins."
+  },
+  "hypothesis_hierarchy": {
+    "confirmatory_primary_family": [
+      {
+        "id": "PRIMARY_H1",
+        "name": "4h_PAIRED_FORECAST_SUPERIORITY_VS_EWMA",
+        "estimand": "E[d_t] where d_t = (y_t - yhat_EWMA_t)^2 - (y_t - yhat_S40_BINARY_t)^2 (positive favors S40 research forecast)",
+        "null_hypothesis": "E[d_t] <= 0",
+        "alternative_hypothesis": "E[d_t] > 0 (one-sided)",
+        "horizon_hours": 4,
+        "candidate_model": "DERIVED_RESEARCH_CLASSIFIER_S40",
+        "baseline_model": "CAUSAL_EWMA_LAMBDA_0_94",
+        "allocated_alpha_one_sided": 0.025
+      },
+      {
+        "id": "PRIMARY_H2",
+        "name": "4h_HIGH_VOLATILITY_REGIME_ASSOCIATION",
+        "estimand": "Delta_4h = E[fwd_vol_4h_pct | HIGH_VOLATILITY] - E[fwd_vol_4h_pct | not HIGH_VOLATILITY]",
+        "null_hypothesis": "Delta_4h <= 0",
+        "alternative_hypothesis": "Delta_4h > 0 (one-sided)",
+        "horizon_hours": 4,
+        "candidate_model": "DERIVED_RESEARCH_CLASSIFIER_S40",
+        "allocated_alpha_one_sided": 0.025
+      }
+    ],
+    "secondary_hypotheses_non_confirmatory": [
+      {
+        "id": "SECONDARY_S1",
+        "name": "12h_HIGH_VOLATILITY_REGIME_ASSOCIATION",
+        "estimand": "Delta_12h = E[fwd_vol_12h_pct | HIGH_VOLATILITY] - E[fwd_vol_12h_pct | not HIGH_VOLATILITY]",
+        "note": "Reported separately with dependence-aware 95% CI; does NOT prove 12h forecast superiority and does NOT enter confirmatory FWER."
+      }
+    ],
+    "explicitly_excluded_from_confirmatory": [
+      "24h and 72h horizons (exploratory/descriptive only)",
+      "DERIVED_SIX_REGIME_FORECAST_S42 (exploratory sensitivity only; not substituted for S40)",
+      "Directional price prediction (NOT_ESTABLISHED; excluded)",
+      "Economic trading profitability (PERMANENTLY_PROHIBITED; excluded)",
+      "Cross-asset confirmatory testing (excluded)"
+    ]
+  },
+  "result_classification_rules": {
+    "valid_statuses": [
+      "CONFIRMATORY_EVIDENCE_SUPPORTED",
+      "CONFIRMATORY_EVIDENCE_NOT_SUPPORTED",
+      "CONTRADICTORY_EVIDENCE",
+      "INCONCLUSIVE_INSUFFICIENT_INFORMATION",
+      "INCONCLUSIVE_REGIME_COVERAGE",
+      "INCONCLUSIVE_STATISTICAL_UNCERTAINTY",
+      "INVALID_DATA_LEAKAGE",
+      "INVALID_PROTOCOL_VIOLATION",
+      "NOT_EVALUABLE"
+    ],
+    "deterministic_decision_tree": [
+      "1. If any data leakage or post-cutoff parameter refit occurred -> INVALID_DATA_LEAKAGE.",
+      "2. If any protocol rule (cutoff, mask, model identity, unscheduled peek) was violated -> INVALID_PROTOCOL_VIOLATION.",
+      "3. If eligible origins == 0 or required archive data missing -> NOT_EVALUABLE.",
+      "4. If HV observations < min_hv_obs or distinct HV episodes < min_hv_episodes -> INCONCLUSIVE_REGIME_COVERAGE.",
+      "5. If effective sample size N_eff < min_n_eff or non-overlapping windows < min_non_ov -> INCONCLUSIVE_INSUFFICIENT_INFORMATION.",
+      "6. If observed point estimate is opposite sign (d_bar < 0 or Delta < 0) with upper 95% CI < 0 -> CONTRADICTORY_EVIDENCE.",
+      "7. If primary Z-statistic exceeds predeclared sequential boundary (z1 at 90d or z2 at 180d) -> CONFIRMATORY_EVIDENCE_SUPPORTED (note: promotion ALSO requires practical effect threshold).",
+      "8. If primary Z-statistic fails to exceed boundary and 95% CI spans both zero and practical threshold -> INCONCLUSIVE_STATISTICAL_UNCERTAINTY; else CONFIRMATORY_EVIDENCE_NOT_SUPPORTED."
+    ]
+  }
+}

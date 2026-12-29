@@ -80,23 +80,18 @@ def format_tr_month(m_str: str) -> str:
 
 
 def get_runtime_git_revision() -> str:
-    """Resolve verified running git revision with authoritative provenance layers."""
-    # Priority 1: Authoritative build_metadata.json created during deploy/build
-    meta_file = REPO_ROOT / "build_metadata.json"
-    if meta_file.exists():
-        try:
-            with open(meta_file, "r", encoding="utf-8") as f:
-                d = json.load(f)
-                commit = (
-                    d.get("source_commit_sha")
-                    or d.get("build_commit_sha")
-                    or d.get("git_commit")
-                    or d.get("git_revision")
-                )
-                if commit and commit != "UNKNOWN":
-                    return str(commit).strip()
-        except Exception:
-            pass
+    """Resolve verified running git revision with authoritative provenance layers.
+
+    Priority 1: Authoritative runtime environment variables injected by Coolify/Docker
+                (CBE_SOURCE_COMMIT, SOURCE_COMMIT, GIT_COMMIT_SHA, DEPLOY_COMMIT_SHA, COMMIT_SHA).
+    Priority 2: Live git repository HEAD (.git/HEAD or `git rev-parse HEAD`).
+    Priority 3: Static build_metadata.json fallback ONLY when neither runtime env nor git metadata exists.
+    """
+    # Priority 1: Verified runtime environment variables
+    for env_var in ("CBE_SOURCE_COMMIT", "SOURCE_COMMIT", "GIT_COMMIT_SHA", "DEPLOY_COMMIT_SHA", "COMMIT_SHA"):
+        val = os.environ.get(env_var, "").strip()
+        if val and val.upper() not in ("UNKNOWN", "UNVERIFIED", "NOT_AVAILABLE"):
+            return val
 
     # Priority 2: Direct git repository inspection if available
     try:
@@ -115,20 +110,28 @@ def get_runtime_git_revision() -> str:
     try:
         import subprocess
         out = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=str(REPO_ROOT), timeout=2)
-        return out.decode().strip()
+        rev = out.decode().strip()
+        if rev:
+            return rev
     except Exception:
         pass
 
-    # Priority 3: Verified runtime environment variables (guarded against stale image defaults)
-    for env_var in ("GIT_COMMIT_SHA", "DEPLOY_COMMIT_SHA", "COMMIT_SHA"):
-        val = os.environ.get(env_var, "").strip()
-        if val:
-            return val
-
-    # Priority 4: Staging container fallback
-    fallback_env = os.environ.get("SOURCE_COMMIT", "").strip()
-    if fallback_env:
-        return fallback_env
+    # Priority 3: Static build_metadata.json fallback
+    meta_file = REPO_ROOT / "build_metadata.json"
+    if meta_file.exists():
+        try:
+            with open(meta_file, "r", encoding="utf-8") as f:
+                d = json.load(f)
+                commit = (
+                    d.get("source_commit_sha")
+                    or d.get("build_commit_sha")
+                    or d.get("git_commit")
+                    or d.get("git_revision")
+                )
+                if commit and commit != "UNKNOWN":
+                    return str(commit).strip()
+        except Exception:
+            pass
 
     return "UNKNOWN"
 
@@ -315,6 +318,29 @@ class ProductDashboardApiService:
                 return HTTPStatus.OK, cls.get_runtime_build()
             elif sub_path in ("central-coverage", "dataset/central-coverage"):
                 return HTTPStatus.OK, cls.get_central_coverage_api()
+            elif sub_path == "operational-market/status":
+                from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+                src = query_params.get("source", ["operational"])[0]
+                iv = query_params.get("interval", ["1h"])[0]
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_archive_status(source=src, interval=iv, tz=tz_p)
+            elif sub_path == "operational-market/candles":
+                from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+                src = query_params.get("source", ["operational"])[0]
+                iv = query_params.get("interval", ["1h"])[0]
+                m = query_params.get("month", [None])[0]
+                day_p = query_params.get("day", [None])[0]
+                slot_p = query_params.get("time_slot", [None])[0]
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
+                lim = int(query_params.get("limit", ["300"])[0])
+                off = int(query_params.get("offset", ["0"])[0])
+                return HTTPStatus.OK, OperationalMarketDataAdapter.get_candles(
+                    source=src, interval=iv, month=m, day=day_p, time_slot=slot_p, tz=tz_p, limit=lim, offset=off
+                )
+            elif sub_path == "operational-market/ticker":
+                from coin_behavior_engine.product.operational_market_adapter import CurrentBtcPriceAdapter
+                tz_p = query_params.get("tz", ["Europe/Istanbul"])[0]
+                return HTTPStatus.OK, CurrentBtcPriceAdapter.get_current_price(tz=tz_p)
             elif sub_path in ("candle-quality-audit", "quality/candle-audit"):
                 return HTTPStatus.OK, cls.get_candle_quality_audit_api()
             elif sub_path in ("market-behavior/regimes", "regimes/analytics-v2"):
@@ -3000,7 +3026,7 @@ class ProductDashboardApiService:
     # -------------------------------------------------------------------------
     @classmethod
     def get_historical_candles(cls, params: Dict[str, List[str]]) -> Tuple[int, Dict[str, Any]]:
-        """Retrieve bounded historical candles with market regime overlay and date/slot filtering."""
+        """Retrieve bounded historical or operational candles with date/slot filtering."""
         interval = params.get("interval", ["1h"])[0].lower()
         allowed_intervals = ("5m", "15m", "1h", "4h", "1d")
         if interval not in allowed_intervals:
@@ -3008,6 +3034,63 @@ class ProductDashboardApiService:
                 "error": "Bad Request",
                 "message": f"Geçersiz zaman aralığı: '{interval}'. Desteklenenler: {', '.join(allowed_intervals)}",
             }
+
+        source = params.get("source", ["frozen"])[0].strip().lower()
+        tz_param = params.get("tz", ["Europe/Istanbul"])[0].strip() or "Europe/Istanbul"
+        if source == "operational" or (source == "frozen" and tz_param.upper() not in ("UTC", "ETC/UTC") and not params.get("start") and not params.get("end")):
+            from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+
+            req_month = params.get("month", [""])[0].strip() or None
+            day_param = params.get("day", [""])[0].strip() or None
+            slot_param = params.get("time_slot", [""])[0].strip() or None
+            limit = min(1000, max(1, int(params.get("limit", ["500"])[0])))
+            offset = max(0, int(params.get("offset", ["0"])[0]))
+
+            with cls._cache_lock:
+                if cls._cached_regime_map is None:
+                    cls._load_regime_timeline_map()
+                reg_map = cls._cached_regime_map or {}
+                if cls._cached_macro_reactions is None:
+                    cls._load_macro_reactions_data()
+                all_events = cls._cached_macro_reactions or []
+
+            res = OperationalMarketDataAdapter.get_candles(
+                source="operational" if source == "operational" else "frozen",
+                interval=interval,
+                month=req_month,
+                day=day_param,
+                time_slot=slot_param,
+                tz=tz_param,
+                limit=limit,
+                offset=offset,
+                regime_map=reg_map,
+            )
+            eff_month = res.get("month") or ""
+            q_start_iso = res.get("query_utc_start") or ""
+            q_end_iso = res.get("query_utc_end_exclusive") or ""
+            month_events = [
+                {
+                    "event_id": e["event_id"],
+                    "event_name": e["event_name"],
+                    "event_category": e["event_category"],
+                    "published_at_utc": e["published_at_utc"],
+                    "timestamp_ms": e["timestamp_ms"],
+                    "icon": e["icon"],
+                    "ret_post_15m_pct": e["ret_post_15m_pct"],
+                    "ret_post_1h_pct": e["ret_post_1h_pct"],
+                    "ret_post_24h_pct": e["ret_post_24h_pct"],
+                }
+                for e in all_events
+                if (q_start_iso and q_end_iso and q_start_iso <= e["published_at_utc"] < q_end_iso)
+                or (not q_start_iso and eff_month and e["published_at_utc"].startswith(eff_month))
+            ]
+            res["month_events"] = month_events
+            res["event_markers"] = month_events
+            res["provenance"] = (
+                f"{'operational_logical_history' if source == 'operational' else 'frozen_scientific_archive'}/{interval}/BTCUSDT-{interval}-{eff_month}.parquet"
+                if eff_month else "operational_logical_history"
+            )
+            return HTTPStatus.OK, res
 
         from coin_behavior_engine.product.dataset_manager import DatasetManager
         dm = DatasetManager.get_instance()
@@ -3129,6 +3212,11 @@ class ProductDashboardApiService:
             "status": "success",
             "available": True,
             "symbol": "BTCUSDT",
+            "source": "frozen",
+            "dataset_identity": "cbe-manifest-v2-73a6212acca3",
+            "dataset_label_tr": "Sabit Bilimsel Araştırma Arşivi (Değişmez Veri Seti)",
+            "segment_source": "IMMUTABLE_SCIENTIFIC_SNAPSHOT",
+            "freshness_status": "FROZEN_IMMUTABLE_SNAPSHOT",
             "interval": interval,
             "month": month,
             "available_months": available_months,
@@ -3504,14 +3592,31 @@ class ProductDashboardApiService:
                 pass
 
         git_rev = get_runtime_git_revision()
-        source_commit = meta.get("source_commit_sha") or meta.get("git_commit") or git_rev
-        build_commit = meta.get("build_commit_sha") or meta.get("git_commit") or git_rev
-        image_digest = (
-            meta.get("image_digest")
-            or os.environ.get("IMAGE_DIGEST")
-            or "sha256:df870b4ef58bbf6d71ab48a575b1cf196d6618f6fc5ec6f1498de8ce3856dc27"
+        env_commit = (
+            os.environ.get("CBE_SOURCE_COMMIT", "").strip()
+            or os.environ.get("SOURCE_COMMIT", "").strip()
         )
-        build_timestamp = meta.get("build_timestamp_utc") or datetime.now(timezone.utc).isoformat()
+        actual_runtime_commit = env_commit or (git_rev if git_rev and git_rev != "UNKNOWN" else "UNVERIFIED")
+        static_artifact_commit = (
+            meta.get("source_commit_sha")
+            or meta.get("git_commit")
+            or "NOT_AVAILABLE"
+        )
+        runtime_provenance_status = "VERIFIED" if actual_runtime_commit != "UNVERIFIED" else "UNVERIFIED"
+        static_matches_runtime = bool(
+            actual_runtime_commit != "UNVERIFIED"
+            and static_artifact_commit != "NOT_AVAILABLE"
+            and actual_runtime_commit == static_artifact_commit
+        )
+
+        source_commit = actual_runtime_commit if actual_runtime_commit != "UNVERIFIED" else static_artifact_commit
+        build_commit = meta.get("build_commit_sha") or source_commit
+        image_digest = (
+            os.environ.get("IMAGE_DIGEST")
+            or meta.get("image_digest")
+            or "UNVERIFIED"
+        )
+        build_timestamp = meta.get("build_timestamp_utc") or "NOT_AVAILABLE"
         
         manifest = ContentIntegrityEngine.generate_canonical_manifest()
         manifest_sha = manifest.get("manifest_sha256", "UNKNOWN")
@@ -3527,12 +3632,16 @@ class ProductDashboardApiService:
             "canonical_model_version": f"{FROZEN_MODEL_VERSION} (FROZEN)",
             "source_commit_sha": source_commit,
             "build_commit_sha": build_commit,
+            "actual_runtime_source_commit": actual_runtime_commit,
+            "static_artifact_source_commit": static_artifact_commit,
+            "static_metadata_matches_runtime": static_matches_runtime,
+            "runtime_provenance_status": runtime_provenance_status,
             "image_digest": image_digest,
             "build_timestamp_utc": build_timestamp,
             "dataset_manifest_sha256": manifest_sha,
-            "schema_version": "1.0.0",
-            "runtime_identity_verified": bool(source_commit and source_commit != "UNKNOWN"),
-            "identity_provenance": "BUILD_METADATA_AND_CONTAINER_INSPECTION",
+            "schema_version": "1.1.0",
+            "runtime_identity_verified": runtime_provenance_status == "VERIFIED",
+            "identity_provenance": "RUNTIME_GIT_OR_ENV_AND_STATIC_BUILD_METADATA",
             "legal_disclaimer_tr": (
                 "Bu kimlik ve sistem bilgisi yalnizca cevrimdisi arastirma altyapisini tanimlar. "
                 "Yatirim tavsiyesi veya canli emir iletimi amaci tasimaz."
@@ -3543,7 +3652,8 @@ class ProductDashboardApiService:
     def get_runtime_build(cls) -> Dict[str, Any]:
         """Return robust, verifiable build and runtime identity contract."""
         identity = cls.get_runtime_identity_api()
-        short_rev = identity["build_commit_sha"][:8] if identity["build_commit_sha"] != "UNKNOWN" else "UNKNOWN"
+        actual_commit = identity["actual_runtime_source_commit"]
+        short_rev = actual_commit[:8] if actual_commit not in ("UNKNOWN", "UNVERIFIED", "NOT_AVAILABLE") else "UNVERIFIED"
 
         return {
             "status": "success",
@@ -3552,6 +3662,10 @@ class ProductDashboardApiService:
             "application_version": identity["canonical_model_version"],
             "build_commit": identity["build_commit_sha"],
             "build_commit_short": short_rev,
+            "actual_runtime_source_commit": actual_commit,
+            "static_artifact_source_commit": identity["static_artifact_source_commit"],
+            "static_metadata_matches_runtime": identity["static_metadata_matches_runtime"],
+            "runtime_provenance_status": identity["runtime_provenance_status"],
             "build_timestamp_utc": identity["build_timestamp_utc"],
             "dataset_manifest_version": "cbe-manifest-v2-73a6212acca3",
             "dataset_manifest_sha256": identity["dataset_manifest_sha256"],
@@ -3767,9 +3881,70 @@ class ProductDashboardApiService:
         """Return available years, months, days, and latest candle for UI controls."""
         params = params or {}
         interval = params.get("interval", ["5m"])[0].lower()
+        source = params.get("source", ["frozen"])[0].strip().lower()
+        tz_param = params.get("tz", ["Europe/Istanbul"])[0].strip() or "Europe/Istanbul"
+        if source == "operational":
+            from coin_behavior_engine.product.operational_market_adapter import OperationalMarketDataAdapter
+            st = OperationalMarketDataAdapter.get_archive_status(source="operational", interval=interval, tz=tz_param)
+            months = [m["month"] for m in st.get("months", [])]
+            years_dict: Dict[str, List[str]] = {}
+            for m in months:
+                years_dict.setdefault(m[:4], []).append(m)
+            latest_utc = st.get("latest_closed_candle_open_utc") or st.get("latest_closed_candle_utc")
+            return {
+                "status": st.get("status", "unavailable"),
+                "availability_status": st.get("availability_status", "NOT_AVAILABLE"),
+                "source": "operational",
+                "dataset_identity": st.get("dataset_identity"),
+                "dataset_label_tr": st.get("dataset_label_tr"),
+                "interval": st.get("interval", interval),
+                "display_timezone": st.get("display_timezone"),
+                "display_timezone_label": st.get("display_timezone_label"),
+                "server_time_utc": st.get("server_time_utc"),
+                "total_months": len(months),
+                "available_years": sorted(list(years_dict.keys())),
+                "available_months": months,
+                "months_detail": st.get("months", []),
+                "utc_partition_months": st.get("utc_partition_months", []),
+                "months_by_year": years_dict,
+                "earliest_month": months[0] if months else None,
+                "latest_month": st.get("latest_month"),
+                "latest_available_candle": (
+                    {
+                        "timestamp_utc": latest_utc,
+                        "close_timestamp_utc": st.get("latest_closed_candle_close_utc"),
+                        "exclusive_end_utc": st.get("latest_closed_candle_exclusive_end_utc"),
+                        "expected_closed_open_utc": st.get("latest_expected_closed_candle_open_utc"),
+                        "timestamp_tr": st.get("latest_closed_candle_tr"),
+                        "display": st.get("latest_closed_candle_display"),
+                    }
+                    if latest_utc else None
+                ),
+                "freshness_status": st.get("freshness_status"),
+                "missing_candle_delay_seconds": st.get("missing_candle_delay_seconds"),
+                "missing_closed_candles_count": st.get("missing_closed_candles_count"),
+                "archive_refresh_age_seconds": st.get("archive_refresh_age_seconds"),
+                "last_successful_refresh_utc": st.get("last_successful_refresh_utc"),
+                "last_successful_refresh_display": st.get("last_successful_refresh_display"),
+                "auto_refresh_status": st.get("auto_refresh_status"),
+                "generation_consistent": st.get("generation_consistent"),
+                "logical_history_lineage": st.get("logical_history_lineage"),
+                "manifest_version": st.get("manifest_revision"),
+            }
         from coin_behavior_engine.product.dataset_manager import DatasetManager
+        from coin_behavior_engine.product.timezone_utils import format_display_timestamp, normalize_display_timezone
         dm = DatasetManager.get_instance()
-        return dm.get_available_dates(interval)
+        res = dm.get_available_dates(interval)
+        norm_tz = normalize_display_timezone(tz_param)
+        res["source"] = "frozen"
+        res["display_timezone"] = norm_tz
+        res["dataset_identity"] = "cbe-manifest-v2-73a6212acca3"
+        res["freshness_status"] = "FROZEN_IMMUTABLE_SNAPSHOT"
+        if isinstance(res.get("latest_available_candle"), dict) and res["latest_available_candle"].get("timestamp_utc"):
+            res["latest_available_candle"]["timestamp_display"] = format_display_timestamp(
+                res["latest_available_candle"]["timestamp_utc"], norm_tz, include_seconds=False
+            )
+        return res
 
     # -------------------------------------------------------------------------
     # 13. Market Regime Analytics Center (Sprint 04)

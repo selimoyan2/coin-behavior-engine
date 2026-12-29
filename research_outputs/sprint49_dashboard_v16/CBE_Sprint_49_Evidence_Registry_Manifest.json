@@ -1,0 +1,68 @@
+{
+  "registry_version": "CBE_V16_EVIDENCE_REGISTRY_1.0",
+  "imported_artifacts": {
+    "CBE_Sprint_45_Prospective_Protocol.json": {
+      "source_sprint": "sprint45",
+      "source_commit": "dbc75ccb398398a2fd1a73905ca32cbbcce09943",
+      "source_path": "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Prospective_Protocol.json",
+      "sha256": "4e8a1202cb48cc2de015ca49173288370bb09c5c144d3fe86d73a669e7163723",
+      "size_bytes": 7539
+    },
+    "CBE_Sprint_45_Amendment_v1.json": {
+      "source_sprint": "sprint47",
+      "source_commit": "7e93402ebafc8d00f78a7f88703e1aa02488ae84",
+      "source_path": "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_45_Amendment_v1.json",
+      "sha256": "3aa8668e537f32257b95b380afb81c56fd2876abe4d3768e3c1df7d71080f604",
+      "size_bytes": 4982
+    },
+    "CBE_Sprint_47_Candidate_Selection.json": {
+      "source_sprint": "sprint47",
+      "source_commit": "7e93402ebafc8d00f78a7f88703e1aa02488ae84",
+      "source_path": "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Candidate_Selection.json",
+      "sha256": "b32c9ac6ec7b6a14bb7637a44989cb0daf78d283b257f25bbb661412e376bfe9",
+      "size_bytes": 1123
+    },
+    "CBE_Sprint_47_Final_Assessment.json": {
+      "source_sprint": "sprint47",
+      "source_commit": "7e93402ebafc8d00f78a7f88703e1aa02488ae84",
+      "source_path": "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Final_Assessment.json",
+      "sha256": "bef58135205b4f7f7d149055ba90d1e94108ea99a7ccdd3ffc08ed56f0d77c07",
+      "size_bytes": 5524
+    },
+    "CBE_Sprint_48_Audit_Findings.json": {
+      "source_sprint": "sprint48",
+      "source_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+      "source_path": "research_outputs/sprint48_independent_candidate_audit/CBE_Sprint_48_Audit_Findings.json",
+      "sha256": "8c21b63ebdb7ab95b552d737fb538d57f7cc07e24c1514079c41403ce0ab3915",
+      "size_bytes": 4061
+    },
+    "CBE_Sprint_48_Metric_Reproduction.json": {
+      "source_sprint": "sprint48",
+      "source_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+      "source_path": "research_outputs/sprint48_independent_candidate_audit/CBE_Sprint_48_Metric_Reproduction.json",
+      "sha256": "7c2d882e92347e310bc6f06d50d72cc5c25d824c876f40f21163b528f36c7fdf",
+      "size_bytes": 3457
+    },
+    "CBE_Sprint_48_Baseline_Fairness.json": {
+      "source_sprint": "sprint48",
+      "source_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+      "source_path": "research_outputs/sprint48_independent_candidate_audit/CBE_Sprint_48_Baseline_Fairness.json",
+      "sha256": "40c0d0a9af61f2358c5bf1d59f2b4042557f1eb90e644672faddab27b79047a1",
+      "size_bytes": 1530
+    },
+    "CBE_Sprint_48_Candidate_Prospective_Protocol_Draft.json": {
+      "source_sprint": "sprint48",
+      "source_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+      "source_path": "research_outputs/sprint48_independent_candidate_audit/CBE_Sprint_48_Candidate_Prospective_Protocol_Draft.json",
+      "sha256": "ea33053a4afed744a710d000bf37ce9a0ef26fe4b8a78ed8428e3ea09e3d42a6",
+      "size_bytes": 5972
+    },
+    "CBE_Sprint_47_Model_Comparison.csv": {
+      "source_sprint": "sprint47",
+      "source_commit": "7e93402ebafc8d00f78a7f88703e1aa02488ae84",
+      "source_path": "research_outputs/sprint47_nextgen_model_development/CBE_Sprint_47_Model_Comparison.csv",
+      "sha256": "e64b511050fb026ed746c3cedbd24fb3b9cddbfd8d38c825e2e1088b6f93a53f",
+      "size_bytes": 2141
+    }
+  }
+}

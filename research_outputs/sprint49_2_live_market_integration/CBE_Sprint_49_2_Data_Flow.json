@@ -1,0 +1,35 @@
+{
+  "document_id": "CBE_SPRINT_49_2_DATA_FLOW_V1",
+  "previous_broken_flow": {
+    "binance_public_api": "https://data-api.binance.vision",
+    "cron_wrapper": "/usr/local/bin/cbe_market_data_refresh.sh (5 * * * *)",
+    "host_refreshed_archive": "/var/lib/cbe_datasets/refreshed_archive/cbe_btcusdt_spot_refreshed_archive",
+    "break_point_1": "Production container 0482468152d4 had NO mount for /var/lib/cbe_datasets/refreshed_archive",
+    "break_point_2": "dataset_manager.py & dataset_registry.py hardcoded to data/binance_spot_multiyear (cbe-manifest-v2-73a6212acca3, 2026-11-15T21:15:00Z)",
+    "break_point_3": "dashboard_ui.py lacked operational archive selector, dynamic year/month rollover, auto-refresh, and shared BTC ticker"
+  },
+  "new_sprint49_2_flow": {
+    "operational_market_display_path": [
+      "Binance Spot Public API (klines + ticker/price)",
+      "Independent Refresh Service (sprint39_1_refresh_service.py, atomic Parquet + manifest writes, staging-ready 5m cadence */5 * * * *)",
+      "Host Operational Archive (/var/lib/cbe_datasets/refreshed_archive/cbe_btcusdt_spot_refreshed_archive)",
+      "Read-Only Container Mount (:ro -> /app/data/refreshed_archive/cbe_btcusdt_spot_refreshed_archive, env CBE_OPERATIONAL_ARCHIVE_DIR)",
+      "OperationalMarketDataAdapter & CurrentBtcPriceAdapter (10s shared cache, bounded per-month Parquet reads, mtime+size cache key)",
+      "Read-Only APIs (/api/v1/product/operational-market/{status,candles,ticker})",
+      "Dashboard V16 Operational Panel (#operational-market-panel: Güncel Piyasa Arşivi default, dynamic year/month selectors, 15s bounded auto-refresh, explicit 'Rejim bilgisi mevcut değil')"
+    ],
+    "frozen_scientific_path_preserved": [
+      "Immutable Frozen Dataset A: data/binance_spot_multiyear (cbe-manifest-v2-73a6212acca3)",
+      "Immutable Sprint 39 Snapshot B: cbe_btcusdt_spot_v2026_12_s39",
+      "Selectable via 'Sabit Bilimsel Araştırma Arşivi (Değişmez Veri Seti)' without overwriting or mixing operational data",
+      "Zero research model inference, zero protected outcome access"
+    ]
+  },
+  "dataset_isolation_invariants": {
+    "dataset_a_immutable": "cbe-manifest-v2-73a6212acca3",
+    "dataset_b_immutable": "cbe_btcusdt_spot_v2026_12_s39",
+    "dataset_c_operational": "cbe_btcusdt_spot_refreshed_archive",
+    "prospective_lockbox_isolated": true,
+    "canonical_model_frozen": "CBE-0.7.0 (29/29 hashes verified)"
+  }
+}

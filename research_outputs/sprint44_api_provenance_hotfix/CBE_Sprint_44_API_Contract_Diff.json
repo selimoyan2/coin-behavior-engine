@@ -1,0 +1,85 @@
+{
+  "document_id": "CBE_SPRINT_44_API_CONTRACT_DIFF_V1",
+  "sprint": "44",
+  "hotfix_base_commit": "2109d9e167da9df5d705b7005db0dc986fa52173",
+  "branch": "hotfix/sprint44-api-provenance",
+  "backward_compatibility_summary": "NON_BREAKING_KEY_STRUCTURE_WITH_NULLABLE_VALUES_ON_UNAVAILABLE_METRICS",
+  "output_provenance_vocabulary": [
+    "FACTUAL_MARKET_DATA",
+    "REALIZED_HISTORICAL_STATISTIC",
+    "RULE_BASED_OUTPUT",
+    "FITTED_MODEL_OUTPUT",
+    "HISTORICAL_VALUE_PASSTHROUGH",
+    "FALLBACK_ESTIMATE",
+    "HISTORICAL_RESEARCH_RESULT",
+    "NOT_AVAILABLE"
+  ],
+  "endpoint_diffs": {
+    "/api/v1/intelligence/probability-provenance": {
+      "severity_remediated": "P1",
+      "before": {
+        "metadata.evidence_classification": "FACTUAL_MARKET_DATA",
+        "probabilities.directional_probability_up": {"value": 0.54, "provenance_type": "MODEL_DERIVED", "is_live_prediction": true},
+        "probabilities.expansion_probability_4h": {"value": 0.42, "provenance_type": "EMPIRICALLY_CALIBRATED", "is_live_prediction": true}
+      },
+      "after": {
+        "metadata.evidence_classification": "NOT_AVAILABLE",
+        "probabilities.directional_probability_up": {"value": null, "available": false, "provenance_type": "NOT_AVAILABLE", "is_live_prediction": false, "reason_code": "NO_VALIDATED_LIVE_MODEL"},
+        "probabilities.expansion_probability_4h": {"value": null, "available": false, "provenance_type": "NOT_AVAILABLE", "is_live_prediction": false, "reason_code": "NO_VALIDATED_LIVE_MODEL"}
+      }
+    },
+    "/api/v1/intelligence/market-overview": {
+      "severity_remediated": "P2",
+      "before": {
+        "metadata.evidence_classification": "FACTUAL_MARKET_DATA",
+        "data.spot_price_usdt": 63842.15,
+        "data.bar_timestamp_utc": "2026-09-23T20:20:00Z"
+      },
+      "after_when_no_verified_snapshot": {
+        "metadata.evidence_classification": "NOT_AVAILABLE",
+        "data.spot_price_usdt": null,
+        "data.bar_timestamp_utc": null,
+        "data.available": false,
+        "data.provenance_type": "NOT_AVAILABLE",
+        "data.reason_code": "NO_VERIFIED_CURRENT_MARKET_SNAPSHOT",
+        "data.is_live": false,
+        "data.is_live_prediction": false
+      }
+    },
+    "/api/v1/intelligence/volatility": {
+      "severity_remediated": "P2",
+      "before": {
+        "metadata.evidence_classification": "FACTUAL_MARKET_DATA",
+        "data.realized_volatility": {"15m": 0.0042, "1h": 0.0085, "4h": 0.0152, "24h": 0.0285},
+        "data.compression_ratio": 0.88
+      },
+      "after": {
+        "metadata.evidence_classification": "NOT_AVAILABLE",
+        "data.realized_volatility": {"15m": null, "1h": null, "4h": null, "24h": null},
+        "data.compression_ratio": null,
+        "data.volatility_kind": "REALIZED_HISTORICAL_VOLATILITY",
+        "data.available": false,
+        "data.provenance_type": "NOT_AVAILABLE",
+        "data.is_live_prediction": false,
+        "data.reason_code": "NO_VERIFIED_CURRENT_MARKET_SNAPSHOT"
+      }
+    },
+    "/health": {
+      "severity_remediated": "P3",
+      "before": {
+        "worker_status": "RUNNING",
+        "last_processed_bar": "2026-10-23T21:15:00Z"
+      },
+      "after_when_disabled": {
+        "worker_status": "DISABLED",
+        "worker_running": false,
+        "worker_configured_enabled": false,
+        "worker_state_source": "PRESERVED_HISTORICAL_STATE",
+        "worker_last_processed_bar": "2026-10-23T21:15:00Z",
+        "worker_status_label_tr": "Prospective Worker devre dışı",
+        "historical_worker_state_preserved": true,
+        "last_processed_bar": "2026-10-23T21:15:00Z"
+      }
+    }
+  }
+}

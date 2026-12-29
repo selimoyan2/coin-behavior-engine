@@ -446,37 +446,35 @@ class FactualMarketDataAdapter:
                     self._last_read_timestamp = now_ts
                     return record
 
-            # Fallback to canonical historical baseline
-            canonical_close = "2026-09-23T20:20:00Z"
-            freshness = self.evaluate_freshness(canonical_close, reference_time=reference_time)
-
+            # Fail-closed when no verified atomic market snapshot exists (do NOT fabricate static 2026-09-23 price)
             record = FactualMarketDataRecord(
                 symbol="BTCUSDT",
-                exchange_source=self.EXPECTED_SOURCE,
+                exchange_source="NONE_AVAILABLE",
                 candle_interval=self.EXPECTED_INTERVAL,
-                timestamp_open_utc="2026-09-23T20:15:00Z",
-                timestamp_close_utc=canonical_close,
-                spot_price_usdt=63842.15,
-                open_price_usdt=63780.00,
-                high_price_usdt=63895.50,
-                low_price_usdt=63750.25,
-                close_price_usdt=63842.15,
-                volume_base=142.85,
-                volume_usdt=9119851.12,
+                timestamp_open_utc=None,
+                timestamp_close_utc=None,
+                spot_price_usdt=None,
+                open_price_usdt=None,
+                high_price_usdt=None,
+                low_price_usdt=None,
+                close_price_usdt=None,
+                volume_base=None,
+                volume_usdt=None,
                 price_change_24h_pct=None,
-                freshness_status=freshness,
-                snapshot_generation_timestamp_utc=canonical_close,
-                writer_heartbeat_utc=canonical_close,
-                source_availability="AVAILABLE",
-                source_health=MarketDataSourceHealth.OFFLINE_SNAPSHOT,
-                classification=DataClassification.HISTORICAL_SNAPSHOT,
+                freshness_status=MarketDataFreshnessStatus.MISSING,
+                snapshot_generation_timestamp_utc=None,
+                writer_heartbeat_utc=None,
+                source_availability="UNAVAILABLE",
+                source_health=MarketDataSourceHealth.UNAVAILABLE,
+                classification=DataClassification.UNAVAILABLE,
                 is_live=False,
                 provenance_details={
-                    "source_file": "data/normalized/btcusdt_5m.parquet",
-                    "ingestion_channel": "CANONICAL_FROZEN_BASELINE",
+                    "source_file": str(self.snapshot_path),
+                    "ingestion_channel": "NOT_AVAILABLE",
                     "model_scoring_invoked": False,
                     "trading_capability_present": False,
-                    "note": f"Snapshot read error ({err_msg or 'N/A'}); fell back to canonical frozen baseline.",
+                    "reason_code": "NO_VERIFIED_CURRENT_MARKET_SNAPSHOT",
+                    "note": f"No verified market snapshot available ({err_msg or 'snapshot missing'}); fail-closed NOT_AVAILABLE.",
                 },
             )
             self._cached_record = record

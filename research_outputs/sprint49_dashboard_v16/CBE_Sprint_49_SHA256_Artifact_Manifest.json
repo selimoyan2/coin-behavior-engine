@@ -1,0 +1,38 @@
+{
+  "manifest_id": "CBE_SPRINT_49_SHA256_ARTIFACT_MANIFEST_V1",
+  "generated_at_utc": "2026-12-28T20:49:30Z",
+  "product_base_commit": "ea4daaec7f3dd9bed5d7e0e19111ed7152368a66",
+  "scientific_reference_commit": "fe40973ad2fe0bd49a14c1b7e6d68b93e0a19bd3",
+  "canonical_model_sha256": "a66d6face2597ea239a39732939bd82ee744450206b16b2ba8d1c87e9a11e3d9",
+  "research_candidate_sha256": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+  "artifacts": {
+    "CBE_Sprint_49_Dashboard_Report.md": {
+      "sha256": "092bfe81fffd39cad8ebf7b757127c1a08129cbff3329341008b84d0f55a3a1b",
+      "size_bytes": 4849
+    },
+    "CBE_Sprint_49_Module_Mapping.json": {
+      "sha256": "cb020455341cbacb0255b059b78fd0aac2e52a8a0a059d85b2851e3c439c7809",
+      "size_bytes": 4524
+    },
+    "CBE_Sprint_49_Evidence_Registry_Manifest.json": {
+      "sha256": "fb6ad48e40ff1724173926a9332c374c745f7b1022fc6f453ed5a8e0233b4f93",
+      "size_bytes": 3585
+    },
+    "CBE_Sprint_49_Acceptance_Evidence.json": {
+      "sha256": "a421fd0889244c413fa9dc16e6a4aad77651593285a1562644aef1072a9bd816",
+      "size_bytes": 1822
+    },
+    "screenshots/v16_desktop_model_research_center.png": {
+      "sha256": "0394da55be2f86bf5f3cf3d6ee68a8547462564024ac18fa639f1f77bcb0ff19",
+      "size_bytes": 450707
+    },
+    "screenshots/v16_desktop_prospective_calendar.png": {
+      "sha256": "31e518646807b90ed39eb7fdf6d48888efbb9d61576fbc4bac374fe5bb94576b",
+      "size_bytes": 163230
+    },
+    "screenshots/v16_mobile_model_research_center.png": {
+      "sha256": "e2ad698e134057630716deeecde941ab8141e62f91728cc15335ca75ac5ca579",
+      "size_bytes": 86309
+    }
+  }
+}

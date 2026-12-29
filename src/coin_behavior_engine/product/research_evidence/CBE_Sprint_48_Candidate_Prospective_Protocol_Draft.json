@@ -1,0 +1,96 @@
+{
+  "protocol_id": "CBE_NG_020_PROSPECTIVE_VALIDATION_PROTOCOL_DRAFT_V1",
+  "status": "DRAFT_PENDING_OPERATOR_APPROVAL",
+  "created_in_sprint": "SPRINT_48",
+  "created_at_utc": "2026-12-28T13:35:00Z",
+  "relation_to_sprint45_protocol": {
+    "independent_protocol": true,
+    "does_not_overwrite_sprint45": true,
+    "sprint45_protocol_id": "CBE_PROSPECTIVE_BTCUSDT_90D_180D_PROTOCOL_V1",
+    "sprint45_original_sha256": "4e8a1202cb48cc2de015ca49173288370bb09c5c144d3fe86d73a669e7163723",
+    "sprint45_amendment_v1_sha256": "3aa8668e537f32257b95b380afb81c56fd2876abe4d3768e3c1df7d71080f604",
+    "sprint45_formal_lock_status": "AWAITING_EXPLICIT_OPERATOR_APPROVAL",
+    "calendar_overlap_disclosure": "The proposed fixed future window [2027-01-01T00:00:00Z, 2027-07-01T00:00:00Z) overlaps in calendar time with Sprint 45's 180-day window [2026-12-14T20:00:00Z, 2027-06-12T20:00:00Z). Consequently, if both protocols are executed, their outcomes share common BTCUSDT market shocks and MUST NOT be reported as statistically independent temporal confirmations."
+  },
+  "locked_candidate_specification": {
+    "model_identity": "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+    "estimator_family": "RIDGE_STANDARDIZED",
+    "ridge_alpha": 100.0,
+    "artifact_path": "research_outputs/sprint47_nextgen_model_development/selected_candidate_artifact/cbe_ng_model_artifact.json",
+    "artifact_checksum_sha256": "242432c292eb48a3a6d1fb7f80428685ee2186fb0d5dd7a2cf74df99731044fa",
+    "feature_schema_version": "NG-FEAT-1.0.0",
+    "feature_schema_checksum_sha256": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+    "training_cutoff_utc": "2026-06-30T23:00:00Z",
+    "weights_frozen_policy": "STRICTLY_IMMUTABLE_ZERO_RETRAINING_OR_RECALIBRATION"
+  },
+  "target_and_universe": {
+    "asset": "BTCUSDT",
+    "exchange": "BINANCE_SPOT",
+    "timeframe": "1h_CLOSED_CANDLES_ONLY",
+    "target_name": "fwd_realized_vol_4h_ann_pct",
+    "target_formula": "std((C_{t+k} - C_{t+k-1}) / C_{t+k-1}, ddof=0 for k=1..4) * sqrt(8760) * 100",
+    "boundary_censoring": "Exclude final 4 bars of the window where C_{t+4} is outside the closed evaluation horizon; no synthetic candles or interpolation."
+  },
+  "benchmarks": {
+    "primary_benchmark": {
+      "id": "B2_CAUSAL_EWMA_LAMBDA_0_94",
+      "description": "Causal EWMA volatility recursion (lambda=0.94) on 1h log returns, annualized to percentage units. Zero fitted parameters."
+    },
+    "mandatory_strong_co_benchmark": {
+      "id": "B4_CAUSAL_HAR_RV_24_168_720",
+      "description": "Causal OLS HAR-RV on trailing 24h, 168h, and 720h realized volatility, frozen strictly on training data <= 2026-06-30T23:00:00Z with zero refitting during prospective evaluation.",
+      "rationale": "Sprint 48 Audit J showed candidate vs HAR-RV superiority is NOT_ESTABLISHED (HAC 95% CI [-0.4389, +28.8939], MAE diff -0.0050). Prospective validation must test whether the candidate adds reliable incremental value over HAR-RV as well as EWMA."
+    }
+  },
+  "evaluation_window_and_sampling": {
+    "window_start_utc": "2027-01-01T00:00:00Z",
+    "window_end_utc_exclusive": "2027-07-01T00:00:00Z",
+    "total_calendar_hours": 4344,
+    "warmup_history_policy": "Strict causal warmup using closed 1h bars prior to 2027-01-01T00:00:00Z (at least 720 contiguous hours).",
+    "interim_looks": 0,
+    "early_stopping_allowed": false,
+    "single_final_look_only": true,
+    "expected_effective_sample_size": "Approximately N_eff ~ 1100 based on Sprint 47/48 historical N_eff/N ~ 0.255 for squared-error loss differences against EWMA.",
+    "minimum_valid_observations_n": 3600,
+    "minimum_effective_sample_size_n_eff": 400,
+    "insufficient_information_policy": "If N < 3600 or N_eff < 400 due to exchange outages or data gaps, verdict MUST be INSUFFICIENT_DATA rather than extending the window ad hoc."
+  },
+  "statistical_testing_and_fwer_control": {
+    "family_size": 2,
+    "hypotheses": [
+      {
+        "id": "H_NG_1_VS_EWMA",
+        "null": "E[SE_EWMA(t) - SE_CAND(t)] <= 0",
+        "alternative": "E[SE_EWMA(t) - SE_CAND(t)] > 0",
+        "alpha_one_sided": 0.025,
+        "practical_significance_threshold": "Relative RMSE reduction >= 5.0% vs EWMA"
+      },
+      {
+        "id": "H_NG_2_VS_HAR_RV",
+        "null": "E[SE_HAR_RV(t) - SE_CAND(t)] <= 0",
+        "alternative": "E[SE_HAR_RV(t) - SE_CAND(t)] > 0",
+        "alpha_one_sided": 0.025,
+        "practical_significance_threshold": "Relative RMSE reduction >= 1.5% vs HAR-RV and non-inferior MAE"
+      }
+    ],
+    "fwer_control_method": "FIXED_BONFERRONI_TWO_TESTS",
+    "overall_confirmatory_fwer_bound": 0.05,
+    "primary_test_statistic": "Newey-West HAC one-sided z-test on paired squared-error loss differences d_t = (y_t - yhat_bench_t)^2 - (y_t - yhat_cand_t)^2 with predeclared lag L=8.",
+    "sensitivity_diagnostics_non_confirmatory": [
+      "Moving-block bootstrap 95% CI (block_length=24h, n_boot=2000, seed=42)",
+      "Non-overlapping 4h grid paired loss difference",
+      "5-quantile calibration table (predicted vs realized volatility mean & signed error)"
+    ]
+  },
+  "non_automatic_promotion_criteria": {
+    "automatic_promotion_prohibited": true,
+    "live_trading_prohibited": true,
+    "required_stages_before_any_shadow_or_production_consideration": [
+      "1. Explicit operator approval and cryptographic lock of this protocol BEFORE 2027-01-01T00:00:00Z.",
+      "2. Zero-modification execution after 2027-07-01T00:00:00Z on verified Binance Spot closed 1h bars.",
+      "3. Both statistical (p_one_sided <= 0.025) and practical (>= 5.0% RMSE reduction) confirmation on H_NG_1_VS_EWMA, plus transparent reporting of H_NG_2_VS_HAR_RV (even if NOT_SUPPORTED).",
+      "4. Zero fail-closed / NaN / negative-prediction / runtime parity defects and calibration audit review.",
+      "5. Separate explicit operator authorization required before any read-only shadow deployment; live trading remains permanently prohibited."
+    ]
+  }
+}

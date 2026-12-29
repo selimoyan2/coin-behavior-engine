@@ -1,0 +1,64 @@
+{
+  "amendment_id": "CBE_SPRINT_45_AMENDMENT_V1",
+  "sprint_authored": "47",
+  "status": "AMENDMENT_PREPARED_PENDING_OPERATOR_APPROVAL",
+  "formal_lock_status": "AMENDMENT_PREPARED_PENDING_OPERATOR_APPROVAL",
+  "created_at_utc": "2026-12-28T13:24:00Z",
+  "original_protocol_preserved": true,
+  "original_protocol_path": "research_outputs/sprint45_prospective_protocol_lock/CBE_Sprint_45_Prospective_Protocol.json",
+  "original_protocol_sha256": "4e8a1202cb48cc2de015ca49173288370bb09c5c144d3fe86d73a669e7163723",
+  "original_sequential_policy_sha256": "aad799393ff61a541de51814cf545a4a5843538b918e392b655fde46630feada",
+  "amendment_summary": "Replaces Sprint 45's data-dependent clipped HAC information fraction (t1 = clip(I1/I_max, 0.15, 0.95)) with unconditionally valid FIXED_PER_LOOK_BONFERRONI (Option A1), explicitly formalizes PRIMARY_H2 OLS indicator regression + delta-method relative % uncertainty, and records exact full-precision float64 Sprint 40 calibration constants.",
+  "operative_sequential_policy": {
+    "policy_name": "FIXED_PER_LOOK_BONFERRONI",
+    "dynamic_clipped_information_fraction_removed": true,
+    "overall_confirmatory_fwer_upper_bound": 0.05,
+    "primary_hypotheses_count": 2,
+    "per_hypothesis_total_alpha_one_sided": 0.025,
+    "look_1_90d_alpha_one_sided": 0.005,
+    "look_1_90d_z_boundary": 2.575829,
+    "look_2_180d_alpha_one_sided": 0.020,
+    "look_2_180d_z_boundary": 2.053749,
+    "fwer_guarantee": "By union bound, P(any false rejection across 2 primary hypotheses x 2 nested looks) <= 2 * (0.005 + 0.020) = 0.050000 unconditionally on valid asymptotic marginal tests, without assuming fixed information fraction or Gaussian random-time covariance.",
+    "no_early_stopping_policy": "Data collection and reporting continue through 2027-06-12T20:00:00Z regardless of Look 1 result.",
+    "insufficient_information_treatment": "If Look 1 fails minimum information gates (N_eff < 100 or HV_obs < 60 or distinct HV episodes < 4), classify Look 1 as INCONCLUSIVE_INSUFFICIENT_INFORMATION, do not reject H0 at Look 1, and evaluate Look 2 at alpha = 0.020 (strictly preserving <= 0.025 per hypothesis)."
+  },
+  "primary_hypothesis_estimators": {
+    "PRIMARY_H1": {
+      "estimand": "E[d_t], d_t = (y_t - yhat_EWMA_t)^2 - (y_t - yhat_S40_t)^2",
+      "statistic": "One-sided Diebold-Mariano / Newey-West Bartlett HAC Z-statistic, lag L = max(4, floor(4*(N/100)^(2/9)))",
+      "reject_look_1_if": "Z_H1 > 2.575829 (one-sided p < 0.005)",
+      "reject_look_2_if": "Z_H1 > 2.053749 (one-sided p < 0.020)"
+    },
+    "PRIMARY_H2": {
+      "estimand": "Absolute mean difference Delta_4h = E[fwd_vol_4h_pct | HIGH_VOLATILITY] - E[fwd_vol_4h_pct | not HIGH_VOLATILITY] (exact Sprint 40 association estimand)",
+      "estimator": "OLS indicator regression y_t = beta_0 + beta_1 * I(HV_t) + eps_t; beta_1_hat = mean(y|HV) - mean(y|not HV)",
+      "hac_se": "Newey-West Bartlett HAC SE on OLS influence function psi_t = (G_t - G_bar)*e_t / (G_bar*(1 - G_bar)), lag L = max(4, floor(4*(N/100)^(2/9)))",
+      "relative_pct_difference_uncertainty": "If relative percentage uplift (beta_1 / beta_0) is reported descriptively, compute SE via first-order delta method on joint HAC covariance of (beta_0_hat, beta_1_hat); confirmatory rejection uses absolute beta_1_hat only.",
+      "reject_look_1_if": "Z_H2 > 2.575829 (one-sided p < 0.005)",
+      "reject_look_2_if": "Z_H2 > 2.053749 (one-sided p < 0.020)"
+    },
+    "asymptotic_hac_limitation": "Newey-West HAC p-values are asymptotically valid; in finite samples with strong volatility clustering, circular block-bootstrap (24h, 2000 reps) and non-overlapping 4h stride are reported as mandatory sensitivity diagnostics."
+  },
+  "sprint40_calibration_boundary_reconciliation": {
+    "last_calibration_feature_bar_open_utc": "2026-11-15T21:00:00Z",
+    "last_eligible_calibration_forecast_origin_open_utc": "2026-11-15T17:00:00Z",
+    "last_calibration_target_completion_utc": "2026-11-15T21:59:59.999Z",
+    "first_original_sprint40_eval_origin_open_utc": "2026-11-15T22:00:00Z",
+    "first_sprint45_protected_origin_open_utc": "2026-12-14T20:00:00Z",
+    "boundary_overlap_hours": 0,
+    "verified_full_precision_float64_means": {
+      "hv_mean_4h_pct": 62.281620880966344,
+      "non_hv_mean_4h_pct": 30.661706885550657,
+      "calibration_eligible_n": 42709
+    },
+    "sprint40_historical_claim_qualification": "ZERO_BOUNDARY_OVERLAP_VERIFIED (last calibration 4h target completed at 2026-11-15T21:59:59.999Z, strictly before Sprint 40 eval origin 2026-11-15T22:00:00Z; no claim qualification or refitting required)."
+  },
+  "unchanged_commitments": {
+    "nested_windows": ["[2026-12-14T20:00:00Z, 2027-03-14T20:00:00Z)", "[2026-12-14T20:00:00Z, 2027-06-12T20:00:00Z)"],
+    "practical_significance_threshold_rmse_pct": 5.0,
+    "five_stage_promotion_governance": "UNCHANGED",
+    "model_identity": "DERIVED_RESEARCH_CLASSIFIER_S40 (unchanged)"
+  },
+  "operator_approval_required": true
+}

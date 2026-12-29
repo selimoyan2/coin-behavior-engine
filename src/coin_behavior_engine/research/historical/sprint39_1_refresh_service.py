@@ -234,13 +234,32 @@ def run_incremental_refresh(
             fetch_start_ms = prev_last_open_ms + interval_ms
 
             fetched_klines: List[List[Any]] = []
+            # Automatic internal gap recovery (bounded to detected missing intervals only)
+            sorted_ot = sorted(set(int(x) for x in latest_df["open_time"].dropna().tolist()))
+            for idx_g in range(1, len(sorted_ot)):
+                if sorted_ot[idx_g] - sorted_ot[idx_g - 1] > interval_ms:
+                    g_start = sorted_ot[idx_g - 1] + interval_ms
+                    g_end = min(sorted_ot[idx_g] - interval_ms, latest_closed_open_ms)
+                    if g_start <= g_end:
+                        fetched_klines.extend(
+                            client.fetch_klines_range(
+                                symbol=SYMBOL,
+                                interval=interval,
+                                start_ms=g_start,
+                                end_ms=g_end,
+                                server_time_ms=server_time_ms,
+                            )
+                        )
+
             if fetch_start_ms <= latest_closed_open_ms:
-                fetched_klines = client.fetch_klines_range(
-                    symbol=SYMBOL,
-                    interval=interval,
-                    start_ms=fetch_start_ms,
-                    end_ms=latest_closed_open_ms,
-                    server_time_ms=server_time_ms,
+                fetched_klines.extend(
+                    client.fetch_klines_range(
+                        symbol=SYMBOL,
+                        interval=interval,
+                        start_ms=fetch_start_ms,
+                        end_ms=latest_closed_open_ms,
+                        server_time_ms=server_time_ms,
+                    )
                 )
 
             fetched_df = klines_to_dataframe(fetched_klines)
@@ -252,6 +271,7 @@ def run_incremental_refresh(
                 combined = latest_df.sort_values("open_time").drop_duplicates(subset=["open_time"], keep="first").reset_index(drop=True)
                 new_count = 0
 
+            combined["datetime"] = pd.to_datetime(combined["open_time"], unit="ms", utc=True)
             combined["_ym"] = combined["datetime"].dt.strftime("%Y-%m")
             months_written: Dict[str, Any] = {}
             for ym, grp in combined.groupby("_ym", sort=True):
@@ -318,8 +338,8 @@ def run_incremental_refresh(
 
         manifest = {
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
-            "schema_version": "1.0.0",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
+            "schema_version": "1.1.0",
             "data_provider": client.active_base_url,
             "exchange": EXCHANGE,
             "market_type": MARKET_TYPE,
@@ -344,7 +364,7 @@ def run_incremental_refresh(
         status_payload = {
             "status": "SUCCESS",
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
             "refresh_cadence_minutes": cadence_minutes,
             "last_attempted_refresh_utc": attempt_utc,
             "last_successful_refresh_utc": completed_utc,
@@ -367,7 +387,7 @@ def run_incremental_refresh(
         failure_payload = {
             "status": "FAILED_PROVIDER_OR_VALIDATION",
             "archive_id": archive_id,
-            "archive_classification": "HOURLY_REFRESHED_MARKET_ARCHIVE",
+            "archive_classification": "INCREMENTAL_OPERATIONAL_MARKET_ARCHIVE",
             "refresh_cadence_minutes": cadence_minutes,
             "last_attempted_refresh_utc": attempt_utc,
             "last_successful_refresh_utc": prev_status.get("last_successful_refresh_utc"),

@@ -1,0 +1,57 @@
+{
+  "document_id": "CBE_SPRINT_48_BASELINE_FAIRNESS_V1",
+  "generated_at_utc": "2026-12-28T13:34:45Z",
+  "common_evaluation_mask_verified": true,
+  "same_origins_targets_units_verified": true,
+  "ewma_fairness": {
+    "lambda": 0.94,
+    "causal_recursion_verified": true,
+    "annualization_consistent_pct": true,
+    "no_artificial_weakening": true,
+    "reproduced_rmse": 22.3054,
+    "reproduced_mae": 16.7816
+  },
+  "har_rv_fairness": {
+    "windows_hours": [
+      24,
+      168,
+      720
+    ],
+    "training_only_ols_verified": true,
+    "reproduced_rmse": 18.8894,
+    "reproduced_mae": 12.7761,
+    "post_hoc_exploratory_paired_comparison_vs_candidate": {
+      "classification": "POST_HOC_EXPLORATORY_AUDIT",
+      "d_t_definition": "SE_HAR_RV - SE_CBE_NG (positive favors CBE_NG)",
+      "hac": {
+        "mean_paired_loss_diff": 14.2275,
+        "hac_se": 7.483,
+        "hac_z_stat": 1.9013,
+        "hac_95_ci": [
+          -0.4389,
+          28.8939
+        ],
+        "hac_lag_L": 8,
+        "effective_sample_size_n_eff": 1552.97,
+        "n": 3306
+      },
+      "bootstrap": {
+        "mean": 14.2275,
+        "ci_95": [
+          0.076,
+          31.9947
+        ],
+        "block_length_hours": 24,
+        "n_boot": 2000,
+        "seed": 42
+      },
+      "mae_diff_har_minus_cand": -0.005,
+      "har_rv_superiority_status": "NOT_ESTABLISHED"
+    }
+  },
+  "other_baselines_fairness": {
+    "B0_UNCOND_MEAN_rmse": 21.8688,
+    "B1_TRAILING_24H_rmse": 22.6566,
+    "B3_S40_BINARY_REGIME_rmse": 21.2591
+  }
+}

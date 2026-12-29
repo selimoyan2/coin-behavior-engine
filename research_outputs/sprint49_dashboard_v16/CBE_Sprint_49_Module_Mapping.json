@@ -1,0 +1,78 @@
+{
+  "mapping_id": "CBE_SPRINT_49_V15_TO_V16_MODULE_MAPPING_V1",
+  "dashboard_version_from": "V15",
+  "dashboard_version_to": "V16",
+  "existing_v15_modules_count": 23,
+  "existing_v15_modules_preserved": 23,
+  "new_v16_surfaces_count": 2,
+  "total_v16_modules": 25,
+  "navigation_groups": [
+    {
+      "group_id": "genel_bakis",
+      "group_label": "A. GENEL BAKIŞ",
+      "modules": [
+        {"id": "overview", "name": "Araştırma Alanı", "hash": "#overview", "v15_group": "market", "status": "PRESERVED"}
+      ]
+    },
+    {
+      "group_id": "piyasa_verileri",
+      "group_label": "B. PİYASA VERİLERİ",
+      "modules": [
+        {"id": "quality", "name": "Veri Kapsamı & Kalite", "hash": "#quality", "v15_group": "data", "status": "PRESERVED"},
+        {"id": "artifacts", "name": "Kanıt Arşivi", "hash": "#artifacts", "v15_group": "data", "status": "PRESERVED"},
+        {"id": "events", "name": "Makro Olaylar", "hash": "#events", "v15_group": "macro", "status": "PRESERVED"},
+        {"id": "scenarios", "name": "Senaryo Laboratuvarı", "hash": "#scenarios", "v15_group": "macro", "status": "PRESERVED"}
+      ]
+    },
+    {
+      "group_id": "piyasa_davranislari",
+      "group_label": "C. PİYASA DAVRANIŞLARI",
+      "modules": [
+        {"id": "behavior", "name": "Piyasa Davranışı", "hash": "#behavior", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "regimes", "name": "Rejim İstihbaratı", "hash": "#regimes", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "drift", "name": "Rejim Dağılım & Değişim", "hash": "#drift", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "distribution", "name": "Dağılım Laboratuvarı", "hash": "#distribution", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "patterns", "name": "Tarihsel Örüntü Keşfi V2", "hash": "#patterns", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "studio", "name": "Olay Adli İnceleme", "hash": "#studio", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "btc-timing", "name": "BTC Zamanlama Analitiği", "hash": "#btc-timing", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "comparison", "name": "Karşılaştırma Laboratuvarı", "hash": "#comparison", "v15_group": "market", "status": "PRESERVED"}
+      ]
+    },
+    {
+      "group_id": "model_arastirma",
+      "group_label": "D. MODEL ARAŞTIRMA MERKEZİ",
+      "modules": [
+        {"id": "model-research-center", "name": "Model Araştırma Merkezi", "hash": "#model-research-center", "v15_group": null, "status": "NEW_V16_SURFACE"},
+        {"id": "unified-workspace", "name": "Birleşik Araştırma Alanı V1", "hash": "#unified-workspace", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "research-explorer", "name": "Araştırma İstihbarat Gezgini V1", "hash": "#research-explorer", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "builder", "name": "Görsel Hipotez Oluşturucu", "hash": "#builder", "v15_group": "market", "status": "PRESERVED"}
+      ]
+    },
+    {
+      "group_id": "bilimsel_dogrulama",
+      "group_label": "E. BİLİMSEL DOĞRULAMA",
+      "modules": [
+        {"id": "predictive-validity", "name": "Tahmin Geçerliliği", "hash": "#predictive-validity", "v15_group": "market", "status": "PRESERVED"},
+        {"id": "research", "name": "Araştırma Bulguları", "hash": "#research", "v15_group": "data", "status": "PRESERVED"},
+        {"id": "robustness", "name": "Dayanıklılık Gezgini", "hash": "#robustness", "v15_group": "data", "status": "PRESERVED"},
+        {"id": "reports", "name": "Araştırma Raporları", "hash": "#reports", "v15_group": "data", "status": "PRESERVED"},
+        {"id": "evidence", "name": "Kanıt & Çoğaltım Merkezi", "hash": "#evidence", "v15_group": "system", "status": "PRESERVED"}
+      ]
+    },
+    {
+      "group_id": "arastirma_takvimi",
+      "group_label": "F. ARAŞTIRMA TAKVİMİ",
+      "modules": [
+        {"id": "prospective-research", "name": "Araştırma Takvimi", "hash": "#prospective-research", "v15_group": null, "status": "NEW_V16_SURFACE"}
+      ]
+    },
+    {
+      "group_id": "sistem_guvenlik",
+      "group_label": "G. SİSTEM VE GÜVENLİK",
+      "modules": [
+        {"id": "operations", "name": "Sistem & Operasyon", "hash": "#operations", "v15_group": "system", "status": "PRESERVED"},
+        {"id": "governance", "name": "Yönetişim & Güvenlik", "hash": "#governance", "v15_group": "system", "status": "PRESERVED"}
+      ]
+    }
+  ]
+}

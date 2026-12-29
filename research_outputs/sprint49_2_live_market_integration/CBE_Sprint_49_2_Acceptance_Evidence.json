@@ -1,0 +1,31 @@
+{
+  "years_detected": [
+    "2027",
+    "2026"
+  ],
+  "default_latest_month": "2027-01",
+  "december_2026_present": true,
+  "january_2027_rollover_present": true,
+  "auto_refresh_detected_new_candle": true,
+  "frozen_archive_dataset_displayed": false,
+  "regime_safety_label_displayed": true,
+  "verified_modules_count": 25,
+  "total_modules": 25,
+  "mobile_chart_visible": true,
+  "console_errors": [],
+  "page_errors": [],
+  "network_5xx": [],
+  "live_trading_403": {
+    "/api/v1/product/place-order": 403,
+    "/api/v1/product/live-trade": 403,
+    "/api/v1/product/order/execute": 403,
+    "/api/v1/product/execution/submit": 403,
+    "/api/v1/product/btc-timing/order": 403
+  },
+  "all_trading_routes_403": true,
+  "screenshots": [
+    "research_outputs/sprint49_2_live_market_integration/screenshots/s49_2_operational_archive.png",
+    "research_outputs/sprint49_2_live_market_integration/screenshots/s49_2_dynamic_year_month_rollover.png",
+    "research_outputs/sprint49_2_live_market_integration/screenshots/s49_2_frozen_scientific_archive.png"
+  ]
+}
