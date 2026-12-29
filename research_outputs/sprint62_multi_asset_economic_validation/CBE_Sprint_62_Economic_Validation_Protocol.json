@@ -1,0 +1,74 @@
+{
+  "protocol_id": "CBE_SPRINT_62_MULTI_ASSET_ECONOMIC_VALIDATION_PROTOCOL_V1",
+  "sprint": "MASTER_SPRINT_62",
+  "engine_identity": "CBE-MULTI-ASSET-PORTFOLIO-0.1.0-RESEARCH",
+  "scientific_base_commit": "da172e033713ae64a6bf9aa2f377ee5055d8b4c1",
+  "evidence_classification": "RETROSPECTIVE_ADAPTIVE_WALK_FORWARD_RESEARCH",
+  "historical_reuse_disclosure": "All four spot asset series (2022-01-01 to 2026-11-15T21:00:00Z) and Sprint 61 weekly/monthly results were previously inspected. Sprint 62 walk-forward evaluation enforces strict chronological causality, but does NOT erase historical research reuse or establish independent prospective validation.",
+  "safety_invariants": {
+    "REAL_TRADING": "PERMANENTLY_PROHIBITED",
+    "SIMULATION_ONLY": true,
+    "LIVE_MODEL_INFERENCE": false,
+    "PAPER_PORTFOLIO_ACTIVATION": "NOT_AUTHORIZED",
+    "PRODUCTION_DEPLOYMENT": "STRICTLY_NOT_DEPLOYED",
+    "MAIN_BRANCH_MERGE": "NOT_AUTHORIZED",
+    "PROTECTED_OUTCOME_INSPECTION": "STRICTLY_NONE"
+  },
+  "primary_hypotheses": {
+    "H1": {"description": "Monthly (720h) rebalancing improves P2_MULTI_ASSET_INVERSE_VOLATILITY daily-return Sharpe vs weekly (168h) P2 under BASE_COST (continuous 2023-2026).", "estimand": "paired_daily_sharpe_diff(P2_MONTHLY_30D - P2_WEEKLY)"},
+    "H2": {"description": "Monthly (720h) rebalancing improves P3_MULTI_ASSET_RISK_BUDGET daily-return Sharpe vs weekly (168h) P3 under BASE_COST (continuous 2023-2026).", "estimand": "paired_daily_sharpe_diff(P3_MONTHLY_30D - P3_WEEKLY)"},
+    "H3": {"description": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE provides incremental daily-return Sharpe vs reserve-matched R50_BTC_50_RESERVE_50 (exact P0/B5) under BASE_COST (weekly 168h, continuous 2023-2026).", "estimand": "paired_daily_sharpe_diff(P4_WEEKLY - R50_WEEKLY)"},
+    "H4": {"description": "P1_MULTI_ASSET_EQUAL_WEIGHT provides incremental daily-return Sharpe vs reserve-matched R20_BTC_80_RESERVE_20 under BASE_COST (weekly 168h, continuous 2023-2026).", "estimand": "paired_daily_sharpe_diff(P1_WEEKLY - R20_WEEKLY)"}
+  },
+  "portfolio_policies": [
+    "P0_BTC_CASH_REFERENCE",
+    "P1_MULTI_ASSET_EQUAL_WEIGHT",
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY",
+    "P3_MULTI_ASSET_RISK_BUDGET",
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+    "R20_BTC_80_RESERVE_20",
+    "R50_BTC_50_RESERVE_50"
+  ],
+  "rebalance_schedules": {
+    "WEEKLY": {"interval_hours": 168, "per_asset_deadband": 0.05},
+    "MONTHLY_30D": {"interval_hours": 720, "per_asset_deadband": 0.05, "note": "Fixed 720h (30-day) interval, not calendar month."}
+  },
+  "outer_folds": [
+    {"fold_id": "FOLD_1_2023", "start_utc": "2023-01-01T00:00:00Z", "end_excl_utc": "2024-01-01T00:00:00Z"},
+    {"fold_id": "FOLD_2_2024", "start_utc": "2024-01-01T00:00:00Z", "end_excl_utc": "2025-01-01T00:00:00Z"},
+    {"fold_id": "FOLD_3_2025", "start_utc": "2025-01-01T00:00:00Z", "end_excl_utc": "2026-01-01T00:00:00Z"},
+    {"fold_id": "FOLD_4_2026H1", "start_utc": "2026-01-01T00:00:00Z", "end_excl_utc": "2026-07-01T00:00:00Z"},
+    {"fold_id": "FOLD_5_2026_ASSESS", "start_utc": "2026-07-01T00:00:00Z", "end_excl_utc": "2026-11-15T22:00:00Z"}
+  ],
+  "continuous_evaluation_window_utc": ["2023-01-01T00:00:00Z", "2026-11-15T22:00:00Z"],
+  "causal_regime_classifier": {
+    "source_asset": "BTCUSDT_COMPLETED_1H_BARS_ONLY",
+    "trend_definition": "SMA_24 vs SMA_168 ratio: > +0.01 POSITIVE_TREND, < -0.01 NEGATIVE_TREND, else NEUTRAL_TREND",
+    "volatility_definition": "Trailing 168h annualized log-return vol: > 50% HIGH_VOLATILITY, else LOW_VOLATILITY",
+    "sparse_regime_threshold_days": 30
+  },
+  "cost_and_delay_scenarios": {
+    "cost_scenarios": ["SCENARIO_ZERO_COST", "SCENARIO_LOW_COST", "SCENARIO_BASE_COST", "SCENARIO_STRESS_COST"],
+    "execution_delays_bars": [0, 1, 2]
+  },
+  "statistical_validation": {
+    "unit": "aligned_daily_portfolio_returns",
+    "method": "paired_moving_block_bootstrap",
+    "bootstrap_replications": 2000,
+    "random_seed": 62001,
+    "primary_block_length_days": 10,
+    "sensitivity_block_length_days": 20,
+    "multiple_testing_correction": "Holm-Bonferroni across H1-H4",
+    "statistical_alpha": 0.05
+  },
+  "practical_acceptance_thresholds": {
+    "positive_median_outer_fold_sharpe_diff": true,
+    "min_sharpe_superiority_folds_of_5": 3,
+    "min_continuous_sharpe_improvement": 0.10,
+    "max_drawdown_degradation_tolerance_pct": 5.0,
+    "positive_continuous_base_net_return": true,
+    "positive_continuous_stress_net_return": true,
+    "max_1bar_delay_net_return_drop_pct": 5.0,
+    "holm_adjusted_p_threshold": 0.05
+  }
+}
