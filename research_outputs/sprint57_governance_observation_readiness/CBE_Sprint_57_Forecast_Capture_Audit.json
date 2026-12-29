@@ -1,0 +1,14 @@
+{
+  "sprint": "57",
+  "audited_at_utc": "2026-12-29T09:11:27Z",
+  "distinction": {
+    "A_raw_market_data_collection": "Active continuous 5m/1h Binance Spot collection into cbe_btcusdt_spot_refreshed_archive (operational archive).",
+    "B_timestamped_prospective_forecast_capture": "Disabled (START_WORKER=false); NOT required by either formally locked deterministic offline replay protocol.",
+    "C_frozen_model_replay_after_closure": "Authorized by both locked protocols on immutable closed 1h BTCUSDT observations after Gate A/B/C closure, using frozen SHA-256 verified models and causal prefix-invariant feature pipelines."
+  },
+  "sprint45_authorized_evaluation_method": "FROZEN_MODEL_CAUSAL_REPLAY_ON_IMMUTABLE_CLOSED_OBSERVATIONS_AFTER_GATE_A_AND_B",
+  "nextgen_authorized_evaluation_method": "FROZEN_MODEL_CAUSAL_REPLAY_ON_IMMUTABLE_CLOSED_OBSERVATIONS_AFTER_GATE_C_ZERO_INTERIM_LOOKS",
+  "unresolved_capture_requirements": "NONE_FOR_FORECAST_CAPTURE_IMMUTABLE_GATE_SNAPSHOT_STORAGE_AND_REMOTE_GOVERNANCE_BACKUP_PENDING_OPERATOR_ACTION",
+  "prospective_worker_activation_required": false,
+  "protected_observations_inspected": false
+}

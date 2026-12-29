@@ -1,0 +1,52 @@
+{
+  "sprint": "57",
+  "generated_at_utc": "2026-12-29T09:11:27Z",
+  "artifact_count": 11,
+  "execution_seconds": 2.664,
+  "artifacts": {
+    "CBE_Sprint_57_Readiness_Report.md": {
+      "sha256": "3e89016984a575c411afbe12179501f5424024d13dbc2da3e3524c37d0f22627",
+      "size_bytes": 1030
+    },
+    "CBE_Sprint_57_Governance_Backup_Inventory.json": {
+      "sha256": "cbc215c7b0ccf2cf9158267dfafd37864bac7d1ca0c14a0980fa16b6b251443a",
+      "size_bytes": 2469
+    },
+    "CBE_Sprint_57_Backup_Procedure.md": {
+      "sha256": "7b7410cbb94b74ab430f29f4c15a776b78f9637f62b6eec1d4638e4c47c3172f",
+      "size_bytes": 1160
+    },
+    "CBE_Sprint_57_Synthetic_Restore_Evidence.json": {
+      "sha256": "41e6c170e66cb7586f150e57e00440f153feb686e5fe8352e3cd26dd44aa5793",
+      "size_bytes": 802
+    },
+    "CBE_Sprint_57_Observation_Retention_Contract.json": {
+      "sha256": "a06c134d5db849c0aad275202f96f223981af779224d75e0885e380b019ff5ce",
+      "size_bytes": 2439
+    },
+    "CBE_Sprint_57_Forecast_Capture_Audit.json": {
+      "sha256": "b4e8515c699cc0cc7b28a9f282b1e2054aa44685ae40cededf9aeb17c0a1ef9e",
+      "size_bytes": 1157
+    },
+    "CBE_Sprint_57_Synthetic_Snapshot_Evidence.json": {
+      "sha256": "c6e68710ba037cdd57b9d7348350031131128aa122f3689af2ea2f9e016d3811",
+      "size_bytes": 2509
+    },
+    "CBE_Sprint_57_Evaluation_Authorization_Gate.json": {
+      "sha256": "187fd761cf795ceeb5806a8f1a9f66897ff951f3f4f147ca85c9e5f51ef62c01",
+      "size_bytes": 666
+    },
+    "CBE_Sprint_57_Prospective_Start_Readiness.json": {
+      "sha256": "104306269a867335b1e0a4bf5020357dd1fecb3c8430d93082e306bfd3c1d8f0",
+      "size_bytes": 959
+    },
+    "CBE_Sprint_57_Model_Disposition_Proposal.json": {
+      "sha256": "31f8ba60dbe1ae701540ce146fcab4fc2ee238d999d4829af0b32541db74f737",
+      "size_bytes": 1120
+    },
+    "CBE_Sprint_57_Future_Research_Recommendation.md": {
+      "sha256": "0bf8ffc98df83fcc746f6997991804ae793956523825db4b754d8a24193bbed0",
+      "size_bytes": 1066
+    }
+  }
+}

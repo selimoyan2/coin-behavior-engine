@@ -1,0 +1,58 @@
+{
+  "contract_id": "CBE_IMMUTABLE_OBSERVATION_RETENTION_CONTRACT_1.0",
+  "status": "DESIGN_AND_SYNTHETIC_DRY_RUN_VERIFIED_NO_REAL_SNAPSHOT_CREATED",
+  "required_metadata_fields": [
+    "snapshot_identity",
+    "scientific_protocol_identity",
+    "protocol_checksum",
+    "dataset_identity",
+    "archive_generation_identity",
+    "asset",
+    "market_type",
+    "timeframe",
+    "window_start_utc",
+    "window_end_exclusive_utc",
+    "first_eligible_origin",
+    "last_eligible_origin",
+    "target_completion_boundary",
+    "expected_raw_grid_count",
+    "actual_observation_count",
+    "missing_observation_count",
+    "duplicate_observation_count",
+    "schema_identity",
+    "file_checksums",
+    "manifest_checksum",
+    "creation_timestamp_utc",
+    "authorization_identity",
+    "access_control_status",
+    "immutability_status"
+  ],
+  "immutability_distinctions": {
+    "READ_ONLY_MOUNT": "Container mount flag (:ro) prevents container writes but does not prevent host-level mutation of the underlying operational archive.",
+    "CONTENT_CHECKSUM_VERIFIED": "SHA-256 digest confirms file content matches manifest at inspection time, but does not enforce write protection or off-host retention.",
+    "IMMUTABLE_SNAPSHOT": "Write-protected, content-addressed, access-controlled boundary copy frozen at Gate A/B/C close with explicit lineage and missing-bar disclosure.",
+    "DURABLE_BACKUP": "Off-host/redundant encrypted copy of immutable snapshots and governance locks verified by restore dry-run."
+  },
+  "locked_scientific_calendar": {
+    "NEXTGEN_OBSERVATION_START": {
+      "utc": "2027-01-01T00:00:00Z",
+      "istanbul": "2027-01-01 03:00 TSİ"
+    },
+    "GATE_A_SPRINT45_LOOK_1": {
+      "utc": "2027-03-14T20:00:00Z",
+      "istanbul": "2027-03-14 23:00 TSİ",
+      "expected_raw_hourly_grid": 2160
+    },
+    "GATE_B_SPRINT45_LOOK_2": {
+      "utc": "2027-06-12T20:00:00Z",
+      "istanbul": "2027-06-12 23:00 TSİ",
+      "expected_raw_hourly_grid": 4320
+    },
+    "GATE_C_NEXTGEN_FINAL": {
+      "utc": "2027-07-01T00:00:00Z",
+      "istanbul": "2027-07-01 03:00 TSİ",
+      "expected_raw_hourly_grid": 4344
+    }
+  },
+  "raw_grid_vs_eligible_origins_disclosure": "Expected raw hourly grid counts (2160, 4320, 4344) are NOT eligible target counts; horizon-specific right censoring, feature warmup, and missing-bar exclusions apply per locked protocol."
+}

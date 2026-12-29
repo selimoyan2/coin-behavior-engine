@@ -1,0 +1,103 @@
+{
+  "dry_run_scope": "SYNTHETIC_HOURLY_FIXTURES_ONLY_ZERO_REAL_OHLCV",
+  "all_15_cases_passed": true,
+  "cases": {
+    "01_valid_half_open_and_right_censoring": {
+      "passed": true,
+      "diag": {
+        "expected_raw_grid_count": 24,
+        "actual_unique_count": 24,
+        "missing_observation_count": 0,
+        "duplicate_observation_count": 0,
+        "right_censored_eligible_origins": 20
+      },
+      "errors": []
+    },
+    "02_incomplete_candle_rejected": {
+      "rejected": true,
+      "errors": [
+        "INCOMPLETE_OPEN_CANDLE_PRESENT"
+      ]
+    },
+    "03_missing_hour_detected": {
+      "rejected": true,
+      "errors": [
+        "MISSING_COUNT_DISCLOSURE_MISMATCH"
+      ]
+    },
+    "04_duplicate_hour_rejected": {
+      "rejected": true,
+      "errors": [
+        "DUPLICATE_OBSERVATIONS:1",
+        "INCOMPLETE_TARGET_HORIZON_ZERO_ELIGIBLE_ORIGINS"
+      ]
+    },
+    "05_out_of_order_rejected": {
+      "rejected": true,
+      "errors": [
+        "OUT_OF_ORDER_OBSERVATIONS",
+        "INCOMPLETE_TARGET_HORIZON_ZERO_ELIGIBLE_ORIGINS"
+      ]
+    },
+    "06_wrong_timeframe_rejected": {
+      "rejected": true,
+      "errors": [
+        "WRONG_TIMEFRAME"
+      ]
+    },
+    "07_wrong_asset_rejected": {
+      "rejected": true,
+      "errors": [
+        "WRONG_ASSET"
+      ]
+    },
+    "08_wrong_market_rejected": {
+      "rejected": true,
+      "errors": [
+        "WRONG_MARKET_TYPE"
+      ]
+    },
+    "09_schema_mismatch_rejected": {
+      "rejected": true,
+      "errors": [
+        "SCHEMA_MISMATCH"
+      ]
+    },
+    "10_generation_mismatch_rejected": {
+      "rejected": true,
+      "errors": [
+        "GENERATION_MISMATCH"
+      ]
+    },
+    "11_corrupted_manifest_rejected": {
+      "rejected": true,
+      "errors": [
+        "CORRUPTED_MANIFEST"
+      ]
+    },
+    "12_corrupted_file_rejected": {
+      "rejected": true,
+      "errors": [
+        "CORRUPTED_DATA_FILE"
+      ]
+    },
+    "13_incomplete_target_horizon_rejected": {
+      "rejected": true,
+      "errors": [
+        "INCOMPLETE_TARGET_HORIZON_ZERO_ELIGIBLE_ORIGINS"
+      ]
+    },
+    "14_half_open_boundary_violation_rejected": {
+      "rejected": true,
+      "errors": [
+        "HALF_OPEN_BOUNDARY_VIOLATION"
+      ]
+    },
+    "15_unauthorized_evaluation_rejected": {
+      "rejected": true,
+      "reasons": [
+        "MISSING_EXPLICIT_OPERATOR_EVALUATION_AUTHORIZATION"
+      ]
+    }
+  }
+}

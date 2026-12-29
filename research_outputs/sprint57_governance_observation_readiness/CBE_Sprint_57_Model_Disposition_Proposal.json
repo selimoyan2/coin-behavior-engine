@@ -1,0 +1,24 @@
+{
+  "sprint": "57",
+  "proposal_status": "PROPOSED_AWAITING_EXPLICIT_OPERATOR_AUTHORIZATION",
+  "automatic_archival_or_deletion_performed": false,
+  "sprint56_relative_volatility_models": {
+    "H4": {
+      "model_identity": "CBE-NG-REL-H4-0.1.0-RESEARCH",
+      "evidence": "+1.62% RMSE vs B3_LOG_HAR_DIRECT, p_holm=0.0838, CLASS_C",
+      "proposed_disposition": "PROPOSED_ARCHIVED_INCONCLUSIVE_EVIDENCE"
+    },
+    "H12": {
+      "model_identity": "CBE-NG-REL-H12-0.1.0-RESEARCH",
+      "evidence": "-0.82% RMSE vs B3_LOG_HAR_DIRECT, p_holm=1.0000, CLASS_D; low-denom -7.68%",
+      "proposed_disposition": "PROPOSED_ARCHIVED_NEGATIVE_INCREMENTAL_EVIDENCE"
+    },
+    "H24": {
+      "model_identity": "CBE-NG-REL-H24-0.1.0-RESEARCH",
+      "evidence": "-4.91% RMSE vs B3_LOG_HAR_DIRECT, p_holm=1.0000, CLASS_D; low-denom -25.80%",
+      "proposed_disposition": "PROPOSED_ARCHIVED_NEGATIVE_INCREMENTAL_EVIDENCE"
+    }
+  },
+  "sprint54_probability_models_preserved": "PROPOSED_ARCHIVED_EXPLORATORY_NEGATIVE_EVIDENCE (pending operator authorization)",
+  "new_prospective_protocol_locked": false
+}

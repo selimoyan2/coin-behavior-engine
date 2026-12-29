@@ -1,0 +1,35 @@
+{
+  "dry_run_scope": "SYNTHETIC_FIXTURES_ISOLATED_TEMP_STORAGE_ONLY",
+  "proves_real_backup_exists": false,
+  "all_checks_passed": true,
+  "scenarios": {
+    "happy_path_restore": {
+      "passed": true,
+      "errors": []
+    },
+    "missing_artifact_rejected": {
+      "rejected": true,
+      "errors": [
+        "MISSING_BACKUP_FILE:operator_approval.json"
+      ]
+    },
+    "corrupted_artifact_rejected": {
+      "rejected": true,
+      "errors": [
+        "CORRUPTED_ARTIFACT:protocol_lock.json"
+      ]
+    },
+    "wrong_commit_rejected": {
+      "rejected": true,
+      "errors": [
+        "WRONG_COMMIT_SHA"
+      ]
+    },
+    "corrupted_manifest_rejected": {
+      "rejected": true,
+      "errors": [
+        "CORRUPTED_MANIFEST_CHECKSUM"
+      ]
+    }
+  }
+}

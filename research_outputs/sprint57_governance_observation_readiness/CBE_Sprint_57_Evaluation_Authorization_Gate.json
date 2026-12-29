@@ -1,0 +1,18 @@
+{
+  "gate_identity": "CBE_FAIL_CLOSED_EVALUATION_AUTHORIZATION_GATE_1.0",
+  "current_evaluation_check": {
+    "protocol_identity": "CBE_NG_020_PROSPECTIVE_VALIDATION",
+    "EVALUATION_AUTHORIZED": false,
+    "NEXTGEN_INTERIM_LOOKS_ALLOWED": 0,
+    "blocking_reasons": [
+      "OBSERVATION_WINDOW_NOT_YET_CLOSED",
+      "TARGET_COMPLETION_NOT_SATISFIED",
+      "IMMUTABLE_SNAPSHOT_NOT_VERIFIED",
+      "REQUIRED_DATA_SUPPORT_NOT_SATISFIED",
+      "MISSING_EXPLICIT_OPERATOR_EVALUATION_AUTHORIZATION"
+    ]
+  },
+  "automatic_evaluation_prohibited": true,
+  "automatic_promotion_prohibited": true,
+  "automatic_production_activation_prohibited": true
+}
