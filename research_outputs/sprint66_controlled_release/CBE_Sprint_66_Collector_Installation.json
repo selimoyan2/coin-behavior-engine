@@ -1,0 +1,13 @@
+{
+  "status": "NOT_EXECUTED_AWAITING_GATE_COLLECTOR_INSTALL",
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "target_symbols": [
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "interval": "1h",
+  "installed_in_production": false,
+  "btc_collector_modified": false,
+  "reason": "GATE_COLLECTOR_INSTALL has not been explicitly granted by the operator."
+}

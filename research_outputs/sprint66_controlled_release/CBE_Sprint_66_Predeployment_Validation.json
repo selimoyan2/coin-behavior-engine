@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "local_endpoint_checks": {
+    "/health": {
+      "status": 200,
+      "elapsed_ms": 27.87
+    },
+    "/api/economic/v1/status": {
+      "status": 200,
+      "elapsed_ms": 7.16
+    },
+    "/api/economic/v1/portfolios": {
+      "status": 200,
+      "elapsed_ms": 6.28
+    },
+    "/api/economic/v1/portfolios/PORTFOLIO_A_CASH_CONTROL": {
+      "status": 200,
+      "elapsed_ms": 7.29
+    },
+    "/api/economic/v1/transactions": {
+      "status": 200,
+      "elapsed_ms": 7.59
+    },
+    "/api/economic/v1/performance": {
+      "status": 200,
+      "elapsed_ms": 13.78
+    },
+    "/api/economic/v1/risk": {
+      "status": 200,
+      "elapsed_ms": 6.02
+    },
+    "/api/economic/v1/costs": {
+      "status": 200,
+      "elapsed_ms": 5.14
+    },
+    "/api/economic/v1/evidence": {
+      "status": 200,
+      "elapsed_ms": 5.96
+    },
+    "/api/economic/v1/protocol": {
+      "status": 200,
+      "elapsed_ms": 6.52
+    },
+    "/api/economic/v1/data-readiness": {
+      "status": 200,
+      "elapsed_ms": 5.8
+    },
+    "/api/economic/v1/activation-readiness": {
+      "status": 200,
+      "elapsed_ms": 22.66
+    }
+  },
+  "status_payload_checks": {
+    "simulation_only": true,
+    "real_execution_allowed": false,
+    "observation_active": false,
+    "protocol_locked": false,
+    "campaign_state": "DRAFT"
+  },
+  "mutation_fail_closed_checks": {
+    "POST": 403,
+    "PATCH": 403,
+    "DELETE": 403
+  },
+  "portfolio_count": 6,
+  "all_actual_equity_null": true,
+  "actual_paper_transaction_count": 0,
+  "html_checks": {
+    "http_status": 200,
+    "v17_title_present": true,
+    "economic_workspace_present": true,
+    "istanbul_tz_present": true,
+    "v16_research_center_present": true
+  },
+  "sqlite_empty_schema_readiness": true
+}

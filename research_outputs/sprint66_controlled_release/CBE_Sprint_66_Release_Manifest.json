@@ -1,0 +1,52 @@
+{
+  "generated_at_utc": "2026-12-29T18:14:29Z",
+  "release_branch": "release/sprint66-dashboard-v17-inactive",
+  "release_candidate_base_commit": "77bc15c9ca1b227b1d567ab2da7f24bfaaccb7eb",
+  "existing_production_main_sha": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "dashboard_version": "V17",
+  "economic_mode": "INACTIVE_SIMULATION_ONLY",
+  "production_required_runtime_files": [
+    "src/coin_behavior_engine/economic_engine/contracts.py",
+    "src/coin_behavior_engine/economic_engine/accounting.py",
+    "src/coin_behavior_engine/economic_engine/multi_asset.py",
+    "src/coin_behavior_engine/economic_engine/paper_event_store.py",
+    "src/coin_behavior_engine/economic_engine/paper_engine_v2.py",
+    "src/coin_behavior_engine/economic_engine/operational_collector.py",
+    "src/coin_behavior_engine/product/economic_api.py",
+    "src/coin_behavior_engine/product/economic_v17_ui.py",
+    "src/coin_behavior_engine/product/dashboard_ui.py",
+    "src/coin_behavior_engine/product/navigation_v2.py",
+    "src/coin_behavior_engine/web/server.py",
+    "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Sprint_63_Economic_Evidence_Registry.json",
+    "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Sprint_63_Passive_Portfolio_Reference_Registry.json",
+    "research_outputs/sprint63_paper_portfolio_protocol_design/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V1.json",
+    "research_outputs/sprint65_dashboard_v17/CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V2.json",
+    "research_outputs/sprint65_dashboard_v17/CBE_Sprint_65_Activation_Readiness_Matrix.json",
+    "research_outputs/sprint65_dashboard_v17/CBE_Sprint_65_Policy_Hash_Manifest.json"
+  ],
+  "excluded_from_runtime_image_via_dockerignore": [
+    "tests/",
+    "research_outputs/*/screenshots/",
+    "*.sqlite, *.sqlite3, *.db, *-wal, *-shm",
+    ".env, .env.*",
+    "data/prospective/, data/lockbox/, data/shadow_capture/, data/shadow_v080/",
+    "data/raw/*.parquet, data/derived/*.parquet",
+    "* (1).* (reconciled user-owned files)"
+  ],
+  "runtime_entrypoint": "python -m coin_behavior_engine.web.server --host 0.0.0.0 --port 8000",
+  "healthcheck": "GET /health -> HTTP 200",
+  "safety_defaults": {
+    "SIMULATION_ONLY": true,
+    "REAL_TRADING_ENABLED": false,
+    "REAL_EXECUTION_ALLOWED": false,
+    "OBSERVATION_ACTIVE": false,
+    "PROTOCOL_LOCKED": false,
+    "CURRENT_CAMPAIGN_STATE": "DRAFT",
+    "LIVE_MODEL_INFERENCE_ENABLED": false,
+    "PRODUCTION_APPROVED": false,
+    "COLLECTOR_ENABLED": false,
+    "NETWORK_FETCH_ENABLED": false,
+    "START_WORKER_DEFAULT": false,
+    "CBE_PROSPECTIVE_OBSERVATION_ENABLED_DEFAULT": false
+  }
+}

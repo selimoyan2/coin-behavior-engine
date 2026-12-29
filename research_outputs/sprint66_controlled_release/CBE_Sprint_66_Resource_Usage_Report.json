@@ -1,0 +1,19 @@
+{
+  "production_measurement_status": "NOT_EXECUTED_AWAITING_GATE_DEPLOY_V17",
+  "local_release_candidate_response_times_ms": {
+    "/health": 27.87,
+    "/api/economic/v1/status": 7.16,
+    "/api/economic/v1/portfolios": 6.28,
+    "/api/economic/v1/portfolios/PORTFOLIO_A_CASH_CONTROL": 7.29,
+    "/api/economic/v1/transactions": 7.59,
+    "/api/economic/v1/performance": 13.78,
+    "/api/economic/v1/risk": 6.02,
+    "/api/economic/v1/costs": 5.14,
+    "/api/economic/v1/evidence": 5.96,
+    "/api/economic/v1/protocol": 6.52,
+    "/api/economic/v1/data-readiness": 5.8,
+    "/api/economic/v1/activation-readiness": 22.66
+  },
+  "collector_request_count": 0,
+  "scheduler_overlap_status": "NOT_APPLICABLE_COLLECTOR_DISABLED"
+}

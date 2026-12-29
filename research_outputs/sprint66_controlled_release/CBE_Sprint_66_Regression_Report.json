@@ -1,0 +1,12 @@
+{
+  "suite": [
+    "tests/test_sprint66_controlled_release.py",
+    "tests/test_sprint65_dashboard_v17.py",
+    "tests/test_sprint64_independent_audit.py",
+    "tests/test_sprint49_6_istanbul_timezone.py",
+    "tests/test_freeze_v2.py"
+  ],
+  "targeted_checks_covered": 20,
+  "local_rc_passed": true,
+  "reconciliation_status": "RECONCILED_VERIFIED"
+}

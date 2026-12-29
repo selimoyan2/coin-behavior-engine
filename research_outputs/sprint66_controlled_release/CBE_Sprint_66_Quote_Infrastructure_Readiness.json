@@ -1,0 +1,23 @@
+{
+  "status": "CONTRACT_DEFINED_INACTIVE_NOT_COLLECTING",
+  "continuous_quote_collection_active": false,
+  "virtual_order_execution_active": false,
+  "required_fields": [
+    "symbol",
+    "best_bid",
+    "best_ask",
+    "request_start_utc",
+    "response_receipt_utc",
+    "exchange_event_utc_optional",
+    "quote_age_ms",
+    "clock_tolerance_ms",
+    "execution_reference_eligible"
+  ],
+  "rejection_rules": [
+    "Reject if best_bid <= 0 or best_ask <= 0 or best_ask < best_bid",
+    "Reject if response_receipt_utc < decision_timestamp_utc",
+    "Reject if quote_age_ms exceeds max freshness window",
+    "Never fabricate exchange_event_utc when omitted by public spot endpoint"
+  ],
+  "separate_from_hourly_candle_readiness": true
+}

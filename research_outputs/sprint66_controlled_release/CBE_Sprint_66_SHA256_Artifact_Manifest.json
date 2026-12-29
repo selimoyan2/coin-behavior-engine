@@ -1,0 +1,28 @@
+{
+  "sprint": "MASTER_SPRINT_66",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T18:14:29Z",
+  "file_count": 20,
+  "files": {
+    "CBE_Sprint_66_Activation_Readiness_Matrix.json": "640abec7665949f4aabee8a1dd2c0b5d82d63e1abdce9696820f61bfe94ebae6",
+    "CBE_Sprint_66_Authorization_Gates.json": "de733e913f8b40c0016748f8bf9504aefa8178b3acd9ae61db6513b1828f57b9",
+    "CBE_Sprint_66_Backup_Dependency_Status.json": "56086f686f3ed06d2a17d5b63de63deb5a63b6a9b4d6ed554dc907ad37bd73d7",
+    "CBE_Sprint_66_Browser_Validation_Report.md": "ea4fb8ad0ce144595b862490304273aaf7b46b8a26af05cf60d1968c1ad241b8",
+    "CBE_Sprint_66_Collector_Installation.json": "f0768079b4ef9465a28f10702b127fcb65d9ffcf515b6b8334fcc65f748c7e31",
+    "CBE_Sprint_66_Deployment_Runbook.md": "f41e43b2c84af5d75aa0aff9efebde112a7b7d4a2a4bf2f8fd01cd4f8c2dc012",
+    "CBE_Sprint_66_Final_Report.md": "695e7a1e593cc7c90c1de3cc6a35c1eb108ffe930c30df7d78a2fac6c9c66d55",
+    "CBE_Sprint_66_Operational_Data_Readiness.json": "43c63ff07f5416cdd7d8f629f8178cf60524bbdc438477c89516708c5d90f0ec",
+    "CBE_Sprint_66_Predeployment_Validation.json": "7299abe2f40dad8a2639d17251bdc3fae87aed7b68c31ddc7c420e0bdfeb8742",
+    "CBE_Sprint_66_Production_Baseline.json": "983c9612c9672f9d80fe75720cf70675d8babd08dd6c75c1f65df7b420f65cf5",
+    "CBE_Sprint_66_Production_Validation.json": "41c379ed44961847ccdab39694e47bc7e8cce220d3f134d3d65591d2b621a5ab",
+    "CBE_Sprint_66_Quote_Infrastructure_Readiness.json": "a36e8749fbba0022d7cd16e93ba53a9247e4209896ba7a3108fba28732435e71",
+    "CBE_Sprint_66_Regression_Report.json": "62cd2cf0a76412e1777a97dc9864db5a3c7298bc2442b3163f498a9cff741184",
+    "CBE_Sprint_66_Release_Manifest.json": "374db12d9db10116f55cac40552ee83dd5c1ac8e56bf61e96bacb877e95fba23",
+    "CBE_Sprint_66_Resource_Usage_Report.json": "83c6277b5016d8faa1034dda90b8d7df87d084bcfec5342adcc1991b476b5d5a",
+    "CBE_Sprint_66_Rollback_Runbook.md": "c410dc4402f7268728f24e0041b848b7bae3920778041f38feca27bfaaf1b577",
+    "CBE_Sprint_66_Scheduler_Verification.json": "9ae103cecc910a4ee63aaa8a908a85e052bcfbc6df86b213d5b6e397c3a12598",
+    "CBE_Sprint_66_Scientific_Isolation_Verification.json": "f0abb9bc5eaaca7af6821453a0ccd1810c105620cff9c137bfe863d467f87e15",
+    "CBE_Sprint_66_Sprint65_Reconciliation.json": "5b7087c75b16af06613fcad0fcd7faff05dbb9fd1ab7d1b33477b081e53c50e7",
+    "CBE_Sprint_66_Warmup_Validation.json": "1aedc3703f203e2dfa7eca559ee0e47f81d6746a7f0c70b5188a221a2783d34a"
+  }
+}

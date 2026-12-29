@@ -1,0 +1,34 @@
+{
+  "generated_at_utc": "2026-12-29T18:14:29Z",
+  "policy": "Prompt execution alone does NOT constitute authorization for production deployment, collector installation, public data collection, or scheduler activation.",
+  "gates": {
+    "GATE_DEPLOY_V17": {
+      "status": "NOT_GRANTED",
+      "evidence": null,
+      "action_taken": "STOPPED_AT_GATE_PREPARATION_ONLY"
+    },
+    "GATE_COLLECTOR_INSTALL": {
+      "status": "NOT_GRANTED",
+      "evidence": null,
+      "action_taken": "STOPPED_AT_GATE_PREPARATION_ONLY"
+    },
+    "GATE_PUBLIC_DATA_COLLECTION": {
+      "status": "NOT_GRANTED",
+      "evidence": null,
+      "action_taken": "STOPPED_AT_GATE_NO_NETWORK_REQUESTS"
+    },
+    "GATE_COLLECTOR_SCHEDULER": {
+      "status": "NOT_GRANTED",
+      "evidence": null,
+      "action_taken": "STOPPED_AT_GATE_NO_SCHEDULER_CHANGES"
+    }
+  },
+  "permanently_prohibited": [
+    "PAPER_PROTOCOL_LOCK",
+    "PAPER_OBSERVATION_ACTIVATION",
+    "ACTUAL_CAMPAIGN_INITIALIZATION",
+    "LIVE_MODEL_ACTIVATION",
+    "LIVE_MODEL_INFERENCE",
+    "REAL_TRADING"
+  ]
+}

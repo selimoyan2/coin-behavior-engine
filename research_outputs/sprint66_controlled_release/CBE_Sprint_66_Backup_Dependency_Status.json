@@ -1,0 +1,8 @@
+{
+  "status": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+  "CBE_GOV_BACKUP_DEST_configured": false,
+  "CBE_GOV_BACKUP_KEY_ID_configured": false,
+  "secrets_printed": false,
+  "actual_backup_restore_status": "NOT_EXECUTED_BLOCKED",
+  "storage_immutability_level": "APPLICATION_LEVEL_HASH_CHAIN_ONLY_NOT_STORAGE_ENFORCED"
+}

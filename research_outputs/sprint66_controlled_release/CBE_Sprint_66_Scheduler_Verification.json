@@ -1,0 +1,10 @@
+{
+  "status": "NOT_EXECUTED_AWAITING_GATE_COLLECTOR_SCHEDULER",
+  "recommended_polling_cadence_minutes": 5,
+  "portfolio_decision_timeframe": "1h",
+  "collector_scheduler_enabled": false,
+  "actual_scheduler_execution_verified": false,
+  "actual_incremental_append_verified": false,
+  "btc_scheduler_preserved": true,
+  "reason": "GATE_COLLECTOR_INSTALL, GATE_PUBLIC_DATA_COLLECTION, and GATE_COLLECTOR_SCHEDULER are not granted."
+}

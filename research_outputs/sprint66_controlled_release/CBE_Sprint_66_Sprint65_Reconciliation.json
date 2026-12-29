@@ -1,0 +1,145 @@
+{
+  "reconciliation_status": "RECONCILED_VERIFIED",
+  "draft_v2_actual_sha256": "cff54188f61628bd08e6973075595eadc0772539dfea7510d289eb7141404251",
+  "draft_v2_digest_length": 64,
+  "draft_v2_digest_length_valid": true,
+  "draft_v2_consistency": {
+    "file_bytes_sha256": "cff54188f61628bd08e6973075595eadc0772539dfea7510d289eb7141404251",
+    "protocol_api_sha256": "cff54188f61628bd08e6973075595eadc0772539dfea7510d289eb7141404251",
+    "artifact_manifest_sha256": "cff54188f61628bd08e6973075595eadc0772539dfea7510d289eb7141404251",
+    "dashboard_display_source": "/api/economic/v1/protocol -> protocol_sha256",
+    "all_match": true
+  },
+  "draft_v1_preserved_byte_for_byte": true,
+  "draft_v1_actual_sha256": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+  "policy_hash_manifest_files_count": 7,
+  "sprint65_manifest_sha256": "d8062ff941d9c675f7e98a979c122ebb3eeef6e7136b72f07bd028d81152620d",
+  "sprint65_manifest_matches_expected": true,
+  "sprint65_manifest_entries_verified": 29,
+  "sprint65_manifest_entries_expected": 29,
+  "sprint65_manifest_mismatches": [],
+  "sprint65_screenshots_verified_count": 8,
+  "sprint65_screenshots_verified": [
+    "screenshots/v17_desktop_1440x900_evidence.png",
+    "screenshots/v17_desktop_1440x900_overview.png",
+    "screenshots/v17_desktop_1440x900_performance.png",
+    "screenshots/v17_desktop_1440x900_portfolios.png",
+    "screenshots/v17_desktop_1440x900_protocol.png",
+    "screenshots/v17_desktop_1440x900_readiness.png",
+    "screenshots/v17_laptop_1280x800_overview.png",
+    "screenshots/v17_mobile_390x844_overview.png"
+  ],
+  "test_count_reconciliation": {
+    "sprint65_pytest_total_reported": 21,
+    "breakdown": {
+      "tests/test_sprint65_dashboard_v17.py": "3 grouped pytest functions executing all 25 synthetic integration scenarios (S65-01..S65-25)",
+      "tests/test_sprint64_independent_audit.py": "4 pytest functions",
+      "tests/test_sprint49_6_istanbul_timezone.py": "5 pytest functions",
+      "tests/test_freeze_v2.py": "9 pytest functions"
+    },
+    "scenarios_mapped_count": 25,
+    "mapping_status": "ALL_25_SCENARIOS_MAPPED_AND_EXECUTABLE",
+    "scenario_to_pytest_mapping": [
+      {
+        "scenario": "S65-01",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_01_to_05_api_definitions_null_fields_and_separation"
+      },
+      {
+        "scenario": "S65-02",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_01_to_05_api_definitions_null_fields_and_separation"
+      },
+      {
+        "scenario": "S65-03",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_01_to_05_api_definitions_null_fields_and_separation"
+      },
+      {
+        "scenario": "S65-04",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_01_to_05_api_definitions_null_fields_and_separation"
+      },
+      {
+        "scenario": "S65-05",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_01_to_05_api_definitions_null_fields_and_separation"
+      },
+      {
+        "scenario": "S65-06",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-07",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-08",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-09",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-10",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-11",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-12",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_06_to_12_event_store_decimal_atomicity_rollback_and_tamper"
+      },
+      {
+        "scenario": "S65-13",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-14",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-15",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-16",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-17",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-18",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-19",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-20",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-21",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-22",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-23",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-24",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      },
+      {
+        "scenario": "S65-25",
+        "pytest_node": "tests/test_sprint65_dashboard_v17.py::test_13_to_25_execution_v2_warmup_isolation_safety_and_deliverables"
+      }
+    ]
+  }
+}

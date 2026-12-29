@@ -1,0 +1,12 @@
+{
+  "status": "MULTI_ASSET_WARMUP_NOT_READY",
+  "portfolio_f_min_contiguous_1h_candles": 169,
+  "required_consecutive_hourly_returns": 168,
+  "proposed_max_initial_request_scope_candles": 336,
+  "btc_warmup_status": "NOT_EVALUATED_PENDING_MULTI_ASSET_GATE",
+  "eth_warmup_status": "NOT_ACQUIRED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+  "sol_warmup_status": "NOT_ACQUIRED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+  "bnb_warmup_status": "NOT_ACQUIRED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+  "common_warmup_calendar_status": "NOT_READY",
+  "multi_asset_warmup_ready": false
+}

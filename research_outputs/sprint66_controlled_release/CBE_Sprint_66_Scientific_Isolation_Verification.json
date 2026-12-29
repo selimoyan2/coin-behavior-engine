@@ -1,0 +1,16 @@
+{
+  "status": "TECHNICAL_CONTROLS_VERIFIED_GOVERNANCE_SIGNOFF_PENDING",
+  "governance_branch": "research/sprint53-1-formal-protocol-lock",
+  "governance_commit_sha": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+  "governance_commit_matches_expected": true,
+  "scientific_gates": {
+    "Gate_A": "2027-03-14T20:00:00Z",
+    "Gate_B": "2027-06-12T20:00:00Z",
+    "Gate_C": "2027-07-01T00:00:00Z"
+  },
+  "cross_protocol_policy": "OPTION_B_PARTIAL_OVERLAP_REQUIRES_ADDITIONAL_CONTROLS_AND_GOVERNANCE_SIGN_OFF",
+  "cross_protocol_governance_sign_off": "PENDING_OPERATOR_SIGN_OFF",
+  "protected_data_read_count": 0,
+  "locked_protocols_preserved": true,
+  "prospective_scientific_inference_executed": false
+}

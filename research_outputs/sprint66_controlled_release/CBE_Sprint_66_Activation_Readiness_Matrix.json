@@ -1,0 +1,134 @@
+{
+  "overall_status": "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
+  "gates_met": 3,
+  "gates_total": 14,
+  "gates_blocked": 11,
+  "gates": [
+    {
+      "id": "G01",
+      "name_tr": "Bağımsız Ekonomik Mimari Denetimi (Sprint 64)",
+      "previous_state": "PASSED_INTERNAL_AUDIT",
+      "current_state": "PASSED_INTERNAL_AUDIT",
+      "met": true,
+      "evidence_ref": "research_outputs/sprint66_controlled_release/CBE_Sprint_66_Predeployment_Validation.json",
+      "responsible_party": "ENGINEERING_COMPLETE"
+    },
+    {
+      "id": "G02",
+      "name_tr": "Portföy Politika SHA-256 Hash Bağlaması",
+      "previous_state": "VERIFIED_IN_DRAFT_V2",
+      "current_state": "VERIFIED_IN_DRAFT_V2",
+      "met": true,
+      "evidence_ref": "research_outputs/sprint66_controlled_release/CBE_Sprint_66_Predeployment_Validation.json",
+      "responsible_party": "ENGINEERING_COMPLETE"
+    },
+    {
+      "id": "G03",
+      "name_tr": "Gözlem Protokolü DRAFT_V2 Operatör Onayı",
+      "previous_state": "AWAITING_OPERATOR_APPROVAL",
+      "current_state": "AWAITING_OPERATOR_APPROVAL",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G04",
+      "name_tr": "Resmi Protokol Kilidi (Protocol Lock)",
+      "previous_state": "NOT_LOCKED",
+      "current_state": "NOT_LOCKED",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G05",
+      "name_tr": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni",
+      "previous_state": "COLLECTOR_NOT_AUTHORIZED",
+      "current_state": "COLLECTOR_NOT_AUTHORIZED",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G06",
+      "name_tr": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)",
+      "previous_state": "MULTI_ASSET_DATA_NOT_READY",
+      "current_state": "MULTI_ASSET_DATA_NOT_READY",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G07",
+      "name_tr": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)",
+      "previous_state": "PAPER_PORTFOLIO_WARMUP_NOT_READY",
+      "current_state": "PAPER_PORTFOLIO_WARMUP_NOT_READY",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G08",
+      "name_tr": "İleriye Dönük Yürütme Sözleşmesi V2 Onayı",
+      "previous_state": "DRAFT_REMEDIATION_AWAITING_APPROVAL",
+      "current_state": "DRAFT_REMEDIATION_AWAITING_APPROVAL",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G09",
+      "name_tr": "Yerel İşlemsel Olay Deposu (SQLite WAL) Doğrulaması",
+      "previous_state": "LOCAL_TRANSACTIONAL_STORE_VERIFIED",
+      "current_state": "LOCAL_TRANSACTIONAL_STORE_VERIFIED",
+      "met": true,
+      "evidence_ref": "research_outputs/sprint66_controlled_release/CBE_Sprint_66_Predeployment_Validation.json",
+      "responsible_party": "ENGINEERING_COMPLETE"
+    },
+    {
+      "id": "G10",
+      "name_tr": "Kalıcı Gözlem Saklama Altyapısı",
+      "previous_state": "APPLICATION_WRITE_ONCE_ONLY",
+      "current_state": "APPLICATION_WRITE_ONCE_ONLY",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G11",
+      "name_tr": "Çapraz Protokol Bilimsel İzolasyon Yönetişim Onayı (Seçenek B)",
+      "previous_state": "AWAITING_OPERATOR_GOVERNANCE_REVIEW",
+      "current_state": "AWAITING_OPERATOR_GOVERNANCE_REVIEW",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G12",
+      "name_tr": "Yönetişim Şifreli Dış Yedekleme (CBE_GOV_BACKUP_DEST/KEY)",
+      "previous_state": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+      "current_state": "BLOCKED_AWAITING_AUTHORIZED_DESTINATION_OR_KEY",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G13",
+      "name_tr": "Üretim Dağıtım Yetkisi",
+      "previous_state": "NOT_AUTHORIZED",
+      "current_state": "NOT_AUTHORIZED",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    },
+    {
+      "id": "G14",
+      "name_tr": "Sanal Portföy Gözlem Aktivasyon Yetkisi",
+      "previous_state": "NOT_AUTHORIZED",
+      "current_state": "NOT_AUTHORIZED",
+      "met": false,
+      "evidence_ref": "PENDING_OPERATOR_AUTHORIZATION_OR_EXTERNAL_DEPENDENCY",
+      "responsible_party": "OPERATOR_AND_GOVERNANCE"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "status": "MULTI_ASSET_OPERATIONAL_DATA_NOT_READY",
+  "collector_identity": "CBE-MULTI-ASSET-OPERATIONAL-COLLECTOR-0.1.0",
+  "collector_enabled": false,
+  "network_fetch_enabled": false,
+  "instruments": {
+    "BTCUSDT": {
+      "collector_installed": true,
+      "collector_authorized": true,
+      "collector_enabled": true,
+      "operational_data_status": "EXISTING_PRODUCTION_ARCHIVE_PRESERVED",
+      "warmup_status": "NOT_INSPECTED_FOR_PAPER_INIT"
+    },
+    "ETHUSDT": {
+      "collector_installed": false,
+      "collector_authorized": false,
+      "collector_enabled": false,
+      "operational_data_status": "NOT_COLLECTED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+      "warmup_status": "MULTI_ASSET_WARMUP_NOT_READY"
+    },
+    "SOLUSDT": {
+      "collector_installed": false,
+      "collector_authorized": false,
+      "collector_enabled": false,
+      "operational_data_status": "NOT_COLLECTED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+      "warmup_status": "MULTI_ASSET_WARMUP_NOT_READY"
+    },
+    "BNBUSDT": {
+      "collector_installed": false,
+      "collector_authorized": false,
+      "collector_enabled": false,
+      "operational_data_status": "NOT_COLLECTED_AWAITING_GATE_PUBLIC_DATA_COLLECTION",
+      "warmup_status": "MULTI_ASSET_WARMUP_NOT_READY"
+    }
+  }
+}

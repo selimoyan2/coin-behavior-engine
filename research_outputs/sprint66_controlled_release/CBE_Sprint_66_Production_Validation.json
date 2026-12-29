@@ -1,0 +1,7 @@
+{
+  "status": "NOT_EXECUTED_AWAITING_GATE_DEPLOY_V17",
+  "production_deployed": false,
+  "production_url": "https://coin.ozelweb.com.tr",
+  "production_main_sha": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "reason": "GATE_DEPLOY_V17 has not been explicitly granted by the operator."
+}

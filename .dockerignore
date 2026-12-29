@@ -22,3 +22,22 @@ htmlcov
 # Ignore large raw/derived parquets to keep image build lightning fast
 data/raw/*.parquet
 data/derived/*.parquet
+
+# Sprint 66 Release Scope Hardening: exclude tests, dev screenshots, synthetic DBs, secrets, and protected scientific data
+tests/
+research_outputs/*/screenshots/
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+.env
+.env.*
+data/prospective/
+data/lockbox/
+data/shadow_capture/
+data/shadow_v080/
+* (1).*
+
