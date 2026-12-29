@@ -1,0 +1,148 @@
+{
+  "api_local_readiness_snapshot": {
+    "automatic_activation_allowed": false,
+    "evidence_type": "OPERATIONAL_METADATA",
+    "gate_separation": {
+      "operator_deferred_requirements": 1,
+      "pending_approvals": 9,
+      "technically_verified_gates": 4
+    },
+    "gates": [
+      {
+        "id": "G01",
+        "met": true,
+        "name_tr": "Bağımsız Ekonomik Mimari Denetimi (Sprint 64)",
+        "status": "PASSED_INTERNAL_AUDIT"
+      },
+      {
+        "id": "G02",
+        "met": true,
+        "name_tr": "Portföy Politika SHA-256 Hash Bağlaması",
+        "status": "VERIFIED_IN_DRAFT_V2"
+      },
+      {
+        "id": "G03",
+        "met": false,
+        "name_tr": "Gözlem Protokolü DRAFT_V2 Operatör Onayı",
+        "status": "AWAITING_OPERATOR_APPROVAL"
+      },
+      {
+        "id": "G04",
+        "met": false,
+        "name_tr": "Resmi Protokol Kilidi (Protocol Lock)",
+        "status": "NOT_LOCKED"
+      },
+      {
+        "id": "G05",
+        "met": false,
+        "name_tr": "Çoklu Varlık Veri Toplayıcı Aktivasyon İzni",
+        "status": "COLLECTOR_NOT_AUTHORIZED"
+      },
+      {
+        "id": "G06",
+        "met": false,
+        "name_tr": "Operasyonel Çoklu Varlık Veri Hazırlığı (ETH/SOL/BNB)",
+        "status": "MULTI_ASSET_DATA_NOT_READY"
+      },
+      {
+        "id": "G07",
+        "met": false,
+        "name_tr": "Portföy F Nedensel Isınma Verisi (>=169 Saatlik Mum)",
+        "status": "PAPER_PORTFOLIO_WARMUP_NOT_READY"
+      },
+      {
+        "id": "G08",
+        "met": false,
+        "name_tr": "İleriye Dönük Yürütme Sözleşmesi V2 Onayı",
+        "status": "DRAFT_REMEDIATION_AWAITING_APPROVAL"
+      },
+      {
+        "id": "G09",
+        "met": true,
+        "name_tr": "Yerel İşlemsel Olay Deposu (SQLite WAL) Doğrulaması",
+        "status": "LOCAL_TRANSACTIONAL_STORE_VERIFIED"
+      },
+      {
+        "id": "G10",
+        "met": true,
+        "name_tr": "Yerel Veritabanı Kalıcılığı ve Muhasebe Bütünlüğü (G10_V3)",
+        "status": "LOCAL_DATABASE_PERSISTENCE_AND_ACCOUNTING_INTEGRITY_VERIFIED"
+      },
+      {
+        "id": "G11",
+        "met": false,
+        "name_tr": "Çapraz Protokol Bilimsel İzolasyon Yönetişim Onayı (Seçenek B)",
+        "status": "OPTION_B_FINAL_GOVERNANCE_APPROVAL_PENDING"
+      },
+      {
+        "id": "G12",
+        "met": false,
+        "name_tr": "Yedekleme Gereksinimi Operatör Tarafından Ertelendi (G12_V3)",
+        "status": "BACKUP_REQUIREMENT_DEFERRED_BY_OPERATOR"
+      },
+      {
+        "id": "G13",
+        "met": false,
+        "name_tr": "Üretim Dağıtım Yetkisi",
+        "status": "NOT_AUTHORIZED"
+      },
+      {
+        "id": "G14",
+        "met": false,
+        "name_tr": "Sanal Portföy Gözlem Aktivasyon Yetkisi",
+        "status": "NOT_AUTHORIZED"
+      }
+    ],
+    "option_b_visibility_policy": "OPERATIONAL_HEALTH_ONLY_ECONOMIC_PERFORMANCE_RESTRICTED",
+    "overall_status": "ACTIVATION_BLOCKED",
+    "scientific_gates": {
+      "Gate_A": "2027-03-14T20:00:00Z",
+      "Gate_B": "2027-06-12T20:00:00Z",
+      "Gate_C": "2027-07-01T00:00:00Z"
+    },
+    "storage_governance_mode": "LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED"
+  },
+  "gate_categories": {
+    "operator_deferred_count": 1,
+    "operator_deferred_requirements": [
+      "G12_V3 (BACKUP_REQUIREMENT_DEFERRED_BY_OPERATOR — NOT counted as technically passed)"
+    ],
+    "pending_activation_authorization": [
+      "G14 (Separate Paper Observation Activation Authorization)"
+    ],
+    "pending_approvals_count": 5,
+    "pending_governance_approvals": [
+      "G11 (Option B Final Governance Approval)"
+    ],
+    "pending_protocol_approvals": [
+      "G03 (DRAFT_V6 approval)",
+      "G04 (Formal Protocol Lock)",
+      "G08 (Final Execution Contract Approval)"
+    ],
+    "technically_verified_count": 8,
+    "technically_verified_gates": [
+      "G01",
+      "G02",
+      "G05",
+      "G06",
+      "G07",
+      "G09",
+      "G10_V3",
+      "G13_EXISTING_V17"
+    ]
+  },
+  "generated_at_utc": "2026-12-29T23:39:17Z",
+  "historical_14_gate_record_preserved": true,
+  "overall_status": "ACTIVATION_BLOCKED",
+  "remaining_essential_operator_decisions": [
+    "1. Final statistical contract (including H3: D vs C in fixed M=5 Holm-Bonferroni family)",
+    "2. Portfolio B failed initial acquisition policy",
+    "3. DRAFT_V6 content and LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED residual risk acceptance",
+    "4. Final execution contract approval",
+    "5. Option B governance approval",
+    "6. Formal protocol lock",
+    "7. Separate paper observation activation authorization"
+  ],
+  "sprint": "71.1",
+  "storage_governance_mode": "LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED"
+}

@@ -1,0 +1,15 @@
+{
+  "file_count": 7,
+  "files": {
+    "CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V6.json": "583337e0fea25e53a6f3db925e0b3a568a8160cde512a2b46c531adae9b66da9",
+    "CBE_Sprint_71_1_Final_Report.md": "01b5f9bcc3e74b865e5161bf2ec662019a6765b566f73766c1c85fdec2394d96",
+    "CBE_Sprint_71_1_Final_Statistical_Contract.json": "54e6219e3c3941e116621472cd4db4d7118f169790e07cc336282bfc2cbf4110",
+    "CBE_Sprint_71_1_Implementation_Binding_Manifest.json": "366ea01416fdb99dff7799aad97e385850be09ac479d8f9e310c8d8a0daee4c5",
+    "CBE_Sprint_71_1_Operator_Decision_Package_TR.md": "df3ef11979c7eaf307644bba68d15cfdd76f6f63501c48c7dd578fe76d7881fc",
+    "CBE_Sprint_71_1_Production_Acceptance.json": "f230899dcd8c979e27e35d6a1e1b6aca1832b47dc4f61cfd7f6d2d406c463c84",
+    "CBE_Sprint_71_1_Regression_And_Readiness.json": "00d2d62c9d7bfe023e5788e1397d90130e55320a15d6c7fbad5dd65dc3a71f7a"
+  },
+  "manifest_excludes_self": true,
+  "sprint": "71.1",
+  "total_deliverables_including_manifest": 8
+}

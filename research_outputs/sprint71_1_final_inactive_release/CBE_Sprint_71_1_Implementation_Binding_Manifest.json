@@ -1,0 +1,124 @@
+{
+  "base_implementation_commit": "af725a5ca0550d510b0c93bb5f63e7fbcc8f1254",
+  "bound_file_count": 16,
+  "branch": "release/sprint71-1-final-inactive-production",
+  "distinction_note": "Distinguishes canonical LF file content hash, Git blob SHA-1, last-modifying implementation commit, release branch commit, and live production runtime commit.",
+  "files": [
+    {
+      "file_content_lf_sha256": "71168b8722c413d47e42f1095f956bba310b41c4e259e397a08fe3730a25d7cf",
+      "git_blob_sha1": "f13c52682f26823de5e4987bd1606943a0b70a08",
+      "last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "path": "src/coin_behavior_engine/economic_engine/accounting.py",
+      "size_bytes_lf": 16089
+    },
+    {
+      "file_content_lf_sha256": "e7ac7f939a37218cad09922e99e9c149f18bc4d88f3d019a8a385a96452a7892",
+      "git_blob_sha1": "39f02c682b0adb39d5440c0681c0869d167881a7",
+      "last_modifying_commit": "da172e033713ae64a6bf9aa2f377ee5055d8b4c1",
+      "path": "src/coin_behavior_engine/economic_engine/multi_asset.py",
+      "size_bytes_lf": 30738
+    },
+    {
+      "file_content_lf_sha256": "5d25991016fe6a435722346255ca82d017465947cc4a5191a10a94ba423aadbc",
+      "git_blob_sha1": "d799c4f66b0299479f70a0c3c2f7c47d18e79943",
+      "last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "path": "src/coin_behavior_engine/economic_engine/strategies.py",
+      "size_bytes_lf": 10028
+    },
+    {
+      "file_content_lf_sha256": "9bb11c717d9f748c846333537b95bbc27ed3eaff9891a714a5eb2dd115c3d0f0",
+      "git_blob_sha1": "7cb56dfd3b7bf04a2b6bb386e551ba5954c9f1e5",
+      "last_modifying_commit": "79314890baf349815d7f38980815fda762d78bd3",
+      "path": "src/coin_behavior_engine/economic_engine/sprint59_strategies.py",
+      "size_bytes_lf": 29859
+    },
+    {
+      "file_content_lf_sha256": "a15971e583e070743be216bfc875162b871f0e8b6a4e433af0d6e57e5d47f9c2",
+      "git_blob_sha1": "158b96fec5bcc7a7552a43af5db44cb7d4557356",
+      "last_modifying_commit": "b7d766881173d0c379daef091d8338a39b46b555",
+      "path": "src/coin_behavior_engine/economic_engine/sprint62_runner.py",
+      "size_bytes_lf": 47289
+    },
+    {
+      "file_content_lf_sha256": "c697847360ca0c6da0872fc97f7cfe43fed3ee91c827c7b80effd63f28d56fe8",
+      "git_blob_sha1": "b450362b680e183885b9dc85306cd8be35401309",
+      "last_modifying_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+      "path": "src/coin_behavior_engine/economic_engine/contracts.py",
+      "size_bytes_lf": 4045
+    },
+    {
+      "file_content_lf_sha256": "4350edc8cd742489a506435c306f7cf4f837a7ef1af313d357696ab6477cd090",
+      "git_blob_sha1": "86d8b0aff19a6550ad5eafd35cad43fd2749d559",
+      "last_modifying_commit": "77bc15c9ca1b227b1d567ab2da7f24bfaaccb7eb",
+      "path": "src/coin_behavior_engine/economic_engine/paper_engine_v2.py",
+      "size_bytes_lf": 8447
+    },
+    {
+      "file_content_lf_sha256": "d9fd997e23ad6d07e856d90165a3dc4aee612182ecd20066fa11962d6e203ad1",
+      "git_blob_sha1": "bc8ab3a8be27ffcfbde310bf309026678e4876c5",
+      "last_modifying_commit": "77bc15c9ca1b227b1d567ab2da7f24bfaaccb7eb",
+      "path": "src/coin_behavior_engine/economic_engine/paper_event_store.py",
+      "size_bytes_lf": 14521
+    },
+    {
+      "file_content_lf_sha256": "43350b63b9447b011668256e43d5e8c213c487b57fa2b25cd2daf5356b3a102b",
+      "git_blob_sha1": "966805acefc42b952c6c5c518dad81d740e51620",
+      "last_modifying_commit": "174c5dc59a0a365a81e27b15675900ace640cfc9",
+      "path": "src/coin_behavior_engine/economic_engine/public_spot_quote_adapter.py",
+      "size_bytes_lf": 22086
+    },
+    {
+      "file_content_lf_sha256": "0ed20368ce68a79ec81fa052090ae5967c8ec96bb99f1e8d880cb93a1dfa9d20",
+      "git_blob_sha1": "4616487fac07f505cd4c86524e783da0102bb0f0",
+      "last_modifying_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+      "path": "src/coin_behavior_engine/economic_engine/timestamped_quote_adapter.py",
+      "size_bytes_lf": 33595
+    },
+    {
+      "file_content_lf_sha256": "b7e73e6865999745f9c9e183bc7737328c00a0ed707003669f9c5b76cac4f360",
+      "git_blob_sha1": "45dcb9100609857bb3c40ed9cd27020f0e89fdc0",
+      "last_modifying_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+      "path": "src/coin_behavior_engine/economic_engine/governance_storage_foundation.py",
+      "size_bytes_lf": 16533
+    },
+    {
+      "file_content_lf_sha256": "c6075acdbebfa81b203f174d47da1b286f8120715f2485f8983a0e97346c7c3d",
+      "git_blob_sha1": "97ad8cab384780f58990cfb356c3c38271605122",
+      "last_modifying_commit": "af725a5ca0550d510b0c93bb5f63e7fbcc8f1254",
+      "path": "src/coin_behavior_engine/economic_engine/local_persistence_governance.py",
+      "size_bytes_lf": 19139
+    },
+    {
+      "file_content_lf_sha256": "3f51890c8d92280f239647784605efef51659a3961dc4e16713b78e43cc02246",
+      "git_blob_sha1": "f7d4c2bf118ec209f49a5966cf4bdefb894587ba",
+      "last_modifying_commit": "af725a5ca0550d510b0c93bb5f63e7fbcc8f1254",
+      "path": "src/coin_behavior_engine/economic_engine/prospective_statistical_evaluator.py",
+      "size_bytes_lf": 15560
+    },
+    {
+      "file_content_lf_sha256": "6c6b25fd5f208154f6957bafccf5397a27e2e6eb3eeb07b8725e36206198200d",
+      "git_blob_sha1": "23ac5c90d05cc9390bf0894dde0e871d20c116c3",
+      "last_modifying_commit": "08ae8ffae9f9d50179aff4950fb976ee69582200",
+      "path": "src/coin_behavior_engine/economic_engine/operational_collector.py",
+      "size_bytes_lf": 20318
+    },
+    {
+      "file_content_lf_sha256": "121ce5742e770985f86273a24ea5adce3d92dba56e59593b93a828c16590a076",
+      "git_blob_sha1": "1f842fdc96dcc94170de8666b9f49052fcd17462",
+      "last_modifying_commit": "eb5690ef3066748bd7926e66a3754b5fdfe9d089",
+      "path": "src/coin_behavior_engine/economic_engine/multi_asset_collector_job.py",
+      "size_bytes_lf": 19296
+    },
+    {
+      "file_content_lf_sha256": "2473391799d9da895bda944926dc6905e4c92c68f6e2184a5bb20185e001dc5d",
+      "git_blob_sha1": "d27be0bac2c5832c45b954042315e48e74978c5c",
+      "last_modifying_commit": "af725a5ca0550d510b0c93bb5f63e7fbcc8f1254",
+      "path": "src/coin_behavior_engine/product/economic_api.py",
+      "size_bytes_lf": 29134
+    }
+  ],
+  "main_branch_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "manifest_identity": "CBE-SPRINT71.1-IMPLEMENTATION-BINDING-MANIFEST-V6",
+  "production_runtime_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "self_referential": false
+}

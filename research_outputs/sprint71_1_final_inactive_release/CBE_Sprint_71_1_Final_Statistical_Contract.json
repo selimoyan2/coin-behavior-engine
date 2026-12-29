@@ -1,0 +1,106 @@
+{
+  "approval_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+  "automatic_real_trading": false,
+  "automatic_strategy_promotion": false,
+  "comparison_family_size_fixed": 5,
+  "comparisons": [
+    {
+      "hypothesis_id": "H1_C_VS_B",
+      "portfolio_a": "PORTFOLIO_C_BALANCED_BTC",
+      "portfolio_b": "PORTFOLIO_B_BTC_CONTROL",
+      "status": "PREDECLARED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "hypothesis_id": "H2_D_VS_B",
+      "portfolio_a": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "portfolio_b": "PORTFOLIO_B_BTC_CONTROL",
+      "status": "PREDECLARED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "hypothesis_id": "H3_D_VS_C",
+      "portfolio_a": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "portfolio_b": "PORTFOLIO_C_BALANCED_BTC",
+      "status": "PROPOSED_ADDITION_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "hypothesis_id": "H4_E_VS_D",
+      "portfolio_a": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "portfolio_b": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "status": "PREDECLARED_PENDING_OPERATOR_APPROVAL"
+    },
+    {
+      "hypothesis_id": "H5_F_VS_C",
+      "portfolio_a": "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL",
+      "portfolio_b": "PORTFOLIO_C_BALANCED_BTC",
+      "status": "PREDECLARED_PENDING_OPERATOR_APPROVAL"
+    }
+  ],
+  "contract_identity": "CBE-PROSPECTIVE-FINAL-STATISTICAL-CONTRACT-V6",
+  "evaluator_identity": "CBE-PROSPECTIVE-STATISTICAL-EVALUATOR-0.1.0",
+  "exact_definitions": {
+    "bootstrap_treatment_of_calendar_gaps": "NEVER concatenate separated calendar intervals as contiguous. If interior calendar gaps prevent valid contiguous circular block bootstrap, classify affected comparison as INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE.",
+    "combined_sample_eligibility_thresholds": {
+      "max_missing_data_proportion": 0.15,
+      "min_common_paired_daily_returns": 120,
+      "min_observation_coverage": 0.8,
+      "min_valid_daily_valuations": 120,
+      "permitted_integrity_incidents": 0
+    },
+    "common_paired_timestamps": "Intersection of adjacent valid daily return timestamps for both compared portfolios.",
+    "confidence_interval_calculation": "Two-sided 95% percentile interval [2.5%, 97.5%] of paired circular block-bootstrap Sharpe differences (B=2000, L=7 days, seed=20261230).",
+    "daily_return_calculation": "r_t = (NAV_t - NAV_{t-1}) / NAV_{t-1} strictly on adjacent valid daily UTC valuations.",
+    "expected_calendar_observations": "180 daily UTC 00:00:00Z snapshots over fixed [start_utc, start_utc + 4320h) window.",
+    "failed_initial_allocation_handling": {
+      "acquisition_failed": true,
+      "affected_b_dependent_comparisons": [
+        "H1_C_VS_B",
+        "H2_D_VS_B"
+      ],
+      "affected_comparisons_classification": "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+      "observation_calendar_reset": false,
+      "periodic_btc_acquisition_introduced": false,
+      "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+      "preserved_unspent_cash_usdt": 10000.0,
+      "proposal_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+      "realized_portfolio_path_preserved": true,
+      "retry_outside_approved_window": false
+    },
+    "initial_and_terminal_valuation": "Initial valuation at t0_utc (planned 10,000 simulated USDT per portfolio); terminal valuation at t0_utc + 4320h.",
+    "missing_observation_denominator": "180 expected daily calendar observations.",
+    "null_centered_significance_calculation": "Two-sided bootstrap p-value computed from null-centered replicates d_b* = d_b - obs_diff: P(|d_b*| >= |obs_diff|).",
+    "outcome_taxonomy": [
+      "STATISTICALLY_AND_PRACTICALLY_SUPPORTED",
+      "STATISTICALLY_SUPPORTED_PRACTICALLY_INSUFFICIENT",
+      "DESCRIPTIVE_ADVANTAGE_WITHOUT_STATISTICAL_SUPPORT",
+      "NO_DEMONSTRATED_INCREMENTAL_ADVANTAGE",
+      "EVIDENCE_OF_COMPARATIVE_DISADVANTAGE",
+      "INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE",
+      "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+      "INTEGRITY_REVIEW_REQUIRED",
+      "PROTOCOL_DEVIATION"
+    ],
+    "zero_volatility_handling": "If sample daily return volatility <= 1e-12 (e.g., Portfolio A cash control), Sharpe is null (UNDEFINED_ZERO_VOLATILITY)."
+  },
+  "parameters": {
+    "alpha": 0.05,
+    "alternative_hypothesis": "TWO_SIDED",
+    "annualization_days": 365,
+    "approval_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+    "block_length_days": 7,
+    "bootstrap_method": "PAIRED_CIRCULAR_BLOCK_BOOTSTRAP",
+    "bootstrap_replications": 2000,
+    "confidence_level": 0.95,
+    "max_missing_data_proportion": 0.15,
+    "max_permitted_integrity_incidents": 0,
+    "min_common_paired_daily_returns": 120,
+    "min_observation_coverage": 0.8,
+    "min_valid_daily_valuations": 120,
+    "multiplicity_correction": "HOLM_BONFERRONI",
+    "practical_sharpe_diff_threshold": 0.15,
+    "primary_test_statistic": "PAIRED_ANNUALIZED_SHARPE_DIFFERENCE",
+    "random_seed": 20261230,
+    "return_sampling_frequency": "DAILY_UTC_00_00_TO_00_00",
+    "risk_free_rate_annual": 0.0
+  },
+  "silent_family_shrinkage_prohibited": true
+}

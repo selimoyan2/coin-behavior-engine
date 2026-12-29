@@ -1,0 +1,27 @@
+{
+  "audited_at_utc": "2026-12-29T23:39:17Z",
+  "candidate_base_commit": "af725a5ca0550d510b0c93bb5f63e7fbcc8f1254",
+  "candidate_branch": "release/sprint71-1-final-inactive-production",
+  "current_production_runtime_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "expected_production_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "live_operational_data_metadata": {
+    "backup_scheduler_enabled": false,
+    "balances_initialized": false,
+    "checkpoint_scheduler_enabled": false,
+    "common_contiguous_closed_1h_candles": 341,
+    "min_required_for_portfolio_f": 169,
+    "observation_active": false,
+    "real_trading_enabled": false,
+    "warmup_ready": true,
+    "warmup_status": "MULTI_ASSET_OPERATIONAL_WARMUP_READY"
+  },
+  "production_audit_elapsed_sec": 0.861,
+  "production_deployment_authorized": false,
+  "production_deployment_performed": false,
+  "production_unchanged": true,
+  "production_url": "https://coin.ozelweb.com.tr",
+  "reason": "Section 03 & Section 16 require explicit operator deployment authorization before any main merge or Coolify deployment. All local work is complete and verified; awaiting single operator deployment approval.",
+  "release_gate_status": "STOP_AT_RELEASE_CANDIDATE_READY",
+  "rollback_target_if_future_deploy_authorized": "8105a936274663c427f7f29005c19929e66c0ec5",
+  "sprint": "71.1"
+}

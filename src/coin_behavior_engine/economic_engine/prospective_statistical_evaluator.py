@@ -27,6 +27,36 @@ PRIMARY_COMPARISONS: Tuple[Tuple[str, str, str], ...] = (
     ("H_F_VS_C", "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL", "PORTFOLIO_C_BALANCED_BTC"),
 )
 
+# Sprint 71.1 proposed five-comparison family (H3: D vs C pending final operator approval;
+# all 5 belong to the same fixed multiplicity correction family M=5)
+PRIMARY_COMPARISONS_V6: Tuple[Tuple[str, str, str], ...] = (
+    ("H1_C_VS_B", "PORTFOLIO_C_BALANCED_BTC", "PORTFOLIO_B_BTC_CONTROL"),
+    ("H2_D_VS_B", "PORTFOLIO_D_HIGHER_BTC_EXPOSURE", "PORTFOLIO_B_BTC_CONTROL"),
+    ("H3_D_VS_C", "PORTFOLIO_D_HIGHER_BTC_EXPOSURE", "PORTFOLIO_C_BALANCED_BTC"),
+    ("H4_E_VS_D", "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET", "PORTFOLIO_D_HIGHER_BTC_EXPOSURE"),
+    ("H5_F_VS_C", "PORTFOLIO_F_CONSERVATIVE_INVERSE_VOL", "PORTFOLIO_C_BALANCED_BTC"),
+)
+
+
+def evaluate_portfolio_b_failed_initial_acquisition(
+    *,
+    initial_capital_usdt: float = 10000.0,
+    acquisition_failed_after_retry_budget: bool = True,
+) -> Dict[str, Any]:
+    """Sprint 71.1 Section 09 proposed policy for Portfolio B failed initial BTC acquisition."""
+    return {
+        "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+        "proposal_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+        "acquisition_failed": acquisition_failed_after_retry_budget,
+        "preserved_unspent_cash_usdt": initial_capital_usdt if acquisition_failed_after_retry_budget else 0.0,
+        "retry_outside_approved_window": False,
+        "periodic_btc_acquisition_introduced": False,
+        "observation_calendar_reset": False,
+        "realized_portfolio_path_preserved": True,
+        "affected_b_dependent_comparisons": ["H1_C_VS_B", "H2_D_VS_B"],
+        "affected_comparisons_classification": "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+    }
+
 PROPOSED_STATISTICAL_PARAMS = {
     "return_sampling_frequency": "DAILY_UTC_00_00_TO_00_00",
     "annualization_days": 365,
@@ -222,6 +252,8 @@ def evaluate_prospective_campaign(
     option_b_release_allowed: bool = False,
     synthetic_test_mode: bool = False,
     replications: int = 500,
+    use_v6_five_comparison_family: bool = False,
+    portfolio_b_initial_acquisition_failed: bool = False,
 ) -> Dict[str, Any]:
     """Run final evaluation with strict fail-closed access control."""
     if not synthetic_test_mode:
@@ -235,32 +267,67 @@ def evaluate_prospective_campaign(
         return {"overall_classification": "INTEGRITY_REVIEW_REQUIRED", "integrity_incidents": integrity_incidents}
 
     descriptives = {pid: compute_portfolio_descriptive_metrics(series) for pid, series in nav_by_portfolio.items()}
+    comparisons_spec = PRIMARY_COMPARISONS_V6 if use_v6_five_comparison_family else PRIMARY_COMPARISONS
+    fixed_family_size = len(comparisons_spec)
 
-    # Build paired daily returns on common adjacent valid days for each primary comparison
+    # Build paired daily returns on common adjacent valid days without silently concatenating gaps
     raw_comps: List[Dict[str, Any]] = []
-    for hid, p1, p2 in PRIMARY_COMPARISONS:
+    for hid, p1, p2 in comparisons_spec:
+        if portfolio_b_initial_acquisition_failed and ("PORTFOLIO_B_BTC_CONTROL" in (p1, p2)):
+            raw_comps.append({
+                "hypothesis_id": hid,
+                "portfolio_a": p1,
+                "portfolio_b": p2,
+                "eligible": False,
+                "classification": "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+                "reason": "PORTFOLIO_B_INITIAL_ACQUISITION_FAILED",
+                "family_size_preserved": fixed_family_size,
+            })
+            continue
+
         s1 = nav_by_portfolio.get(p1, [])
         s2 = nav_by_portfolio.get(p2, [])
         m = min(len(s1), len(s2))
         r1: List[float] = []
         r2: List[float] = []
+        valid_indices: List[int] = []
         for i in range(1, m):
             if None not in (s1[i - 1], s1[i], s2[i - 1], s2[i]) and s1[i - 1] > 0 and s2[i - 1] > 0:
                 r1.append((s1[i] - s1[i - 1]) / s1[i - 1])
                 r2.append((s2[i] - s2[i - 1]) / s2[i - 1])
+                valid_indices.append(i)
+
+        # Detect interior calendar gaps (do not concatenate separated intervals as contiguous!)
+        has_interior_calendar_gap = any(
+            (valid_indices[j] - valid_indices[j - 1]) > 1 for j in range(1, len(valid_indices))
+        )
+        if use_v6_five_comparison_family and has_interior_calendar_gap:
+            raw_comps.append({
+                "hypothesis_id": hid,
+                "portfolio_a": p1,
+                "portfolio_b": p2,
+                "eligible": False,
+                "n_paired_returns": len(r1),
+                "classification": "INCONCLUSIVE_INSUFFICIENT_OBSERVATION_EVIDENCE",
+                "reason": "CALENDAR_GAPS_PREVENT_CONTIGUOUS_CIRCULAR_BLOCK_BOOTSTRAP",
+                "family_size_preserved": fixed_family_size,
+            })
+            continue
+
         res = paired_circular_block_bootstrap_sharpe_diff(r1, r2, replications=replications)
         res["hypothesis_id"] = hid
         res["portfolio_a"] = p1
         res["portfolio_b"] = p2
+        res["family_size_preserved"] = fixed_family_size
         raw_comps.append(res)
 
-    # Holm-Bonferroni adjustment across eligible primary comparisons
+    # Holm-Bonferroni adjustment using FIXED predeclared family size M (never silently shrink family!)
     elig = [c for c in raw_comps if c.get("eligible")]
     elig_sorted = sorted(elig, key=lambda c: c["raw_p_value"])
-    k = len(elig_sorted)
+    m_family = fixed_family_size if use_v6_five_comparison_family else len(elig_sorted)
     running_max = 0.0
     for rank, c in enumerate(elig_sorted):
-        adj = min(1.0, c["raw_p_value"] * (k - rank))
+        adj = min(1.0, c["raw_p_value"] * max(m_family - rank, 1))
         running_max = max(running_max, adj)
         c["holm_adjusted_p_value"] = round(running_max, 6)
         diff = c["observed_sharpe_diff"]
@@ -280,6 +347,7 @@ def evaluate_prospective_campaign(
     return {
         "evaluator_identity": STATISTICAL_EVALUATOR_IDENTITY,
         "synthetic_test_mode": synthetic_test_mode,
+        "comparison_family_size": fixed_family_size,
         "descriptives": descriptives,
         "primary_comparisons": raw_comps,
         "automatic_strategy_promotion": False,
