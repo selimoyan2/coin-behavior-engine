@@ -1,0 +1,53 @@
+{
+  "overall_status": "ALL_15_MULTI_ASSET_SYNTHETIC_SCENARIOS_PASSED",
+  "scenarios_passed": 15,
+  "scenarios_total": 15,
+  "scenarios": {
+    "A_INITIAL_MULTI_ASSET_ALLOCATION": {
+      "passed": true
+    },
+    "B_SIMULTANEOUS_SELLS_BEFORE_BUYS": {
+      "passed": true
+    },
+    "C_INSUFFICIENT_CASH_REJECTION": {
+      "passed": true
+    },
+    "D_PARTIAL_LIQUIDATION": {
+      "passed": true
+    },
+    "E_MULTIPLE_COST_BASIS_ENTRIES": {
+      "passed": true
+    },
+    "F_TRANSACTION_COST_RECONCILIATION": {
+      "passed": true
+    },
+    "G_MISSING_EXECUTABLE_PRICE_CANCEL": {
+      "passed": true
+    },
+    "H_UNAVAILABLE_VALUATION_NO_FABRICATION": {
+      "passed": true
+    },
+    "I_QUANTITY_ROUNDING_CONSERVATION": {
+      "passed": true
+    },
+    "J_COMPLETE_TERMINAL_LIQUIDATION": {
+      "passed": true
+    },
+    "K_RESTART_LEDGER_RECONSTRUCTION": {
+      "passed": true
+    },
+    "L_CROSS_ASSET_BALANCE_CONSERVATION": {
+      "passed": true,
+      "balance_diff": "0E-8"
+    },
+    "M_ZERO_COST_REFERENCE": {
+      "passed": true
+    },
+    "N_NO_NEGATIVE_CASH_AND_INFEASIBLE_GUARD": {
+      "passed": true
+    },
+    "O_REAL_EXECUTION_PROHIBITION": {
+      "passed": true
+    }
+  }
+}

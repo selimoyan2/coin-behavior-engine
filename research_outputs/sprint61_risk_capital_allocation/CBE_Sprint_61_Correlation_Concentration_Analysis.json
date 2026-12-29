@@ -1,0 +1,338 @@
+{
+  "daily_correlation_matrix_2022_2026": {
+    "BNBUSDT": {
+      "BNBUSDT": 1.0,
+      "BTCUSDT": 0.7317,
+      "ETHUSDT": 0.739,
+      "SOLUSDT": 0.6831
+    },
+    "BTCUSDT": {
+      "BNBUSDT": 0.7317,
+      "BTCUSDT": 1.0,
+      "ETHUSDT": 0.8475,
+      "SOLUSDT": 0.7548
+    },
+    "ETHUSDT": {
+      "BNBUSDT": 0.739,
+      "BTCUSDT": 0.8475,
+      "ETHUSDT": 1.0,
+      "SOLUSDT": 0.7562
+    },
+    "SOLUSDT": {
+      "BNBUSDT": 0.6831,
+      "BTCUSDT": 0.7548,
+      "ETHUSDT": 0.7562,
+      "SOLUSDT": 1.0
+    }
+  },
+  "mean_pairwise_correlation": 0.7521,
+  "annualized_volatilities_pct": {
+    "BNBUSDT": 55.97,
+    "BTCUSDT": 50.41,
+    "ETHUSDT": 68.28,
+    "SOLUSDT": 93.06
+  },
+  "diversification_limitation_note": "Mean pairwise daily correlation is 0.7521 (high crypto co-movement); multi-asset holding does NOT eliminate systemic market drawdowns.",
+  "statistical_comparison_full_history_vs_P0": {
+    "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+      "n_days": 1772,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.068534,
+      "ci95_ann_return_diff": [
+        -0.170957,
+        0.320176
+      ],
+      "raw_p_return_diff": 0.57771,
+      "obs_sharpe_diff": -0.0463,
+      "ci95_sharpe_diff": [
+        -0.4432,
+        0.338
+      ],
+      "raw_p_sharpe_diff": 0.81709,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+      "n_days": 1772,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.012538,
+      "ci95_ann_return_diff": [
+        -0.178645,
+        0.217964
+      ],
+      "raw_p_return_diff": 0.92154,
+      "obs_sharpe_diff": -0.1469,
+      "ci95_sharpe_diff": [
+        -0.5113,
+        0.2031
+      ],
+      "raw_p_sharpe_diff": 0.3958,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P3_MULTI_ASSET_RISK_BUDGET": {
+      "n_days": 1772,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.024424,
+      "ci95_ann_return_diff": [
+        -0.182129,
+        0.238183
+      ],
+      "raw_p_return_diff": 0.8066,
+      "obs_sharpe_diff": -0.119,
+      "ci95_sharpe_diff": [
+        -0.4638,
+        0.2544
+      ],
+      "raw_p_sharpe_diff": 0.52174,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+      "n_days": 1772,
+      "block_len_days": 10,
+      "obs_ann_return_diff": -0.001073,
+      "ci95_ann_return_diff": [
+        -0.096612,
+        0.095239
+      ],
+      "raw_p_return_diff": 0.98701,
+      "obs_sharpe_diff": -0.0265,
+      "ci95_sharpe_diff": [
+        -0.3832,
+        0.339
+      ],
+      "raw_p_sharpe_diff": 0.89905,
+      "holm_p_sharpe_diff": 1.0
+    }
+  },
+  "statistical_comparison_assessment_vs_P0": {
+    "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+      "n_days": 137,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.015244,
+      "ci95_ann_return_diff": [
+        -0.548642,
+        0.721158
+      ],
+      "raw_p_return_diff": 0.96002,
+      "obs_sharpe_diff": -0.3327,
+      "ci95_sharpe_diff": [
+        -1.1945,
+        0.6317
+      ],
+      "raw_p_sharpe_diff": 0.44728,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+      "n_days": 137,
+      "block_len_days": 10,
+      "obs_ann_return_diff": -0.007617,
+      "ci95_ann_return_diff": [
+        -0.461642,
+        0.536934
+      ],
+      "raw_p_return_diff": 0.97601,
+      "obs_sharpe_diff": -0.3493,
+      "ci95_sharpe_diff": [
+        -1.0924,
+        0.7188
+      ],
+      "raw_p_sharpe_diff": 0.44978,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P3_MULTI_ASSET_RISK_BUDGET": {
+      "n_days": 137,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.037845,
+      "ci95_ann_return_diff": [
+        -0.402104,
+        0.565708
+      ],
+      "raw_p_return_diff": 0.87306,
+      "obs_sharpe_diff": -0.2094,
+      "ci95_sharpe_diff": [
+        -0.933,
+        0.7667
+      ],
+      "raw_p_sharpe_diff": 0.63318,
+      "holm_p_sharpe_diff": 1.0
+    },
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+      "n_days": 137,
+      "block_len_days": 10,
+      "obs_ann_return_diff": 0.011922,
+      "ci95_ann_return_diff": [
+        -0.156799,
+        0.179618
+      ],
+      "raw_p_return_diff": 0.88706,
+      "obs_sharpe_diff": -0.0028,
+      "ci95_sharpe_diff": [
+        -0.8299,
+        0.7911
+      ],
+      "raw_p_sharpe_diff": 0.995,
+      "holm_p_sharpe_diff": 1.0
+    }
+  },
+  "calendar_subperiods_base_cost": {
+    "2022": {
+      "B1_BUY_AND_HOLD": {
+        "net_return_pct": -60.66,
+        "max_drawdown_pct": -67.38,
+        "sharpe": -1.1504
+      },
+      "P0_BTC_CASH_REFERENCE": {
+        "net_return_pct": -34.92,
+        "max_drawdown_pct": -40.83,
+        "sharpe": -1.2341
+      },
+      "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+        "net_return_pct": -59.39,
+        "max_drawdown_pct": -62.7,
+        "sharpe": -1.1549
+      },
+      "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+        "net_return_pct": -55.53,
+        "max_drawdown_pct": -58.74,
+        "sharpe": -1.1055
+      },
+      "P3_MULTI_ASSET_RISK_BUDGET": {
+        "net_return_pct": -54.87,
+        "max_drawdown_pct": -58.33,
+        "sharpe": -1.0627
+      },
+      "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+        "net_return_pct": -33.03,
+        "max_drawdown_pct": -36.02,
+        "sharpe": -0.9936
+      }
+    },
+    "2023": {
+      "B1_BUY_AND_HOLD": {
+        "net_return_pct": 155.42,
+        "max_drawdown_pct": -21.74,
+        "sharpe": 2.3421
+      },
+      "P0_BTC_CASH_REFERENCE": {
+        "net_return_pct": 64.6,
+        "max_drawdown_pct": -11.89,
+        "sharpe": 2.3013
+      },
+      "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+        "net_return_pct": 159.72,
+        "max_drawdown_pct": -22.76,
+        "sharpe": 2.634
+      },
+      "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+        "net_return_pct": 90.69,
+        "max_drawdown_pct": -25.04,
+        "sharpe": 1.9941
+      },
+      "P3_MULTI_ASSET_RISK_BUDGET": {
+        "net_return_pct": 98.29,
+        "max_drawdown_pct": -24.2,
+        "sharpe": 2.1063
+      },
+      "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+        "net_return_pct": 61.12,
+        "max_drawdown_pct": -15.21,
+        "sharpe": 2.2351
+      }
+    },
+    "2024": {
+      "B1_BUY_AND_HOLD": {
+        "net_return_pct": 119.98,
+        "max_drawdown_pct": -32.31,
+        "sharpe": 1.6797
+      },
+      "P0_BTC_CASH_REFERENCE": {
+        "net_return_pct": 55.25,
+        "max_drawdown_pct": -15.84,
+        "sharpe": 1.7167
+      },
+      "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+        "net_return_pct": 78.59,
+        "max_drawdown_pct": -31.36,
+        "sharpe": 1.4279
+      },
+      "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+        "net_return_pct": 80.52,
+        "max_drawdown_pct": -31.0,
+        "sharpe": 1.5481
+      },
+      "P3_MULTI_ASSET_RISK_BUDGET": {
+        "net_return_pct": 79.73,
+        "max_drawdown_pct": -31.08,
+        "sharpe": 1.5248
+      },
+      "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+        "net_return_pct": 42.88,
+        "max_drawdown_pct": -18.53,
+        "sharpe": 1.488
+      }
+    },
+    "2025": {
+      "B1_BUY_AND_HOLD": {
+        "net_return_pct": -7.29,
+        "max_drawdown_pct": -34.76,
+        "sharpe": 0.0247
+      },
+      "P0_BTC_CASH_REFERENCE": {
+        "net_return_pct": -1.29,
+        "max_drawdown_pct": -18.53,
+        "sharpe": 0.039
+      },
+      "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+        "net_return_pct": -0.62,
+        "max_drawdown_pct": -38.76,
+        "sharpe": 0.2063
+      },
+      "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+        "net_return_pct": -2.14,
+        "max_drawdown_pct": -36.19,
+        "sharpe": 0.148
+      },
+      "P3_MULTI_ASSET_RISK_BUDGET": {
+        "net_return_pct": -4.9,
+        "max_drawdown_pct": -35.4,
+        "sharpe": 0.0761
+      },
+      "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+        "net_return_pct": 4.56,
+        "max_drawdown_pct": -22.07,
+        "sharpe": 0.3041
+      }
+    },
+    "2026_YTD_NOV15": {
+      "B1_BUY_AND_HOLD": {
+        "net_return_pct": -26.13,
+        "max_drawdown_pct": -40.31,
+        "sharpe": -0.5702
+      },
+      "P0_BTC_CASH_REFERENCE": {
+        "net_return_pct": -12.03,
+        "max_drawdown_pct": -21.97,
+        "sharpe": -0.5802
+      },
+      "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+        "net_return_pct": -25.31,
+        "max_drawdown_pct": -39.8,
+        "sharpe": -0.695
+      },
+      "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+        "net_return_pct": -26.38,
+        "max_drawdown_pct": -39.79,
+        "sharpe": -0.7466
+      },
+      "P3_MULTI_ASSET_RISK_BUDGET": {
+        "net_return_pct": -27.39,
+        "max_drawdown_pct": -39.46,
+        "sharpe": -0.8069
+      },
+      "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+        "net_return_pct": -14.79,
+        "max_drawdown_pct": -25.12,
+        "sharpe": -0.7639
+      }
+    }
+  }
+}

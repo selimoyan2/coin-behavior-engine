@@ -1,0 +1,24 @@
+{
+  "contract_id": "CBE_DASHBOARD_CONTRACT_TR_MULTI_ASSET_PORTFOLIO_V1",
+  "implemented_in_dashboard": false,
+  "production_deployment": "STRICTLY_NOT_DEPLOYED",
+  "section_title_tr": "CBE Çoklu Varlık Risk ve Sermaye Dağılımı (Çevrimdışı Simülasyon)",
+  "fields": [
+    "toplam_sanal_sermaye",
+    "portfoy_degeri",
+    "btc_dagilimi",
+    "eth_dagilimi",
+    "sol_dagilimi",
+    "bnb_dagilimi",
+    "usdt_rezervi",
+    "hedef_ve_gerceklesen_agirliklar",
+    "portfoy_riski",
+    "korelasyon_matrisi",
+    "toplam_islem_maliyetleri",
+    "dengeleme_karari",
+    "dengeleme_gerekcesi",
+    "tarihsel_performans",
+    "referans_karsilastirmasi",
+    "bilimsel_kanit_siniflandirmasi"
+  ]
+}

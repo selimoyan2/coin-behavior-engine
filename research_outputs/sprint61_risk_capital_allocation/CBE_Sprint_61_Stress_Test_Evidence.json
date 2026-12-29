@@ -1,0 +1,67 @@
+{
+  "overall_status": "ALL_8_SYNTHETIC_STRESS_TESTS_PASSED",
+  "disclaimer": "Synthetic stress scenarios only; NOT historical probabilities or real-world safety guarantees.",
+  "scenarios": {
+    "S1_ALL_RISKY_ASSETS_DECLINE_40PCT": {
+      "synthetic_only": true,
+      "marked_equity_after_crash": "6792.80839140",
+      "liquidation_equity_after_crash": "6785.62157522",
+      "cash_reserve_preserved_usdt": "2000.00000100",
+      "passed": true
+    },
+    "S2_SINGLE_ASSET_CRASH_60PCT": {
+      "synthetic_only": true,
+      "marked_equity_after_single_crash": "8789.81188740",
+      "drawdown_bounded_by_20pct_weight": true,
+      "passed": true
+    },
+    "S3_CORRELATIONS_APPROACH_ONE": {
+      "synthetic_only": true,
+      "erc_status": "FEASIBLE",
+      "erc_weights": {
+        "BNBUSDT": 0.2,
+        "BTCUSDT": 0.2,
+        "ETHUSDT": 0.2,
+        "SOLUSDT": 0.2
+      },
+      "passed": true
+    },
+    "S4_SHARP_VOLATILITY_SPIKE": {
+      "synthetic_only": true,
+      "weights": {
+        "BNBUSDT": 0.225,
+        "BTCUSDT": 0.3,
+        "ETHUSDT": 0.2,
+        "SOLUSDT": 0.075
+      },
+      "max_weight_respected": true,
+      "sol_deweighted": true,
+      "passed": true
+    },
+    "S5_TEMPORARILY_NON_EXECUTABLE_ASSET": {
+      "synthetic_only": true,
+      "cancelled_count": 1,
+      "eth_qty": "0",
+      "passed": true
+    },
+    "S6_REBALANCE_COST_INCREASE": {
+      "synthetic_only": true,
+      "base_total_cost": "11.98601500",
+      "stress_total_cost": "31.90425536",
+      "passed": true
+    },
+    "S7_WEIGHT_DRIFT_REBALANCE": {
+      "synthetic_only": true,
+      "btc_weight_before": "0.3548",
+      "btc_weight_after": "0.2",
+      "passed": true
+    },
+    "S8_QUOTE_CURRENCY_VALUATION_UNCERTAINTY": {
+      "synthetic_only": true,
+      "usdt_is_risk_free": false,
+      "depeg_5pct_sensitivity_on_20pct_reserve_portfolio_impact_pct": -1.0,
+      "depeg_5pct_sensitivity_on_50pct_reserve_portfolio_impact_pct": -2.5,
+      "passed": true
+    }
+  }
+}

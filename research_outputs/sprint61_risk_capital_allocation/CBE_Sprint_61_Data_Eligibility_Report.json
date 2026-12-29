@@ -1,0 +1,24 @@
+{
+  "eligible_assets": [
+    "BNBUSDT",
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT"
+  ],
+  "excluded_assets": [],
+  "common_calendar": {
+    "total_common_timestamps": 42717,
+    "first_utc": "2022-01-01T00:00:00Z",
+    "last_utc": "2026-11-15T21:00:00Z",
+    "missing_observations_by_asset": {
+      "BNBUSDT": 0,
+      "BTCUSDT": 0,
+      "ETHUSDT": 0,
+      "SOLUSDT": 0
+    },
+    "synthetic_gap_repair": false,
+    "duplicate_timestamps": 0
+  },
+  "max_real_timestamp_accessed": "2026-11-15T21:00:00Z",
+  "protected_data_read_count": 0
+}

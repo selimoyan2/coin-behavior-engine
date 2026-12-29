@@ -1,0 +1,16 @@
+{
+  "engine_identity": "CBE-MULTI-ASSET-PORTFOLIO-0.1.0-RESEARCH",
+  "simulation_only": true,
+  "real_trading_enabled": false,
+  "live_model_inference_enabled": false,
+  "production_approved": false,
+  "reproducibility_bit_identical": true,
+  "reproducibility_hash": "aab2793cb365933d760f00775c041c5dcfb0bcb1a470b7072fd4eaf5c88e21d6",
+  "execution_order": "SELLS_BEFORE_BUYS_DETERMINISTIC_ALPHABETICAL",
+  "valuation_price_states": [
+    "VALUATION_PRICE",
+    "EXECUTABLE_PRICE",
+    "STALE_MARK",
+    "UNAVAILABLE_MARK"
+  ]
+}

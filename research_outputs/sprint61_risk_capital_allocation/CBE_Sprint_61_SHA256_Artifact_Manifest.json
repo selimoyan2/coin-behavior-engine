@@ -1,0 +1,28 @@
+{
+  "sprint": "MASTER_SPRINT_61",
+  "engine_identity": "CBE-MULTI-ASSET-PORTFOLIO-0.1.0-RESEARCH",
+  "generated_at_utc": "2026-12-29T11:44:29Z",
+  "file_count": 20,
+  "files": {
+    "CBE_Sprint_61_Accounting_Validation.json": "a6cdc65f1914039a734c5b5eceba5152b8a77046659bde745c010a7124236215",
+    "CBE_Sprint_61_Capital_Allocation_Protocol.json": "628ff63f8aa1c10cb262b269cbbf8c7163e78d5ac1610fe13c7cba1cc8492807",
+    "CBE_Sprint_61_Correlation_Concentration_Analysis.json": "206079e135c425c9aa060b7acb462105e8fd74e94e650783c3c116467d64612e",
+    "CBE_Sprint_61_Dashboard_Contract_TR.json": "fd9f72c92732c2c334947b2f1aa16ef0f844a22606395d9475bbb72f7adb4874",
+    "CBE_Sprint_61_Data_Eligibility_Report.json": "dc27a89a6235a68c5a90d0834794349383a4ee5bd2d205bf43f1e9b78f6249f1",
+    "CBE_Sprint_61_Execution_Cost_Analysis.json": "c8dbccdae30858f03ec5eef0a869451a6df9704d15c9d2adee3578738c0966bc",
+    "CBE_Sprint_61_Future_Data_Acquisition_Proposal.md": "1c52b0a4d30ef02d91fbde13032a1da82495f120da19e7aa46fd06892242f374",
+    "CBE_Sprint_61_Future_Research_Recommendation.md": "c6dcb4e19a5f8320ecf70f439ed7d27cb707278edb89b474c8327f48991304f0",
+    "CBE_Sprint_61_Multi_Asset_Data_Inventory.json": "2c84790a09b8458c4bac0fef539eb971b0868451eb4cfeffa275c9a389b5849c",
+    "CBE_Sprint_61_Portfolio_Comparison.csv": "17855571c1aaccffc260ec2c6e2cb3b330602946b0fca6cd1e5574ce28e1281c",
+    "CBE_Sprint_61_Portfolio_Engine_Contract.json": "3e939459811c7b461d1bd41ab0fd9f1e082bc12b6b3b84cea17dde9775bd04db",
+    "CBE_Sprint_61_Portfolio_Policy_Registry.json": "b154627903b1601d28262aecb8d514243c9d2a085b852721824d7dd7ec932cd8",
+    "CBE_Sprint_61_Research_Report.md": "29145e84b693753f89d604d9152d8a20e1186baadbda7399fbe99327df2658f8",
+    "CBE_Sprint_61_Risk_Allocation_Contract.json": "c963c0b1b42a3cd0704900fd90f1e9a5c65e5d236d4dc13fe6928c9f9f07d436",
+    "CBE_Sprint_61_Strategy_Disposition.json": "8c2046a8fe573476f7ff3d1764135413a6834808791d70896d7fdc3c0ea9a9da",
+    "CBE_Sprint_61_Stress_Test_Evidence.json": "365dfa74289ba9dc75d4b2dd1425d569ecd43c700a2d975c9d11d2fa6f195de1",
+    "CBE_Sprint_61_Track_B_Research_Reference.json": "5849e97ca60685b74c4af24d4ba0abafd6068faa93a8d7d6a3a7fe0155bbca80",
+    "visualizations/sprint61_assessment_equity_drawdown.png": "41e29944d6c179fb78c0a5bd0442fcef4250d0977d6944c674c6ac64d4be08a0",
+    "visualizations/sprint61_correlation_and_weights.png": "6de8ee7f2c1f2e124ccbf3cfda28578e267d7e04abc4a7e8b7f2095f1af73fe3",
+    "visualizations/sprint61_full_history_equity.png": "06da94bb81cf8b4e41e57abaf463a44b1fc569b49f479769049445cf8602fd03"
+  }
+}

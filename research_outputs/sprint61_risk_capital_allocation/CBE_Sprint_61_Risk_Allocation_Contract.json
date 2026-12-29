@@ -1,0 +1,51 @@
+{
+  "sum_weights_plus_reserve": 1.0,
+  "max_single_asset_cap_multi_asset": 0.4,
+  "standard_reserve": 0.2,
+  "conservative_reserve": 0.5,
+  "p0_b5_exempt_from_multi_asset_cap": true,
+  "infeasible_allocation_policy": "FAIL_CLOSED_NEVER_SILENTLY_RELAX",
+  "rebalancing_policy": "WEEKLY_168H_PER_ASSET_5PCT_DEADBAND",
+  "monthly_rebalance_diagnostic": {
+    "P0_BTC_CASH_REFERENCE": {
+      "weekly_net_return_pct": 40.06,
+      "monthly_net_return_pct": 40.49,
+      "weekly_sharpe": 0.4062,
+      "monthly_sharpe": 0.4102,
+      "weekly_costs_usdt": 22.48,
+      "monthly_costs_usdt": 19.89
+    },
+    "P1_MULTI_ASSET_EQUAL_WEIGHT": {
+      "weekly_net_return_pct": 29.97,
+      "monthly_net_return_pct": 41.3,
+      "weekly_sharpe": 0.3599,
+      "monthly_sharpe": 0.3961,
+      "weekly_costs_usdt": 34.28,
+      "monthly_costs_usdt": 40.53
+    },
+    "P2_MULTI_ASSET_INVERSE_VOLATILITY": {
+      "weekly_net_return_pct": 6.22,
+      "monthly_net_return_pct": 29.58,
+      "weekly_sharpe": 0.2593,
+      "monthly_sharpe": 0.3514,
+      "weekly_costs_usdt": 160.65,
+      "monthly_costs_usdt": 78.24
+    },
+    "P3_MULTI_ASSET_RISK_BUDGET": {
+      "weekly_net_return_pct": 12.88,
+      "monthly_net_return_pct": 31.14,
+      "weekly_sharpe": 0.2871,
+      "monthly_sharpe": 0.3575,
+      "weekly_costs_usdt": 160.91,
+      "monthly_costs_usdt": 92.09
+    },
+    "P4_CONSERVATIVE_MULTI_ASSET_RESERVE": {
+      "weekly_net_return_pct": 35.58,
+      "monthly_net_return_pct": 29.68,
+      "weekly_sharpe": 0.3797,
+      "monthly_sharpe": 0.3464,
+      "weekly_costs_usdt": 64.58,
+      "monthly_costs_usdt": 44.01
+    }
+  }
+}
