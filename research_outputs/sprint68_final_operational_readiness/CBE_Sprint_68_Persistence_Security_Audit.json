@@ -1,0 +1,19 @@
+{
+  "production_read_only_audit": {
+    "mount": "cbe_paper_event_store_rw (ext4)",
+    "wal_mode": "wal",
+    "integrity_check": "ok",
+    "campaigns_count": 0,
+    "fills_count": 0,
+    "events_count": 0
+  },
+  "local_durability_audit": {
+    "wal_mode": "WAL",
+    "concurrent_writer_errors": 0,
+    "process_crash_recovery_verified": true,
+    "os_crash_or_power_loss_claimed": false,
+    "hash_chain_valid": true,
+    "events_verified": 4
+  },
+  "g10_status": "G10_DURABLE_STORAGE_REQUIREMENTS_PENDING"
+}

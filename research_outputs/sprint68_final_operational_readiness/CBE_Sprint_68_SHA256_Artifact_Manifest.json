@@ -1,0 +1,30 @@
+{
+  "sprint": "MASTER_SPRINT_68",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T19:06:51Z",
+  "file_count": 22,
+  "files": {
+    "CBE_Sprint_68_Activation_Readiness_Matrix.json": "19dcb4741f9939210a544c557f18bfc69ef7a16e379b610002470fe16973a1bc",
+    "CBE_Sprint_68_Backup_Setup_Guide_TR.md": "21d775bb5e03730a9cca3fba3b086836fc2476d17b02a6eaa6bd6d4a2f76fff9",
+    "CBE_Sprint_68_Canonical_Protocol_Identity.json": "8224843fb08f0ea00cc56f23c6a0233da5b18c54a2ac163922f8931d1af3c4bb",
+    "CBE_Sprint_68_Execution_Contract_V2_Review.md": "cd4231fda28e688c87bac7f0c3b7ab1c391ab451fa6338ceb0aca0583c51839a",
+    "CBE_Sprint_68_Final_Report.md": "360f20fee567b95311d3bd0dd3af9af69551d5412052972bcfc6234b097582f4",
+    "CBE_Sprint_68_Hash_Chain_Negative_Controls.json": "89a044a9f1a42efc3794e2c375bcf9170870355400fe0e07a8b58d189eee1674",
+    "CBE_Sprint_68_Incremental_Collection_Audit.json": "d9c39af6abc6e725f9fc942d4681616907fba86485160c355648a627ad3cd07c",
+    "CBE_Sprint_68_Offhost_Backup_Architecture.md": "636ec2446e92599afcf0da59edb38da1c3b348636634a092fbdb5d0da5b1700a",
+    "CBE_Sprint_68_Operational_Data_Readiness.json": "b73b27b04a4274bffbe4fd13c85da2508a91f72023a7e3e608b2ff5ec61909c2",
+    "CBE_Sprint_68_Operator_Authorization.json": "ff9532f6850cd9a7f6cdbffe7269b9a2a0759b60294b3423781728f813e2e10f",
+    "CBE_Sprint_68_Operator_Decision_Package_TR.md": "7336db3101d76cc3497707ad37146e6297676c873c54d9d56d3e38c4fdde9c81",
+    "CBE_Sprint_68_Option_B_Operator_Review_TR.md": "dbab6bdc5f444bcac2eb27cfa0285a6cf7b8b67600d6c83a81e2fc38e91ebd91",
+    "CBE_Sprint_68_Option_B_Threat_Model.json": "ceb30ead73d6a2f36cfcbcdd99dea7da6f6f5ee02633bd92f40b81162bec4eb7",
+    "CBE_Sprint_68_Persistence_Security_Audit.json": "289ba1eec4ad4a734db2eb2df1d4e7426053ab74ace6e5417b05a0d61949e5e1",
+    "CBE_Sprint_68_Production_Baseline.json": "c2ed6a43289bd3d17afa653b0501b7cb2d65d65d6651ae304e316fc66f3a074b",
+    "CBE_Sprint_68_Protocol_Binding_Review.json": "7db2bd89e9692e0e55757e3cd6fede0f08757597af3a9071005934898c74d65d",
+    "CBE_Sprint_68_Protocol_Completeness_Review.md": "6100097fd2fee4d117b4ef697b2c62c64386dc2ea81e7ad0df7d5b6144215850",
+    "CBE_Sprint_68_Public_Connectivity_Report.json": "8032da8061174189c00ceb41f228a98e044e4c0655c3f8005be3c392ed6b110b",
+    "CBE_Sprint_68_Quote_Adapter_Contract.json": "45b4bcee15b92b72cc9103b4dd6f960ad1e70e3c6e99562f2fbd1561474a6e5d",
+    "CBE_Sprint_68_Regression_Report.json": "cc2ee1f979dd4b40ed0ddb8e82f0b76f28ded0288b233394cd087a26b6efb1da",
+    "CBE_Sprint_68_Synthetic_Backup_Restore_Report.json": "150f0a38e2e655c1cede16fcf803bb74e4eac0d1322cea00697ace2460df5245",
+    "CBE_Sprint_68_Synthetic_Execution_Verification.json": "afcd449974ba2408f5d8ed9a1264abbbd0dc3e067804fca2ffa4533b1a3ea01f"
+  }
+}

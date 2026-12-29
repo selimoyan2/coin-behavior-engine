@@ -1,0 +1,19 @@
+{
+  "adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.1.0",
+  "module_path": "src/coin_behavior_engine/economic_engine/public_spot_quote_adapter.py",
+  "module_sha256": "43350b63b9447b011668256e43d5e8c213c487b57fa2b25cd2daf5356b3a102b",
+  "default_enabled": false,
+  "default_network_enabled": false,
+  "continuous_quote_collection_enabled": false,
+  "allowed_instruments": [
+    "BTCUSDT",
+    "ETHUSDT",
+    "SOLUSDT",
+    "BNBUSDT"
+  ],
+  "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker",
+  "documentation_url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker",
+  "top_of_book_liquidity_limitation": "TOP_OF_BOOK_LIQUIDITY_LIMITATION",
+  "real_order_methods_present": false,
+  "scientific_imports_present": false
+}

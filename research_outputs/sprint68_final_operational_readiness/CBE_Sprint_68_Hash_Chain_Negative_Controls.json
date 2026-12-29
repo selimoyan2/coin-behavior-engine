@@ -1,0 +1,28 @@
+{
+  "controls": {
+    "01_modified_event_payload": "DETECTED",
+    "02_modified_accounting_amount": "DETECTED",
+    "03_modified_event_timestamp": "DETECTED",
+    "04_deleted_middle_event": "DETECTED",
+    "05_reordered_events": "DETECTED",
+    "06_duplicate_event_rejected_by_pk": "DETECTED_BY_UNIQUE_CONSTRAINT",
+    "07_modified_previous_hash": "DETECTED",
+    "08_modified_terminal_hash": "DETECTED",
+    "09_truncated_valid_suffix": "REQUIRES_TRUSTED_EXTERNAL_CHECKPOINT_TO_DETECT",
+    "10_recomputed_entire_chain": "REQUIRES_TRUSTED_EXTERNAL_CHECKPOINT_TO_DETECT"
+  },
+  "truncation_limitation": "A truncated valid suffix appears internally consistent without an external trusted terminal checkpoint.",
+  "full_chain_replacement_limitation": "A completely recomputed chain appears internally consistent without an external trusted terminal checkpoint.",
+  "storage_immutability_level": "APPLICATION_LEVEL_HASH_CHAIN_ONLY_NOT_STORAGE_ENFORCED",
+  "proposed_trusted_checkpoint_fields": [
+    "campaign_id",
+    "protocol_sha256",
+    "event_schema_version",
+    "last_event_seq",
+    "terminal_event_hash",
+    "database_snapshot_sha256",
+    "checkpoint_created_at_utc",
+    "software_build_sha",
+    "independent_storage_reference"
+  ]
+}

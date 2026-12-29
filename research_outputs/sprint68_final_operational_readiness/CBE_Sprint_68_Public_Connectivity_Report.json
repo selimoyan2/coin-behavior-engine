@@ -1,0 +1,69 @@
+{
+  "adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.1.0",
+  "endpoint": "https://data-api.binance.vision/api/v3/ticker/bookTicker",
+  "documentation_url": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints#symbol-order-book-ticker",
+  "documentation_accessed_utc": "2026-12-29T19:06:57Z",
+  "outbound_request_count": 4,
+  "max_total_request_bound": 16,
+  "bound_respected": true,
+  "all_instruments_connected": true,
+  "status": "PUBLIC_SPOT_QUOTE_CONNECTIVITY_VERIFIED",
+  "exchange_event_timestamp_available": false,
+  "timestamp_quality": "LOCAL_RECEIPT_ONLY_NO_EXCHANGE_TS",
+  "continuous_quote_collection_enabled": false,
+  "real_quote_prices_persisted_to_store": false,
+  "per_instrument": {
+    "BTCUSDT": {
+      "instrument": "BTCUSDT",
+      "validation_status": "VALID",
+      "failure_reason": null,
+      "bid_ask_available": true,
+      "non_crossed": true,
+      "displayed_quantities_nonnegative": true,
+      "monotonic_request_duration_sec": 1.187,
+      "request_started_at_utc": "2026-12-29T19:06:52Z",
+      "response_received_at_utc": "2026-12-29T19:06:54Z",
+      "exchange_event_timestamp": null,
+      "timestamp_quality": "LOCAL_RECEIPT_ONLY_NO_EXCHANGE_TS"
+    },
+    "ETHUSDT": {
+      "instrument": "ETHUSDT",
+      "validation_status": "VALID",
+      "failure_reason": null,
+      "bid_ask_available": true,
+      "non_crossed": true,
+      "displayed_quantities_nonnegative": true,
+      "monotonic_request_duration_sec": 1.203,
+      "request_started_at_utc": "2026-12-29T19:06:54Z",
+      "response_received_at_utc": "2026-12-29T19:06:55Z",
+      "exchange_event_timestamp": null,
+      "timestamp_quality": "LOCAL_RECEIPT_ONLY_NO_EXCHANGE_TS"
+    },
+    "SOLUSDT": {
+      "instrument": "SOLUSDT",
+      "validation_status": "VALID",
+      "failure_reason": null,
+      "bid_ask_available": true,
+      "non_crossed": true,
+      "displayed_quantities_nonnegative": true,
+      "monotonic_request_duration_sec": 1.219,
+      "request_started_at_utc": "2026-12-29T19:06:55Z",
+      "response_received_at_utc": "2026-12-29T19:06:56Z",
+      "exchange_event_timestamp": null,
+      "timestamp_quality": "LOCAL_RECEIPT_ONLY_NO_EXCHANGE_TS"
+    },
+    "BNBUSDT": {
+      "instrument": "BNBUSDT",
+      "validation_status": "VALID",
+      "failure_reason": null,
+      "bid_ask_available": true,
+      "non_crossed": true,
+      "displayed_quantities_nonnegative": true,
+      "monotonic_request_duration_sec": 1.141,
+      "request_started_at_utc": "2026-12-29T19:06:56Z",
+      "response_received_at_utc": "2026-12-29T19:06:57Z",
+      "exchange_event_timestamp": null,
+      "timestamp_quality": "LOCAL_RECEIPT_ONLY_NO_EXCHANGE_TS"
+    }
+  }
+}

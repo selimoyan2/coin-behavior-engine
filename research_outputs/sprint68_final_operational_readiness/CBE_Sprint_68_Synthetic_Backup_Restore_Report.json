@@ -1,0 +1,9 @@
+{
+  "method": "SQLite Online Backup API (sqlite3.Connection.backup)",
+  "backup_sha256": "d72a91b0f0174ae845c035729b63ffc42d87f85748c457bed418bf31de9a9b62",
+  "restore_integrity_ok": true,
+  "synthetic_encryption_key_label": "SYNTHETIC_TEST_KEY_ONLY",
+  "corrupted_backup_rejected": true,
+  "wrong_key_rejected": true,
+  "is_actual_offhost_backup": false
+}

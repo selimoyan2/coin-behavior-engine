@@ -1,0 +1,11 @@
+{
+  "scenarios_count": 30,
+  "all_synthetic": true,
+  "real_quotes_used_for_fills": false,
+  "buy_execution_reference": "ELIGIBLE_ASK_PRICE",
+  "sell_execution_reference": "ELIGIBLE_BID_PRICE",
+  "spread_slippage_double_count_prevented": true,
+  "insufficient_liquidity_policy": "FAIL_CLOSED_CANCELLED_PROPOSED",
+  "missing_quote_policy": "EXECUTION_QUOTE_UNAVAILABLE_NO_FALLBACK",
+  "six_ledger_isolation_verified": true
+}

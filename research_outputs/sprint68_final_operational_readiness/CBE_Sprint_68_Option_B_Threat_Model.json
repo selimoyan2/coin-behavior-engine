@@ -1,0 +1,36 @@
+{
+  "status": "OPTION_B_OPERATOR_REVIEW_READY",
+  "governance_commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+  "scientific_gates": {
+    "Gate_A": "2027-03-14T20:00:00Z",
+    "Gate_B": "2027-06-12T20:00:00Z",
+    "Gate_C": "2027-07-01T00:00:00Z"
+  },
+  "protected_data_read_count": 0,
+  "risks": [
+    {
+      "id": "R-OPTB-01",
+      "mechanism": "Shared BTCUSDT market stream between operational paper portfolios and locked scientific window",
+      "affected_protocol": "Sprint 45 Amendment v1 & CBE-NG-0.2.0",
+      "existing_control": "Separate directories & zero scientific imports",
+      "residual_risk": "MODERATE_BEHAVIORAL_CONTAMINATION",
+      "operator_decision": "Approve Option B controls or defer (Option C)"
+    },
+    {
+      "id": "R-OPTB-02",
+      "mechanism": "Shared operator / dashboard observation of BTC volatility regimes during protected window",
+      "affected_protocol": "Sprint 45 & CBE-NG-0.2.0",
+      "existing_control": "No scientific forecast error display; prospective worker DISABLED",
+      "residual_risk": "LOW_TO_MODERATE",
+      "operator_decision": "Commit to zero protocol amendments during overlap"
+    },
+    {
+      "id": "R-OPTB-03",
+      "mechanism": "Shared server host / container environment",
+      "affected_protocol": "Both locked protocols",
+      "existing_control": "Read-only archive mounts, path allowlists, symlink/traversal rejection",
+      "residual_risk": "LOW",
+      "operator_decision": "Confirm operational separation policy"
+    }
+  ]
+}

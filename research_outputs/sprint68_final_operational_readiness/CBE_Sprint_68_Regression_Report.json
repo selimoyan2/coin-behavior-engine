@@ -1,0 +1,6 @@
+{
+  "synthetic_scenarios_verified": 30,
+  "public_connectivity_requests": 4,
+  "hash_chain_negative_controls_tested": 10,
+  "production_main_unchanged": true
+}
