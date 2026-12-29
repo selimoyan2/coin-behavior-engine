@@ -1,0 +1,124 @@
+{
+  "protocol_id": "CBE_SPRINT_56_VOLATILITY_EXPANSION_COMPRESSION_PROTOCOL_V1",
+  "sprint": "56",
+  "protocol_lock_timestamp_utc": "2026-12-29T07:27:00Z",
+  "scientific_base_branch": "research/sprint55-unified-uncertainty-architecture",
+  "scientific_base_commit": "f39f3ccf4f2a4b08f78e10126fc5f67c0a72d56f",
+  "accepted_production_reference": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "governance_branch": "research/sprint53-1-formal-protocol-lock",
+  "governance_commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+  "validation_classification": "RETROSPECTIVE_RESEARCH_REUSE",
+  "historical_reuse_disclosure": "The assessment window 2026-07-01T00:00:00Z through 2026-11-15T22:00:00Z exclusive was previously examined in Sprints 47-54. All Sprint 56 assessment metrics are strictly RETROSPECTIVE_RESEARCH_REUSE and must never be described as independent prospective confirmation.",
+  "dataset": {
+    "identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "expected_raw_bars": 42717,
+    "expected_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "hard_exclusive_read_boundary_utc": "2026-11-15T22:00:00Z",
+    "prospective_protection_boundary_utc": "2026-12-14T20:00:00Z",
+    "protected_outcome_inspection": "STRICTLY_NONE"
+  },
+  "feature_architecture": {
+    "schema_version": "NG-FEAT-2.0.0",
+    "schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+    "primary_feature_set": "F2",
+    "primary_features": [
+      "log_return_1h",
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "momentum_24h_pct",
+      "relative_volume_24h",
+      "har_rv_weekly_168h",
+      "har_rv_monthly_720h"
+    ],
+    "m2_ratio_subset_features": [
+      "realized_vol_6h_ann_pct",
+      "realized_vol_24h_ann_pct",
+      "vol_compression_6h_24h",
+      "parkinson_vol_24h_ann_pct",
+      "har_rv_weekly_168h",
+      "har_rv_monthly_720h"
+    ],
+    "har_benchmark_features": [
+      "har_rv_daily_24h",
+      "har_rv_weekly_168h",
+      "har_rv_monthly_720h"
+    ]
+  },
+  "target_definition": {
+    "horizons": ["H4", "H12", "H24"],
+    "forward_volatility_columns": {
+      "H4": "fwd_realized_vol_4h_ann_pct",
+      "H12": "fwd_realized_vol_12h_ann_pct",
+      "H24": "fwd_realized_vol_24h_ann_pct"
+    },
+    "reference_denominator_column": "realized_vol_24h_ann_pct",
+    "reference_window_hours": 24,
+    "units_compatibility": "Both numerator (FWD_RV_h) and denominator (TRAIL_RV_24) are annualized percentage realized volatility from 1h closed-candle log returns; ratio R_h is dimensionless and L_h = log(R_h) is in natural-log ratio units.",
+    "ratio_formula": "R_h(t) = FWD_RV_h(t) / TRAIL_RV_24(t)",
+    "primary_continuous_target": "L_h(t) = log(R_h(t))",
+    "zero_denominator_policy": "STRICT_EXCLUDE_NON_POSITIVE_OR_NONFINITE: exclude any origin where TRAIL_RV_24 <= 0 or non-finite; zero arbitrary epsilon; zero silent winsorization; report exact excluded counts.",
+    "zero_forward_volatility_policy": "STRICT_EXCLUDE_NON_POSITIVE_OR_NONFINITE: exclude any origin where FWD_RV_h <= 0 or non-finite so log(R_h) is exact without arbitrary epsilon; report exact excluded counts.",
+    "low_denominator_sensitivity_policy": "Evaluate descriptive sensitivity on origins in the lowest 10% of training TRAIL_RV_24 vs the remaining 90% without removing difficult assessment rows."
+  },
+  "expansion_compression_events": {
+    "EXPANSION": "R_h >= 1.50 (L_h >= +0.405465)",
+    "COMPRESSION": "R_h <= 2/3 (L_h <= -0.405465)",
+    "NEUTRAL": "2/3 < R_h < 1.50",
+    "status": "SECONDARY_DESCRIPTIVE_CLASSIFICATION_NOT_CALIBRATED_PROBABILITIES_NOT_DIRECTIONAL_SIGNALS"
+  },
+  "chronological_partitions": {
+    "timezone": "UTC",
+    "split_purging_rule": "Purge any origin whose forward target interval end >= next split start UTC.",
+    "training": {"start_utc": "2022-01-01T00:00:00Z", "end_exclusive_utc": "2026-01-01T00:00:00Z"},
+    "validation": {"start_utc": "2026-01-01T00:00:00Z", "end_exclusive_utc": "2026-07-01T00:00:00Z"},
+    "assessment": {"start_utc": "2026-07-01T00:00:00Z", "end_exclusive_utc": "2026-11-15T22:00:00Z"}
+  },
+  "benchmarks": {
+    "B0_PERSISTENCE": "L_hat = 0.0 (R_hat = 1.0)",
+    "B1_TRAIN_MEAN": "Frozen purged training mean of L_h",
+    "B2_EWMA_RATIO": "log(ewma_vol_pct / realized_vol_24h_ann_pct)",
+    "B3_HAR_RV_CONVERTED": "log(max(1e-6, HAR_RV_hat) / realized_vol_24h_ann_pct) fitted on purged training",
+    "B3_LOG_HAR_DIRECT": "PRIMARY STRONG BENCHMARK (matched estimand): direct OLS of L_h on [1, log(har_rv_daily_24h), log(har_rv_weekly_168h), log(har_rv_monthly_720h)] fitted on purged training",
+    "B4_F2_POINT_CONVERTED": "Earlier-cutoff purged training F2 Standardized Ridge (alpha=100.0) absolute volatility forecast converted via log(max(1e-6, F2_hat) / realized_vol_24h_ann_pct)"
+  },
+  "candidates": {
+    "M1_F2_RIDGE_LOG_RATIO": "Standardized Ridge (alpha=100.0) on full F2 (9 features) predicting L_h directly",
+    "M2_RATIO_SUBSET_RIDGE": "Standardized Ridge (alpha=100.0) on multiscale volatility/compression subset (6 features) predicting L_h directly",
+    "selection_rule": "Select one primary candidate per horizon strictly by lowest Validation (2026-01..2026-06) log-ratio MSE before assessment."
+  },
+  "primary_multiplicity_family": {
+    "primary_loss": "squared_error_log_ratio",
+    "primary_benchmark": "B3_LOG_HAR_DIRECT",
+    "correction": "holm_bonferroni_3_primary_tests",
+    "family_alpha": 0.05,
+    "practical_rel_rmse_threshold_pct": 5.0,
+    "hypotheses": ["H4", "H12", "H24"]
+  },
+  "dependence_aware_inference": {
+    "paired_loss_diff": "d_t = loss_benchmark_t - loss_candidate_t (positive favors candidate)",
+    "hac": "Newey-West Bartlett kernel, L = max(2*h, floor(4*(N/100)^(2/9)))",
+    "bootstrap": {
+      "method": "circular_moving_block_bootstrap",
+      "replications": 2000,
+      "seed": 42,
+      "primary_block_hours": {"H4": 24, "H12": 48, "H24": 72},
+      "sensitivity_block_hours": {"H4": 48, "H12": 96, "H24": 144}
+    },
+    "non_overlapping_stride_sensitivity": "Stride every h hours"
+  },
+  "scientific_classification_rules": {
+    "CLASS_A": "Holm-adjusted p < 0.05 AND relative log-ratio RMSE reduction vs B3_LOG_HAR_DIRECT >= 5.0% AND dependence-aware bootstrap CI > 0.",
+    "CLASS_B": "Holm-adjusted p < 0.05 AND 0 < relative log-ratio RMSE reduction < 5.0%.",
+    "CLASS_C": "Positive point estimate (rel RMSE reduction > 0) without Holm-adjusted statistical significance.",
+    "CLASS_D": "No demonstrated incremental value (rel RMSE reduction <= 0).",
+    "CLASS_E": "Insufficient support or invalid comparison."
+  },
+  "artifact_identities": {
+    "H4": "CBE-NG-REL-H4-0.1.0-RESEARCH",
+    "H12": "CBE-NG-REL-H12-0.1.0-RESEARCH",
+    "H24": "CBE-NG-REL-H24-0.1.0-RESEARCH"
+  }
+}
