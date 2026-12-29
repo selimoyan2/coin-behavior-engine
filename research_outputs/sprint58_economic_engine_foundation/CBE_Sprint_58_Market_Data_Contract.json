@@ -1,0 +1,11 @@
+{
+  "dataset_id": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+  "dataset_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "bar_count": 42717,
+  "first_bar_open_utc": "2022-01-01T00:00:00Z",
+  "last_bar_open_utc": "2026-11-15T21:00:00Z",
+  "strict_cutoff_exclusive_utc": "2026-11-15T22:00:00Z",
+  "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+  "protected_data_boundary_enforced": true,
+  "protected_post_cutoff_bars_accessed": 0
+}

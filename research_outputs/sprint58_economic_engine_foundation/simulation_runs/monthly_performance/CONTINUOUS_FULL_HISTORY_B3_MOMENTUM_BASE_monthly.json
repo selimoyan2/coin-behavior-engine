@@ -1,0 +1,415 @@
+[
+  {
+    "month": "2022-01",
+    "start_equity": 10000.0,
+    "end_equity": 9416.5308,
+    "monthly_return_pct": -5.8347,
+    "bars": 744
+  },
+  {
+    "month": "2022-02",
+    "start_equity": 9416.5308,
+    "end_equity": 10631.9545,
+    "monthly_return_pct": 12.9073,
+    "bars": 672
+  },
+  {
+    "month": "2022-03",
+    "start_equity": 10631.9545,
+    "end_equity": 9516.9934,
+    "monthly_return_pct": -10.4869,
+    "bars": 744
+  },
+  {
+    "month": "2022-04",
+    "start_equity": 9516.9934,
+    "end_equity": 9201.4054,
+    "monthly_return_pct": -3.316,
+    "bars": 720
+  },
+  {
+    "month": "2022-05",
+    "start_equity": 9201.4054,
+    "end_equity": 8567.1063,
+    "monthly_return_pct": -6.8935,
+    "bars": 744
+  },
+  {
+    "month": "2022-06",
+    "start_equity": 8567.1063,
+    "end_equity": 7452.0489,
+    "monthly_return_pct": -13.0156,
+    "bars": 720
+  },
+  {
+    "month": "2022-07",
+    "start_equity": 7452.0489,
+    "end_equity": 6912.8708,
+    "monthly_return_pct": -7.2353,
+    "bars": 744
+  },
+  {
+    "month": "2022-08",
+    "start_equity": 6912.8708,
+    "end_equity": 6043.9532,
+    "monthly_return_pct": -12.5696,
+    "bars": 744
+  },
+  {
+    "month": "2022-09",
+    "start_equity": 6043.9532,
+    "end_equity": 5160.8795,
+    "monthly_return_pct": -14.6109,
+    "bars": 720
+  },
+  {
+    "month": "2022-10",
+    "start_equity": 5160.8795,
+    "end_equity": 4956.529,
+    "monthly_return_pct": -3.9596,
+    "bars": 744
+  },
+  {
+    "month": "2022-11",
+    "start_equity": 4956.529,
+    "end_equity": 4537.8876,
+    "monthly_return_pct": -8.4463,
+    "bars": 720
+  },
+  {
+    "month": "2022-12",
+    "start_equity": 4537.8876,
+    "end_equity": 4284.595,
+    "monthly_return_pct": -5.5817,
+    "bars": 744
+  },
+  {
+    "month": "2023-01",
+    "start_equity": 4284.595,
+    "end_equity": 5694.7767,
+    "monthly_return_pct": 32.9128,
+    "bars": 744
+  },
+  {
+    "month": "2023-02",
+    "start_equity": 5694.7767,
+    "end_equity": 5572.3106,
+    "monthly_return_pct": -2.1505,
+    "bars": 672
+  },
+  {
+    "month": "2023-03",
+    "start_equity": 5572.3106,
+    "end_equity": 6472.6416,
+    "monthly_return_pct": 16.1572,
+    "bars": 743
+  },
+  {
+    "month": "2023-04",
+    "start_equity": 6472.6416,
+    "end_equity": 5578.6698,
+    "monthly_return_pct": -13.8115,
+    "bars": 720
+  },
+  {
+    "month": "2023-05",
+    "start_equity": 5578.6698,
+    "end_equity": 5203.3031,
+    "monthly_return_pct": -6.7286,
+    "bars": 744
+  },
+  {
+    "month": "2023-06",
+    "start_equity": 5203.3031,
+    "end_equity": 5757.3713,
+    "monthly_return_pct": 10.6484,
+    "bars": 720
+  },
+  {
+    "month": "2023-07",
+    "start_equity": 5757.3713,
+    "end_equity": 5235.0454,
+    "monthly_return_pct": -9.0723,
+    "bars": 744
+  },
+  {
+    "month": "2023-08",
+    "start_equity": 5235.0454,
+    "end_equity": 4770.7183,
+    "monthly_return_pct": -8.8696,
+    "bars": 744
+  },
+  {
+    "month": "2023-09",
+    "start_equity": 4770.7183,
+    "end_equity": 4587.1187,
+    "monthly_return_pct": -3.8485,
+    "bars": 720
+  },
+  {
+    "month": "2023-10",
+    "start_equity": 4587.1187,
+    "end_equity": 5650.4939,
+    "monthly_return_pct": 23.1818,
+    "bars": 744
+  },
+  {
+    "month": "2023-11",
+    "start_equity": 5650.4939,
+    "end_equity": 5562.7525,
+    "monthly_return_pct": -1.5528,
+    "bars": 720
+  },
+  {
+    "month": "2023-12",
+    "start_equity": 5562.7525,
+    "end_equity": 5906.6708,
+    "monthly_return_pct": 6.1825,
+    "bars": 744
+  },
+  {
+    "month": "2024-01",
+    "start_equity": 5906.6708,
+    "end_equity": 5704.0323,
+    "monthly_return_pct": -3.4307,
+    "bars": 744
+  },
+  {
+    "month": "2024-02",
+    "start_equity": 5704.0323,
+    "end_equity": 7347.7248,
+    "monthly_return_pct": 28.8163,
+    "bars": 696
+  },
+  {
+    "month": "2024-03",
+    "start_equity": 7347.7248,
+    "end_equity": 7849.4864,
+    "monthly_return_pct": 6.8288,
+    "bars": 744
+  },
+  {
+    "month": "2024-04",
+    "start_equity": 7849.4864,
+    "end_equity": 6923.3172,
+    "monthly_return_pct": -11.7991,
+    "bars": 720
+  },
+  {
+    "month": "2024-05",
+    "start_equity": 6923.3172,
+    "end_equity": 6977.7466,
+    "monthly_return_pct": 0.7862,
+    "bars": 744
+  },
+  {
+    "month": "2024-06",
+    "start_equity": 6977.7466,
+    "end_equity": 6844.3159,
+    "monthly_return_pct": -1.9122,
+    "bars": 720
+  },
+  {
+    "month": "2024-07",
+    "start_equity": 6844.3159,
+    "end_equity": 6907.8349,
+    "monthly_return_pct": 0.9281,
+    "bars": 744
+  },
+  {
+    "month": "2024-08",
+    "start_equity": 6907.8349,
+    "end_equity": 5768.3619,
+    "monthly_return_pct": -16.4954,
+    "bars": 744
+  },
+  {
+    "month": "2024-09",
+    "start_equity": 5768.3619,
+    "end_equity": 5913.6135,
+    "monthly_return_pct": 2.5181,
+    "bars": 720
+  },
+  {
+    "month": "2024-10",
+    "start_equity": 5913.6135,
+    "end_equity": 5475.5094,
+    "monthly_return_pct": -7.4084,
+    "bars": 744
+  },
+  {
+    "month": "2024-11",
+    "start_equity": 5475.5094,
+    "end_equity": 6614.6584,
+    "monthly_return_pct": 20.8044,
+    "bars": 720
+  },
+  {
+    "month": "2024-12",
+    "start_equity": 6614.6584,
+    "end_equity": 5796.2651,
+    "monthly_return_pct": -12.3724,
+    "bars": 744
+  },
+  {
+    "month": "2025-01",
+    "start_equity": 5796.2651,
+    "end_equity": 5479.7298,
+    "monthly_return_pct": -5.461,
+    "bars": 744
+  },
+  {
+    "month": "2025-02",
+    "start_equity": 5479.7298,
+    "end_equity": 5107.6035,
+    "monthly_return_pct": -6.791,
+    "bars": 672
+  },
+  {
+    "month": "2025-03",
+    "start_equity": 5107.6035,
+    "end_equity": 4451.9356,
+    "monthly_return_pct": -12.8371,
+    "bars": 744
+  },
+  {
+    "month": "2025-04",
+    "start_equity": 4451.9356,
+    "end_equity": 4590.1858,
+    "monthly_return_pct": 3.1054,
+    "bars": 720
+  },
+  {
+    "month": "2025-05",
+    "start_equity": 4590.1858,
+    "end_equity": 4717.8548,
+    "monthly_return_pct": 2.7813,
+    "bars": 744
+  },
+  {
+    "month": "2025-06",
+    "start_equity": 4717.8548,
+    "end_equity": 4576.173,
+    "monthly_return_pct": -3.0031,
+    "bars": 720
+  },
+  {
+    "month": "2025-07",
+    "start_equity": 4576.173,
+    "end_equity": 4261.4274,
+    "monthly_return_pct": -6.8779,
+    "bars": 744
+  },
+  {
+    "month": "2025-08",
+    "start_equity": 4261.4274,
+    "end_equity": 4125.5979,
+    "monthly_return_pct": -3.1874,
+    "bars": 744
+  },
+  {
+    "month": "2025-09",
+    "start_equity": 4125.5979,
+    "end_equity": 3917.5045,
+    "monthly_return_pct": -5.044,
+    "bars": 720
+  },
+  {
+    "month": "2025-10",
+    "start_equity": 3917.5045,
+    "end_equity": 3889.3034,
+    "monthly_return_pct": -0.7199,
+    "bars": 744
+  },
+  {
+    "month": "2025-11",
+    "start_equity": 3889.3034,
+    "end_equity": 3583.3906,
+    "monthly_return_pct": -7.8655,
+    "bars": 720
+  },
+  {
+    "month": "2025-12",
+    "start_equity": 3583.3906,
+    "end_equity": 2979.7533,
+    "monthly_return_pct": -16.8454,
+    "bars": 744
+  },
+  {
+    "month": "2026-01",
+    "start_equity": 2979.7533,
+    "end_equity": 2875.5435,
+    "monthly_return_pct": -3.4973,
+    "bars": 744
+  },
+  {
+    "month": "2026-02",
+    "start_equity": 2875.5435,
+    "end_equity": 2734.8104,
+    "monthly_return_pct": -4.8941,
+    "bars": 672
+  },
+  {
+    "month": "2026-03",
+    "start_equity": 2734.8104,
+    "end_equity": 2488.2982,
+    "monthly_return_pct": -9.0139,
+    "bars": 744
+  },
+  {
+    "month": "2026-04",
+    "start_equity": 2488.2982,
+    "end_equity": 2821.2854,
+    "monthly_return_pct": 13.3821,
+    "bars": 720
+  },
+  {
+    "month": "2026-05",
+    "start_equity": 2821.2854,
+    "end_equity": 2657.7809,
+    "monthly_return_pct": -5.7954,
+    "bars": 744
+  },
+  {
+    "month": "2026-06",
+    "start_equity": 2657.7809,
+    "end_equity": 2465.301,
+    "monthly_return_pct": -7.2421,
+    "bars": 720
+  },
+  {
+    "month": "2026-07",
+    "start_equity": 2465.301,
+    "end_equity": 2367.649,
+    "monthly_return_pct": -3.9611,
+    "bars": 744
+  },
+  {
+    "month": "2026-08",
+    "start_equity": 2367.649,
+    "end_equity": 2712.9545,
+    "monthly_return_pct": 14.5843,
+    "bars": 744
+  },
+  {
+    "month": "2026-09",
+    "start_equity": 2712.9545,
+    "end_equity": 2724.636,
+    "monthly_return_pct": 0.4306,
+    "bars": 720
+  },
+  {
+    "month": "2026-10",
+    "start_equity": 2724.636,
+    "end_equity": 2493.6866,
+    "monthly_return_pct": -8.4763,
+    "bars": 744
+  },
+  {
+    "month": "2026-11",
+    "start_equity": 2493.6866,
+    "end_equity": 2443.9673,
+    "monthly_return_pct": -1.9938,
+    "bars": 358
+  }
+]

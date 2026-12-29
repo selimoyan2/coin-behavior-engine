@@ -1,0 +1,79 @@
+{
+  "overall_status": "ALL_10_SYNTHETIC_SCENARIOS_PASSED",
+  "scenarios_total": 10,
+  "scenarios_passed": 10,
+  "scenarios": {
+    "SCENARIO_A_BUY_HOLD_ZERO_COST": {
+      "passed": true,
+      "expected_marked_equity": "12000.00000000",
+      "actual_marked_equity": "12000.00000000",
+      "total_commission": "0E-8"
+    },
+    "SCENARIO_B_BUY_HOLD_WITH_COSTS": {
+      "passed": true,
+      "expected_qty": "99.85017481",
+      "actual_qty": "99.85017481",
+      "expected_cash_after": "2.7E-7",
+      "actual_cash_after": "2.7E-7",
+      "marked_equity_120": "11982.02097747",
+      "liquidation_equity_120": "11964.05393701"
+    },
+    "SCENARIO_C_ROUND_TRIP_WIN": {
+      "passed": true,
+      "final_cash": "11964.05393701",
+      "realized_pnl": "1964.05393701",
+      "cash_minus_init_minus_realized_diff": "0E-8",
+      "closed_positions_count": 1
+    },
+    "SCENARIO_D_ROUND_TRIP_LOSS": {
+      "passed": true,
+      "final_cash": "7976.03595810",
+      "realized_pnl": "-2023.96404190",
+      "cash_minus_init_minus_realized_diff": "0E-8"
+    },
+    "SCENARIO_E_PARTIAL_ENTRIES_EXITS": {
+      "passed": true,
+      "final_cash": "13251.85140924",
+      "realized_pnl": "3251.85140924",
+      "reconciliation_diff": "0E-8",
+      "orders_filled": 4
+    },
+    "SCENARIO_F_INSUFFICIENT_CASH_AND_OVERSELL_REJECTION": {
+      "passed": true,
+      "buy_status": "REJECTED",
+      "sell_status": "REJECTED",
+      "sell_reason": "INSUFFICIENT_ASSET_OVERSELL_PREVENTED"
+    },
+    "SCENARIO_G_EXECUTION_DELAY": {
+      "passed": true,
+      "delay_0_ref_price": "100",
+      "delay_1_ref_price": "115"
+    },
+    "SCENARIO_H_MISSING_CANDLE_GAP_CANCEL": {
+      "passed": true,
+      "cancelled_gap_orders_count": 1,
+      "executed_orders_count": 0
+    },
+    "SCENARIO_I_DRAWDOWN_AND_RECOVERY": {
+      "passed": true,
+      "expected_max_drawdown_pct": -0.25,
+      "actual_max_drawdown_pct": -0.25,
+      "peak_timestamp": "2024-01-01T01:00:00Z",
+      "trough_timestamp": "2024-01-01T02:00:00Z",
+      "recovery_timestamp": "2024-01-01T03:00:00Z"
+    },
+    "SCENARIO_J_UNDEFINED_METRIC_NULL_HANDLING": {
+      "passed": true,
+      "sharpe_ratio": null,
+      "sortino_ratio": null,
+      "calmar_ratio": null,
+      "undefined_metric_reasons": {
+        "sharpe_ratio": "ZERO_RETURN_VARIANCE",
+        "sortino_ratio": "INSUFFICIENT_DOWNSIDE_VARIANCE",
+        "calmar_ratio": "ZERO_DRAWDOWN_OR_SHORT_WINDOW",
+        "closed_position_win_rate": "NO_CLOSED_POSITIONS",
+        "profit_factor": "NO_CLOSED_POSITIONS"
+      }
+    }
+  }
+}

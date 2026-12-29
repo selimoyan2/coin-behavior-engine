@@ -1,0 +1,33 @@
+[
+  {
+    "simulation_id": "S58_ASSESSMENT_B1_BUY_AND_HOLD_BASE",
+    "order_id": "S58_ASSESSMENT_B1_BUY_AND_HOLD_BASE-ORD-000001",
+    "strategy_identity": "B1_BUY_AND_HOLD",
+    "strategy_version": "1.0.0",
+    "asset": "BTC",
+    "side": "BUY",
+    "signal_timestamp_utc": "2026-07-01T00:59:59Z",
+    "signal_timestamp_istanbul": "01.07.2026 03:59:59 TSİ",
+    "decision_reason": "INITIAL_BUY_AND_HOLD_ENTRY",
+    "data_availability_timestamp": "2026-07-01T00:59:59Z",
+    "submission_timestamp": "2026-07-01T00:59:59Z",
+    "execution_timestamp": "2026-07-01T01:00:00Z",
+    "execution_reference_price": "58575.99000000",
+    "simulated_fill_price": "58605.277995000000",
+    "requested_quantity": "0.17046263",
+    "executed_quantity": "0.17046263",
+    "gross_notional": "9990.00981891",
+    "commission": "9.99000982",
+    "slippage_impact": "4.99250866",
+    "order_status": "FILLED",
+    "rejection_reason": null,
+    "cash_before": "10000.00000000",
+    "cash_after": "0.00017127",
+    "asset_before": "0",
+    "asset_after": "0.17046263",
+    "equity_before": "10000.00000000",
+    "equity_after": "9985.01748152",
+    "is_simulated": true,
+    "is_real_order": false
+  }
+]

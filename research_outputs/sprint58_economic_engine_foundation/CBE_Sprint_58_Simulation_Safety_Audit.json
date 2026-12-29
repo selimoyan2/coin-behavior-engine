@@ -1,0 +1,12 @@
+{
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "real_trading_enabled": false,
+  "simulation_only": true,
+  "live_model_inference_enabled": false,
+  "production_approved": false,
+  "model_based_trading_strategy": "NOT_IMPLEMENTED",
+  "exchange_api_credentials_present": false,
+  "order_submission_endpoints_present": false,
+  "canonical_model_cbe_070_freeze_verified": "29/29",
+  "protocol_sha256_verified": "7b9c1d372dd05d052c7436b73c54bd8a9e260ad1271b87aac359577f1d566eb8"
+}

@@ -1,0 +1,27 @@
+{
+  "execution_timing_default": "NEXT_BAR_OPEN (t+1 open after closed bar t)",
+  "delay_sensitivity_mode": "DELAY_1_BAR (t+2 open)",
+  "missing_candle_policy": "CANCEL_PENDING_ORDER_ON_GAP (no synthetic fill)",
+  "cost_scenarios": {
+    "SCENARIO_ZERO_COST": {
+      "commission_bps": "0",
+      "slippage_bps": "0",
+      "min_notional_usdt": "10.00"
+    },
+    "SCENARIO_LOW_COST": {
+      "commission_bps": "5",
+      "slippage_bps": "2",
+      "min_notional_usdt": "10.00"
+    },
+    "SCENARIO_BASE_COST": {
+      "commission_bps": "10",
+      "slippage_bps": "5",
+      "min_notional_usdt": "10.00"
+    },
+    "SCENARIO_STRESS_COST": {
+      "commission_bps": "20",
+      "slippage_bps": "20",
+      "min_notional_usdt": "10.00"
+    }
+  }
+}

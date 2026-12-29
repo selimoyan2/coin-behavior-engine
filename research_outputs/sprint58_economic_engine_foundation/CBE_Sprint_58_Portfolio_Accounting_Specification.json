@@ -1,0 +1,18 @@
+{
+  "arithmetic_precision": "Python Decimal (8dp BTC qty ROUND_DOWN, 8dp USDT ROUND_HALF_UP)",
+  "initial_capital_usdt": "10000.00",
+  "position_modes": [
+    "LONG_ONLY",
+    "CASH_ONLY"
+  ],
+  "leverage_allowed": false,
+  "shorting_allowed": false,
+  "negative_cash_allowed": false,
+  "cost_basis_convention": "WEIGHTED_AVERAGE_ACQUISITION_COST_INCLUDING_ENTRY_COMMISSION",
+  "realized_pnl_formula": "net_sale_proceeds - allocated_cost_basis (zero fee double-counting)",
+  "equity_definitions": {
+    "marked_equity": "cash_usdt + btc_qty * mark_price",
+    "liquidation_equivalent_equity": "cash_usdt + btc_qty * mark_price * (1 - slippage_rate) * (1 - commission_rate)"
+  },
+  "stablecoin_disclaimer": "USDT is treated as quote cash in simulation; stablecoin depeg/counterparty risks exist in reality."
+}

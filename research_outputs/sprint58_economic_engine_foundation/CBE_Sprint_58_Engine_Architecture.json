@@ -1,0 +1,20 @@
+{
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "engine_version": "0.1.0",
+  "generated_at_utc": "2026-12-29T10:49:14Z",
+  "simulation_only": true,
+  "real_trading_enabled": false,
+  "live_model_inference_enabled": false,
+  "production_approved": false,
+  "model_based_trading_strategy": "NOT_IMPLEMENTED",
+  "modules": [
+    "coin_behavior_engine.economic_engine.contracts",
+    "coin_behavior_engine.economic_engine.accounting",
+    "coin_behavior_engine.economic_engine.strategies",
+    "coin_behavior_engine.economic_engine.metrics",
+    "coin_behavior_engine.economic_engine.replay",
+    "coin_behavior_engine.economic_engine.validation",
+    "coin_behavior_engine.economic_engine.runner"
+  ],
+  "isolation": "Completely isolated from production API, Dashboard V16, scheduler, and frozen CBE-0.7.0."
+}

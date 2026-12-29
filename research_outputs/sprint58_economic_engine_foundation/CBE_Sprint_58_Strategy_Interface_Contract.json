@@ -1,0 +1,77 @@
+{
+  "interface": "CausalStrategy.on_bar(bar: ClosedBar, current_exposure: Decimal) -> StrategyDecision",
+  "future_bar_access": "PROHIBITED_BY_INTERFACE",
+  "fixed_benchmark_strategies": {
+    "B0_CASH": {
+      "strategy_identity": "B0_CASH",
+      "strategy_version": "1.0.0",
+      "strategy_parameters": {
+        "interest_rate": 0.0,
+        "stablecoin_disclaimer": "USDT is a stablecoin, not risk-free cash."
+      },
+      "warmup_requirements_bars": 1,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ]
+    },
+    "B1_BUY_AND_HOLD": {
+      "strategy_identity": "B1_BUY_AND_HOLD",
+      "strategy_version": "1.0.0",
+      "strategy_parameters": {
+        "target_exposure": 1.0
+      },
+      "warmup_requirements_bars": 1,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ]
+    },
+    "B2_SMA_TREND": {
+      "strategy_identity": "B2_SMA_TREND",
+      "strategy_version": "1.0.0",
+      "strategy_parameters": {
+        "fast_window_hours": 24,
+        "slow_window_hours": 168
+      },
+      "warmup_requirements_bars": 168,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ]
+    },
+    "B3_MOMENTUM": {
+      "strategy_identity": "B3_MOMENTUM",
+      "strategy_version": "1.0.0",
+      "strategy_parameters": {
+        "lookback_hours": 168
+      },
+      "warmup_requirements_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ]
+    },
+    "B4_VOLATILITY_CONTROL": {
+      "strategy_identity": "B4_VOLATILITY_CONTROL",
+      "strategy_version": "1.0.0",
+      "strategy_parameters": {
+        "vol_window_hours": 168,
+        "target_ann_vol_pct": 40.0,
+        "exposure_cap": 1.0,
+        "rebalance_hours": 24
+      },
+      "warmup_requirements_bars": 169,
+      "decision_frequency": "1h_closed_bar",
+      "allowed_position_types": [
+        "LONG_ONLY",
+        "CASH_ONLY"
+      ]
+    }
+  },
+  "model_based_trading_strategy": "NOT_IMPLEMENTED"
+}

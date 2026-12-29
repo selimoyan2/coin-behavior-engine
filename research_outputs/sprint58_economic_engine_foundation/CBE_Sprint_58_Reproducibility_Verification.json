@@ -1,0 +1,8 @@
+{
+  "status": "IDENTICAL_REPRODUCIBILITY_VERIFIED",
+  "strategy_tested": "B2_SMA_TREND",
+  "partition": "ASSESSMENT",
+  "run1_sha256": "e2007b3bd31426fc7cc6799bd7de0e674ff090f1d0a3e405b7e7dd00358f8420",
+  "run2_sha256": "e2007b3bd31426fc7cc6799bd7de0e674ff090f1d0a3e405b7e7dd00358f8420",
+  "bit_identical": true
+}

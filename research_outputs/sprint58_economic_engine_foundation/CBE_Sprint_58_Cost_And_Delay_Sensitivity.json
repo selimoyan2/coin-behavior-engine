@@ -1,0 +1,177 @@
+{
+  "partition": "ASSESSMENT",
+  "cost_sensitivity": {
+    "B0_CASH": {
+      "SCENARIO_ZERO_COST": {
+        "final_marked_equity_usdt": 10000.0,
+        "net_return_pct": 0.0,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 0
+      },
+      "SCENARIO_LOW_COST": {
+        "final_marked_equity_usdt": 10000.0,
+        "net_return_pct": 0.0,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 0
+      },
+      "SCENARIO_BASE_COST": {
+        "final_marked_equity_usdt": 10000.0,
+        "net_return_pct": 0.0,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 0
+      },
+      "SCENARIO_STRESS_COST": {
+        "final_marked_equity_usdt": 10000.0,
+        "net_return_pct": 0.0,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 0
+      }
+    },
+    "B1_BUY_AND_HOLD": {
+      "SCENARIO_ZERO_COST": {
+        "final_marked_equity_usdt": 11090.89,
+        "net_return_pct": 0.109089,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 1
+      },
+      "SCENARIO_LOW_COST": {
+        "final_marked_equity_usdt": 11083.13,
+        "net_return_pct": 0.108313,
+        "total_costs_usdt": 7.0,
+        "executed_orders": 1
+      },
+      "SCENARIO_BASE_COST": {
+        "final_marked_equity_usdt": 11074.28,
+        "net_return_pct": 0.107428,
+        "total_costs_usdt": 14.98,
+        "executed_orders": 1
+      },
+      "SCENARIO_STRESS_COST": {
+        "final_marked_equity_usdt": 11046.66,
+        "net_return_pct": 0.104666,
+        "total_costs_usdt": 39.88,
+        "executed_orders": 1
+      }
+    },
+    "B2_SMA_TREND": {
+      "SCENARIO_ZERO_COST": {
+        "final_marked_equity_usdt": 10179.66,
+        "net_return_pct": 0.017966,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 34
+      },
+      "SCENARIO_LOW_COST": {
+        "final_marked_equity_usdt": 9940.24,
+        "net_return_pct": -0.005976,
+        "total_costs_usdt": 251.85,
+        "executed_orders": 34
+      },
+      "SCENARIO_BASE_COST": {
+        "final_marked_equity_usdt": 9673.51,
+        "net_return_pct": -0.032649,
+        "total_costs_usdt": 532.27,
+        "executed_orders": 34
+      },
+      "SCENARIO_STRESS_COST": {
+        "final_marked_equity_usdt": 8885.24,
+        "net_return_pct": -0.111476,
+        "total_costs_usdt": 1359.97,
+        "executed_orders": 34
+      }
+    },
+    "B3_MOMENTUM": {
+      "SCENARIO_ZERO_COST": {
+        "final_marked_equity_usdt": 11483.3,
+        "net_return_pct": 0.14833,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 98
+      },
+      "SCENARIO_LOW_COST": {
+        "final_marked_equity_usdt": 10721.96,
+        "net_return_pct": 0.072196,
+        "total_costs_usdt": 728.86,
+        "executed_orders": 98
+      },
+      "SCENARIO_BASE_COST": {
+        "final_marked_equity_usdt": 9913.46,
+        "net_return_pct": -0.008654,
+        "total_costs_usdt": 1500.43,
+        "executed_orders": 98
+      },
+      "SCENARIO_STRESS_COST": {
+        "final_marked_equity_usdt": 7759.31,
+        "net_return_pct": -0.224069,
+        "total_costs_usdt": 3541.39,
+        "executed_orders": 98
+      }
+    },
+    "B4_VOLATILITY_CONTROL": {
+      "SCENARIO_ZERO_COST": {
+        "final_marked_equity_usdt": 10695.54,
+        "net_return_pct": 0.069554,
+        "total_costs_usdt": 0.0,
+        "executed_orders": 21
+      },
+      "SCENARIO_LOW_COST": {
+        "final_marked_equity_usdt": 10678.64,
+        "net_return_pct": 0.067864,
+        "total_costs_usdt": 17.96,
+        "executed_orders": 21
+      },
+      "SCENARIO_BASE_COST": {
+        "final_marked_equity_usdt": 10659.36,
+        "net_return_pct": 0.065936,
+        "total_costs_usdt": 38.45,
+        "executed_orders": 21
+      },
+      "SCENARIO_STRESS_COST": {
+        "final_marked_equity_usdt": 10599.38,
+        "net_return_pct": 0.059938,
+        "total_costs_usdt": 102.16,
+        "executed_orders": 21
+      }
+    }
+  },
+  "execution_delay_sensitivity": {
+    "B0_CASH": {
+      "delay_0_net_return_pct": 0.0,
+      "delay_1_net_return_pct": 0.0,
+      "delay_delta_net_return_pct": 0.0,
+      "delay_0_final_equity": 10000.0,
+      "delay_1_final_equity": 10000.0,
+      "delay_1_executed_orders": 0
+    },
+    "B1_BUY_AND_HOLD": {
+      "delay_0_net_return_pct": 0.107428,
+      "delay_1_net_return_pct": 0.103761,
+      "delay_delta_net_return_pct": -0.003667,
+      "delay_0_final_equity": 11074.28,
+      "delay_1_final_equity": 11037.61,
+      "delay_1_executed_orders": 1
+    },
+    "B2_SMA_TREND": {
+      "delay_0_net_return_pct": -0.032649,
+      "delay_1_net_return_pct": 0.007687,
+      "delay_delta_net_return_pct": 0.040336,
+      "delay_0_final_equity": 9673.51,
+      "delay_1_final_equity": 10076.87,
+      "delay_1_executed_orders": 33
+    },
+    "B3_MOMENTUM": {
+      "delay_0_net_return_pct": -0.008654,
+      "delay_1_net_return_pct": -0.149495,
+      "delay_delta_net_return_pct": -0.140841,
+      "delay_0_final_equity": 9913.46,
+      "delay_1_final_equity": 8505.05,
+      "delay_1_executed_orders": 61
+    },
+    "B4_VOLATILITY_CONTROL": {
+      "delay_0_net_return_pct": 0.065936,
+      "delay_1_net_return_pct": 0.068343,
+      "delay_delta_net_return_pct": 0.002407,
+      "delay_0_final_equity": 10659.36,
+      "delay_1_final_equity": 10683.43,
+      "delay_1_executed_orders": 21
+    }
+  }
+}

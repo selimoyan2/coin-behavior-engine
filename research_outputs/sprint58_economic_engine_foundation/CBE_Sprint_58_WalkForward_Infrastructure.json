@@ -1,0 +1,60 @@
+{
+  "DEVELOPMENT": {
+    "role": "Historical development partition",
+    "start_utc": "2022-01-01T00:00:00Z",
+    "end_excl_utc": "2026-01-01T00:00:00Z",
+    "start_ms": 1640995200000,
+    "end_excl_ms": 1767225600000
+  },
+  "VALIDATION": {
+    "role": "Historical validation partition",
+    "start_utc": "2026-01-01T00:00:00Z",
+    "end_excl_utc": "2026-07-01T00:00:00Z",
+    "start_ms": 1767225600000,
+    "end_excl_ms": 1782864000000
+  },
+  "ASSESSMENT": {
+    "role": "Final historical assessment partition (pre-cutoff)",
+    "start_utc": "2026-07-01T00:00:00Z",
+    "end_excl_utc": "2026-11-15T22:00:00Z",
+    "start_ms": 1782864000000,
+    "end_excl_ms": 1794780000000
+  },
+  "CONTINUOUS_FULL_HISTORY": {
+    "role": "Full immutable historical baseline (2022-01-01 to 2026-11-15T21:00Z)",
+    "start_utc": "2022-01-01T00:00:00Z",
+    "end_excl_utc": "2026-11-15T22:00:00Z",
+    "start_ms": 1640995200000,
+    "end_excl_ms": 1794780000000
+  },
+  "WALK_FORWARD_FOLDS": {
+    "expanding_and_rolling_definitions": [
+      {
+        "fold_id": "WF_FOLD_1_2024",
+        "type": "EXPANDING_TEST",
+        "start_utc": "2024-01-01T00:00:00Z",
+        "end_excl_utc": "2025-01-01T00:00:00Z"
+      },
+      {
+        "fold_id": "WF_FOLD_2_2025",
+        "type": "EXPANDING_TEST",
+        "start_utc": "2025-01-01T00:00:00Z",
+        "end_excl_utc": "2026-01-01T00:00:00Z"
+      },
+      {
+        "fold_id": "WF_FOLD_3_2026H1",
+        "type": "VALIDATION_TEST",
+        "start_utc": "2026-01-01T00:00:00Z",
+        "end_excl_utc": "2026-07-01T00:00:00Z"
+      },
+      {
+        "fold_id": "WF_FOLD_4_ASSESS",
+        "type": "FINAL_ASSESSMENT",
+        "start_utc": "2026-07-01T00:00:00Z",
+        "end_excl_utc": "2026-11-15T22:00:00Z"
+      }
+    ],
+    "recalibration_allowed": false,
+    "model_training_in_sprint58": false
+  }
+}

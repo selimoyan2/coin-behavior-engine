@@ -1,0 +1,33 @@
+[
+  {
+    "simulation_id": "S58_CONTINUOUS_FULL_HISTORY_B1_BUY_AND_HOLD_BASE",
+    "order_id": "S58_CONTINUOUS_FULL_HISTORY_B1_BUY_AND_HOLD_BASE-ORD-000001",
+    "strategy_identity": "B1_BUY_AND_HOLD",
+    "strategy_version": "1.0.0",
+    "asset": "BTC",
+    "side": "BUY",
+    "signal_timestamp_utc": "2022-01-01T00:59:59Z",
+    "signal_timestamp_istanbul": "01.01.2022 03:59:59 TSİ",
+    "decision_reason": "INITIAL_BUY_AND_HOLD_ENTRY",
+    "data_availability_timestamp": "2022-01-01T00:59:59Z",
+    "submission_timestamp": "2022-01-01T00:59:59Z",
+    "execution_timestamp": "2022-01-01T01:00:00Z",
+    "execution_reference_price": "46656.14000000",
+    "simulated_fill_price": "46679.468070000000",
+    "requested_quantity": "0.21401293",
+    "executed_quantity": "0.21401293",
+    "gross_notional": "9990.00973250",
+    "commission": "9.99000973",
+    "slippage_impact": "4.99250861",
+    "order_status": "FILLED",
+    "rejection_reason": null,
+    "cash_before": "10000.00000000",
+    "cash_after": "0.00025777",
+    "asset_before": "0",
+    "asset_after": "0.21401293",
+    "equity_before": "10000.00000000",
+    "equity_after": "9985.01748166",
+    "is_simulated": true,
+    "is_real_order": false
+  }
+]

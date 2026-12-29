@@ -1,0 +1,37 @@
+[
+  {
+    "month": "2026-07",
+    "start_equity": 10000.0,
+    "end_equity": 9471.5623,
+    "monthly_return_pct": -5.2844,
+    "bars": 744
+  },
+  {
+    "month": "2026-08",
+    "start_equity": 9471.5623,
+    "end_equity": 11382.7426,
+    "monthly_return_pct": 20.1781,
+    "bars": 744
+  },
+  {
+    "month": "2026-09",
+    "start_equity": 11382.7426,
+    "end_equity": 11324.9466,
+    "monthly_return_pct": -0.5078,
+    "bars": 720
+  },
+  {
+    "month": "2026-10",
+    "start_equity": 11324.9466,
+    "end_equity": 10289.9306,
+    "monthly_return_pct": -9.1393,
+    "bars": 744
+  },
+  {
+    "month": "2026-11",
+    "start_equity": 10289.9306,
+    "end_equity": 9673.5125,
+    "monthly_return_pct": -5.9905,
+    "bars": 358
+  }
+]
