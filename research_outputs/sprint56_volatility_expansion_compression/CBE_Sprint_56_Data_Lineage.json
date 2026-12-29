@@ -1,0 +1,68 @@
+{
+  "sprint": "56",
+  "dataset_identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "max_real_research_timestamp_accessed": "2026-11-15T21:00:00Z",
+  "hard_exclusive_read_boundary_utc": "2026-11-15T22:00:00Z",
+  "protected_outcome_inspection": "STRICTLY_NONE",
+  "historical_assessment_reuse_disclosure": "RETROSPECTIVE_RESEARCH_REUSE",
+  "partitions_by_horizon": {
+    "H4": {
+      "train_count": 33615,
+      "validation_count": 4340,
+      "assessment_count": 3306,
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42661,
+          "excluded_nonfinite_inputs": 56,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 56
+        },
+        "train_excluded_in_window": 1444,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "cross_split_target_purging": "VERIFIED_STRICT_HALF_OPEN"
+    },
+    "H12": {
+      "train_count": 33599,
+      "validation_count": 4332,
+      "assessment_count": 3298,
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42645,
+          "excluded_nonfinite_inputs": 72,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 72
+        },
+        "train_excluded_in_window": 1452,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "cross_split_target_purging": "VERIFIED_STRICT_HALF_OPEN"
+    },
+    "H24": {
+      "train_count": 33575,
+      "validation_count": 4320,
+      "assessment_count": 3286,
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42621,
+          "excluded_nonfinite_inputs": 96,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 96
+        },
+        "train_excluded_in_window": 1464,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "cross_split_target_purging": "VERIFIED_STRICT_HALF_OPEN"
+    }
+  }
+}

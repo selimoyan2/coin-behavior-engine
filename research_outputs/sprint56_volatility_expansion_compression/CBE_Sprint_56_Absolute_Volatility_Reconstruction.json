@@ -1,0 +1,158 @@
+{
+  "sprint": "56",
+  "horizons": {
+    "H4": {
+      "retransformation_note": "Naive exponentiation TRAIL_RV_24 * exp(L_hat) estimates conditional geometric mean, not unbiased arithmetic mean; zero assessment-fitted smearing applied.",
+      "reconstructed_from_selected": {
+        "n": 3306,
+        "mse": 361.664358,
+        "rmse": 19.017475,
+        "mae": 11.646524,
+        "median_ae": 7.595781,
+        "mean_bias": -3.89717,
+        "forecast_dispersion": 8.753975,
+        "target_dispersion": 19.85288,
+        "correlation": 0.357591,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "reconstructed_from_log_har": {
+        "n": 3306,
+        "mse": 372.786936,
+        "rmse": 19.307691,
+        "mae": 11.740636,
+        "median_ae": 7.469819,
+        "mean_bias": -4.451877,
+        "forecast_dispersion": 6.135909,
+        "target_dispersion": 19.85288,
+        "correlation": 0.323516,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_har_rv_absolute": {
+        "n": 3306,
+        "mse": 356.601628,
+        "rmse": 18.883899,
+        "mae": 12.749075,
+        "median_ae": 9.705683,
+        "mean_bias": 1.068386,
+        "forecast_dispersion": 7.44521,
+        "target_dispersion": 19.85288,
+        "correlation": 0.318343,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_f2_ridge_absolute": {
+        "n": 3306,
+        "mse": 338.312161,
+        "rmse": 18.393264,
+        "mae": 12.308046,
+        "median_ae": 8.995111,
+        "mean_bias": 0.653057,
+        "forecast_dispersion": 8.673099,
+        "target_dispersion": 19.85288,
+        "correlation": 0.381779,
+        "rel_rmse_imp_vs_primary_pct": null
+      }
+    },
+    "H12": {
+      "retransformation_note": "Naive exponentiation TRAIL_RV_24 * exp(L_hat) estimates conditional geometric mean, not unbiased arithmetic mean; zero assessment-fitted smearing applied.",
+      "reconstructed_from_selected": {
+        "n": 3298,
+        "mse": 291.67368,
+        "rmse": 17.078457,
+        "mae": 11.651654,
+        "median_ae": 8.375202,
+        "mean_bias": -2.173141,
+        "forecast_dispersion": 9.69589,
+        "target_dispersion": 18.033829,
+        "correlation": 0.378253,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "reconstructed_from_log_har": {
+        "n": 3298,
+        "mse": 293.49604,
+        "rmse": 17.131726,
+        "mae": 11.392275,
+        "median_ae": 7.812419,
+        "mean_bias": -2.838058,
+        "forecast_dispersion": 7.078979,
+        "target_dispersion": 18.033829,
+        "correlation": 0.352063,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_har_rv_absolute": {
+        "n": 3298,
+        "mse": 291.060293,
+        "rmse": 17.060489,
+        "mae": 12.20848,
+        "median_ae": 9.551663,
+        "mean_bias": 1.581804,
+        "forecast_dispersion": 7.816689,
+        "target_dispersion": 18.033829,
+        "correlation": 0.346758,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_f2_ridge_absolute": {
+        "n": 3298,
+        "mse": 282.037739,
+        "rmse": 16.793979,
+        "mae": 11.937994,
+        "median_ae": 8.998428,
+        "mean_bias": 1.216992,
+        "forecast_dispersion": 8.440679,
+        "target_dispersion": 18.033829,
+        "correlation": 0.380729,
+        "rel_rmse_imp_vs_primary_pct": null
+      }
+    },
+    "H24": {
+      "retransformation_note": "Naive exponentiation TRAIL_RV_24 * exp(L_hat) estimates conditional geometric mean, not unbiased arithmetic mean; zero assessment-fitted smearing applied.",
+      "reconstructed_from_selected": {
+        "n": 3286,
+        "mse": 245.384905,
+        "rmse": 15.664766,
+        "mae": 11.360439,
+        "median_ae": 8.811346,
+        "mean_bias": -0.83376,
+        "forecast_dispersion": 9.809536,
+        "target_dispersion": 15.957683,
+        "correlation": 0.339168,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "reconstructed_from_log_har": {
+        "n": 3286,
+        "mse": 235.186158,
+        "rmse": 15.33578,
+        "mae": 10.723464,
+        "median_ae": 7.730571,
+        "mean_bias": -1.635607,
+        "forecast_dispersion": 6.492259,
+        "target_dispersion": 15.957683,
+        "correlation": 0.310257,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_har_rv_absolute": {
+        "n": 3286,
+        "mse": 238.55892,
+        "rmse": 15.445353,
+        "mae": 11.548497,
+        "median_ae": 9.183423,
+        "mean_bias": 2.321965,
+        "forecast_dispersion": 7.006883,
+        "target_dispersion": 15.957683,
+        "correlation": 0.3156,
+        "rel_rmse_imp_vs_primary_pct": null
+      },
+      "direct_f2_ridge_absolute": {
+        "n": 3286,
+        "mse": 231.844203,
+        "rmse": 15.226431,
+        "mae": 11.302007,
+        "median_ae": 8.855857,
+        "mean_bias": 1.977539,
+        "forecast_dispersion": 7.545425,
+        "target_dispersion": 15.957683,
+        "correlation": 0.347352,
+        "rel_rmse_imp_vs_primary_pct": null
+      }
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "artifact_schema_version": "CBE_RELATIVE_VOL_ARTIFACT_1.0",
+  "model_identity": "CBE-NG-REL-H24-0.1.0-RESEARCH",
+  "selected_candidate_code": "M1_F2_RIDGE_LOG_RATIO",
+  "model_status": "RESEARCH_ONLY",
+  "is_live_prediction": false,
+  "production_approved": false,
+  "trading_enabled": false,
+  "forecast_horizon_hours": 24,
+  "target_definition": "log(fwd_realized_vol_24h_ann_pct / realized_vol_24h_ann_pct)",
+  "reference_denominator": "realized_vol_24h_ann_pct",
+  "feature_schema_version": "NG-FEAT-2.0.0",
+  "feature_schema_checksum": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+  "ordered_feature_names": [
+    "log_return_1h",
+    "realized_vol_6h_ann_pct",
+    "realized_vol_24h_ann_pct",
+    "vol_compression_6h_24h",
+    "parkinson_vol_24h_ann_pct",
+    "momentum_24h_pct",
+    "relative_volume_24h",
+    "har_rv_weekly_168h",
+    "har_rv_monthly_720h"
+  ],
+  "regularization_alpha": 100.0,
+  "scaler_mean": [
+    2.5094068360409507e-05,
+    40.53574848580672,
+    44.37237998533415,
+    0.9266639795013004,
+    47.039902034220205,
+    0.0958987369026409,
+    1.0270106183044148,
+    47.70426949619762,
+    49.26172047208541
+  ],
+  "scaler_scale": [
+    0.00547744242394089,
+    31.590250402010366,
+    25.64932083258577,
+    0.40583789521069447,
+    25.367488234097895,
+    2.673762873310553,
+    0.7541838534189893,
+    18.70363963586736,
+    14.410952269015317
+  ],
+  "coefficients": [
+    0.003035345472713674,
+    -0.04627484674522775,
+    -0.44001532787078595,
+    0.09586259829258811,
+    0.15991158524283414,
+    -0.022101105039842705,
+    0.053365246470301504,
+    0.12283402819302645,
+    0.01891024690204316
+  ],
+  "intercept": -0.021299763839148944,
+  "train_cutoff_utc": "2026-01-01T00:00:00Z",
+  "validation_cutoff_utc": "2026-07-01T00:00:00Z",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "protocol_checksum_sha256": "2692b4cc42f0783694859b0d833416fc9cde8d65e6270e9791a70b45430dfcbc",
+  "source_commit": "022c17df5b12cd654386ccc63f58047ed8733f8c",
+  "software_versions": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1"
+  },
+  "artifact_checksum_sha256": "a3afaaab174e94db073473db31150dd5e13abd351faf6e6b6adef3e187af8611"
+}

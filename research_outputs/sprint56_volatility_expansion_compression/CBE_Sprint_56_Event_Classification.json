@@ -1,0 +1,506 @@
+{
+  "sprint": "56",
+  "horizons": {
+    "H4": {
+      "selected_candidate": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            1078,
+            559,
+            2
+          ],
+          [
+            491,
+            783,
+            2
+          ],
+          [
+            116,
+            272,
+            3
+          ]
+        ],
+        "balanced_accuracy": 0.426342,
+        "macro_f1": 0.401853,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1639,
+            "actual_prevalence": 0.495765,
+            "predicted_count": 1685,
+            "predicted_prevalence": 0.509679,
+            "precision": 0.639763,
+            "recall": 0.657718,
+            "f1": 0.648616
+          },
+          "NEUTRAL": {
+            "support": 1276,
+            "actual_prevalence": 0.385965,
+            "predicted_count": 1614,
+            "predicted_prevalence": 0.488203,
+            "precision": 0.48513,
+            "recall": 0.613636,
+            "f1": 0.541869
+          },
+          "EXPANSION": {
+            "support": 391,
+            "actual_prevalence": 0.11827,
+            "predicted_count": 7,
+            "predicted_prevalence": 0.002117,
+            "precision": 0.428571,
+            "recall": 0.007673,
+            "f1": 0.015075
+          }
+        }
+      },
+      "B3_LOG_HAR_DIRECT": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            1092,
+            547,
+            0
+          ],
+          [
+            547,
+            729,
+            0
+          ],
+          [
+            135,
+            256,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.412526,
+        "macro_f1": 0.386379,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1639,
+            "actual_prevalence": 0.495765,
+            "predicted_count": 1774,
+            "predicted_prevalence": 0.5366,
+            "precision": 0.615558,
+            "recall": 0.66626,
+            "f1": 0.639906
+          },
+          "NEUTRAL": {
+            "support": 1276,
+            "actual_prevalence": 0.385965,
+            "predicted_count": 1532,
+            "predicted_prevalence": 0.4634,
+            "precision": 0.475849,
+            "recall": 0.571317,
+            "f1": 0.519231
+          },
+          "EXPANSION": {
+            "support": 391,
+            "actual_prevalence": 0.11827,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      },
+      "B0_PERSISTENCE": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            1639,
+            0
+          ],
+          [
+            0,
+            1276,
+            0
+          ],
+          [
+            0,
+            391,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.333333,
+        "macro_f1": 0.185654,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1639,
+            "actual_prevalence": 0.495765,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "NEUTRAL": {
+            "support": 1276,
+            "actual_prevalence": 0.385965,
+            "predicted_count": 3306,
+            "predicted_prevalence": 1.0,
+            "precision": 0.385965,
+            "recall": 1.0,
+            "f1": 0.556962
+          },
+          "EXPANSION": {
+            "support": 391,
+            "actual_prevalence": 0.11827,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    "H12": {
+      "selected_candidate": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            197,
+            850,
+            2
+          ],
+          [
+            52,
+            1586,
+            11
+          ],
+          [
+            9,
+            587,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.38542,
+        "macro_f1": 0.331119,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1049,
+            "actual_prevalence": 0.318072,
+            "predicted_count": 258,
+            "predicted_prevalence": 0.078229,
+            "precision": 0.763566,
+            "recall": 0.187798,
+            "f1": 0.301454
+          },
+          "NEUTRAL": {
+            "support": 1649,
+            "actual_prevalence": 0.5,
+            "predicted_count": 3023,
+            "predicted_prevalence": 0.916616,
+            "precision": 0.524644,
+            "recall": 0.961795,
+            "f1": 0.678938
+          },
+          "EXPANSION": {
+            "support": 600,
+            "actual_prevalence": 0.181928,
+            "predicted_count": 17,
+            "predicted_prevalence": 0.005155,
+            "precision": 0.235294,
+            "recall": 0.006667,
+            "f1": 0.012966
+          }
+        }
+      },
+      "B3_LOG_HAR_DIRECT": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            280,
+            763,
+            6
+          ],
+          [
+            81,
+            1472,
+            96
+          ],
+          [
+            21,
+            461,
+            118
+          ]
+        ],
+        "balanced_accuracy": 0.452083,
+        "macro_f1": 0.452233,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1049,
+            "actual_prevalence": 0.318072,
+            "predicted_count": 382,
+            "predicted_prevalence": 0.115828,
+            "precision": 0.732984,
+            "recall": 0.266921,
+            "f1": 0.391335
+          },
+          "NEUTRAL": {
+            "support": 1649,
+            "actual_prevalence": 0.5,
+            "predicted_count": 2696,
+            "predicted_prevalence": 0.817465,
+            "precision": 0.545994,
+            "recall": 0.892662,
+            "f1": 0.67756
+          },
+          "EXPANSION": {
+            "support": 600,
+            "actual_prevalence": 0.181928,
+            "predicted_count": 220,
+            "predicted_prevalence": 0.066707,
+            "precision": 0.536364,
+            "recall": 0.196667,
+            "f1": 0.287805
+          }
+        }
+      },
+      "B0_PERSISTENCE": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            1049,
+            0
+          ],
+          [
+            0,
+            1649,
+            0
+          ],
+          [
+            0,
+            600,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.333333,
+        "macro_f1": 0.222222,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 1049,
+            "actual_prevalence": 0.318072,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "NEUTRAL": {
+            "support": 1649,
+            "actual_prevalence": 0.5,
+            "predicted_count": 3298,
+            "predicted_prevalence": 1.0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.666667
+          },
+          "EXPANSION": {
+            "support": 600,
+            "actual_prevalence": 0.181928,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    },
+    "H24": {
+      "selected_candidate": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            111,
+            666,
+            2
+          ],
+          [
+            41,
+            1672,
+            17
+          ],
+          [
+            5,
+            743,
+            29
+          ]
+        ],
+        "balanced_accuracy": 0.382096,
+        "macro_f1": 0.334185,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 779,
+            "actual_prevalence": 0.237066,
+            "predicted_count": 157,
+            "predicted_prevalence": 0.047778,
+            "precision": 0.707006,
+            "recall": 0.14249,
+            "f1": 0.237179
+          },
+          "NEUTRAL": {
+            "support": 1730,
+            "actual_prevalence": 0.526476,
+            "predicted_count": 3081,
+            "predicted_prevalence": 0.937614,
+            "precision": 0.542681,
+            "recall": 0.966474,
+            "f1": 0.695074
+          },
+          "EXPANSION": {
+            "support": 777,
+            "actual_prevalence": 0.236458,
+            "predicted_count": 48,
+            "predicted_prevalence": 0.014607,
+            "precision": 0.604167,
+            "recall": 0.037323,
+            "f1": 0.070303
+          }
+        }
+      },
+      "B3_LOG_HAR_DIRECT": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            152,
+            618,
+            9
+          ],
+          [
+            52,
+            1565,
+            113
+          ],
+          [
+            8,
+            485,
+            284
+          ]
+        ],
+        "balanced_accuracy": 0.488418,
+        "macro_f1": 0.499528,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 779,
+            "actual_prevalence": 0.237066,
+            "predicted_count": 212,
+            "predicted_prevalence": 0.064516,
+            "precision": 0.716981,
+            "recall": 0.195122,
+            "f1": 0.306761
+          },
+          "NEUTRAL": {
+            "support": 1730,
+            "actual_prevalence": 0.526476,
+            "predicted_count": 2668,
+            "predicted_prevalence": 0.811929,
+            "precision": 0.586582,
+            "recall": 0.904624,
+            "f1": 0.711687
+          },
+          "EXPANSION": {
+            "support": 777,
+            "actual_prevalence": 0.236458,
+            "predicted_count": 406,
+            "predicted_prevalence": 0.123554,
+            "precision": 0.699507,
+            "recall": 0.365508,
+            "f1": 0.480135
+          }
+        }
+      },
+      "B0_PERSISTENCE": {
+        "labels": [
+          "COMPRESSION",
+          "NEUTRAL",
+          "EXPANSION"
+        ],
+        "confusion_matrix": [
+          [
+            0,
+            779,
+            0
+          ],
+          [
+            0,
+            1730,
+            0
+          ],
+          [
+            0,
+            777,
+            0
+          ]
+        ],
+        "balanced_accuracy": 0.333333,
+        "macro_f1": 0.229931,
+        "per_class": {
+          "COMPRESSION": {
+            "support": 779,
+            "actual_prevalence": 0.237066,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "NEUTRAL": {
+            "support": 1730,
+            "actual_prevalence": 0.526476,
+            "predicted_count": 3286,
+            "predicted_prevalence": 1.0,
+            "precision": 0.526476,
+            "recall": 1.0,
+            "f1": 0.689793
+          },
+          "EXPANSION": {
+            "support": 777,
+            "actual_prevalence": 0.236458,
+            "predicted_count": 0,
+            "predicted_prevalence": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        }
+      }
+    }
+  }
+}

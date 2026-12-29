@@ -1,0 +1,29 @@
+{
+  "sprint": "56",
+  "models": {
+    "H4": {
+      "model_identity": "CBE-NG-REL-H4-0.1.0-RESEARCH",
+      "selected_candidate_code": "M1_F2_RIDGE_LOG_RATIO",
+      "path": "research_outputs/sprint56_volatility_expansion_compression/models/CBE-NG-REL-H4-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "218c6f31948f8b812448283e6bd0b298bb6739958ce1a388a816e5ef06df699a",
+      "subprocess_reload_verified": true,
+      "max_abs_diff": 1.1102230246251565e-16
+    },
+    "H12": {
+      "model_identity": "CBE-NG-REL-H12-0.1.0-RESEARCH",
+      "selected_candidate_code": "M1_F2_RIDGE_LOG_RATIO",
+      "path": "research_outputs/sprint56_volatility_expansion_compression/models/CBE-NG-REL-H12-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "44e427f54663c98278937355fc8f770a93071af486d8d69119afe0c599881952",
+      "subprocess_reload_verified": true,
+      "max_abs_diff": 5.551115123125783e-17
+    },
+    "H24": {
+      "model_identity": "CBE-NG-REL-H24-0.1.0-RESEARCH",
+      "selected_candidate_code": "M1_F2_RIDGE_LOG_RATIO",
+      "path": "research_outputs/sprint56_volatility_expansion_compression/models/CBE-NG-REL-H24-0.1.0-RESEARCH.json",
+      "artifact_checksum_sha256": "a3afaaab174e94db073473db31150dd5e13abd351faf6e6b6adef3e187af8611",
+      "subprocess_reload_verified": true,
+      "max_abs_diff": 5.551115123125783e-17
+    }
+  }
+}

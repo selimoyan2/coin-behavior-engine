@@ -1,0 +1,60 @@
+{
+  "extension_id": "CBE_UNIFIED_UNCERTAINTY_EXTENSION_RELATIVE_VOL_1.0",
+  "parent_contract": "CBE-UNIFIED-UNCERTAINTY-1.0.0",
+  "modifies_sprint55_registry_in_place": false,
+  "is_live_prediction": false,
+  "production_approved": false,
+  "samples_by_horizon": {
+    "H4": {
+      "relative_volatility_forecast": 0.339881,
+      "log_volatility_ratio_forecast": -1.079159,
+      "reference_volatility": 101.523886,
+      "reference_window_hours": 24,
+      "forecast_horizon_hours": 4,
+      "expansion_threshold": 1.5,
+      "compression_threshold": 0.666667,
+      "relative_volatility_class": "COMPRESSION",
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "model_identity": "CBE-NG-REL-H4-0.1.0-RESEARCH",
+      "model_checksum": "218c6f31948f8b812448283e6bd0b298bb6739958ce1a388a816e5ef06df699a",
+      "availability_status": "OFFLINE_RESEARCH_EXTENSION_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    },
+    "H12": {
+      "relative_volatility_forecast": 0.460739,
+      "log_volatility_ratio_forecast": -0.774924,
+      "reference_volatility": 104.513561,
+      "reference_window_hours": 24,
+      "forecast_horizon_hours": 12,
+      "expansion_threshold": 1.5,
+      "compression_threshold": 0.666667,
+      "relative_volatility_class": "COMPRESSION",
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "model_identity": "CBE-NG-REL-H12-0.1.0-RESEARCH",
+      "model_checksum": "44e427f54663c98278937355fc8f770a93071af486d8d69119afe0c599881952",
+      "availability_status": "OFFLINE_RESEARCH_EXTENSION_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    },
+    "H24": {
+      "relative_volatility_forecast": 1.017074,
+      "log_volatility_ratio_forecast": 0.016929,
+      "reference_volatility": 55.961591,
+      "reference_window_hours": 24,
+      "forecast_horizon_hours": 24,
+      "expansion_threshold": 1.5,
+      "compression_threshold": 0.666667,
+      "relative_volatility_class": "NEUTRAL",
+      "scientific_evidence_status": "RETROSPECTIVE_RESEARCH_ONLY",
+      "model_identity": "CBE-NG-REL-H24-0.1.0-RESEARCH",
+      "model_checksum": "a3afaaab174e94db073473db31150dd5e13abd351faf6e6b6adef3e187af8611",
+      "availability_status": "OFFLINE_RESEARCH_EXTENSION_ONLY",
+      "unavailable_reason": null,
+      "is_live_prediction": false,
+      "production_approved": false
+    }
+  }
+}

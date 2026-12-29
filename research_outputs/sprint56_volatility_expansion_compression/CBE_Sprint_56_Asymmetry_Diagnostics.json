@@ -1,0 +1,203 @@
+{
+  "sprint": "56",
+  "horizons": {
+    "H4": {
+      "train_p10_denominator_threshold": 18.432,
+      "train_p90_denominator_threshold": 74.3937,
+      "subgroups": {
+        "REALIZED_EXPANSION": {
+          "n": 391,
+          "target_mean": 0.759774,
+          "candidate_mean": -0.305101,
+          "candidate_rmse": 1.115619,
+          "candidate_mae": 1.065117,
+          "candidate_bias": -1.064875,
+          "har_direct_rmse": 1.112295,
+          "rel_rmse_imp_vs_har_pct": -0.2988
+        },
+        "REALIZED_COMPRESSION": {
+          "n": 1639,
+          "target_mean": -0.976028,
+          "candidate_mean": -0.483693,
+          "candidate_rmse": 0.6838,
+          "candidate_mae": 0.52278,
+          "candidate_bias": 0.492335,
+          "har_direct_rmse": 0.7023,
+          "rel_rmse_imp_vs_har_pct": 2.6342
+        },
+        "REALIZED_NEUTRAL": {
+          "n": 1276,
+          "target_mean": -0.053255,
+          "candidate_mean": -0.355539,
+          "candidate_rmse": 0.412067,
+          "candidate_mae": 0.337446,
+          "candidate_bias": -0.302284,
+          "har_direct_rmse": 0.421017,
+          "rel_rmse_imp_vs_har_pct": 2.1258
+        },
+        "LOW_TRAILING_VOL_P10": {
+          "n": 494,
+          "target_mean": -0.055346,
+          "candidate_mean": -0.258065,
+          "candidate_rmse": 0.682202,
+          "candidate_mae": 0.52351,
+          "candidate_bias": -0.202719,
+          "har_direct_rmse": 0.670212,
+          "rel_rmse_imp_vs_har_pct": -1.789
+        },
+        "REMAINING_90PCT_DENOM": {
+          "n": 2812,
+          "target_mean": -0.477685,
+          "candidate_mean": -0.440345,
+          "candidate_rmse": 0.66399,
+          "candidate_mae": 0.513963,
+          "candidate_bias": 0.03734,
+          "har_direct_rmse": 0.678993,
+          "rel_rmse_imp_vs_har_pct": 2.2096
+        },
+        "HIGH_TRAILING_VOL_P90": {
+          "n": 64,
+          "target_mean": -0.887883,
+          "candidate_mean": -0.974091,
+          "candidate_rmse": 0.674033,
+          "candidate_mae": 0.544621,
+          "candidate_bias": -0.086208,
+          "har_direct_rmse": 0.623727,
+          "rel_rmse_imp_vs_har_pct": -8.0654
+        }
+      }
+    },
+    "H12": {
+      "train_p10_denominator_threshold": 18.4277,
+      "train_p90_denominator_threshold": 74.3385,
+      "subgroups": {
+        "REALIZED_EXPANSION": {
+          "n": 600,
+          "target_mean": 0.738613,
+          "candidate_mean": 0.017483,
+          "candidate_rmse": 0.786439,
+          "candidate_mae": 0.721129,
+          "candidate_bias": -0.721129,
+          "har_direct_rmse": 0.740821,
+          "rel_rmse_imp_vs_har_pct": -6.1578
+        },
+        "REALIZED_COMPRESSION": {
+          "n": 1049,
+          "target_mean": -0.782063,
+          "candidate_mean": -0.221327,
+          "candidate_rmse": 0.664793,
+          "candidate_mae": 0.571384,
+          "candidate_bias": 0.560736,
+          "har_direct_rmse": 0.662001,
+          "rel_rmse_imp_vs_har_pct": -0.4218
+        },
+        "REALIZED_NEUTRAL": {
+          "n": 1649,
+          "target_mean": -0.00485,
+          "candidate_mean": -0.06316,
+          "candidate_rmse": 0.254553,
+          "candidate_mae": 0.205656,
+          "candidate_bias": -0.05831,
+          "har_direct_rmse": 0.288603,
+          "rel_rmse_imp_vs_har_pct": 11.7982
+        },
+        "LOW_TRAILING_VOL_P10": {
+          "n": 494,
+          "target_mean": 0.332067,
+          "candidate_mean": 0.086162,
+          "candidate_rmse": 0.586637,
+          "candidate_mae": 0.472933,
+          "candidate_bias": -0.245906,
+          "har_direct_rmse": 0.544813,
+          "rel_rmse_imp_vs_har_pct": -7.6768
+        },
+        "REMAINING_90PCT_DENOM": {
+          "n": 2804,
+          "target_mean": -0.195883,
+          "candidate_mean": -0.131383,
+          "candidate_rmse": 0.524554,
+          "candidate_mae": 0.405691,
+          "candidate_bias": 0.0645,
+          "har_direct_rmse": 0.52733,
+          "rel_rmse_imp_vs_har_pct": 0.5264
+        },
+        "HIGH_TRAILING_VOL_P90": {
+          "n": 56,
+          "target_mean": -0.620266,
+          "candidate_mean": -0.762158,
+          "candidate_rmse": 0.418245,
+          "candidate_mae": 0.334072,
+          "candidate_bias": -0.141891,
+          "har_direct_rmse": 0.394822,
+          "rel_rmse_imp_vs_har_pct": -5.9325
+        }
+      }
+    },
+    "H24": {
+      "train_p10_denominator_threshold": 18.4243,
+      "train_p90_denominator_threshold": 74.2808,
+      "subgroups": {
+        "REALIZED_EXPANSION": {
+          "n": 777,
+          "target_mean": 0.736874,
+          "candidate_mean": 0.163864,
+          "candidate_rmse": 0.647529,
+          "candidate_mae": 0.573258,
+          "candidate_bias": -0.57301,
+          "har_direct_rmse": 0.559107,
+          "rel_rmse_imp_vs_har_pct": -15.8149
+        },
+        "REALIZED_COMPRESSION": {
+          "n": 779,
+          "target_mean": -0.795563,
+          "candidate_mean": -0.153111,
+          "candidate_rmse": 0.728758,
+          "candidate_mae": 0.645224,
+          "candidate_bias": 0.642452,
+          "har_direct_rmse": 0.711066,
+          "rel_rmse_imp_vs_har_pct": -2.4881
+        },
+        "REALIZED_NEUTRAL": {
+          "n": 1730,
+          "target_mean": -0.001103,
+          "candidate_mean": 0.036416,
+          "candidate_rmse": 0.235916,
+          "candidate_mae": 0.184253,
+          "candidate_bias": 0.037519,
+          "har_direct_rmse": 0.266216,
+          "rel_rmse_imp_vs_har_pct": 11.3817
+        },
+        "LOW_TRAILING_VOL_P10": {
+          "n": 494,
+          "target_mean": 0.561433,
+          "candidate_mean": 0.250631,
+          "candidate_rmse": 0.600007,
+          "candidate_mae": 0.481195,
+          "candidate_bias": -0.310803,
+          "har_direct_rmse": 0.47696,
+          "rel_rmse_imp_vs_har_pct": -25.7982
+        },
+        "REMAINING_90PCT_DENOM": {
+          "n": 2792,
+          "target_mean": -0.116923,
+          "candidate_mean": -0.018898,
+          "candidate_rmse": 0.485443,
+          "candidate_mae": 0.368588,
+          "candidate_bias": 0.098025,
+          "har_direct_rmse": 0.481384,
+          "rel_rmse_imp_vs_har_pct": -0.8432
+        },
+        "HIGH_TRAILING_VOL_P90": {
+          "n": 48,
+          "target_mean": -0.552108,
+          "candidate_mean": -0.757233,
+          "candidate_rmse": 0.452567,
+          "candidate_mae": 0.360192,
+          "candidate_bias": -0.205125,
+          "har_direct_rmse": 0.476579,
+          "rel_rmse_imp_vs_har_pct": 5.0384
+        }
+      }
+    }
+  }
+}

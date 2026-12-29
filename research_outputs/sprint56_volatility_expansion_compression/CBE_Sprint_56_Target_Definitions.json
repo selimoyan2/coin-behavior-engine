@@ -1,0 +1,71 @@
+{
+  "sprint": "56",
+  "reference_denominator": "realized_vol_24h_ann_pct",
+  "expansion_threshold": 1.5,
+  "compression_threshold": 0.666667,
+  "horizons": {
+    "H4": {
+      "target_column": "fwd_realized_vol_4h_ann_pct",
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42661,
+          "excluded_nonfinite_inputs": 56,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 56
+        },
+        "train_excluded_in_window": 1444,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "assessment_event_counts": {
+        "COMPRESSION": 1639,
+        "NEUTRAL": 1276,
+        "EXPANSION": 391
+      }
+    },
+    "H12": {
+      "target_column": "fwd_realized_vol_12h_ann_pct",
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42645,
+          "excluded_nonfinite_inputs": 72,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 72
+        },
+        "train_excluded_in_window": 1452,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "assessment_event_counts": {
+        "COMPRESSION": 1049,
+        "NEUTRAL": 1649,
+        "EXPANSION": 600
+      }
+    },
+    "H24": {
+      "target_column": "fwd_realized_vol_24h_ann_pct",
+      "exclusions": {
+        "global_ratio_exclusions": {
+          "total_rows": 42717,
+          "valid_rows": 42621,
+          "excluded_nonfinite_inputs": 96,
+          "excluded_zero_or_neg_denominator": 0,
+          "excluded_zero_or_neg_forward_vol": 0,
+          "excluded_total": 96
+        },
+        "train_excluded_in_window": 1464,
+        "val_excluded_in_window": 0,
+        "assess_excluded_in_window": 1
+      },
+      "assessment_event_counts": {
+        "COMPRESSION": 779,
+        "NEUTRAL": 1730,
+        "EXPANSION": 777
+      }
+    }
+  }
+}

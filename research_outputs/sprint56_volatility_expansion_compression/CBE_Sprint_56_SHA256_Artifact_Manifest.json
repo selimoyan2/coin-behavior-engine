@@ -1,0 +1,85 @@
+{
+  "sprint": "56",
+  "generated_at_utc": "2026-12-29T07:31:39Z",
+  "artifact_count": 18,
+  "phase_timings_sec": {
+    "phase1_data_and_features_sec": 133.132,
+    "phase2_modeling_and_inference_sec": 16.288,
+    "phase3_plots_sec": 2.9,
+    "total_sec": 152.979
+  },
+  "artifacts": {
+    "CBE_Sprint_56_Research_Report.md": {
+      "sha256": "8c35d770a947b461deeb1d1c4c25dda5b2eeb20320aca64676283d72118bd032",
+      "size_bytes": 1499
+    },
+    "CBE_Sprint_56_Research_Protocol.json": {
+      "sha256": "2692b4cc42f0783694859b0d833416fc9cde8d65e6270e9791a70b45430dfcbc",
+      "size_bytes": 6940
+    },
+    "CBE_Sprint_56_Target_Definitions.json": {
+      "sha256": "a591dcffbf5c95c438d2ea9c34d75f16b09eaef7f845d63547377db635dc3068",
+      "size_bytes": 2113
+    },
+    "CBE_Sprint_56_Data_Lineage.json": {
+      "sha256": "0f109e60f2c2747eec4ad4f9ee605ec511deabaa91827f47b0e294072e2a3fcd",
+      "size_bytes": 2364
+    },
+    "CBE_Sprint_56_Continuous_Model_Comparison.csv": {
+      "sha256": "bc5fb34d2fb1feb294c816cc246543c766ed89e8579204a2de8b2809c1129e77",
+      "size_bytes": 2982
+    },
+    "CBE_Sprint_56_Event_Classification.json": {
+      "sha256": "bffdc3f28ca8aa6b4b8c8dd204d056283fef04c1f8ea9b7f13c8f475117a2d74",
+      "size_bytes": 12561
+    },
+    "CBE_Sprint_56_Statistical_Evidence.json": {
+      "sha256": "ea3ddb05e6355effbe19b808ba3365f1fad3367274900e4a0876f0287d24bdd4",
+      "size_bytes": 7105
+    },
+    "CBE_Sprint_56_Asymmetry_Diagnostics.json": {
+      "sha256": "e9087c647e5f3d3a339b37c51968716340e17c2803a42cea56a7bd68e9d1b762",
+      "size_bytes": 6724
+    },
+    "CBE_Sprint_56_Regime_Robustness.json": {
+      "sha256": "3cc62b9d64daf684604559071601be6296b83c793f20a1137267c744fd47af26",
+      "size_bytes": 1969
+    },
+    "CBE_Sprint_56_Absolute_Volatility_Reconstruction.json": {
+      "sha256": "9541e417b08ab1cf936fc926c0adee89f8364a39d75faf88b3a6ba0b675d6688",
+      "size_bytes": 5188
+    },
+    "CBE_Sprint_56_Model_Artifacts_Manifest.json": {
+      "sha256": "f052cdc525110635053c6d17ac70b3433e26cb4d7f4dba0b84b4ceeb8a657b67",
+      "size_bytes": 1387
+    },
+    "CBE_Sprint_56_Uncertainty_Contract_Extension.json": {
+      "sha256": "7dcc34ebcfe1c0c2a0d552659b115de6d205be24b57cb648243e76dbd004ccb3",
+      "size_bytes": 2542
+    },
+    "CBE_Sprint_56_Future_Research_Recommendation.md": {
+      "sha256": "a32aba0ac74ab06ac7b4e71d807658a3ee3e8fc09e084c675ad2a8ab10200b15",
+      "size_bytes": 865
+    },
+    "plots/01_actual_vs_predicted_log_ratio.png": {
+      "sha256": "cbe0ed388f02be303040f08e3da7a349300bef216f6dcba66b59907aaf480d96",
+      "size_bytes": 159097
+    },
+    "plots/02_event_distribution.png": {
+      "sha256": "cbc94ef3746d9a001ef2042a5e9e54937479a3e8c091972dec8fbfcd553103af",
+      "size_bytes": 30716
+    },
+    "plots/03_benchmark_rmse_comparison.png": {
+      "sha256": "aa0852dcce90c9d10d5c5516b64ed34ac08b9cc9435cdb423c24a7a3cdb5c46a",
+      "size_bytes": 36640
+    },
+    "plots/04_event_confusion_matrices.png": {
+      "sha256": "f44774cab77d846d1600b907326a16a23a0af8521c42c836c201aaf826eff6b6",
+      "size_bytes": 31699
+    },
+    "plots/05_paired_loss_confidence_intervals.png": {
+      "sha256": "172384c8db4180c25ff7356cb447006998576c11645f1a4bdf8d1fab83e7c270",
+      "size_bytes": 30821
+    }
+  }
+}
