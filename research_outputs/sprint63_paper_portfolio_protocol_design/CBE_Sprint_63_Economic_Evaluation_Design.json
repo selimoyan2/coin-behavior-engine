@@ -1,0 +1,12 @@
+{
+  "status": "DRAFT_NOT_LOCKED",
+  "primary_comparisons": [
+    "PORTFOLIO_C_BALANCED_BTC vs PORTFOLIO_B_BTC_CONTROL",
+    "PORTFOLIO_D_HIGHER_BTC_EXPOSURE vs PORTFOLIO_C_BALANCED_BTC",
+    "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET vs PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+    "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET vs PORTFOLIO_C_BALANCED_BTC"
+  ],
+  "zero_yield_control": "PORTFOLIO_A_CASH_CONTROL",
+  "inference_method": "Paired moving-block bootstrap on aligned daily returns with Holm-Bonferroni correction.",
+  "early_promotion_prohibited": true
+}

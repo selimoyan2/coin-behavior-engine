@@ -1,0 +1,11 @@
+{
+  "status": "DEFINED_AND_SYNTHETICALLY_VERIFIED",
+  "precision": "Python Decimal (8dp qty ROUND_DOWN, 8dp USDT ROUND_HALF_UP)",
+  "mark_states": [
+    "VALID_MARK",
+    "STALE_MARK",
+    "UNAVAILABLE_MARK"
+  ],
+  "unavailable_mark_behavior": "Return null; never fabricate portfolio equity.",
+  "usdt_disclaimer": "USDT is a simulated quote-currency reserve, not risk-free cash."
+}

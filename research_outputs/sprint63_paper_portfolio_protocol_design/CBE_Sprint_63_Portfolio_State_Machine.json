@@ -1,0 +1,62 @@
+{
+  "status": "DEFINED_AND_SYNTHETICALLY_VERIFIED",
+  "current_state": "DRAFT",
+  "valid_states": [
+    "DRAFT",
+    "AWAITING_APPROVAL",
+    "PROTOCOL_LOCKED",
+    "READY_NOT_STARTED",
+    "OBSERVING",
+    "PAUSED",
+    "DATA_UNAVAILABLE",
+    "COMPLETED",
+    "AWAITING_FINAL_EVALUATION",
+    "EVALUATED",
+    "INTEGRITY_REVIEW_REQUIRED"
+  ],
+  "allowed_transitions": {
+    "DRAFT": [
+      "AWAITING_APPROVAL"
+    ],
+    "AWAITING_APPROVAL": [
+      "DRAFT",
+      "PROTOCOL_LOCKED"
+    ],
+    "PROTOCOL_LOCKED": [
+      "INTEGRITY_REVIEW_REQUIRED",
+      "READY_NOT_STARTED"
+    ],
+    "READY_NOT_STARTED": [
+      "INTEGRITY_REVIEW_REQUIRED",
+      "OBSERVING"
+    ],
+    "OBSERVING": [
+      "COMPLETED",
+      "DATA_UNAVAILABLE",
+      "INTEGRITY_REVIEW_REQUIRED",
+      "PAUSED"
+    ],
+    "PAUSED": [
+      "COMPLETED",
+      "INTEGRITY_REVIEW_REQUIRED",
+      "OBSERVING"
+    ],
+    "DATA_UNAVAILABLE": [
+      "INTEGRITY_REVIEW_REQUIRED",
+      "OBSERVING",
+      "PAUSED"
+    ],
+    "COMPLETED": [
+      "AWAITING_FINAL_EVALUATION",
+      "INTEGRITY_REVIEW_REQUIRED"
+    ],
+    "AWAITING_FINAL_EVALUATION": [
+      "EVALUATED",
+      "INTEGRITY_REVIEW_REQUIRED"
+    ],
+    "EVALUATED": [],
+    "INTEGRITY_REVIEW_REQUIRED": []
+  },
+  "silent_reset_prohibited": true,
+  "backdating_prohibited": true
+}

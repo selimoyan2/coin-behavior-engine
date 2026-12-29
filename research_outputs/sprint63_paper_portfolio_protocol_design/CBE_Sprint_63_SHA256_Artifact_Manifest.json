@@ -1,0 +1,26 @@
+{
+  "sprint": "MASTER_SPRINT_63",
+  "design_identity": "CBE-PAPER-PORTFOLIO-0.1.0-DESIGN",
+  "manifest_excludes_self": true,
+  "generated_at_utc": "2026-12-29T12:22:37Z",
+  "file_count": 17,
+  "files": {
+    "CBE_Economic_Evidence_Registry_V1.json": "bdb3c8739a74b46367576f06bcbb24b6c359fbfd7161ba430853fdb05ea65908",
+    "CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V1.json": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+    "CBE_Sprint_63_Activation_Authorization_Gate.json": "51c9c317f5cf873dd80627d25498c30b507d811b6a8c66d3caf2b766abc2e055",
+    "CBE_Sprint_63_Dashboard_V17_Contract_TR.json": "3a9ca2e1e5301ad9119dbb343775b62b8747ec5595c7b8aae68e5b9a6067ff4c",
+    "CBE_Sprint_63_Economic_Evaluation_Design.json": "6320f7c54ec4f29015d7bbe17ea10f854a84a5649fee512643a7557bb8f130c4",
+    "CBE_Sprint_63_Future_Roadmap.md": "b80dc5e70f76011b5ff3045c1eba33b9dd366881274e09ac1b75b963d084fc85",
+    "CBE_Sprint_63_Independent_Audit_Checklist.md": "0fb9d78b9a40d839061cc83853391e8168667bde053fe0d145ac2c6ca40d0a14",
+    "CBE_Sprint_63_Operational_Data_Inventory.json": "288b03f27c6719433b0452b662e279a23770b66c7dbd04b6d0bfaa31958a60e7",
+    "CBE_Sprint_63_Paper_Execution_Contract.json": "6a8903e9d716bb897c5bfcaea36cd00c48de1421bb17c54befcf224134809085",
+    "CBE_Sprint_63_Passive_Portfolio_Registry.json": "aba1b3fe5518a6e1c226a1b2efd5fb2c21f9f25dbb8b1106f8a4db35255177e3",
+    "CBE_Sprint_63_Persistence_Contract.json": "7df21048606f09bfada95b0c490bc0ade9424ddfadd2254521843b9ef7007f73",
+    "CBE_Sprint_63_Portfolio_State_Machine.json": "b33814a4e0d8e01073d19c2600f0652cbecbdd8ad78dda9534d9ecaff40c95e6",
+    "CBE_Sprint_63_Research_Consolidation_Report.md": "42af50440707f8554b0c0b3b93b25267dcb66db12209dbc81ac165bf07a89224",
+    "CBE_Sprint_63_Scientific_Isolation_Assessment.json": "6b1b9035c19f2b683c5313d944439f6a0b3dfe68091ef82db0ec76a954e58fbf",
+    "CBE_Sprint_63_Strategy_Disposition.json": "b1ebaa8930a475b0e0f8e13d3e21449b7b28dbc43f8c2647f28526ba104bc8f6",
+    "CBE_Sprint_63_Synthetic_Verification.json": "3903870e10136de9e2709211900220754c42fb1979ca53d7e50c516319a7645b",
+    "CBE_Sprint_63_Valuation_Contract.json": "ebf69a9a6af2653e99717cb6577230d2ffc1527f020d8eaee8358b74f5155ee9"
+  }
+}

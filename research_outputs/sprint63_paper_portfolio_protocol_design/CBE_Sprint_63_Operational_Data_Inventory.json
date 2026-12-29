@@ -1,0 +1,36 @@
+{
+  "multi_asset_operational_data_ready": false,
+  "status": "MULTI_ASSET_OPERATIONAL_DATA_NOT_READY",
+  "new_collector_required": true,
+  "instruments": {
+    "BTCUSDT": {
+      "market": "SPOT",
+      "timeframe": "1h_closed",
+      "operational_status": "AVAILABLE_5MIN_INCREMENTAL_ARCHIVE",
+      "read_only_capable": true,
+      "collector_required": false
+    },
+    "ETHUSDT": {
+      "market": "SPOT",
+      "timeframe": "1h_closed",
+      "operational_status": "NOT_AVAILABLE_SEPARATE_COLLECTOR_REQUIRED",
+      "read_only_capable": false,
+      "collector_required": true
+    },
+    "SOLUSDT": {
+      "market": "SPOT",
+      "timeframe": "1h_closed",
+      "operational_status": "NOT_AVAILABLE_SEPARATE_COLLECTOR_REQUIRED",
+      "read_only_capable": false,
+      "collector_required": true
+    },
+    "BNBUSDT": {
+      "market": "SPOT",
+      "timeframe": "1h_closed",
+      "operational_status": "NOT_AVAILABLE_SEPARATE_COLLECTOR_REQUIRED",
+      "read_only_capable": false,
+      "collector_required": true
+    }
+  },
+  "collector_proposal": "Future authorized collector must ingest closed 1h Binance Spot candles for ETHUSDT, SOLUSDT, BNBUSDT into an isolated read-only operational archive separate from the scientific lockbox."
+}

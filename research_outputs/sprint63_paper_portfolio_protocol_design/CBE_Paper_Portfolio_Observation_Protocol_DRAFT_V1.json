@@ -1,0 +1,80 @@
+{
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V1",
+  "status": "DRAFT_NOT_LOCKED",
+  "operator_authorization_record": {
+    "authorization_source": "OPERATOR_EXPLICIT_CHAT_ADDENDUM_2026_12_29",
+    "observed_timestamp_local": "2026-12-29T15:20:19+03:00",
+    "observed_timestamp_utc": "2026-12-29T12:20:19Z",
+    "operator_archival_authorization": "GRANTED",
+    "operator_design_approval": "GRANTED",
+    "protocol_design_authorized": true,
+    "protocol_lock_authorized": false,
+    "observation_activation_authorized": false,
+    "production_deployment_authorized": false,
+    "artifact_deletion": "PROHIBITED",
+    "cryptographic_signature_fabricated": false
+  },
+  "protocol_locked": false,
+  "observation_active": false,
+  "actual_start_timestamp_utc": null,
+  "actual_observation_start": "NOT_STARTED",
+  "backdating_prohibited": true,
+  "proposed_minimum_duration_days": 180,
+  "duration_statistical_caveat": "180 days is a proposed operational observation minimum and is NOT guaranteed to provide sufficient statistical power for Sharpe comparisons.",
+  "initial_capital_per_portfolio_usdt": 10000.0,
+  "total_proposed_virtual_capital_usdt": 60000.0,
+  "independent_ledgers": true,
+  "portfolios": [
+    {
+      "portfolio_id": "PORTFOLIO_A_CASH_CONTROL",
+      "policy_ref": "B0_CASH",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "100% simulated USDT reserve, zero yield/interest, no periodic trading."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+      "policy_ref": "B1_BUY_AND_HOLD",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "100% BTCUSDT initial spot entry, no periodic rebalancing."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_C_BALANCED_BTC",
+      "policy_ref": "P0_BTC_CASH_REFERENCE (R50 / B5)",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "50% BTCUSDT / 50% USDT reserve, 168h weekly review, 0.05 absolute weight deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "policy_ref": "R20_BTC_80_RESERVE_20",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "80% BTCUSDT / 20% USDT reserve, 168h weekly review, 0.05 absolute weight deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "policy_ref": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "20% USDT reserve + 20% each in BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, 168h weekly review, 0.05 per-asset deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET",
+      "policy_ref": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "50% USDT reserve + 50% causal 168h inverse-volatility weights across BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT capped at 25% per asset (water-filling), 168h weekly review, 0.05 per-asset deadband."
+    }
+  ],
+  "rebalancing_schedule": {
+    "primary_interval_hours": 168,
+    "per_asset_deadband": 0.05,
+    "monthly_720h_historical_sensitivity_only": true
+  },
+  "cost_scenario_primary": "SCENARIO_BASE_COST (10 bps commission + 5 bps slippage per side; modeled assumption, not verified exchange fee)",
+  "execution_timing": "Completed closed 1h candle t -> next eligible closed 1h candle open t+1",
+  "missing_data_policy": "Cancel affected asset order; never fill at stale price; never fabricate unavailable marks.",
+  "reporting_vs_evaluation": "Descriptive operational reporting during campaign; formal economic evaluation requires separate post-180d operator authorization.",
+  "safety_restrictions": {
+    "simulation_only": true,
+    "real_trading": "PERMANENTLY_PROHIBITED",
+    "no_interest_or_staking": true,
+    "usdt_not_risk_free": true
+  }
+}

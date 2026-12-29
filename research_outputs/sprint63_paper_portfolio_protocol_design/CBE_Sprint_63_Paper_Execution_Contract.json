@@ -1,0 +1,14 @@
+{
+  "status": "DEFINED_OFFLINE_ONLY",
+  "decision_event": "Completed 1h candle t",
+  "execution_event": "Next eligible 1h candle open t+1",
+  "distinct_timestamps_required": [
+    "market_event_ts_utc",
+    "data_ingestion_ts_utc",
+    "decision_ts_utc",
+    "execution_ts_utc",
+    "persistence_ts_utc"
+  ],
+  "delayed_or_missed_ingestion_policy": "CANCEL_OR_NON_EXECUTION_NO_RETROSPECTIVE_FILL_FABRICATION",
+  "simultaneous_rebalance_ordering": "SELLS_BEFORE_BUYS_DETERMINISTIC_ALPHABETICAL"
+}

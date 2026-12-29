@@ -1,0 +1,40 @@
+{
+  "contract_id": "CBE_DASHBOARD_V17_CONTRACT_TR_V1",
+  "dashboard_implemented": false,
+  "default_timezone": "Europe/Istanbul",
+  "internal_timezone": "UTC",
+  "mandatory_banner_tr": "SADECE ÇEVRİMDIŞI VE SANAL PORTFÖY GÖZLEM TASARIMI — GERÇEK İŞLEM KALICI OLARAK YASAKTIR",
+  "pre_start_display_rule": "Gözlem başlamadan önce tüm performans alanları null / 'Başlatılmadı' olarak gösterilir; tarihsel backtest getirileri asla canlı sanal performans olarak gösterilmez.",
+  "sections_tr": [
+    "1. Ekonomik Genel Bakış",
+    "2. Sanal Portföyler",
+    "3. Sanal İşlemler",
+    "4. Varlık Dağılımı",
+    "5. Risk Analizi",
+    "6. Performans Karşılaştırması",
+    "7. İşlem Maliyetleri",
+    "8. Gözlem Protokolü",
+    "9. Bilimsel Kanıtlar",
+    "10. Sistem Güvenliği"
+  ],
+  "required_fields_tr": [
+    "Başlangıç sermayesi",
+    "Güncel sanal portföy değeri",
+    "Net kâr / zarar",
+    "Gerçekleşen kâr / zarar",
+    "Gerçekleşmemiş kâr / zarar",
+    "Toplam işlem maliyeti",
+    "Maksimum düşüş",
+    "Sharpe oranı",
+    "Sortino oranı",
+    "Portföy dağılımı",
+    "Hedef ağırlıklar",
+    "Gerçekleşen ağırlıklar",
+    "Son dengeleme kararı",
+    "Bir sonraki planlanan kontrol",
+    "Veri güncelliği",
+    "Gözlem başlangıç tarihi",
+    "Gözlem süresi",
+    "Protokol durumu"
+  ]
+}

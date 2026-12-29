@@ -1,0 +1,52 @@
+{
+  "overall_status": "ALL_15_SYNTHETIC_LIFECYCLE_SCENARIOS_PASSED",
+  "scenarios_passed": 15,
+  "scenarios_total": 15,
+  "scenarios": {
+    "01_UNAUTHORIZED_ACTIVATION_REJECTED": {
+      "passed": true
+    },
+    "02_DUPLICATE_MARKET_EVENT_IGNORED": {
+      "passed": true
+    },
+    "03_DUPLICATE_VIRTUAL_EXECUTION_PREVENTED": {
+      "passed": true
+    },
+    "04_ATOMIC_LEDGER_RECOVERY_AFTER_INTERRUPTION": {
+      "passed": true
+    },
+    "05_MISSING_NEXT_OPEN_EXECUTION_CANCELED": {
+      "passed": true
+    },
+    "06_STALE_OR_UNAVAILABLE_VALUATION_EXPLICIT": {
+      "passed": true
+    },
+    "07_PORTFOLIO_CAPITAL_CONSERVATION": {
+      "passed": true
+    },
+    "08_INDEPENDENT_PORTFOLIO_LEDGERS": {
+      "passed": true
+    },
+    "09_PAUSE_AND_RESUME_PRESERVES_HISTORY": {
+      "passed": true
+    },
+    "10_PROTOCOL_HASH_MISMATCH_REJECTED": {
+      "passed": true
+    },
+    "11_PROTECTED_SCIENTIFIC_DATA_ACCESS_REJECTED": {
+      "passed": true
+    },
+    "12_REAL_EXCHANGE_EXECUTION_REJECTED": {
+      "passed": true
+    },
+    "13_OBSERVATION_CANNOT_BE_BACKDATED": {
+      "passed": true
+    },
+    "14_PERFORMANCE_UNAVAILABLE_BEFORE_START": {
+      "passed": true
+    },
+    "15_LOCKED_CAMPAIGN_CANNOT_BE_SILENTLY_RESET": {
+      "passed": true
+    }
+  }
+}

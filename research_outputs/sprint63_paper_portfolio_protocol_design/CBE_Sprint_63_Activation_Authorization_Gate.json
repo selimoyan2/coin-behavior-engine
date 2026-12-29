@@ -1,0 +1,32 @@
+{
+  "gate_policy": "FAIL_CLOSED_ALL_11_CONDITIONS_REQUIRED",
+  "current_gate_status": "BLOCKED_DESIGN_APPROVED_PROTOCOL_LOCK_AND_ACTIVATION_NOT_AUTHORIZED",
+  "operator_authorization_record": {
+    "authorization_source": "OPERATOR_EXPLICIT_CHAT_ADDENDUM_2026_12_29",
+    "observed_timestamp_local": "2026-12-29T15:20:19+03:00",
+    "observed_timestamp_utc": "2026-12-29T12:20:19Z",
+    "operator_archival_authorization": "GRANTED",
+    "operator_design_approval": "GRANTED",
+    "protocol_design_authorized": true,
+    "protocol_lock_authorized": false,
+    "observation_activation_authorized": false,
+    "production_deployment_authorized": false,
+    "artifact_deletion": "PROHIBITED",
+    "cryptographic_signature_fabricated": false
+  },
+  "unauthorized_activation_rejected_verified": true,
+  "required_conditions": [
+    "A_INDEPENDENT_ECONOMIC_ARCHITECTURE_AUDIT_PASSED",
+    "B_EXACT_PORTFOLIO_POLICY_HASHES_VERIFIED",
+    "C_OBSERVATION_PROTOCOL_EXPLICITLY_APPROVED",
+    "D_PROTOCOL_FORMALLY_LOCKED_BEFORE_START",
+    "E_IMMUTABLE_OR_APPEND_ONLY_STORAGE_VERIFIED",
+    "F_MARKET_DATA_ELIGIBILITY_VERIFIED",
+    "G_PROTECTED_SCIENTIFIC_DATA_ISOLATION_VERIFIED",
+    "H_PRODUCTION_SAFETY_VERIFICATION_PASSED",
+    "I_SEPARATE_DEPLOYMENT_AUTHORIZATION_GRANTED",
+    "J_SEPARATE_PAPER_OBSERVATION_ACTIVATION_GRANTED",
+    "K_GOVERNANCE_BACKUP_RESOLVED_OR_OPERATOR_EXCEPTION"
+  ],
+  "currently_met": []
+}

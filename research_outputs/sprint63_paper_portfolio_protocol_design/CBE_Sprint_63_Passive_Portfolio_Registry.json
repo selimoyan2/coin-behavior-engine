@@ -1,0 +1,64 @@
+{
+  "design_identity": "CBE-PAPER-PORTFOLIO-0.1.0-DESIGN",
+  "operator_design_approval": "GRANTED",
+  "operator_authorization_record": {
+    "authorization_source": "OPERATOR_EXPLICIT_CHAT_ADDENDUM_2026_12_29",
+    "observed_timestamp_local": "2026-12-29T15:20:19+03:00",
+    "observed_timestamp_utc": "2026-12-29T12:20:19Z",
+    "operator_archival_authorization": "GRANTED",
+    "operator_design_approval": "GRANTED",
+    "protocol_design_authorized": true,
+    "protocol_lock_authorized": false,
+    "observation_activation_authorized": false,
+    "production_deployment_authorized": false,
+    "artifact_deletion": "PROHIBITED",
+    "cryptographic_signature_fabricated": false
+  },
+  "portfolio_count": 6,
+  "proposed_initial_capital_per_portfolio_usdt": 10000.0,
+  "total_proposed_virtual_capital_usdt": 60000.0,
+  "independent_portfolio_ledgers": 6,
+  "p4_allocation_method_verified": "CAUSAL_168H_INVERSE_VOLATILITY_50PCT_RESERVE_25PCT_SINGLE_CAP_NOT_EQUAL_WEIGHT",
+  "simulation_only": true,
+  "real_execution_allowed": false,
+  "production_approved": false,
+  "observation_active": false,
+  "portfolios": [
+    {
+      "portfolio_id": "PORTFOLIO_A_CASH_CONTROL",
+      "policy_ref": "B0_CASH",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "100% simulated USDT reserve, zero yield/interest, no periodic trading."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+      "policy_ref": "B1_BUY_AND_HOLD",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "100% BTCUSDT initial spot entry, no periodic rebalancing."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_C_BALANCED_BTC",
+      "policy_ref": "P0_BTC_CASH_REFERENCE (R50 / B5)",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "50% BTCUSDT / 50% USDT reserve, 168h weekly review, 0.05 absolute weight deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+      "policy_ref": "R20_BTC_80_RESERVE_20",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "80% BTCUSDT / 20% USDT reserve, 168h weekly review, 0.05 absolute weight deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+      "policy_ref": "P1_MULTI_ASSET_EQUAL_WEIGHT",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "20% USDT reserve + 20% each in BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT, 168h weekly review, 0.05 per-asset deadband."
+    },
+    {
+      "portfolio_id": "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET",
+      "policy_ref": "P4_CONSERVATIVE_MULTI_ASSET_RESERVE",
+      "initial_capital_usdt": 10000.0,
+      "allocation_rule": "50% USDT reserve + 50% causal 168h inverse-volatility weights across BTCUSDT, ETHUSDT, SOLUSDT, BNBUSDT capped at 25% per asset (water-filling), 168h weekly review, 0.05 per-asset deadband."
+    }
+  ]
+}
