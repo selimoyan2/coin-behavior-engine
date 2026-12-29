@@ -1,0 +1,18 @@
+{
+  "contract_id": "CBE_DASHBOARD_V17_PRESENTATION_CONTRACT_TR_1.0",
+  "status": "CONTRACT_ONLY_NO_DASHBOARD_V17_IMPLEMENTED",
+  "display_timezone": "Europe/Istanbul",
+  "internal_scientific_timezone": "UTC",
+  "labels_tr": {
+    "point_forecast": "Noktasal Volatilite Tahmini",
+    "quantile_interval": "Koşullu Tahmin Aralığı",
+    "extreme_probability": "Aşırı Volatilite Olasılığı",
+    "scientific_evidence_status": "Bilimsel Kanıt Durumu",
+    "prospective_pending": "İleriye Dönük Doğrulama Bekleniyor",
+    "forecast_unavailable": "Tahmin Mevcut Değil",
+    "insufficient_evidence": "Yeterli Bilimsel Kanıt Yok",
+    "research_not_live": "Araştırma Modeli — Canlı Tahmin Değildir",
+    "archived_result": "Arşivlenmiş Araştırma Sonucu",
+    "no_activation": "Model Aktivasyonu Yapılmadı"
+  }
+}

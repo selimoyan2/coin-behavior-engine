@@ -1,0 +1,135 @@
+{
+  "engine_identity": "CBE-RESEARCH-ABSTENTION-1.0.0",
+  "condition_count": 14,
+  "zero_substitute_prohibited": true,
+  "fifty_percent_substitute_prohibited": true,
+  "silent_fallback_prohibited": true,
+  "conditions": {
+    "MISSING_DATA": {
+      "condition_code": "A",
+      "reason_code": "MISSING_DATA",
+      "severity": "BLOCKING",
+      "affected_capability": "ALL_FORECASTS",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Required closed-candle market observations are missing; zero is never substituted for missing data.",
+      "required_action": "Supply verified closed-candle observations without synthesizing missing bars."
+    },
+    "INVALID_INPUT": {
+      "condition_code": "B",
+      "reason_code": "INVALID_INPUT",
+      "severity": "BLOCKING",
+      "affected_capability": "ALL_FORECASTS",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Input feature vector contains NaN, infinite, or out-of-domain values.",
+      "required_action": "Validate input schema and numeric finiteness before offline evaluation."
+    },
+    "INSUFFICIENT_FEATURE_WARMUP": {
+      "condition_code": "C",
+      "reason_code": "INSUFFICIENT_FEATURE_WARMUP",
+      "severity": "BLOCKING",
+      "affected_capability": "ALL_FORECASTS",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Causal multi-scale lookback window (720h monthly volatility) has not completed warmup.",
+      "required_action": "Ensure at least 720 closed hourly bars precede forecast origin."
+    },
+    "UNSUPPORTED_HORIZON": {
+      "condition_code": "D",
+      "reason_code": "UNSUPPORTED_HORIZON",
+      "severity": "BLOCKING",
+      "affected_capability": "ALL_FORECASTS",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Requested forecast horizon is outside supported research horizons (4h, 12h, 24h).",
+      "required_action": "Select a supported horizon (4, 12, or 24 hours)."
+    },
+    "ARTIFACT_INTEGRITY_FAILURE": {
+      "condition_code": "E",
+      "reason_code": "ARTIFACT_INTEGRITY_FAILURE",
+      "severity": "CRITICAL",
+      "affected_capability": "MODEL_INFERENCE",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Persisted model artifact SHA-256 checksum verification failed or file is corrupted.",
+      "required_action": "Halt evaluation and verify artifact provenance against SHA-256 manifest."
+    },
+    "FEATURE_SCHEMA_MISMATCH": {
+      "condition_code": "F",
+      "reason_code": "FEATURE_SCHEMA_MISMATCH",
+      "severity": "BLOCKING",
+      "affected_capability": "MODEL_INFERENCE",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Provided feature schema version or ordered feature list does not match persisted model contract.",
+      "required_action": "Supply exact ordered features matching the model artifact feature_schema_checksum."
+    },
+    "MISSING_MODEL_PARAMETERS": {
+      "condition_code": "G",
+      "reason_code": "MISSING_MODEL_PARAMETERS",
+      "severity": "CRITICAL",
+      "affected_capability": "MODEL_INFERENCE",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Model artifact lacks fitted coefficients, intercepts, scaler parameters, or calibrator parameters.",
+      "required_action": "Reject incomplete model artifact; never substitute default parameters."
+    },
+    "INVALID_FORECAST_OUTPUT": {
+      "condition_code": "H",
+      "reason_code": "INVALID_FORECAST_OUTPUT",
+      "severity": "CRITICAL",
+      "affected_capability": "FORECAST_OUTPUT",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Computed output is non-finite, negative volatility, crossed quantile interval, or out-of-range probability.",
+      "required_action": "Abstain and inspect model numerical stability; never silently repair corrupted outputs."
+    },
+    "INSUFFICIENT_SCIENTIFIC_EVIDENCE": {
+      "condition_code": "I",
+      "reason_code": "INSUFFICIENT_SCIENTIFIC_EVIDENCE",
+      "severity": "GOVERNANCE_BLOCK",
+      "affected_capability": "EXTREME_PROBABILITY",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "No model has demonstrated statistically supported incremental scientific value over strong benchmarks.",
+      "required_action": "Emit null probability with explicit reason code; never substitute 50% or unvalidated estimates."
+    },
+    "UNVALIDATED_PROBABILITY_CALIBRATION": {
+      "condition_code": "J",
+      "reason_code": "UNVALIDATED_PROBABILITY_CALIBRATION",
+      "severity": "GOVERNANCE_BLOCK",
+      "affected_capability": "EXTREME_PROBABILITY",
+      "availability_status": "UNAVAILABLE",
+      "human_readable_description": "Tail-event probability calibration is not prospectively validated and exhibited negative/inconclusive retrospective skill.",
+      "required_action": "Keep default probability unavailable; expose historical outputs only under explicitly archived diagnostic contract."
+    },
+    "PROTECTED_DATA_ACCESS_RESTRICTION": {
+      "condition_code": "K",
+      "reason_code": "PROTECTED_DATA_ACCESS_RESTRICTION",
+      "severity": "CRITICAL",
+      "affected_capability": "DATA_ACCESS",
+      "availability_status": "BLOCKED",
+      "human_readable_description": "Requested timestamp crosses protected prospective observation boundary (>= 2026-11-15T22:00:00Z).",
+      "required_action": "Block read at physical layer until authorized Gate A/B/C evaluation."
+    },
+    "PRODUCTION_ACTIVATION_RESTRICTION": {
+      "condition_code": "L",
+      "reason_code": "PRODUCTION_ACTIVATION_RESTRICTION",
+      "severity": "GOVERNANCE_BLOCK",
+      "affected_capability": "PRODUCTION_DEPLOYMENT",
+      "availability_status": "PROHIBITED",
+      "human_readable_description": "Research models are strictly offline and not authorized for production activation or live trading.",
+      "required_action": "Maintain production_approved=false and is_live_prediction=false."
+    },
+    "OUT_OF_DISTRIBUTION_WARNING": {
+      "condition_code": "M",
+      "reason_code": "OUT_OF_DISTRIBUTION_WARNING",
+      "severity": "WARNING",
+      "affected_capability": "RELIABILITY_DIAGNOSTICS",
+      "availability_status": "DEGRADED_WARNING",
+      "human_readable_description": "Input volatility features fall outside training reference envelope; uncertainty is elevated.",
+      "required_action": "Surface explicit distribution shift warning without fabricating a numerical confidence score."
+    },
+    "UNKNOWN_RELIABILITY": {
+      "condition_code": "N",
+      "reason_code": "UNKNOWN_RELIABILITY",
+      "severity": "WARNING",
+      "affected_capability": "RELIABILITY_DIAGNOSTICS",
+      "availability_status": "UNVERIFIED",
+      "human_readable_description": "Required reliability metadata or reference distribution is unavailable.",
+      "required_action": "Report reliability status as NOT_EVALUATED rather than assuming normal reliability."
+    }
+  }
+}

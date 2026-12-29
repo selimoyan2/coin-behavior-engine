@@ -1,0 +1,13 @@
+{
+  "sprint": "55",
+  "validated_at_utc": "2026-12-29T07:16:10Z",
+  "registry_model_count": 18,
+  "abstention_conditions_defined": 14,
+  "reliability_dimensions_defined": 9,
+  "synthetic_unified_contract_status": "COMPATIBLE_OFFLINE_RESEARCH_COMPONENTS",
+  "default_unvalidated_probability_available": false,
+  "fabricated_confidence_score_count": 0,
+  "silent_fallback_count": 0,
+  "canonical_hashes_verified": 29,
+  "governance_locks_verified": true
+}

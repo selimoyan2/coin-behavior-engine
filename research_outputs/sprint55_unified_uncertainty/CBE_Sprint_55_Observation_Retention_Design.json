@@ -1,0 +1,17 @@
+{
+  "design_id": "CBE_PROSPECTIVE_OBSERVATION_RETENTION_DESIGN_1.0",
+  "status": "DESIGN_ONLY_ZERO_PROTECTED_INSPECTION_NO_NEW_SCHEDULER",
+  "gates_utc": {
+    "GATE_A": "2027-03-14T20:00:00Z",
+    "GATE_B": "2027-06-12T20:00:00Z",
+    "NEXTGEN_START": "2027-01-01T00:00:00Z",
+    "GATE_C": "2027-07-01T00:00:00Z"
+  },
+  "mandatory_distinction": "Raw market-data collection (mutable operational archive) does NOT constitute timestamped prospective forecast capture. Any frozen-model replay must follow the exact formally locked evaluation protocol.",
+  "requirements": [
+    "Immutable read-only boundary Parquet snapshots with UTC half-open timestamps.",
+    "Strict closed-candle eligibility and explicit missing-bar disclosure.",
+    "SHA-256 manifest checksums and archive generation identity recorded at each gate close.",
+    "Access-controlled offline storage; inspection blocked until explicit operator evaluation authorization."
+  ]
+}

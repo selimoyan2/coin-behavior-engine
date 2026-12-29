@@ -1,0 +1,17 @@
+{
+  "policy_id": "CBE_BENCHMARK_GOVERNANCE_1.0",
+  "mandatory_reference_benchmarks": [
+    "Historical unconditional mean",
+    "Trailing realized volatility persistence",
+    "Causal EWMA (lambda=0.94)",
+    "Causal HAR-RV OLS (1 + har_d + har_w + har_m)",
+    "Calibrated EWMA probability benchmark",
+    "Calibrated HAR-RV probability benchmark"
+  ],
+  "anti_gaming_rules": [
+    "Do not promote a candidate solely on lower historical RMSE.",
+    "Do not promote a probability candidate solely on higher ROC-AUC.",
+    "Do not select the strongest benchmark using future protected outcomes.",
+    "Predefine all benchmarks prior to prospective lock."
+  ]
+}

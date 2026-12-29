@@ -1,0 +1,68 @@
+{
+  "sprint": "55",
+  "generated_at_utc": "2026-12-29T07:16:10Z",
+  "artifact_count": 14,
+  "phase_timings_sec": {
+    "phase1_registry_sec": 0.035,
+    "phase2_contracts_and_reports_sec": 0.726,
+    "total_sec": 0.761
+  },
+  "artifacts": {
+    "CBE_Sprint_55_Architecture_Report.md": {
+      "sha256": "35f92271dbe9c18a36977163defdc9ec8890d6e3f605b23f0b50190cb0a55b99",
+      "size_bytes": 2194
+    },
+    "CBE_Sprint_55_Scientific_Evidence_Registry.json": {
+      "sha256": "fc674c8e0973f2892399d0bb191ac36ceb567ff6c25a626e16fd5e2d7170ab49",
+      "size_bytes": 38331
+    },
+    "CBE_Sprint_55_Model_Disposition_Proposal.json": {
+      "sha256": "c79ac9789a7b4670d953760edc9718f31ceb8afed4e07e8cf958e4e644394d9d",
+      "size_bytes": 1583
+    },
+    "CBE_Sprint_55_Evidence_Classification_Contract.json": {
+      "sha256": "5d40091d7d9151815221d70960c05076fb2028eea16c7ee91308e1137d035df2",
+      "size_bytes": 1389
+    },
+    "CBE_Sprint_55_Unified_Uncertainty_Contract.json": {
+      "sha256": "0230e2f00fa9d486d98c67036fcdf741e29b3354d277af7f42baefc4a6413c96",
+      "size_bytes": 7032
+    },
+    "CBE_Sprint_55_Abstention_Policy.json": {
+      "sha256": "4336d1d7a8efe1c044666387784b2b6ceca46e06d54c4f11dab84a537ad3052a",
+      "size_bytes": 7134
+    },
+    "CBE_Sprint_55_Reliability_Diagnostics_Contract.json": {
+      "sha256": "2fe06c67bd4254b6cb289e6520057d8be2cd2633da6c7f49698852b8ee2697e1",
+      "size_bytes": 618
+    },
+    "CBE_Sprint_55_Benchmark_Governance.json": {
+      "sha256": "d4eece211a31f0ccbae6de25e438acd19e789694a270ae247f6845e5ffde276c",
+      "size_bytes": 675
+    },
+    "CBE_Sprint_55_Model_Promotion_Proposal.json": {
+      "sha256": "4b7407164fe1bedce319ac7d9ee998bb4b2178e2b99b5f913b77c13f8ee1f251",
+      "size_bytes": 1518
+    },
+    "CBE_Sprint_55_Observation_Retention_Design.json": {
+      "sha256": "b6e5ed67b984e67956ed1411a1aeecff0423426424931a318f1cfad395f7ddc6",
+      "size_bytes": 959
+    },
+    "CBE_Sprint_55_Governance_Backup_Proposal.md": {
+      "sha256": "3c09097f769c1e8f8794edc3b13ca210571c89b0f883cd8f5b778cbec2eb9a25",
+      "size_bytes": 1314
+    },
+    "CBE_Sprint_55_Future_Research_Priorities.md": {
+      "sha256": "4dcf8e4a4e51bd9a78d946eda4156060d7c9e4d997c981aaa36e7616c7372e7f",
+      "size_bytes": 2126
+    },
+    "CBE_Sprint_55_Presentation_Contract_TR.json": {
+      "sha256": "a8fbfad08f1370ca700b8163dd77dc603736a3fa0fad6c555b72f078e43d470b",
+      "size_bytes": 848
+    },
+    "CBE_Sprint_55_Functional_Validation.json": {
+      "sha256": "2f9ddc51290910c6c49bb7823f7d4f737e753e84c8b67d700d52270b0f3235d8",
+      "size_bytes": 465
+    }
+  }
+}

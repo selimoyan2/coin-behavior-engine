@@ -1,0 +1,42 @@
+{
+  "policy_id": "CBE_MODEL_PROMOTION_DECISION_MATRIX_PROPOSAL_1.0",
+  "status": "PROPOSED_RESEARCH_ARCHITECTURE_NOT_RETROACTIVE_AMENDMENT",
+  "automatic_stage_transition_prohibited": true,
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Functional architecture validation",
+      "gate": "Causal parity, atomic persistence, subprocess reload, abstention tests pass."
+    },
+    {
+      "stage": 2,
+      "name": "Historical scientific assessment",
+      "gate": "Predeclared protocol, dependence-aware inference, multiplicity control vs strong benchmarks."
+    },
+    {
+      "stage": 3,
+      "name": "Independent scientific audit",
+      "gate": "Zero leakage, reproducible checksums, honest negative/bias disclosure."
+    },
+    {
+      "stage": 4,
+      "name": "Formal prospective protocol lock",
+      "gate": "Explicit operator authorization and immutable cryptographic protocol lock before start."
+    },
+    {
+      "stage": 5,
+      "name": "Authorized prospective evaluation",
+      "gate": "Single-pass evaluation after locked window completes with zero unauthorized interim looks."
+    },
+    {
+      "stage": 6,
+      "name": "Scientific promotion review",
+      "gate": "Independent review of prospective evidence; negative results archived honestly."
+    },
+    {
+      "stage": 7,
+      "name": "Separate production activation authorization",
+      "gate": "Explicit operator deployment approval; live trading remains permanently prohibited."
+    }
+  ]
+}

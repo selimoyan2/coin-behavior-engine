@@ -1,0 +1,42 @@
+{
+  "contract_id": "CBE_EVIDENCE_CLASSIFICATION_CONTRACT_1.0",
+  "independent_dimensions": {
+    "FUNCTIONAL_STATUS": [
+      "NOT_TESTED",
+      "FUNCTIONALLY_VALIDATED",
+      "FUNCTIONAL_FAILURE"
+    ],
+    "HISTORICAL_EVIDENCE_STATUS": [
+      "NOT_EVALUATED",
+      "DESCRIPTIVE_ONLY",
+      "RETROSPECTIVE_POSITIVE_UNCONFIRMED",
+      "RETROSPECTIVE_STATISTICALLY_SUPPORTED",
+      "RETROSPECTIVE_NO_INCREMENTAL_VALUE",
+      "INSUFFICIENT_EVIDENCE"
+    ],
+    "PROSPECTIVE_STATUS": [
+      "NOT_PLANNED",
+      "DRAFT_PROTOCOL",
+      "FORMALLY_LOCKED",
+      "OBSERVATION_PENDING",
+      "OBSERVATION_IN_PROGRESS",
+      "AWAITING_AUTHORIZED_EVALUATION",
+      "PROSPECTIVELY_SUPPORTED",
+      "PROSPECTIVELY_NOT_SUPPORTED",
+      "INVALIDATED"
+    ],
+    "DEPLOYMENT_STATUS": [
+      "RESEARCH_ONLY",
+      "NOT_PRODUCTION_APPROVED",
+      "PRODUCTION_APPROVED",
+      "PRODUCTION_ACTIVE"
+    ]
+  },
+  "prohibitions": [
+    "Never collapse independent dimensions into a single weighted confidence percentage.",
+    "Never equate artifact loadability with scientific validation.",
+    "Never equate historical statistical significance with prospective validation.",
+    "Never equate formal protocol lock with model validation or production approval.",
+    "Never equate healthy market-data connectivity with predictive model health."
+  ]
+}

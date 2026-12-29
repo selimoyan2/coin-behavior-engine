@@ -1,0 +1,22 @@
+{
+  "contract_id": "CBE_RELIABILITY_DIAGNOSTICS_1.0",
+  "dimensions": [
+    "DATA_QUALITY",
+    "FEATURE_AVAILABILITY",
+    "ARTIFACT_INTEGRITY",
+    "MODEL_FUNCTIONAL_VALIDITY",
+    "HISTORICAL_EVIDENCE",
+    "CALIBRATION_EVIDENCE",
+    "PROSPECTIVE_EVIDENCE",
+    "DISTRIBUTION_SHIFT_STATUS",
+    "PRODUCTION_AUTHORIZATION"
+  ],
+  "distribution_shift_states": [
+    "NOT_EVALUATED",
+    "REFERENCE_DISTRIBUTION_AVAILABLE",
+    "WARNING",
+    "INSUFFICIENT_REFERENCE_SUPPORT"
+  ],
+  "fabricated_weighted_confidence_score_prohibited": true,
+  "protected_window_shift_evaluation_prohibited": true
+}

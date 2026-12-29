@@ -1,0 +1,33 @@
+{
+  "sprint": "55",
+  "proposal_status": "PROPOSED_AWAITING_OPERATOR_REVIEW",
+  "automatic_deletion_performed": false,
+  "sprint54_probability_models": {
+    "identities": [
+      "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+      "CBE-NG-PROB-H12-0.1.0-RESEARCH",
+      "CBE-NG-PROB-H24-0.1.0-RESEARCH"
+    ],
+    "proposed_disposition": "PROPOSED_ARCHIVED_EXPLORATORY_NEGATIVE_EVIDENCE",
+    "summary": "0/6 Holm-adjusted significant improvements vs calibrated HAR-RV (H4 E90 CLASS_C +1.29%; remaining 5 CLASS_D). Raw coherence violations H12=810/3298, H24=14/3286 before deterministic pooling. Excluded from default unified output.",
+    "prospective_protocol_locked": false
+  },
+  "sprint54_conformal_intervals": {
+    "proposed_disposition": "PROPOSED_ARCHIVED_INSUFFICIENT_DEMONSTRATED_VALUE",
+    "summary": "Split/block conformal tightening under regime shift lowered empirical coverage (H4 79.98%->77.22%, H12 82.57%->77.62%, H24 80.68%->76.90%) without consistent Winkler score improvement. Sprint 53 original Q10/Q90 remains reference."
+  },
+  "sprint53_quantile_models": {
+    "proposed_disposition": "RETAIN_AS_REFERENCE_CONDITIONAL_QUANTILE_INTERVAL_ARCHITECTURE"
+  },
+  "sprint52_point_models": {
+    "proposed_disposition": "RETAIN_AS_REFERENCE_POINT_FORECAST_RESEARCH_MODEL"
+  },
+  "locked_nextgen_candidate": {
+    "identity": "CBE-NG-0.2.0-RESEARCH-CANDIDATE",
+    "proposed_disposition": "PRESERVE_FORMALLY_LOCKED_UNMODIFIED"
+  },
+  "canonical_model": {
+    "identity": "CBE-0.7.0",
+    "proposed_disposition": "PRESERVE_STRICTLY_FROZEN"
+  }
+}

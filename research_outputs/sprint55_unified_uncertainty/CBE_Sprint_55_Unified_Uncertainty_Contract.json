@@ -1,0 +1,148 @@
+{
+  "contract_identity": "CBE-UNIFIED-UNCERTAINTY-1.0.0",
+  "contract_version": "1.0.0",
+  "probability_coherence_policy": {
+    "sprint54_raw_violations": {
+      "H4": "0/3306",
+      "H12": "810/3298",
+      "H24": "14/3286"
+    },
+    "distinct_concepts": [
+      "RAW_PROBABILITY_COHERENCE",
+      "CORRECTED_PROBABILITY_COHERENCE",
+      "STATISTICAL_CALIBRATION",
+      "PREDICTIVE_INCREMENTAL_VALUE"
+    ],
+    "mandatory_future_invariant": "0 <= P(E95) <= P(E90) <= 1",
+    "future_research_options_not_trained_in_s55": [
+      "Ordered categorical probability models",
+      "Coherent conditional distribution models",
+      "Monotonic threshold exceedance models"
+    ]
+  },
+  "synthetic_fixture_example": {
+    "contract_identity": "CBE-UNIFIED-UNCERTAINTY-1.0.0",
+    "contract_version": "1.0.0",
+    "compatibility_status": "COMPATIBLE_OFFLINE_RESEARCH_COMPONENTS",
+    "compatibility_errors": [],
+    "asset": "BTCUSDT",
+    "market": "BINANCE_SPOT",
+    "forecast_origin_utc": "2026-08-15T12:00:00Z",
+    "forecast_horizon_hours": 4,
+    "point_forecast": {
+      "forecast_origin_utc": "2026-08-15T12:00:00Z",
+      "forecast_horizon_hours": 4,
+      "target_definition": "fwd_realized_vol_4h_ann_pct",
+      "target_units": "annualized_pct",
+      "annualized_volatility_pct": 42.5,
+      "model_identity": "CBE-NG-MS-H4-0.1.0-RESEARCH",
+      "model_checksum": "69827ef7ab82fd7cf93cc2005837deeef26830b8e0b988411165af4f042b0ac3",
+      "feature_schema": "NG-FEAT-2.0.0",
+      "availability_status": "AVAILABLE",
+      "evidence_status": "RETROSPECTIVE_STATISTICALLY_SUPPORTED_VS_EWMA_SMALL_VS_HAR_RV",
+      "benchmark_reference": "HAR_RV_OLS",
+      "known_limitations": [
+        "Realized volatility estimate only; NOT price direction or return target."
+      ]
+    },
+    "quantile_interval": {
+      "forecast_origin_utc": "2026-08-15T12:00:00Z",
+      "forecast_horizon_hours": 4,
+      "target_definition": "fwd_realized_vol_4h_ann_pct",
+      "target_units": "annualized_pct",
+      "lower_quantile": 24.1,
+      "upper_quantile": 61.3,
+      "nominal_coverage": 0.8,
+      "historical_empirical_coverage": 0.7983,
+      "historical_assessment_identity": "SPRINT53_RETROSPECTIVE_2026_07_TO_11",
+      "interval_width": 37.2,
+      "interval_score_reference": 58.45,
+      "quantile_model_identity": "CBE-NG-Q-H4-0.1.0-RESEARCH",
+      "quantile_model_checksum": "637617f41fd0e924c2d28fcc203b39fcedb3955f13d2f4f25d93446512c36ba7",
+      "coverage_guarantee_status": "NO_FUTURE_COVERAGE_GUARANTEE_HISTORICAL_EMPIRICAL_ONLY",
+      "availability_status": "AVAILABLE"
+    },
+    "extreme_probability": {
+      "extreme_probability_90": null,
+      "extreme_probability_95": null,
+      "probability_available": false,
+      "probability_unavailable_reason": "NO_VALIDATED_INCREMENTAL_PROBABILITY_MODEL",
+      "archived_diagnostic_reference": {
+        "diagnostic_scope": "ARCHIVED_EXPLORATORY_NEGATIVE_EVIDENCE_NOT_ACTIVE_PREDICTION",
+        "probability_model_identity": "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+        "probability_model_checksum": "1abb7e74867603afd3d25af76272115ad035c3065b8340b81d8c491d645a99ba",
+        "event_definition": "E90: fwd_realized_vol_4h_ann_pct >= 66.613048",
+        "threshold_value": 66.613048,
+        "threshold_training_period": "2022-01-01T00:00:00Z..2026-01-01T00:00:00Z",
+        "calibration_method": "C2_ISOTONIC_WITH_COHERENCE_POOLING",
+        "historical_brier_score": 0.037012,
+        "benchmark_brier_score": 0.037497,
+        "historical_brier_skill": 0.012931,
+        "calibration_intercept": 0.023515,
+        "calibration_slope": 1.019995,
+        "scientific_evidence_status": "CLASS_C_NOT_STATISTICALLY_SIGNIFICANT_ARCHIVED"
+      }
+    },
+    "reliability_diagnostics": {
+      "DATA_QUALITY": "SYNTHETIC_FIXTURE_VALID",
+      "FEATURE_AVAILABILITY": "COMPLETE_NG_FEAT_2_0_0",
+      "ARTIFACT_INTEGRITY": "VERIFIED_SHA256",
+      "MODEL_FUNCTIONAL_VALIDITY": "FUNCTIONALLY_VALIDATED",
+      "HISTORICAL_EVIDENCE": "RETROSPECTIVE_RESEARCH_REUSE_ONLY",
+      "CALIBRATION_EVIDENCE": "UNVALIDATED_FOR_TAIL_PROBABILITIES",
+      "PROSPECTIVE_EVIDENCE": "NOT_EVALUATED_OBSERVATION_PENDING",
+      "DISTRIBUTION_SHIFT_STATUS": "NOT_EVALUATED",
+      "PRODUCTION_AUTHORIZATION": "NOT_PRODUCTION_APPROVED"
+    },
+    "abstention": {
+      "engine_identity": "CBE-RESEARCH-ABSTENTION-1.0.0",
+      "abstain_all_forecasts": false,
+      "abstain_extreme_probability": true,
+      "silent_fallback_used": false,
+      "fabricated_default_used": false,
+      "blocking_reason_codes": [],
+      "triggered_conditions": [
+        {
+          "condition_code": "I",
+          "reason_code": "INSUFFICIENT_SCIENTIFIC_EVIDENCE",
+          "severity": "GOVERNANCE_BLOCK",
+          "affected_capability": "EXTREME_PROBABILITY",
+          "availability_status": "UNAVAILABLE",
+          "human_readable_description": "No model has demonstrated statistically supported incremental scientific value over strong benchmarks.",
+          "required_action": "Emit null probability with explicit reason code; never substitute 50% or unvalidated estimates."
+        },
+        {
+          "condition_code": "J",
+          "reason_code": "UNVALIDATED_PROBABILITY_CALIBRATION",
+          "severity": "GOVERNANCE_BLOCK",
+          "affected_capability": "EXTREME_PROBABILITY",
+          "availability_status": "UNAVAILABLE",
+          "human_readable_description": "Tail-event probability calibration is not prospectively validated and exhibited negative/inconclusive retrospective skill.",
+          "required_action": "Keep default probability unavailable; expose historical outputs only under explicitly archived diagnostic contract."
+        }
+      ]
+    },
+    "scientific_evidence": {
+      "joint_distribution_claimed": false,
+      "component_independence_disclosure": "Point forecast, conditional quantile interval, and archived probability diagnostics originate from separate models and do not constitute one jointly calibrated probability distribution.",
+      "directional_predictive_validity": "NOT_ESTABLISHED",
+      "economic_trading_validity": "NOT_ESTABLISHED"
+    },
+    "model_provenance": {
+      "point_model_identity": "CBE-NG-MS-H4-0.1.0-RESEARCH",
+      "point_model_checksum": "69827ef7ab82fd7cf93cc2005837deeef26830b8e0b988411165af4f042b0ac3",
+      "quantile_model_identity": "CBE-NG-Q-H4-0.1.0-RESEARCH",
+      "quantile_model_checksum": "637617f41fd0e924c2d28fcc203b39fcedb3955f13d2f4f25d93446512c36ba7",
+      "probability_model_identity": null,
+      "provenance_classification": "SYNTHETIC_FIXTURE_ONLY"
+    },
+    "governance": {
+      "canonical_model": "CBE-0.7.0",
+      "canonical_policy": "STRICTLY_FROZEN",
+      "live_trading_policy": "PERMANENTLY_PROHIBITED",
+      "production_deployment": "STRICTLY_NOT_DEPLOYED"
+    },
+    "is_live_prediction": false,
+    "production_approved": false
+  }
+}
