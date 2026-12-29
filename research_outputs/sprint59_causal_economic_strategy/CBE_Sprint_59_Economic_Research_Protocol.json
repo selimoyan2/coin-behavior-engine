@@ -1,0 +1,104 @@
+{
+  "protocol_id": "CBE_SPRINT_59_CAUSAL_ECONOMIC_STRATEGY_PROTOCOL_V1",
+  "sprint": "MASTER_SPRINT_59",
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "scientific_base_commit": "30e8d1e8513e5c860224d004b84c5669beeaf091",
+  "evidence_classification": "RETROSPECTIVE_ADAPTIVE_RESEARCH_REUSE",
+  "historical_reuse_disclosure": "Sprint 59 strategy design is informed by Sprint 58 historical benchmark results (B0-B4). The Assessment window (2026-07-01 to 2026-11-15T22:00:00Z) was previously observed in Sprint 58 and earlier sprints. Predeclaring this protocol does NOT make the Assessment window untouched or independent prospective validation. No assessment-driven parameter tuning is permitted.",
+  "safety_invariants": {
+    "REAL_TRADING": "PERMANENTLY_PROHIBITED",
+    "SIMULATION_ONLY": true,
+    "LIVE_MODEL_INFERENCE": false,
+    "PRODUCTION_DEPLOYMENT": "STRICTLY_NOT_DEPLOYED",
+    "MAIN_BRANCH_MERGE": "NOT_AUTHORIZED",
+    "PROTECTED_OUTCOME_INSPECTION": "STRICTLY_NONE"
+  },
+  "historical_dataset": {
+    "dataset_id": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "dataset_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "expected_bars": 42717,
+    "max_allowed_open_utc": "2026-11-15T21:00:00Z",
+    "exclusive_read_boundary_utc": "2026-11-15T22:00:00Z"
+  },
+  "partitions": {
+    "DEVELOPMENT": ["2022-01-01T00:00:00Z", "2026-01-01T00:00:00Z"],
+    "VALIDATION": ["2026-01-01T00:00:00Z", "2026-07-01T00:00:00Z"],
+    "ASSESSMENT": ["2026-07-01T00:00:00Z", "2026-11-15T22:00:00Z"],
+    "CONTINUOUS_FULL_HISTORY": ["2022-01-01T00:00:00Z", "2026-11-15T22:00:00Z"],
+    "CALENDAR_SUBPERIODS": ["2022", "2023", "2024", "2025", "2026"]
+  },
+  "hypotheses": {
+    "H1": "Selective market participation with hysteresis (E1) reduces unnecessary trading costs and turnover vs B2_SMA_TREND.",
+    "H2": "Volatility-aware position sizing (E2) reduces maximum drawdown without excessive sacrifice of net return vs B1_BUY_AND_HOLD and B4_VOLATILITY_CONTROL.",
+    "H3": "Multi-horizon trend confirmation and explicit abstention (E3, E4) improve risk-adjusted performance (Sharpe/Calmar) vs B3_MOMENTUM and B5_STATIC_50PCT_BTC.",
+    "H4": "Any observed economic advantage survives STRESS cost (20 bps comm + 20 bps slip) and +1 bar execution delay.",
+    "H5": "Chronologically isolated, purged causal Ridge 4h volatility forecasts (E5) provide incremental risk-management value over trailing volatility (B4_VOLATILITY_CONTROL)."
+  },
+  "benchmark_references": [
+    "B0_CASH",
+    "B1_BUY_AND_HOLD",
+    "B2_SMA_TREND",
+    "B3_MOMENTUM",
+    "B4_VOLATILITY_CONTROL",
+    "B5_STATIC_50PCT_BTC"
+  ],
+  "fixed_strategy_family": {
+    "B5_STATIC_50PCT_BTC": {
+      "version": "1.0.0",
+      "description": "Predeclared static 50% BTC / 50% USDT benchmark rebalanced weekly (168h) with 0.05 deadband.",
+      "parameters": {"target_exposure": 0.50, "rebalance_hours": 168, "deadband": 0.05}
+    },
+    "E1_TREND_HYSTERESIS": {
+      "version": "1.0.0",
+      "description": "SMA_24/SMA_168 ratio with +/-1.5% entry/exit hysteresis band and 24h minimum holding interval.",
+      "parameters": {"fast_window_hours": 24, "slow_window_hours": 168, "enter_threshold": 0.015, "exit_threshold": -0.015, "min_holding_hours": 24}
+    },
+    "E2_TREND_VOLATILITY_EXPOSURE": {
+      "version": "1.0.0",
+      "description": "Causal trend (+/-0.5% SMA hysteresis) combined with 40% target ann vol sizing (full vol_exp in uptrend, 0.20*vol_exp defensive in downtrend, 0.0 if rv_168h > 80%), daily rebalance, 0.05 deadband.",
+      "parameters": {"fast_window_hours": 24, "slow_window_hours": 168, "trend_hysteresis": 0.005, "vol_window_hours": 168, "target_ann_vol_pct": 40.0, "defensive_scale": 0.20, "extreme_vol_exit_pct": 80.0, "rebalance_hours": 24, "deadband": 0.05}
+    },
+    "E3_MULTI_HORIZON_CONFIRMATION": {
+      "version": "1.0.0",
+      "description": "4-signal causal agreement (mom_24h, mom_72h, mom_168h, SMA_24>SMA_168): 4/4->1.0, 3/4->0.60, 2/4->HOLD_EXISTING_EXPOSURE, <=1/4->0.0. Cooldown 12h (bypassed on risk-reducing exit to 0.0), deadband 0.10.",
+      "parameters": {"mom_windows": [24, 72, 168], "sma_fast": 24, "sma_slow": 168, "cooldown_hours": 12, "deadband": 0.10}
+    },
+    "E4_SELECTIVE_PARTICIPATION": {
+      "version": "1.0.0",
+      "description": "Explicit abstention architecture with 5 action classes (NO_ACTION, HOLD_EXISTING_EXPOSURE, REDUCE_EXPOSURE, EXIT_TO_CASH, INCREASE_EXPOSURE), descriptor agreement, extreme vol brake (rv_168h>90%->0.25, rv_24h>120%->0.0), 24h cooldown, 0.10 deadband.",
+      "parameters": {"sma_fast": 24, "sma_slow": 168, "mom_window": 168, "vol_window": 168, "target_ann_vol_pct": 40.0, "extreme_rv168_pct": 90.0, "panic_rv24_pct": 120.0, "cooldown_hours": 24, "deadband": 0.10}
+    },
+    "E5_FORECAST_AWARE_EXPOSURE": {
+      "version": "1.0.0",
+      "description": "Chronologically isolated, 4h-purged causal Ridge (alpha=100.0, 9 multi-scale trailing vol/return features) predicting 4h forward realized vol; identical exposure mapping as B4_VOLATILITY_CONTROL (min(1.0, 40/max(10, pred_vol)), daily 24h rebalance, 0.02 deadband).",
+      "parameters": {"estimator": "RIDGE_STANDARDIZED", "ridge_alpha": 100.0, "purge_hours": 4, "target_ann_vol_pct": 40.0, "exposure_cap": 1.0, "rebalance_hours": 24, "deadband": 0.02, "chronological_refit_boundaries": ["2024-01-01T00:00:00Z", "2025-01-01T00:00:00Z", "2026-01-01T00:00:00Z", "2026-07-01T00:00:00Z"]}
+    }
+  },
+  "execution_and_costs": {
+    "initial_capital_usdt": 10000.0,
+    "execution_timing": "NEXT_BAR_OPEN",
+    "delay_sensitivity_bars": 1,
+    "missing_candle_policy": "CANCEL_PENDING_ORDER_ON_GAP",
+    "cost_scenarios": ["SCENARIO_ZERO_COST", "SCENARIO_LOW_COST", "SCENARIO_BASE_COST", "SCENARIO_STRESS_COST"]
+  },
+  "primary_metric_and_acceptance_framework": {
+    "primary_metric": "SHARPE_RATIO (daily returns, 365-day calendar, rf=0)",
+    "primary_comparators": ["B1_BUY_AND_HOLD", "B5_STATIC_50PCT_BTC"],
+    "descriptive_classes": {
+      "CLASS_A": "Positive net return on ASSESSMENT under BASE_COST, Sharpe > B1_BUY_AND_HOLD Sharpe AND Sharpe > B5_STATIC_50PCT_BTC Sharpe, positive net return under STRESS_COST and +1 bar delay, and lower max drawdown than B1.",
+      "CLASS_B": "Positive net return on ASSESSMENT under BASE_COST with >= 15% relative max drawdown reduction vs B1, even if net return or Sharpe trails B1.",
+      "CLASS_C": "Mixed or inconclusive evidence (e.g. improves Sharpe or drawdown on some partitions/costs but fails robustness or has near-zero net return).",
+      "CLASS_D": "No demonstrated incremental economic value (negative net return or worse Sharpe and drawdown than B1/B5 under BASE_COST).",
+      "CLASS_E": "Invalid or insufficient evidence (causality/accounting failure or missing data)."
+    }
+  },
+  "statistical_inference": {
+    "unit": "aligned_daily_portfolio_returns",
+    "method": "paired_moving_block_bootstrap",
+    "bootstrap_replications": 2000,
+    "primary_block_length_days": 10,
+    "sensitivity_block_lengths_days": [5, 20],
+    "random_seed": 59001,
+    "multiple_comparison_correction": "Holm-Bonferroni across E1-E5 primary comparisons"
+  }
+}
