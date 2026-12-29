@@ -1,0 +1,140 @@
+{
+  "protocol_id": "CBE_SPRINT_54_EXTREME_VOLATILITY_PROBABILITY_PROTOCOL_V1",
+  "sprint": "54",
+  "protocol_lock_timestamp_utc": "2026-12-29T06:45:00Z",
+  "scientific_base_branch": "research/sprint53-volatility-distribution-modeling",
+  "scientific_base_commit": "4bfcd03b482bf350e86a8e08baf9dce39ef38d24",
+  "accepted_production_reference": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "governance_branch": "research/sprint53-1-formal-protocol-lock",
+  "governance_commit": "169fadc62a692293b3f7fa0adca56ac0bfceaf1f",
+  "validation_classification": "RETROSPECTIVE_RESEARCH_REUSE",
+  "historical_reuse_disclosure": "The assessment window 2026-07-01T00:00:00Z through 2026-11-15T22:00:00Z exclusive was previously examined in Sprints 47, 48, 50, 52, and 53. All Sprint 54 assessment metrics are strictly RETROSPECTIVE_RESEARCH_REUSE and must never be presented as an untouched independent holdout or prospective confirmation.",
+  "dataset": {
+    "identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "expected_raw_bars": 42717,
+    "expected_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "hard_exclusive_read_boundary_utc": "2026-11-15T22:00:00Z",
+    "prospective_protection_boundary_utc": "2026-12-14T20:00:00Z",
+    "protected_outcome_inspection": "STRICTLY_PROHIBITED"
+  },
+  "feature_architecture": {
+    "schema_version": "NG-FEAT-2.0.0",
+    "schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+    "primary_feature_set": "F2",
+    "primary_feature_count": 9,
+    "har_benchmark_set": "F1",
+    "har_benchmark_count": 3
+  },
+  "chronological_partitions": {
+    "timezone": "UTC",
+    "split_purging_rule": "Drop any training origin whose forward target interval end >= calibration_start_utc; drop any calibration origin whose forward target interval end >= assessment_start_utc.",
+    "training": {
+      "start_utc": "2022-01-01T00:00:00Z",
+      "end_exclusive_utc": "2026-01-01T00:00:00Z",
+      "purpose": "Threshold estimation (T90/T95), base probability models (B0/B1/B2/P1/P2), and earlier-cutoff quantile replicas for leakage-free conformal calibration."
+    },
+    "calibration": {
+      "start_utc": "2026-01-01T00:00:00Z",
+      "end_exclusive_utc": "2026-07-01T00:00:00Z",
+      "purpose": "Independent probability recalibration (C0/C1/C2), pre-assessment candidate/calibrator selection, and conformalized quantile interval calibration."
+    },
+    "assessment": {
+      "start_utc": "2026-07-01T00:00:00Z",
+      "end_exclusive_utc": "2026-11-15T22:00:00Z",
+      "purpose": "Single-pass retrospective evaluation on common eligible origins per horizon/event."
+    }
+  },
+  "event_definitions": {
+    "horizons": ["H4", "H12", "H24"],
+    "targets": {
+      "H4": {"column": "fwd_realized_vol_4h_ann_pct", "horizon_hours": 4, "units": "annualized_pct"},
+      "H12": {"column": "fwd_realized_vol_12h_ann_pct", "horizon_hours": 12, "units": "annualized_pct"},
+      "H24": {"column": "fwd_realized_vol_24h_ann_pct", "horizon_hours": 24, "units": "annualized_pct"}
+    },
+    "threshold_quantiles": {"E90": 0.90, "E95": 0.95},
+    "quantile_interpolation_method": "linear",
+    "threshold_estimation_scope": "TRAINING_ONLY_PURGED_ELIGIBLE_TARGETS",
+    "binary_label_rule": "E90_h = 1 if y_h >= T90_h else 0; E95_h = 1 if y_h >= T95_h else 0",
+    "semantics_disclaimer": "Realized volatility exceedance probabilities only; NOT price direction, crash, liquidation, return quantile, or trading profit probabilities."
+  },
+  "probability_benchmarks": {
+    "B0_PREVALENCE": "Frozen purged training event prevalence.",
+    "B1_EWMA_PROB": "Standardized L2 logistic regression (C=1.0) on causal EWMA (lambda=0.94) fitted on purged training, with equivalent calibration opportunity on calibration partition.",
+    "B2_HAR_RV_PROB": "Standardized L2 logistic regression (C=0.5) on causal HAR-RV features (F1: har_d, har_w, har_m) fitted on purged training, with equivalent calibration opportunity on calibration partition."
+  },
+  "probability_candidates": {
+    "P1_F2_LOGIT": "Standardized L2 logistic regression (C=0.1, max_iter=1000, solver='lbfgs') on F2 (9 features) fitted on purged training.",
+    "P2_F2_STACKED_LOGIT": "Leakage-safe standardized L2 logistic regression (C=0.1) on F2 + chronological out-of-fold point forecast & quantile width (q90 - q10) from strictly earlier-fitted base models.",
+    "P3_CALIBRATED": "Predeclared calibrated version of the best calibration-partition candidate (C0/C1/C2 selected strictly on calibration partition Brier Score)."
+  },
+  "calibration_policy": {
+    "methods": {
+      "C0_UNCALIBRATED": "Raw predicted probability without post-hoc recalibration.",
+      "C1_SIGMOID_PLATT": "Logistic recalibration on log-odds logit(clip(p, 1e-6, 1-1e-6)) fitted strictly on calibration partition.",
+      "C2_ISOTONIC": "Monotonic IsotonicRegression(out_of_bounds='clip') fitted strictly on calibration partition ONLY when calibration support meets minimum requirements."
+    },
+    "minimum_isotonic_support": {"min_calibration_samples": 1000, "min_positive_events": 50},
+    "insufficient_support_label": "INSUFFICIENT_CALIBRATION_SUPPORT",
+    "probability_clipping": [1e-6, 0.999999],
+    "coherence_condition": "0 <= P(E95) <= P(E90) <= 1",
+    "coherence_correction": "Deterministic pool-adjacent-violators midpoint averaging (p_mid = 0.5*(p90 + p95)) whenever P(E95) > P(E90); raw probabilities and violations preserved for diagnostics."
+  },
+  "primary_multiplicity_family": {
+    "metric": "brier_score",
+    "reference_benchmark": "B2_HAR_RV_PROB",
+    "family_alpha": 0.05,
+    "correction": "holm_bonferroni",
+    "practical_bss_threshold": 0.05,
+    "minimum_assessment_positive_events": 25,
+    "hypotheses": [
+      {"id": "H4_E90", "horizon": 4, "event": "E90"},
+      {"id": "H4_E95", "horizon": 4, "event": "E95"},
+      {"id": "H12_E90", "horizon": 12, "event": "E90"},
+      {"id": "H12_E95", "horizon": 12, "event": "E95"},
+      {"id": "H24_E90", "horizon": 24, "event": "E90"},
+      {"id": "H24_E95", "horizon": 24, "event": "E95"}
+    ]
+  },
+  "dependence_aware_inference": {
+    "paired_loss_differential": "d_t = loss_benchmark_t - loss_candidate_t (positive favors candidate)",
+    "hac": "Newey-West Bartlett kernel, L = max(2*h, floor(4*(N/100)^(2/9)))",
+    "bootstrap": {
+      "method": "circular_moving_block_bootstrap",
+      "replications": 2000,
+      "seed": 42,
+      "primary_block_hours": {"H4": 24, "H12": 48, "H24": 72},
+      "sensitivity_block_hours": {"H4": 48, "H12": 96, "H24": 144}
+    },
+    "non_overlapping_stride_sensitivity": "Stride every h hours"
+  },
+  "conformal_interval_policy": {
+    "nominal_coverage": 0.80,
+    "alpha": 0.20,
+    "base_quantile_models": "Research-only earlier-cutoff quantile replicas (q10, q90) trained strictly on purged TRAINING (< 2026-01-01) so calibration partition (2026-01..2026-06) is strictly out-of-sample.",
+    "conformity_score": "s_i = max(q_low_i - y_i, y_i - q_high_i)",
+    "split_conformal_rule": "Finite-sample quantile at level min(1.0, ceil((n_cal + 1)*(1 - alpha)) / n_cal) with method='higher', lower bound clipped at >= 0.0.",
+    "dependence_aware_method": "HEURISTIC_BLOCK_STRIDED_CONFORMAL: evaluate conformity quantile on non-overlapping stride-h calibration blocks (and rolling block-max sensitivity); explicitly labeled as a finite-sample dependence heuristic with NO distribution-free coverage guarantee under nonstationarity.",
+    "interval_metrics": ["empirical_coverage", "lower_tail_miss_rate", "upper_tail_miss_rate", "mean_width", "median_width", "winkler_score", "crossing_count", "invalid_interval_count"]
+  },
+  "reliability_bins": [0.0, 0.02, 0.05, 0.10, 0.20, 0.35, 0.50, 0.75, 1.0],
+  "scientific_classification_rules": {
+    "CLASS_A": "Holm-adjusted p < 0.05 AND BSS vs HAR-RV >= 0.05 AND adequate event support (>= 25 positives) AND valid coherence.",
+    "CLASS_B": "Holm-adjusted p < 0.05 AND 0 < BSS vs HAR-RV < 0.05.",
+    "CLASS_C": "Positive point estimate (BSS > 0) without Holm-adjusted statistical significance (p_holm >= 0.05).",
+    "CLASS_D": "No demonstrated incremental value (BSS <= 0).",
+    "CLASS_E": "Insufficient event support (< 25 positives) or invalid comparison."
+  },
+  "artifact_identities": {
+    "probability_models": {
+      "H4": "CBE-NG-PROB-H4-0.1.0-RESEARCH",
+      "H12": "CBE-NG-PROB-H12-0.1.0-RESEARCH",
+      "H24": "CBE-NG-PROB-H24-0.1.0-RESEARCH"
+    },
+    "calibration_quantile_replicas": {
+      "H4": "CBE-NG-Q-CAL-H4-0.1.0-RESEARCH",
+      "H12": "CBE-NG-Q-CAL-H12-0.1.0-RESEARCH",
+      "H24": "CBE-NG-Q-CAL-H24-0.1.0-RESEARCH"
+    }
+  }
+}
