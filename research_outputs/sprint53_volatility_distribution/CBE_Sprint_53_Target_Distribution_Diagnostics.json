@@ -1,0 +1,90 @@
+{
+  "sprint": "53",
+  "training_only_cutoff": "2026-07-01T00:00:00Z",
+  "horizons": {
+    "H4": {
+      "n_train": 37913,
+      "zero_target_count": 0,
+      "epsilon": 1.0,
+      "frozen_T90_training_only": 66.000303,
+      "frozen_T95_training_only": 87.089738,
+      "original_scale": {
+        "min": 0.503323,
+        "max": 469.961705,
+        "mean": 33.48345,
+        "median": 25.553785,
+        "std": 28.717649,
+        "skewness": 2.8556,
+        "excess_kurtosis": 15.2365,
+        "q10": 9.1986,
+        "q50": 25.5538,
+        "q90": 66.0003,
+        "q95": 87.0897
+      },
+      "log_scale": {
+        "min": 0.407678,
+        "max": 6.154777,
+        "mean": 3.271592,
+        "std": 0.737969,
+        "skewness": -0.0615,
+        "excess_kurtosis": 0.0603
+      }
+    },
+    "H12": {
+      "n_train": 37897,
+      "zero_target_count": 0,
+      "epsilon": 1.0,
+      "frozen_T90_training_only": 71.88818,
+      "frozen_T95_training_only": 90.019085,
+      "original_scale": {
+        "min": 2.744803,
+        "max": 300.782605,
+        "mean": 40.614544,
+        "median": 34.353364,
+        "std": 26.797497,
+        "skewness": 2.1565,
+        "excess_kurtosis": 8.2856,
+        "q10": 15.1038,
+        "q50": 34.3534,
+        "q90": 71.8882,
+        "q95": 90.0191
+      },
+      "log_scale": {
+        "min": 1.320369,
+        "max": 5.709707,
+        "mean": 3.552517,
+        "std": 0.597863,
+        "skewness": -0.1017,
+        "excess_kurtosis": 0.1397
+      }
+    },
+    "H24": {
+      "n_train": 37873,
+      "zero_target_count": 0,
+      "epsilon": 1.0,
+      "frozen_T90_training_only": 72.087352,
+      "frozen_T95_training_only": 89.097808,
+      "original_scale": {
+        "min": 4.165426,
+        "max": 251.613859,
+        "mean": 43.159971,
+        "median": 38.679096,
+        "std": 24.658608,
+        "skewness": 1.9194,
+        "excess_kurtosis": 6.74,
+        "q10": 18.163,
+        "q50": 38.6791,
+        "q90": 72.0874,
+        "q95": 89.0978
+      },
+      "log_scale": {
+        "min": 1.641988,
+        "max": 5.531862,
+        "mean": 3.649857,
+        "std": 0.532316,
+        "skewness": -0.2059,
+        "excess_kurtosis": 0.431
+      }
+    }
+  }
+}

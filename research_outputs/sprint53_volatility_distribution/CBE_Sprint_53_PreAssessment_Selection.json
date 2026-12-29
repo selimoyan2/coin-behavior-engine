@@ -1,0 +1,70 @@
+{
+  "sprint": "53",
+  "generated_utc": "2026-12-29T00:22:42Z",
+  "protocol_sha256": "9e0341a75f87bb65c9dc4c4449dafbe3c184012b7e70f91e22788f5e6a994b77",
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "sprint52_reproduction_passed": true,
+  "assessment_outcomes_accessed": false,
+  "elapsed_seconds": 27.17,
+  "selections": {
+    "H4": {
+      "status": "SELECTED",
+      "selected_point_model": "M3_F2_GAMMA_LOG_LINK",
+      "agg_dev_rmse_by_model": {
+        "B2_EWMA": 27.806932,
+        "B3_HAR_RV": 23.788691,
+        "M0_F2_RIDGE": 22.968715,
+        "M1_F2_LOG_RIDGE": 24.67797,
+        "M2_F2_LOG_RIDGE_SMEARING": 23.673589,
+        "M3_F2_GAMMA_LOG_LINK": 23.536178
+      },
+      "oof_duan_smearing_factor": 1.300101,
+      "oof_residual_count": 21879,
+      "gamma_all_folds_converged": true,
+      "tie_breaker_applied": false,
+      "tied_candidates": [
+        "M3_F2_GAMMA_LOG_LINK"
+      ]
+    },
+    "H12": {
+      "status": "SELECTED",
+      "selected_point_model": "M2_F2_LOG_RIDGE_SMEARING",
+      "agg_dev_rmse_by_model": {
+        "B2_EWMA": 23.09366,
+        "B3_HAR_RV": 20.801009,
+        "M0_F2_RIDGE": 20.136662,
+        "M1_F2_LOG_RIDGE": 21.569848,
+        "M2_F2_LOG_RIDGE_SMEARING": 20.762405,
+        "M3_F2_GAMMA_LOG_LINK": 20.723366
+      },
+      "oof_duan_smearing_factor": 1.192165,
+      "oof_residual_count": 21855,
+      "gamma_all_folds_converged": true,
+      "tie_breaker_applied": true,
+      "tied_candidates": [
+        "M2_F2_LOG_RIDGE_SMEARING",
+        "M3_F2_GAMMA_LOG_LINK"
+      ]
+    },
+    "H24": {
+      "status": "SELECTED",
+      "selected_point_model": "M2_F2_LOG_RIDGE_SMEARING",
+      "agg_dev_rmse_by_model": {
+        "B2_EWMA": 21.148188,
+        "B3_HAR_RV": 18.779411,
+        "M0_F2_RIDGE": 18.072873,
+        "M1_F2_LOG_RIDGE": 19.223747,
+        "M2_F2_LOG_RIDGE_SMEARING": 18.580792,
+        "M3_F2_GAMMA_LOG_LINK": 18.569322
+      },
+      "oof_duan_smearing_factor": 1.14492,
+      "oof_residual_count": 21819,
+      "gamma_all_folds_converged": true,
+      "tie_breaker_applied": true,
+      "tied_candidates": [
+        "M2_F2_LOG_RIDGE_SMEARING",
+        "M3_F2_GAMMA_LOG_LINK"
+      ]
+    }
+  }
+}
