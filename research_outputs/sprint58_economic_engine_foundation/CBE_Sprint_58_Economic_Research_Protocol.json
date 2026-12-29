@@ -1,0 +1,72 @@
+{
+  "protocol_id": "CBE_SPRINT_58_ECONOMIC_ENGINE_RESEARCH_PROTOCOL_V1",
+  "sprint": "58",
+  "engine_identity": "CBE-ECONOMIC-ENGINE-0.1.0-RESEARCH",
+  "protocol_lock_timestamp_utc": "2026-12-29T10:43:00Z",
+  "scientific_base_branch": "research/sprint57-1-governance-durability",
+  "scientific_base_commit": "0987797033e3ac3522bf136e9b5ad42715440e93",
+  "accepted_production_reference": "f1c9f4cf224753caf157761b573745aed36ab3e8",
+  "validation_classification": "SIMULATION_ENGINE_VERIFIED_AND_RETROSPECTIVE_ECONOMIC_BENCHMARK_ONLY",
+  "historical_reuse_disclosure": "RETROSPECTIVE_RESEARCH_REUSE — the assessment window 2026-07-01T00:00:00Z through 2026-11-15T22:00:00Z exclusive was reused in earlier scientific research and is NOT an untouched independent holdout.",
+  "safety_contract": {
+    "REAL_TRADING_ENABLED": false,
+    "SIMULATION_ONLY": true,
+    "LIVE_MODEL_INFERENCE_ENABLED": false,
+    "PRODUCTION_APPROVED": false,
+    "MODEL_BASED_TRADING_STRATEGY": "NOT_IMPLEMENTED"
+  },
+  "dataset": {
+    "identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "expected_raw_bars": 42717,
+    "expected_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "hard_exclusive_read_boundary_utc": "2026-11-15T22:00:00Z",
+    "protected_outcome_inspection": "STRICTLY_NONE"
+  },
+  "initial_portfolio": {
+    "initial_capital_usdt": "10000.00",
+    "asset": "BTC",
+    "quote_currency": "USDT",
+    "market_type": "BTCUSDT_SPOT",
+    "allowed_position_types": ["LONG_ONLY", "CASH_ONLY"],
+    "leverage_enabled": false,
+    "short_selling_enabled": false,
+    "accounting_precision": "Python Decimal (fixed-point 8 decimals BTC, 8 decimals USDT internal)",
+    "cost_basis_convention": "Weighted average acquisition cost including entry commission"
+  },
+  "execution_and_cost_model": {
+    "default_execution_convention": "Signal generated after candle t closes; executed at next eligible closed candle t+1 open (idealized zero processing delay at bar boundary).",
+    "execution_delay_sensitivity": "Additional +1 bar delay (execute at candle t+2 open).",
+    "missing_candle_policy": "CONSERVATIVE_CANCEL_PENDING_ORDER_IF_NEXT_HOUR_MISSING (no synthetic fill during gap).",
+    "intrabar_stop_loss_take_profit": "DISABLED_IN_SPRINT_58",
+    "minimum_notional_usdt": "10.00",
+    "quantity_precision_decimals": 8,
+    "price_precision_decimals": 2,
+    "cost_scenarios": {
+      "SCENARIO_ZERO_COST": {"commission_bps": 0, "slippage_bps": 0},
+      "SCENARIO_LOW_COST": {"commission_bps": 5, "slippage_bps": 2},
+      "SCENARIO_BASE_COST": {"commission_bps": 10, "slippage_bps": 5},
+      "SCENARIO_STRESS_COST": {"commission_bps": 20, "slippage_bps": 20}
+    },
+    "cost_assumption_disclaimer": "Configurable synthetic research assumptions; NOT verified current Binance fee tiers or real order-book liquidity."
+  },
+  "chronological_partitions": {
+    "DEVELOPMENT": {"start_utc": "2022-01-01T00:00:00Z", "end_exclusive_utc": "2026-01-01T00:00:00Z"},
+    "VALIDATION": {"start_utc": "2026-01-01T00:00:00Z", "end_exclusive_utc": "2026-07-01T00:00:00Z"},
+    "ASSESSMENT": {"start_utc": "2026-07-01T00:00:00Z", "end_exclusive_utc": "2026-11-15T22:00:00Z"},
+    "warmup_rule": "Prior closed candles only (168h SMA/momentum/volatility warmup); virtual capital reset to 10000 USDT for independent partition evaluations."
+  },
+  "benchmark_strategies": {
+    "B0_CASH": "100% USDT (0% interest; disclosed USDT is a stablecoin, not risk-free cash).",
+    "B1_BUY_AND_HOLD": "Target exposure 1.0 from first eligible execution timestamp through partition end.",
+    "B2_SMA_TREND": "Fixed causal SMA_24 > SMA_168 -> target exposure 1.0, else 0.0 (unoptimized).",
+    "B3_MOMENTUM": "Fixed causal 168h log-return > 0 -> target exposure 1.0, else 0.0 (unoptimized).",
+    "B4_VOLATILITY_CONTROL": "Fixed causal 168h trailing annualized vol target 40.0%, exposure = min(1.0, 40.0 / max(10.0, rv_168h)), rebalanced every 24h (00:00 UTC), zero leverage."
+  },
+  "metrics_convention": {
+    "annualization_calendar_days": 365,
+    "risk_free_rate_assumption": 0.0,
+    "equity_return_frequency": "Daily UTC marked equity returns",
+    "undefined_metric_policy": "Emit null with explicit reason string; never substitute 0, 50%, 100%, or infinity."
+  }
+}
