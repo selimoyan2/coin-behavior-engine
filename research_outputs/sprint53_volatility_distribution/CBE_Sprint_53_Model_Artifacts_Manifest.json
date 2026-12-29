@@ -1,0 +1,70 @@
+{
+  "sprint": "53",
+  "point_artifacts": {
+    "H4": {
+      "model_identity": "CBE-NG-DIST-H4-0.1.0-RESEARCH",
+      "candidate_code": "M3_F2_GAMMA_LOG_LINK",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h4_0.1.0_research.json",
+      "artifact_checksum_sha256": "966769e33db5834a47af96f0307df461e94b517470ed36a3cd24c0b8bd319687",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "966769e33db5834a47af96f0307df461e94b517470ed36a3cd24c0b8bd319687"
+      }
+    },
+    "H12": {
+      "model_identity": "CBE-NG-DIST-H12-0.1.0-RESEARCH",
+      "candidate_code": "M2_F2_LOG_RIDGE_SMEARING",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h12_0.1.0_research.json",
+      "artifact_checksum_sha256": "4b6322ec1884d10ef4b80041b0ad90ffea8de0b979db68b4a32011d20291b4c1",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "4b6322ec1884d10ef4b80041b0ad90ffea8de0b979db68b4a32011d20291b4c1"
+      }
+    },
+    "H24": {
+      "model_identity": "CBE-NG-DIST-H24-0.1.0-RESEARCH",
+      "candidate_code": "M2_F2_LOG_RIDGE_SMEARING",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h24_0.1.0_research.json",
+      "artifact_checksum_sha256": "7004756f49597c3cff7f691d90f9a1cb9e8577fd8720be93cfa6afb52d23798b",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "7004756f49597c3cff7f691d90f9a1cb9e8577fd8720be93cfa6afb52d23798b"
+      }
+    }
+  },
+  "quantile_artifacts": {
+    "H4": {
+      "model_identity": "CBE-NG-Q-H4-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h4_0.1.0_research.json",
+      "artifact_checksum_sha256": "637617f41fd0e924c2d28fcc203b39fcedb3955f13d2f4f25d93446512c36ba7",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "637617f41fd0e924c2d28fcc203b39fcedb3955f13d2f4f25d93446512c36ba7"
+      }
+    },
+    "H12": {
+      "model_identity": "CBE-NG-Q-H12-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h12_0.1.0_research.json",
+      "artifact_checksum_sha256": "2d727da8c2e5f6e29abd6844a1aa3ecb78eff78fbdeb7c727699f7d3fc49f965",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "2d727da8c2e5f6e29abd6844a1aa3ecb78eff78fbdeb7c727699f7d3fc49f965"
+      }
+    },
+    "H24": {
+      "model_identity": "CBE-NG-Q-H24-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h24_0.1.0_research.json",
+      "artifact_checksum_sha256": "c06bed98c469a3c7d5891f7cfca3f4f1ca143d109aa0d498217d869a7c4b058d",
+      "subprocess_reload": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "checksum": "c06bed98c469a3c7d5891f7cfca3f4f1ca143d109aa0d498217d869a7c4b058d"
+      }
+    }
+  }
+}

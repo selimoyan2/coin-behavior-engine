@@ -1,0 +1,143 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "selected": {
+        "mse_direct": 352.153334,
+        "mse_decomposed": 352.153334,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 4.661043,
+        "variance_forecast": 24.025783,
+        "variance_realized": 394.020884,
+        "covariance": 35.277188,
+        "correlation": 0.362573,
+        "dispersion_ratio_pop": 0.246933
+      },
+      "B4_F2": {
+        "mse_direct": 338.260367,
+        "mse_decomposed": 338.260367,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 0.51973,
+        "variance_forecast": 74.777747,
+        "variance_realized": 394.020884,
+        "covariance": 65.528997,
+        "correlation": 0.381758,
+        "dispersion_ratio_pop": 0.435639
+      },
+      "B3_HAR_RV": {
+        "mse_direct": 356.749193,
+        "mse_decomposed": 356.749193,
+        "decomposition_abs_error": 0.0,
+        "bias_squared": 1.32915,
+        "variance_forecast": 55.817435,
+        "variance_realized": 394.020884,
+        "covariance": 47.209139,
+        "correlation": 0.318333,
+        "dispersion_ratio_pop": 0.376379
+      },
+      "B5_HAR_LOG": {
+        "mse_direct": 356.430531,
+        "mse_decomposed": 356.430531,
+        "decomposition_abs_error": 0.0,
+        "bias_squared": 1.813566,
+        "variance_forecast": 60.688271,
+        "variance_realized": 394.020884,
+        "covariance": 50.046095,
+        "correlation": 0.323637,
+        "dispersion_ratio_pop": 0.392458
+      }
+    },
+    "H12": {
+      "selected": {
+        "mse_direct": 289.879639,
+        "mse_decomposed": 289.879639,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 8.064599,
+        "variance_forecast": 49.87121,
+        "variance_realized": 325.122371,
+        "covariance": 46.58927,
+        "correlation": 0.365879,
+        "dispersion_ratio_pop": 0.391653
+      },
+      "B4_F2": {
+        "mse_direct": 281.884993,
+        "mse_decomposed": 281.884993,
+        "decomposition_abs_error": 0.0,
+        "bias_squared": 1.611667,
+        "variance_forecast": 70.228861,
+        "variance_realized": 325.122371,
+        "covariance": 57.538953,
+        "correlation": 0.380786,
+        "dispersion_ratio_pop": 0.464766
+      },
+      "B3_HAR_RV": {
+        "mse_direct": 291.234117,
+        "mse_decomposed": 291.234117,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 2.754541,
+        "variance_forecast": 61.149682,
+        "variance_realized": 325.122371,
+        "covariance": 48.896239,
+        "correlation": 0.346781,
+        "dispersion_ratio_pop": 0.433684
+      },
+      "B5_HAR_LOG": {
+        "mse_direct": 290.751349,
+        "mse_decomposed": 290.751349,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 2.603167,
+        "variance_forecast": 66.898493,
+        "variance_realized": 325.122371,
+        "covariance": 51.936341,
+        "correlation": 0.35216,
+        "dispersion_ratio_pop": 0.453612
+      }
+    },
+    "H24": {
+      "selected": {
+        "mse_direct": 236.668614,
+        "mse_decomposed": 236.668614,
+        "decomposition_abs_error": 2.842170943040401e-14,
+        "bias_squared": 10.740946,
+        "variance_forecast": 38.275579,
+        "variance_realized": 254.706227,
+        "covariance": 33.527069,
+        "correlation": 0.339559,
+        "dispersion_ratio_pop": 0.387651
+      },
+      "B4_F2": {
+        "mse_direct": 232.320103,
+        "mse_decomposed": 232.320103,
+        "decomposition_abs_error": 2.842170943040401e-14,
+        "bias_squared": 3.913773,
+        "variance_forecast": 56.380391,
+        "variance_realized": 254.706227,
+        "covariance": 41.340144,
+        "correlation": 0.344975,
+        "dispersion_ratio_pop": 0.470483
+      },
+      "B3_HAR_RV": {
+        "mse_direct": 238.686921,
+        "mse_decomposed": 238.686921,
+        "decomposition_abs_error": 2.842170943040401e-14,
+        "bias_squared": 5.57607,
+        "variance_forecast": 49.143005,
+        "variance_realized": 254.706227,
+        "covariance": 35.369191,
+        "correlation": 0.316136,
+        "dispersion_ratio_pop": 0.439249
+      },
+      "B5_HAR_LOG": {
+        "mse_direct": 239.102925,
+        "mse_decomposed": 239.102925,
+        "decomposition_abs_error": 5.684341886080802e-14,
+        "bias_squared": 4.060112,
+        "variance_forecast": 52.131443,
+        "variance_realized": 254.706227,
+        "covariance": 35.897428,
+        "correlation": 0.311526,
+        "dispersion_ratio_pop": 0.452408
+      }
+    }
+  }
+}

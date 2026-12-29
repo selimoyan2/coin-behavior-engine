@@ -1,0 +1,194 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "raw_crossing_count": 0,
+      "raw_crossing_rate": 0.0,
+      "max_crossing_magnitude": 0.0,
+      "benchmarks": {
+        "CBE-NG-Q-H4-0.1.0-RESEARCH": {
+          "n": 3307,
+          "q10_pinball": 1.8054,
+          "q50_pinball": 5.746,
+          "q90_pinball": 4.0386,
+          "mean_pinball": 3.8634,
+          "empirical_coverage": 0.7983,
+          "lower_exceedance": 0.1098,
+          "upper_exceedance": 0.0919,
+          "mean_width": 37.3712,
+          "interval_score": 58.4404,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q0_UNCOND_EMPIRICAL": {
+          "n": 3307,
+          "q10_pinball": 1.9959,
+          "q50_pinball": 6.8738,
+          "q90_pinball": 5.2515,
+          "mean_pinball": 4.7071,
+          "empirical_coverage": 0.7995,
+          "lower_exceedance": 0.16,
+          "upper_exceedance": 0.0405,
+          "mean_width": 56.8017,
+          "interval_score": 72.4733,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q1_HAR_OOF_RESIDUAL": {
+          "n": 3307,
+          "q10_pinball": 2.1835,
+          "q50_pinball": 5.937,
+          "q90_pinball": 4.4412,
+          "mean_pinball": 4.1872,
+          "empirical_coverage": 0.8975,
+          "lower_exceedance": 0.0448,
+          "upper_exceedance": 0.0578,
+          "mean_width": 48.971,
+          "interval_score": 66.2475,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q2_F2_OOF_RESIDUAL": {
+          "n": 3307,
+          "q10_pinball": 2.1076,
+          "q50_pinball": 5.7992,
+          "q90_pinball": 4.2753,
+          "mean_pinball": 4.0607,
+          "empirical_coverage": 0.8809,
+          "lower_exceedance": 0.0553,
+          "upper_exceedance": 0.0638,
+          "mean_width": 46.4295,
+          "interval_score": 63.8293,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        }
+      }
+    },
+    "H12": {
+      "raw_crossing_count": 0,
+      "raw_crossing_rate": 0.0,
+      "max_crossing_magnitude": 0.0,
+      "benchmarks": {
+        "CBE-NG-Q-H12-0.1.0-RESEARCH": {
+          "n": 3299,
+          "q10_pinball": 1.8612,
+          "q50_pinball": 5.65,
+          "q90_pinball": 3.7506,
+          "mean_pinball": 3.754,
+          "empirical_coverage": 0.8227,
+          "lower_exceedance": 0.0979,
+          "upper_exceedance": 0.0794,
+          "mean_width": 38.1103,
+          "interval_score": 56.1182,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q0_UNCOND_EMPIRICAL": {
+          "n": 3299,
+          "q10_pinball": 2.2568,
+          "q50_pinball": 7.1797,
+          "q90_pinball": 4.8679,
+          "mean_pinball": 4.7681,
+          "empirical_coverage": 0.7881,
+          "lower_exceedance": 0.1816,
+          "upper_exceedance": 0.0303,
+          "mean_width": 56.7844,
+          "interval_score": 71.2475,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q1_HAR_OOF_RESIDUAL": {
+          "n": 3299,
+          "q10_pinball": 2.1767,
+          "q50_pinball": 5.7879,
+          "q90_pinball": 3.9807,
+          "mean_pinball": 3.9818,
+          "empirical_coverage": 0.8848,
+          "lower_exceedance": 0.054,
+          "upper_exceedance": 0.0612,
+          "mean_width": 46.0677,
+          "interval_score": 61.5743,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q2_F2_OOF_RESIDUAL": {
+          "n": 3299,
+          "q10_pinball": 2.1218,
+          "q50_pinball": 5.7156,
+          "q90_pinball": 3.897,
+          "mean_pinball": 3.9114,
+          "empirical_coverage": 0.8621,
+          "lower_exceedance": 0.0697,
+          "upper_exceedance": 0.0682,
+          "mean_width": 44.2985,
+          "interval_score": 60.1871,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        }
+      }
+    },
+    "H24": {
+      "raw_crossing_count": 0,
+      "raw_crossing_rate": 0.0,
+      "max_crossing_magnitude": 0.0,
+      "benchmarks": {
+        "CBE-NG-Q-H24-0.1.0-RESEARCH": {
+          "n": 3287,
+          "q10_pinball": 1.9081,
+          "q50_pinball": 5.257,
+          "q90_pinball": 3.3152,
+          "mean_pinball": 3.4934,
+          "empirical_coverage": 0.8056,
+          "lower_exceedance": 0.112,
+          "upper_exceedance": 0.0824,
+          "mean_width": 36.7063,
+          "interval_score": 52.2331,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q0_UNCOND_EMPIRICAL": {
+          "n": 3287,
+          "q10_pinball": 2.2245,
+          "q50_pinball": 7.2371,
+          "q90_pinball": 4.5217,
+          "mean_pinball": 4.6611,
+          "empirical_coverage": 0.8245,
+          "lower_exceedance": 0.1549,
+          "upper_exceedance": 0.0207,
+          "mean_width": 53.9243,
+          "interval_score": 67.4619,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q1_HAR_OOF_RESIDUAL": {
+          "n": 3287,
+          "q10_pinball": 2.1473,
+          "q50_pinball": 5.4722,
+          "q90_pinball": 3.377,
+          "mean_pinball": 3.6655,
+          "empirical_coverage": 0.8537,
+          "lower_exceedance": 0.0706,
+          "upper_exceedance": 0.0758,
+          "mean_width": 41.5965,
+          "interval_score": 55.2429,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        },
+        "Q2_F2_OOF_RESIDUAL": {
+          "n": 3287,
+          "q10_pinball": 2.1105,
+          "q50_pinball": 5.3922,
+          "q90_pinball": 3.3581,
+          "mean_pinball": 3.6203,
+          "empirical_coverage": 0.8375,
+          "lower_exceedance": 0.0873,
+          "upper_exceedance": 0.0751,
+          "mean_width": 40.1133,
+          "interval_score": 54.6861,
+          "raw_crossing_rate": 0.0,
+          "corrected_crossing_rate": 0.0
+        }
+      }
+    }
+  }
+}

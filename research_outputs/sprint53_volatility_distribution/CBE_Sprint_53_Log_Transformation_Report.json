@@ -1,0 +1,50 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "epsilon": 1.0,
+      "m1_naive_rmse": 19.107921,
+      "m1_naive_bias": -4.05665,
+      "m1_overflow_count": 0,
+      "m2_smearing_factor": 1.300101,
+      "m2_rmse": 18.853369,
+      "m2_bias": 2.3219,
+      "m2_overflow_count": 0,
+      "m3_gamma_converged": true,
+      "m3_rmse": 18.765749,
+      "m3_bias": 2.158945,
+      "har_log_smearing_factor": 1.254549,
+      "har_log_rmse": 18.879368
+    },
+    "H12": {
+      "epsilon": 1.0,
+      "m1_naive_rmse": 16.986127,
+      "m1_naive_bias": -2.544748,
+      "m1_overflow_count": 0,
+      "m2_smearing_factor": 1.192165,
+      "m2_rmse": 17.025852,
+      "m2_bias": 2.839824,
+      "m2_overflow_count": 0,
+      "m3_gamma_converged": true,
+      "m3_rmse": 17.15654,
+      "m3_bias": 3.201148,
+      "har_log_smearing_factor": 1.148615,
+      "har_log_rmse": 17.051432
+    },
+    "H24": {
+      "epsilon": 1.0,
+      "m1_naive_rmse": 15.061449,
+      "m1_naive_bias": -1.228185,
+      "m1_overflow_count": 0,
+      "m2_smearing_factor": 1.14492,
+      "m2_rmse": 15.384038,
+      "m2_bias": 3.277338,
+      "m2_overflow_count": 0,
+      "m3_gamma_converged": true,
+      "m3_rmse": 15.590921,
+      "m3_bias": 4.076608,
+      "har_log_smearing_factor": 1.109873,
+      "har_log_rmse": 15.462953
+    }
+  }
+}

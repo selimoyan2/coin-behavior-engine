@@ -1,0 +1,143 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "regimes": {
+        "SIDEWAYS": {
+          "n": 1510,
+          "selected_rmse": 18.2092,
+          "f2_rmse": 18.2996,
+          "quantile_coverage": 0.7781,
+          "quantile_width": 41.0601
+        },
+        "TRENDING_BULL": {
+          "n": 126,
+          "selected_rmse": 33.529,
+          "f2_rmse": 33.2238,
+          "quantile_coverage": 0.7302,
+          "quantile_width": 48.2466
+        },
+        "TRENDING_BEAR": {
+          "n": 81,
+          "selected_rmse": 36.5495,
+          "f2_rmse": 33.2932,
+          "quantile_coverage": 0.8148,
+          "quantile_width": 55.9296
+        },
+        "HIGH_VOLATILITY": {
+          "n": 89,
+          "selected_rmse": 23.7068,
+          "f2_rmse": 25.0529,
+          "quantile_coverage": 0.7978,
+          "quantile_width": 65.7854
+        },
+        "POSSIBLE_REVERSAL": {
+          "n": 26,
+          "selected_rmse": 15.2549,
+          "f2_rmse": 15.6973,
+          "quantile_coverage": 0.9615,
+          "quantile_width": 56.3005
+        },
+        "UNCERTAIN": {
+          "n": 1475,
+          "selected_rmse": 15.5786,
+          "f2_rmse": 14.7713,
+          "quantile_coverage": 0.821,
+          "quantile_width": 29.5986
+        }
+      }
+    },
+    "H12": {
+      "regimes": {
+        "SIDEWAYS": {
+          "n": 1510,
+          "selected_rmse": 16.1277,
+          "f2_rmse": 16.2722,
+          "quantile_coverage": 0.8046,
+          "quantile_width": 41.3216
+        },
+        "TRENDING_BULL": {
+          "n": 126,
+          "selected_rmse": 30.8365,
+          "f2_rmse": 30.4441,
+          "quantile_coverage": 0.7143,
+          "quantile_width": 41.6716
+        },
+        "TRENDING_BEAR": {
+          "n": 81,
+          "selected_rmse": 33.3629,
+          "f2_rmse": 32.4133,
+          "quantile_coverage": 0.7284,
+          "quantile_width": 55.1397
+        },
+        "HIGH_VOLATILITY": {
+          "n": 81,
+          "selected_rmse": 19.3871,
+          "f2_rmse": 18.8914,
+          "quantile_coverage": 0.8889,
+          "quantile_width": 55.6083
+        },
+        "POSSIBLE_REVERSAL": {
+          "n": 26,
+          "selected_rmse": 9.5851,
+          "f2_rmse": 10.135,
+          "quantile_coverage": 0.9615,
+          "quantile_width": 51.0509
+        },
+        "UNCERTAIN": {
+          "n": 1475,
+          "selected_rmse": 14.7465,
+          "f2_rmse": 14.1817,
+          "quantile_coverage": 0.8495,
+          "quantile_width": 32.3945
+        }
+      }
+    },
+    "H24": {
+      "regimes": {
+        "SIDEWAYS": {
+          "n": 1510,
+          "selected_rmse": 14.5724,
+          "f2_rmse": 14.7039,
+          "quantile_coverage": 0.8126,
+          "quantile_width": 39.7029
+        },
+        "TRENDING_BULL": {
+          "n": 126,
+          "selected_rmse": 25.1494,
+          "f2_rmse": 24.7065,
+          "quantile_coverage": 0.6984,
+          "quantile_width": 38.1809
+        },
+        "TRENDING_BEAR": {
+          "n": 77,
+          "selected_rmse": 24.3921,
+          "f2_rmse": 24.0937,
+          "quantile_coverage": 0.7403,
+          "quantile_width": 52.9574
+        },
+        "HIGH_VOLATILITY": {
+          "n": 73,
+          "selected_rmse": 22.1788,
+          "f2_rmse": 23.4369,
+          "quantile_coverage": 0.7534,
+          "quantile_width": 51.2323
+        },
+        "POSSIBLE_REVERSAL": {
+          "n": 26,
+          "selected_rmse": 18.2026,
+          "f2_rmse": 18.0003,
+          "quantile_coverage": 0.8846,
+          "quantile_width": 47.9765
+        },
+        "UNCERTAIN": {
+          "n": 1475,
+          "selected_rmse": 13.955,
+          "f2_rmse": 13.4551,
+          "quantile_coverage": 0.8122,
+          "quantile_width": 31.7466
+        }
+      }
+    }
+  }
+}

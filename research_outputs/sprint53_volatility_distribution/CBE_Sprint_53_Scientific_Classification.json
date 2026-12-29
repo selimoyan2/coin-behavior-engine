@@ -1,0 +1,70 @@
+{
+  "sprint": "53",
+  "point_models": {
+    "H4": {
+      "model_identity": "CBE-NG-DIST-H4-0.1.0-RESEARCH",
+      "selected_code": "M3_F2_GAMMA_LOG_LINK",
+      "classification": "CLASS_D"
+    },
+    "H12": {
+      "model_identity": "CBE-NG-DIST-H12-0.1.0-RESEARCH",
+      "selected_code": "M2_F2_LOG_RIDGE_SMEARING",
+      "classification": "CLASS_D"
+    },
+    "H24": {
+      "model_identity": "CBE-NG-DIST-H24-0.1.0-RESEARCH",
+      "selected_code": "M2_F2_LOG_RIDGE_SMEARING",
+      "classification": "CLASS_D"
+    }
+  },
+  "quantile_models": {
+    "H4": {
+      "model_identity": "CBE-NG-Q-H4-0.1.0-RESEARCH",
+      "classification": "Q_RETROSPECTIVELY_PROMISING",
+      "n": 3307,
+      "q10_pinball": 1.8054,
+      "q50_pinball": 5.746,
+      "q90_pinball": 4.0386,
+      "mean_pinball": 3.8634,
+      "empirical_coverage": 0.7983,
+      "lower_exceedance": 0.1098,
+      "upper_exceedance": 0.0919,
+      "mean_width": 37.3712,
+      "interval_score": 58.4404,
+      "raw_crossing_rate": 0.0,
+      "corrected_crossing_rate": 0.0
+    },
+    "H12": {
+      "model_identity": "CBE-NG-Q-H12-0.1.0-RESEARCH",
+      "classification": "Q_RETROSPECTIVELY_PROMISING",
+      "n": 3299,
+      "q10_pinball": 1.8612,
+      "q50_pinball": 5.65,
+      "q90_pinball": 3.7506,
+      "mean_pinball": 3.754,
+      "empirical_coverage": 0.8227,
+      "lower_exceedance": 0.0979,
+      "upper_exceedance": 0.0794,
+      "mean_width": 38.1103,
+      "interval_score": 56.1182,
+      "raw_crossing_rate": 0.0,
+      "corrected_crossing_rate": 0.0
+    },
+    "H24": {
+      "model_identity": "CBE-NG-Q-H24-0.1.0-RESEARCH",
+      "classification": "Q_RETROSPECTIVELY_PROMISING",
+      "n": 3287,
+      "q10_pinball": 1.9081,
+      "q50_pinball": 5.257,
+      "q90_pinball": 3.3152,
+      "mean_pinball": 3.4934,
+      "empirical_coverage": 0.8056,
+      "lower_exceedance": 0.112,
+      "upper_exceedance": 0.0824,
+      "mean_width": 36.7063,
+      "interval_score": 52.2331,
+      "raw_crossing_rate": 0.0,
+      "corrected_crossing_rate": 0.0
+    }
+  }
+}

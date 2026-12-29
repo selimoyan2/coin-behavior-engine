@@ -1,0 +1,109 @@
+{
+  "sprint": "53",
+  "branch": "research/sprint53-volatility-distribution-modeling",
+  "protocol_sha256": "9e0341a75f87bb65c9dc4c4449dafbe3c184012b7e70f91e22788f5e6a994b77",
+  "selection_sha256": "c3d717470d3dbd286666c25529a80be3fbd04fef573b5062e4d485a209a730f0",
+  "artifact_count": 25,
+  "artifacts": {
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Research_Protocol.json": {
+      "sha256": "9e0341a75f87bb65c9dc4c4449dafbe3c184012b7e70f91e22788f5e6a994b77",
+      "size_bytes": 8289
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Reference_Reproduction.json": {
+      "sha256": "14a3b002053ab9c5366f6564911d47ede2ac651704519278a1559954cae84d7d",
+      "size_bytes": 1386
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Data_Lineage.json": {
+      "sha256": "01648d74ccdbbffcf6935e9974a44e564163b66b565f30bcf236f774ba2754ab",
+      "size_bytes": 613
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Target_Distribution_Diagnostics.json": {
+      "sha256": "115f0cfd35d5af2675d39c0bfb85f49ce12a277cf7e99434c1cb871346b168e0",
+      "size_bytes": 2290
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Development_Results.csv": {
+      "sha256": "0b4a7cf8e11ecc3fa9716bf24430d84a471220bf5a26e7606d1ccf297d204163",
+      "size_bytes": 3691
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_PreAssessment_Selection.json": {
+      "sha256": "c3d717470d3dbd286666c25529a80be3fbd04fef573b5062e4d485a209a730f0",
+      "size_bytes": 2290
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Point_Model_Comparison.csv": {
+      "sha256": "d11305dda80116934aac92bf8b336e8cc24fedc4a58100cb6f51663235fa1eba",
+      "size_bytes": 2318
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Log_Transformation_Report.json": {
+      "sha256": "0928c9e389135fbb5e01a4863d8e5fba7d3e63f1f3df5f089d6ed7169529cca1",
+      "size_bytes": 1364
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Smearing_Validation.json": {
+      "sha256": "91a7ccf81bfb199573d09908b993ecae5e9015a93e2da3553c8a07812d8366df",
+      "size_bytes": 1266
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Extreme_Volatility_Report.json": {
+      "sha256": "4fb186a1d54270f2edc20aa3887ce141ebf3bbc2dd910bc0bb447e8772238d28",
+      "size_bytes": 11295
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Dispersion_Decomposition.json": {
+      "sha256": "977191142f218e0c2eaae633689288e606ac5327562fb8878889f86373e86d6e",
+      "size_bytes": 4751
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Calibration_Report.json": {
+      "sha256": "f2a83a7777b6ed8a60a5c17ced483db764fad778815bde114c8461c0d899941f",
+      "size_bytes": 38185
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Quantile_Comparison.csv": {
+      "sha256": "099613baf5fafb9fa9fb68d7bb5402bfd8ef63c610e3c68e5f0b54311c3a6e8c",
+      "size_bytes": 1689
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Interval_Coverage_Report.json": {
+      "sha256": "dd600846f8cdf2310ac5615628de302d039049b3a5ab81a0a74850d3808d6ee0",
+      "size_bytes": 6218
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Statistical_Evidence.json": {
+      "sha256": "0957136af5e3fafa6c4b90ffbd2de385e2df5847d4e03fdf3253b45f47542aec",
+      "size_bytes": 20645
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Temporal_Regime_Robustness.json": {
+      "sha256": "0c8c5fa0d18dc2ef26365e1823fe9b2147fda829eab6f05e1f838cc25879c75d",
+      "size_bytes": 3884
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Model_Artifacts_Manifest.json": {
+      "sha256": "856a7be5e9e549585c97519d64a3e0096a1021c24f99a237b491dd02c1a1f4b7",
+      "size_bytes": 3076
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Scientific_Classification.json": {
+      "sha256": "a62283d76ae1351bec35a7655c49d88dbfbe5a8fa3c51fa23bc296e8b1c33fee",
+      "size_bytes": 2112
+    },
+    "research_outputs/sprint53_volatility_distribution/CBE_Sprint_53_Final_Research_Report.md": {
+      "sha256": "eb80c05e626c5401c6bdbb9f0d5ce1a883e0719d645679ac404cc4ddbe158431",
+      "size_bytes": 2176
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h4_0.1.0_research.json": {
+      "sha256": "00b4653d27f8035a15b8c6a7bba8932779d39b04fd09bfdf5ad6fc0de0b8d567",
+      "size_bytes": 2880
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h12_0.1.0_research.json": {
+      "sha256": "6b79d50eec14fb8a75528552cdd06b4b6bc65b2ecae1260572d8fca8c1193703",
+      "size_bytes": 2904
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_dist_h24_0.1.0_research.json": {
+      "sha256": "729af33fd69d4f38e36027921e1138ae0e297648d60cd5ae199a7bee25fb449c",
+      "size_bytes": 2909
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h4_0.1.0_research.json": {
+      "sha256": "e5fd8551c0477dca7f9982d66b97c6cde4b2b997f71492974f53f005d7dfae5b",
+      "size_bytes": 3539
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h12_0.1.0_research.json": {
+      "sha256": "2644c323e391ece583713e08411c6e71d3806fff60919df45167c0880f39b811",
+      "size_bytes": 3563
+    },
+    "research_outputs/sprint53_volatility_distribution/models/cbe_ng_q_h24_0.1.0_research.json": {
+      "sha256": "d8a9484238845b323f4a5bc96a0b22e3d8cfe274e656b357b15b785c8aeb118c",
+      "size_bytes": 3550
+    }
+  }
+}

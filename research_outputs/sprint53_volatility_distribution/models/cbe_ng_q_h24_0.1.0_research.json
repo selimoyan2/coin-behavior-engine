@@ -1,0 +1,119 @@
+{
+  "artifact_schema_version": "CBE_DIST_QUANTILE_ARTIFACT_1.0",
+  "model_identity": "CBE-NG-Q-H24-0.1.0-RESEARCH",
+  "model_status": "RESEARCH_ONLY",
+  "is_live_prediction": false,
+  "production_approved": false,
+  "trading_enabled": false,
+  "forecast_horizon_hours": 24,
+  "target_identity": "fwd_realized_vol_24h_ann_pct",
+  "target_units": "annualized_pct",
+  "feature_schema_version": "NG-FEAT-2.0.0",
+  "feature_schema_checksum": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+  "feature_group": "F2",
+  "ordered_feature_names": [
+    "log_return_1h",
+    "realized_vol_6h_ann_pct",
+    "realized_vol_24h_ann_pct",
+    "vol_compression_6h_24h",
+    "parkinson_vol_24h_ann_pct",
+    "momentum_24h_pct",
+    "relative_volume_24h",
+    "har_rv_weekly_168h",
+    "har_rv_monthly_720h"
+  ],
+  "estimator_family": "LINEAR_QUANTILE_REGRESSION_HIGHS",
+  "regularization_alpha": 0.001,
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "nominal_interval_coverage": 0.8,
+  "crossing_policy": "MONOTONIC_REARRANGEMENT_DECLARED",
+  "scaler_mean": [
+    1.1914613825204866e-05,
+    40.29854556168249,
+    44.07199236958962,
+    0.9271419370472499,
+    46.701586688811794,
+    0.06486479894942085,
+    1.026775156608066,
+    47.25785914518283,
+    48.71036344596051
+  ],
+  "scaler_scale": [
+    0.00542260877111773,
+    31.072217239973394,
+    25.158600750736728,
+    0.4041372138443328,
+    24.841376893166284,
+    2.6436848478153796,
+    0.7585186921973878,
+    18.289550176002003,
+    14.072500621004563
+  ],
+  "quantile_models": {
+    "q10": {
+      "quantile": 0.1,
+      "coefficients": [
+        0.0,
+        1.17771735067667,
+        0.0,
+        1.2552891851147416,
+        4.65458837363725,
+        0.1887449204500621,
+        1.4621781266733538,
+        3.6392975198792437,
+        1.1558841496309018
+      ],
+      "intercept": 23.022791050648276
+    },
+    "q50": {
+      "quantile": 0.5,
+      "coefficients": [
+        0.0,
+        1.6482222915898401,
+        -1.584301515810731,
+        1.176280229382171,
+        8.60486377866037,
+        -1.0652826893265759,
+        1.7315885568977698,
+        4.173905121140706,
+        2.215558894852779
+      ],
+      "intercept": 39.74269286107356
+    },
+    "q90": {
+      "quantile": 0.9,
+      "coefficients": [
+        -0.20332682530979648,
+        1.150599714938438,
+        0.0,
+        1.6384142934171833,
+        14.89243555859639,
+        -3.3914448084376976,
+        3.0892276456887084,
+        6.614206070621238,
+        0.10118943594017774
+      ],
+      "intercept": 66.63694252650514
+    }
+  },
+  "dataset_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+  "training_cutoff_exclusive_utc": "2026-07-01T00:00:00Z",
+  "max_training_feature_timestamp_utc": "2026-06-30T00:00:00Z",
+  "max_training_outcome_timestamp_utc": "2026-07-01T00:00:00Z",
+  "training_sample_count": 37873,
+  "protocol_checksum_sha256": "9e0341a75f87bb65c9dc4c4449dafbe3c184012b7e70f91e22788f5e6a994b77",
+  "selection_manifest_checksum_sha256": "c3d717470d3dbd286666c25529a80be3fbd04fef573b5062e4d485a209a730f0",
+  "source_commit": "cb74ee082fa6176a7436157e9f2fcdbaa18508bd",
+  "library_versions": {
+    "python": "3.11.16",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "created_utc": "2026-12-29T00:45:16Z",
+  "artifact_checksum_sha256": "c06bed98c469a3c7d5891f7cfca3f4f1ca143d109aa0d498217d869a7c4b058d"
+}

@@ -1,0 +1,29 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "f2_oof_smearing_factor": 1.300101,
+      "f2_oof_residual_count": 21879,
+      "har_log_oof_smearing_factor": 1.254549,
+      "m1_naive_mean_bias": -4.05665,
+      "m2_smeared_mean_bias": 2.3219,
+      "heteroskedasticity_note": "Global Duan smearing corrects average log-back-transformation bias under homoskedasticity; residual conditional heteroskedasticity remains."
+    },
+    "H12": {
+      "f2_oof_smearing_factor": 1.192165,
+      "f2_oof_residual_count": 21855,
+      "har_log_oof_smearing_factor": 1.148615,
+      "m1_naive_mean_bias": -2.544748,
+      "m2_smeared_mean_bias": 2.839824,
+      "heteroskedasticity_note": "Global Duan smearing corrects average log-back-transformation bias under homoskedasticity; residual conditional heteroskedasticity remains."
+    },
+    "H24": {
+      "f2_oof_smearing_factor": 1.14492,
+      "f2_oof_residual_count": 21819,
+      "har_log_oof_smearing_factor": 1.109873,
+      "m1_naive_mean_bias": -1.228185,
+      "m2_smeared_mean_bias": 3.277338,
+      "heteroskedasticity_note": "Global Duan smearing corrects average log-back-transformation bias under homoskedasticity; residual conditional heteroskedasticity remains."
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "T90": 66.0003,
+      "T95": 87.0897,
+      "high_vol_T90": {
+        "selected": {
+          "threshold": 66.0003,
+          "n": 134,
+          "non_overlapping_n": 30,
+          "episodes": 40,
+          "rmse": 67.91852,
+          "mae": 61.753846,
+          "mean_signed_error": -61.753846,
+          "median_signed_error": -54.204783,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 61.753846,
+          "forecast_to_realized_ratio": 0.333956
+        },
+        "B4_F2": {
+          "threshold": 66.0003,
+          "n": 134,
+          "non_overlapping_n": 30,
+          "episodes": 40,
+          "rmse": 66.030564,
+          "mae": 59.45486,
+          "mean_signed_error": -59.45486,
+          "median_signed_error": -52.717691,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 59.45486,
+          "forecast_to_realized_ratio": 0.358751
+        },
+        "B3_HAR_RV": {
+          "threshold": 66.0003,
+          "n": 134,
+          "non_overlapping_n": 30,
+          "episodes": 40,
+          "rmse": 68.469527,
+          "mae": 62.033798,
+          "mean_signed_error": -62.033798,
+          "median_signed_error": -54.87373,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 62.033798,
+          "forecast_to_realized_ratio": 0.330936
+        },
+        "B5_HAR_LOG": {
+          "threshold": 66.0003,
+          "n": 134,
+          "non_overlapping_n": 30,
+          "episodes": 40,
+          "rmse": 68.22184,
+          "mae": 61.729699,
+          "mean_signed_error": -61.729699,
+          "median_signed_error": -54.931357,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 61.729699,
+          "forecast_to_realized_ratio": 0.334216
+        }
+      },
+      "extreme_vol_T95": {
+        "selected": {
+          "threshold": 87.0897,
+          "n": 67,
+          "non_overlapping_n": 18,
+          "episodes": 23,
+          "rmse": 85.405474,
+          "mae": 80.33506,
+          "mean_signed_error": -80.33506,
+          "median_signed_error": -69.637632,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 80.33506,
+          "forecast_to_realized_ratio": 0.278406
+        },
+        "B4_F2": {
+          "threshold": 87.0897,
+          "n": 67,
+          "non_overlapping_n": 18,
+          "episodes": 23,
+          "rmse": 83.359383,
+          "mae": 78.223566,
+          "mean_signed_error": -78.223566,
+          "median_signed_error": -70.900347,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 78.223566,
+          "forecast_to_realized_ratio": 0.297372
+        },
+        "B3_HAR_RV": {
+          "threshold": 87.0897,
+          "n": 67,
+          "non_overlapping_n": 18,
+          "episodes": 23,
+          "rmse": 86.05365,
+          "mae": 80.802716,
+          "mean_signed_error": -80.802716,
+          "median_signed_error": -71.736127,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 80.802716,
+          "forecast_to_realized_ratio": 0.274206
+        },
+        "B5_HAR_LOG": {
+          "threshold": 87.0897,
+          "n": 67,
+          "non_overlapping_n": 18,
+          "episodes": 23,
+          "rmse": 85.991491,
+          "mae": 80.790242,
+          "mean_signed_error": -80.790242,
+          "median_signed_error": -71.606395,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 80.790242,
+          "forecast_to_realized_ratio": 0.274318
+        },
+        "selected_vs_f2_mae_improvement_pct": -2.6993
+      }
+    },
+    "H12": {
+      "T90": 71.8882,
+      "T95": 90.0191,
+      "high_vol_T90": {
+        "selected": {
+          "threshold": 71.8882,
+          "n": 100,
+          "non_overlapping_n": 10,
+          "episodes": 15,
+          "rmse": 59.97988,
+          "mae": 57.048722,
+          "mean_signed_error": -57.048722,
+          "median_signed_error": -51.750691,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 57.048722,
+          "forecast_to_realized_ratio": 0.385637
+        },
+        "B4_F2": {
+          "threshold": 71.8882,
+          "n": 100,
+          "non_overlapping_n": 10,
+          "episodes": 15,
+          "rmse": 60.265367,
+          "mae": 57.335472,
+          "mean_signed_error": -57.335472,
+          "median_signed_error": -52.166477,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 57.335472,
+          "forecast_to_realized_ratio": 0.382548
+        },
+        "B3_HAR_RV": {
+          "threshold": 71.8882,
+          "n": 100,
+          "non_overlapping_n": 10,
+          "episodes": 15,
+          "rmse": 61.263059,
+          "mae": 58.445077,
+          "mean_signed_error": -58.445077,
+          "median_signed_error": -51.255269,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 58.445077,
+          "forecast_to_realized_ratio": 0.370599
+        },
+        "B5_HAR_LOG": {
+          "threshold": 71.8882,
+          "n": 100,
+          "non_overlapping_n": 10,
+          "episodes": 15,
+          "rmse": 61.316815,
+          "mae": 58.473402,
+          "mean_signed_error": -58.473402,
+          "median_signed_error": -51.141198,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 58.473402,
+          "forecast_to_realized_ratio": 0.370294
+        }
+      },
+      "extreme_vol_T95": {
+        "selected": {
+          "threshold": 90.0191,
+          "n": 37,
+          "non_overlapping_n": 3,
+          "episodes": 4,
+          "rmse": 79.123525,
+          "mae": 78.506534,
+          "mean_signed_error": -78.506534,
+          "median_signed_error": -80.724285,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 78.506534,
+          "forecast_to_realized_ratio": 0.333499
+        },
+        "B4_F2": {
+          "threshold": 90.0191,
+          "n": 37,
+          "non_overlapping_n": 3,
+          "episodes": 4,
+          "rmse": 79.225852,
+          "mae": 78.503093,
+          "mean_signed_error": -78.503093,
+          "median_signed_error": -80.333398,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 78.503093,
+          "forecast_to_realized_ratio": 0.333529
+        },
+        "B3_HAR_RV": {
+          "threshold": 90.0191,
+          "n": 37,
+          "non_overlapping_n": 3,
+          "episodes": 4,
+          "rmse": 80.853668,
+          "mae": 80.417839,
+          "mean_signed_error": -80.417839,
+          "median_signed_error": -83.241098,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 80.417839,
+          "forecast_to_realized_ratio": 0.317273
+        },
+        "B5_HAR_LOG": {
+          "threshold": 90.0191,
+          "n": 37,
+          "non_overlapping_n": 3,
+          "episodes": 4,
+          "rmse": 81.2001,
+          "mae": 80.763476,
+          "mean_signed_error": -80.763476,
+          "median_signed_error": -83.630479,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 80.763476,
+          "forecast_to_realized_ratio": 0.314339
+        },
+        "selected_vs_f2_mae_improvement_pct": -0.0044
+      }
+    },
+    "H24": {
+      "T90": 72.0874,
+      "T95": 89.0978,
+      "high_vol_T90": {
+        "selected": {
+          "threshold": 72.0874,
+          "n": 68,
+          "non_overlapping_n": 2,
+          "episodes": 3,
+          "rmse": 55.525845,
+          "mae": 55.117615,
+          "mean_signed_error": -55.117615,
+          "median_signed_error": -55.430417,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 55.117615,
+          "forecast_to_realized_ratio": 0.411037
+        },
+        "B4_F2": {
+          "threshold": 72.0874,
+          "n": 68,
+          "non_overlapping_n": 2,
+          "episodes": 3,
+          "rmse": 55.842315,
+          "mae": 55.30459,
+          "mean_signed_error": -55.30459,
+          "median_signed_error": -56.05176,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 55.30459,
+          "forecast_to_realized_ratio": 0.409039
+        },
+        "B3_HAR_RV": {
+          "threshold": 72.0874,
+          "n": 68,
+          "non_overlapping_n": 2,
+          "episodes": 3,
+          "rmse": 55.595609,
+          "mae": 55.030425,
+          "mean_signed_error": -55.030425,
+          "median_signed_error": -55.738872,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 55.030425,
+          "forecast_to_realized_ratio": 0.411969
+        },
+        "B5_HAR_LOG": {
+          "threshold": 72.0874,
+          "n": 68,
+          "non_overlapping_n": 2,
+          "episodes": 3,
+          "rmse": 57.214578,
+          "mae": 56.824649,
+          "mean_signed_error": -56.824649,
+          "median_signed_error": -56.796173,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 56.824649,
+          "forecast_to_realized_ratio": 0.392797
+        }
+      },
+      "extreme_vol_T95": {
+        "selected": {
+          "threshold": 89.0978,
+          "n": 50,
+          "non_overlapping_n": 1,
+          "episodes": 3,
+          "rmse": 56.054008,
+          "mae": 55.632501,
+          "mean_signed_error": -55.632501,
+          "median_signed_error": -53.649933,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 55.632501,
+          "forecast_to_realized_ratio": 0.431034
+        },
+        "B4_F2": {
+          "threshold": 89.0978,
+          "n": 50,
+          "non_overlapping_n": 1,
+          "episodes": 3,
+          "rmse": 55.236522,
+          "mae": 54.647072,
+          "mean_signed_error": -54.647072,
+          "median_signed_error": -52.494696,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 54.647072,
+          "forecast_to_realized_ratio": 0.441112
+        },
+        "B3_HAR_RV": {
+          "threshold": 89.0978,
+          "n": 50,
+          "non_overlapping_n": 1,
+          "episodes": 3,
+          "rmse": 55.49707,
+          "mae": 54.877305,
+          "mean_signed_error": -54.877305,
+          "median_signed_error": -54.632936,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 54.877305,
+          "forecast_to_realized_ratio": 0.438758
+        },
+        "B5_HAR_LOG": {
+          "threshold": 89.0978,
+          "n": 50,
+          "non_overlapping_n": 1,
+          "episodes": 3,
+          "rmse": 56.977508,
+          "mae": 56.545768,
+          "mean_signed_error": -56.545768,
+          "median_signed_error": -55.161575,
+          "underestimation_rate": 1.0,
+          "mean_underestimation_magnitude": 56.545768,
+          "forecast_to_realized_ratio": 0.421694
+        },
+        "selected_vs_f2_mae_improvement_pct": -1.8033
+      }
+    }
+  }
+}

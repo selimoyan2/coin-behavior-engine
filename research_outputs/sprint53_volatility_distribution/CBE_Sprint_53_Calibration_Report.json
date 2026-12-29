@@ -1,0 +1,1331 @@
+{
+  "sprint": "53",
+  "horizons": {
+    "H4": {
+      "selected": {
+        "rmse": 18.765749,
+        "mae": 13.081318,
+        "medae": 10.894271,
+        "mean_signed_error": 2.158945,
+        "mean_forecast": 26.470275,
+        "mean_realized": 24.31133,
+        "forecast_std": 4.902352,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.246933,
+        "calibration_intercept": -14.555119,
+        "calibration_slope": 1.468305,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 47.485411,
+        "high_vol_p90_bias": -39.570391,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 21.5891,
+            "mean_realized": 14.5282,
+            "bias": 7.0609
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 23.8103,
+            "mean_realized": 21.6524,
+            "bias": 2.1579
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 25.4754,
+            "mean_realized": 23.6151,
+            "bias": 1.8603
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 27.56,
+            "mean_realized": 25.6925,
+            "bias": 1.8675
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 33.9127,
+            "mean_realized": 36.0655,
+            "bias": -2.1527
+          }
+        ]
+      },
+      "M1_LOG_RIDGE": {
+        "rmse": 19.107921,
+        "mae": 11.653433,
+        "medae": 7.620633,
+        "mean_signed_error": -4.05665,
+        "mean_forecast": 20.25468,
+        "mean_realized": 24.31133,
+        "forecast_std": 6.204706,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.312533,
+        "calibration_intercept": 2.246808,
+        "calibration_slope": 1.089354,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 52.240279,
+        "high_vol_p90_bias": -45.149817,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 14.6601,
+            "mean_realized": 14.6407,
+            "bias": 0.0194
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 17.0956,
+            "mean_realized": 21.113,
+            "bias": -4.0173
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 18.9659,
+            "mean_realized": 23.9782,
+            "bias": -5.0123
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 21.4259,
+            "mean_realized": 25.6189,
+            "bias": -4.193
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 29.121,
+            "mean_realized": 36.2025,
+            "bias": -7.0816
+          }
+        ]
+      },
+      "M2_LOG_SMEAR": {
+        "rmse": 18.853369,
+        "mae": 13.00168,
+        "medae": 10.365633,
+        "mean_signed_error": 2.3219,
+        "mean_forecast": 26.63323,
+        "mean_realized": 24.31133,
+        "forecast_std": 8.066744,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.406324,
+        "calibration_intercept": 1.995353,
+        "calibration_slope": 0.8379,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 46.017695,
+        "high_vol_p90_bias": -37.551515,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 19.3597,
+            "mean_realized": 14.6407,
+            "bias": 4.719
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 22.5262,
+            "mean_realized": 21.113,
+            "bias": 1.4132
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 24.9576,
+            "mean_realized": 23.9782,
+            "bias": 0.9794
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 28.156,
+            "mean_realized": 25.6189,
+            "bias": 2.5371
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 38.1603,
+            "mean_realized": 36.2025,
+            "bias": 1.9578
+          }
+        ]
+      },
+      "M3_GAMMA": {
+        "rmse": 18.765749,
+        "mae": 13.081318,
+        "medae": 10.894271,
+        "mean_signed_error": 2.158945,
+        "mean_forecast": 26.470275,
+        "mean_realized": 24.31133,
+        "forecast_std": 4.902352,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.246933,
+        "calibration_intercept": -14.555119,
+        "calibration_slope": 1.468305,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 47.485411,
+        "high_vol_p90_bias": -39.570391,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 21.5891,
+            "mean_realized": 14.5282,
+            "bias": 7.0609
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 23.8103,
+            "mean_realized": 21.6524,
+            "bias": 2.1579
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 25.4754,
+            "mean_realized": 23.6151,
+            "bias": 1.8603
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 27.56,
+            "mean_realized": 25.6925,
+            "bias": 1.8675
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 33.9127,
+            "mean_realized": 36.0655,
+            "bias": -2.1527
+          }
+        ]
+      },
+      "B4_F2": {
+        "rmse": 18.391856,
+        "mae": 12.326878,
+        "medae": 9.044268,
+        "mean_signed_error": 0.720923,
+        "mean_forecast": 25.032253,
+        "mean_realized": 24.31133,
+        "forecast_std": 8.64872,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.435639,
+        "calibration_intercept": 2.375145,
+        "calibration_slope": 0.876317,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 46.477484,
+        "high_vol_p90_bias": -38.155836,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 14.9429,
+            "mean_realized": 14.7622,
+            "bias": 0.1807
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 20.3286,
+            "mean_realized": 21.2067,
+            "bias": -0.8781
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 23.7645,
+            "mean_realized": 24.3789,
+            "bias": -0.6144
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 27.8569,
+            "mean_realized": 25.3601,
+            "bias": 2.4969
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 38.2636,
+            "mean_realized": 35.8458,
+            "bias": 2.4178
+          }
+        ]
+      },
+      "B3_HAR_RV": {
+        "rmse": 18.887805,
+        "mae": 12.775947,
+        "medae": 9.715333,
+        "mean_signed_error": 1.152888,
+        "mean_forecast": 25.464218,
+        "mean_realized": 24.31133,
+        "forecast_std": 7.472237,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.376379,
+        "calibration_intercept": 2.774264,
+        "calibration_slope": 0.845778,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 47.811351,
+        "high_vol_p90_bias": -39.254818,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 17.017,
+            "mean_realized": 15.2474,
+            "bias": 1.7696
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 21.2834,
+            "mean_realized": 22.0411,
+            "bias": -0.7577
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 24.0224,
+            "mean_realized": 24.5862,
+            "bias": -0.5638
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 27.9464,
+            "mean_realized": 26.475,
+            "bias": 1.4714
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 37.0471,
+            "mean_realized": 33.2071,
+            "bias": 3.84
+          }
+        ]
+      },
+      "B5_HAR_LOG": {
+        "rmse": 18.879368,
+        "mae": 12.80806,
+        "medae": 9.543455,
+        "mean_signed_error": 1.346687,
+        "mean_forecast": 25.658017,
+        "mean_realized": 24.31133,
+        "forecast_std": 7.791446,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.392458,
+        "calibration_intercept": 3.152653,
+        "calibration_slope": 0.824642,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 47.48119,
+        "high_vol_p90_bias": -38.782514,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 15.9232,
+            "mean_realized": 15.1989,
+            "bias": 0.7242
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 21.4954,
+            "mean_realized": 22.0249,
+            "bias": -0.5295
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 24.6594,
+            "mean_realized": 24.7165,
+            "bias": -0.0572
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 28.7772,
+            "mean_realized": 26.1852,
+            "bias": 2.592
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 37.4319,
+            "mean_realized": 33.4311,
+            "bias": 4.0008
+          }
+        ]
+      },
+      "B2_EWMA": {
+        "rmse": 22.30329,
+        "mae": 16.780608,
+        "medae": 13.439266,
+        "mean_signed_error": 8.484372,
+        "mean_forecast": 32.795702,
+        "mean_realized": 24.31133,
+        "forecast_std": 14.464747,
+        "realized_std": 19.852961,
+        "dispersion_ratio": 0.728594,
+        "calibration_intercept": 10.377582,
+        "calibration_slope": 0.424865,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 46.3766,
+        "high_vol_p90_rmse": 40.772367,
+        "high_vol_p90_bias": -28.199691,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 662,
+            "mean_pred": 17.7875,
+            "mean_realized": 17.0031,
+            "bias": 0.7845
+          },
+          {
+            "quintile": 2,
+            "n": 661,
+            "mean_pred": 24.5239,
+            "mean_realized": 21.6048,
+            "bias": 2.9191
+          },
+          {
+            "quintile": 3,
+            "n": 661,
+            "mean_pred": 30.0168,
+            "mean_realized": 24.555,
+            "bias": 5.4618
+          },
+          {
+            "quintile": 4,
+            "n": 661,
+            "mean_pred": 36.4509,
+            "mean_realized": 25.2004,
+            "bias": 11.2505
+          },
+          {
+            "quintile": 5,
+            "n": 662,
+            "mean_pred": 55.1882,
+            "mean_realized": 33.191,
+            "bias": 21.9972
+          }
+        ]
+      }
+    },
+    "H12": {
+      "selected": {
+        "rmse": 17.025852,
+        "mae": 12.419248,
+        "medae": 10.222234,
+        "mean_signed_error": 2.839824,
+        "mean_forecast": 32.405133,
+        "mean_realized": 29.56531,
+        "forecast_std": 7.063026,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.391653,
+        "calibration_intercept": -0.707297,
+        "calibration_slope": 0.934192,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 39.404494,
+        "high_vol_p90_bias": -33.610618,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 25.0382,
+            "mean_realized": 20.1804,
+            "bias": 4.8578
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 28.5489,
+            "mean_realized": 25.9909,
+            "bias": 2.558
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 31.0524,
+            "mean_realized": 30.1354,
+            "bias": 0.9169
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 34.2707,
+            "mean_realized": 32.1821,
+            "bias": 2.0886
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 43.1134,
+            "mean_realized": 39.3386,
+            "bias": 3.7748
+          }
+        ]
+      },
+      "M1_LOG_RIDGE": {
+        "rmse": 16.986127,
+        "mae": 11.28313,
+        "medae": 8.073615,
+        "mean_signed_error": -2.544748,
+        "mean_forecast": 27.020562,
+        "mean_realized": 29.56531,
+        "forecast_std": 5.924537,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.328523,
+        "calibration_intercept": -0.527778,
+        "calibration_slope": 1.113711,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 44.503927,
+        "high_vol_p90_bias": -39.718466,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 20.8411,
+            "mean_realized": 20.1804,
+            "bias": 0.6607
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 23.7859,
+            "mean_realized": 25.9909,
+            "bias": -2.205
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 25.8859,
+            "mean_realized": 30.1354,
+            "bias": -4.2496
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 28.5854,
+            "mean_realized": 32.1821,
+            "bias": -3.5966
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 36.0028,
+            "mean_realized": 39.3386,
+            "bias": -3.3358
+          }
+        ]
+      },
+      "M2_LOG_SMEAR": {
+        "rmse": 17.025852,
+        "mae": 12.419248,
+        "medae": 10.222234,
+        "mean_signed_error": 2.839824,
+        "mean_forecast": 32.405133,
+        "mean_realized": 29.56531,
+        "forecast_std": 7.063026,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.391653,
+        "calibration_intercept": -0.707297,
+        "calibration_slope": 0.934192,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 39.404494,
+        "high_vol_p90_bias": -33.610618,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 25.0382,
+            "mean_realized": 20.1804,
+            "bias": 4.8578
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 28.5489,
+            "mean_realized": 25.9909,
+            "bias": 2.558
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 31.0524,
+            "mean_realized": 30.1354,
+            "bias": 0.9169
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 34.2707,
+            "mean_realized": 32.1821,
+            "bias": 2.0886
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 43.1134,
+            "mean_realized": 39.3386,
+            "bias": 3.7748
+          }
+        ]
+      },
+      "M3_GAMMA": {
+        "rmse": 17.15654,
+        "mae": 12.667295,
+        "medae": 10.7001,
+        "mean_signed_error": 3.201148,
+        "mean_forecast": 32.766458,
+        "mean_realized": 29.56531,
+        "forecast_std": 4.730564,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.262315,
+        "calibration_intercept": -16.860085,
+        "calibration_slope": 1.416857,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 39.956585,
+        "high_vol_p90_bias": -34.726421,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 27.6247,
+            "mean_realized": 20.2542,
+            "bias": 7.3705
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 30.1935,
+            "mean_realized": 25.9611,
+            "bias": 4.2324
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 31.8742,
+            "mean_realized": 31.6,
+            "bias": 0.2742
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 34.1008,
+            "mean_realized": 30.9953,
+            "bias": 3.1055
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 40.0377,
+            "mean_realized": 39.0189,
+            "bias": 1.0188
+          }
+        ]
+      },
+      "B4_F2": {
+        "rmse": 16.789431,
+        "mae": 11.937761,
+        "medae": 9.028568,
+        "mean_signed_error": 1.269515,
+        "mean_forecast": 30.834824,
+        "mean_realized": 29.56531,
+        "forecast_std": 8.381537,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.464766,
+        "calibration_intercept": 4.302142,
+        "calibration_slope": 0.819306,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 40.042531,
+        "high_vol_p90_bias": -34.290391,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 20.557,
+            "mean_realized": 20.1732,
+            "bias": 0.3838
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 26.3417,
+            "mean_realized": 26.5135,
+            "bias": -0.1718
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 29.7641,
+            "mean_realized": 30.3434,
+            "bias": -0.5792
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 33.8249,
+            "mean_realized": 31.7869,
+            "bias": 2.038
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 43.6847,
+            "mean_realized": 39.0108,
+            "bias": 4.674
+          }
+        ]
+      },
+      "B3_HAR_RV": {
+        "rmse": 17.065583,
+        "mae": 12.228454,
+        "medae": 9.5844,
+        "mean_signed_error": 1.659681,
+        "mean_forecast": 31.224991,
+        "mean_realized": 29.56531,
+        "forecast_std": 7.821012,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.433684,
+        "calibration_intercept": 4.597321,
+        "calibration_slope": 0.799616,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 40.501631,
+        "high_vol_p90_bias": -34.738046,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 22.1311,
+            "mean_realized": 20.6201,
+            "bias": 1.511
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 26.8863,
+            "mean_realized": 26.9305,
+            "bias": -0.0443
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 29.7808,
+            "mean_realized": 30.3675,
+            "bias": -0.5868
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 33.9642,
+            "mean_realized": 31.6176,
+            "bias": 2.3467
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 43.3604,
+            "mean_realized": 38.292,
+            "bias": 5.0684
+          }
+        ]
+      },
+      "B5_HAR_LOG": {
+        "rmse": 17.051432,
+        "mae": 12.198624,
+        "medae": 9.452031,
+        "mean_signed_error": 1.613433,
+        "mean_forecast": 31.178743,
+        "mean_realized": 29.56531,
+        "forecast_std": 8.18039,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.453612,
+        "calibration_intercept": 5.359834,
+        "calibration_slope": 0.776345,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 40.496728,
+        "high_vol_p90_bias": -34.720999,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 20.6168,
+            "mean_realized": 20.3535,
+            "bias": 0.2633
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 26.9475,
+            "mean_realized": 27.0109,
+            "bias": -0.0633
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 30.2323,
+            "mean_realized": 30.6243,
+            "bias": -0.3921
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 34.6016,
+            "mean_realized": 31.0508,
+            "bias": 3.5508
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 43.494,
+            "mean_realized": 38.7886,
+            "bias": 4.7054
+          }
+        ]
+      },
+      "B2_EWMA": {
+        "rmse": 19.113583,
+        "mae": 14.055885,
+        "medae": 10.262687,
+        "mean_signed_error": 3.091268,
+        "mean_forecast": 32.656577,
+        "mean_realized": 29.56531,
+        "forecast_std": 14.201249,
+        "realized_std": 18.033883,
+        "dispersion_ratio": 0.787476,
+        "calibration_intercept": 15.719356,
+        "calibration_slope": 0.423987,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.5283,
+        "high_vol_p90_rmse": 38.720214,
+        "high_vol_p90_bias": -29.358632,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 660,
+            "mean_pred": 17.7753,
+            "mean_realized": 22.8548,
+            "bias": -5.0795
+          },
+          {
+            "quintile": 2,
+            "n": 660,
+            "mean_pred": 24.5034,
+            "mean_realized": 26.1567,
+            "bias": -1.6533
+          },
+          {
+            "quintile": 3,
+            "n": 659,
+            "mean_pred": 29.9837,
+            "mean_realized": 29.9391,
+            "bias": 0.0446
+          },
+          {
+            "quintile": 4,
+            "n": 660,
+            "mean_pred": 36.3772,
+            "mean_realized": 30.976,
+            "bias": 5.4012
+          },
+          {
+            "quintile": 5,
+            "n": 660,
+            "mean_pred": 54.6393,
+            "mean_realized": 37.9006,
+            "bias": 16.7387
+          }
+        ]
+      }
+    },
+    "H24": {
+      "selected": {
+        "rmse": 15.384038,
+        "mae": 11.881394,
+        "medae": 9.535543,
+        "mean_signed_error": 3.277338,
+        "mean_forecast": 34.595249,
+        "mean_realized": 31.31791,
+        "forecast_std": 6.187667,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.387651,
+        "calibration_intercept": 1.014586,
+        "calibration_slope": 0.875939,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 32.675938,
+        "high_vol_p90_bias": -28.429066,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 27.6427,
+            "mean_realized": 23.9043,
+            "bias": 3.7384
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 31.0915,
+            "mean_realized": 29.2096,
+            "bias": 1.8819
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 33.4866,
+            "mean_realized": 30.7368,
+            "bias": 2.7497
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.5817,
+            "mean_realized": 32.5799,
+            "bias": 4.0019
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 44.1697,
+            "mean_realized": 40.1567,
+            "bias": 4.013
+          }
+        ]
+      },
+      "M1_LOG_RIDGE": {
+        "rmse": 15.061449,
+        "mae": 10.529751,
+        "medae": 7.70059,
+        "mean_signed_error": -1.228185,
+        "mean_forecast": 30.089726,
+        "mean_realized": 31.31791,
+        "forecast_std": 5.404454,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.338584,
+        "calibration_intercept": 1.141527,
+        "calibration_slope": 1.00288,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 36.859189,
+        "high_vol_p90_bias": -33.297027,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 24.0172,
+            "mean_realized": 23.9043,
+            "bias": 0.1129
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 27.0295,
+            "mean_realized": 29.2096,
+            "bias": -2.1801
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 29.1214,
+            "mean_realized": 30.7368,
+            "bias": -1.6154
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 31.8248,
+            "mean_realized": 32.5799,
+            "bias": -0.7551
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 38.4523,
+            "mean_realized": 40.1567,
+            "bias": -1.7044
+          }
+        ]
+      },
+      "M2_LOG_SMEAR": {
+        "rmse": 15.384038,
+        "mae": 11.881394,
+        "medae": 9.535543,
+        "mean_signed_error": 3.277338,
+        "mean_forecast": 34.595249,
+        "mean_realized": 31.31791,
+        "forecast_std": 6.187667,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.387651,
+        "calibration_intercept": 1.014586,
+        "calibration_slope": 0.875939,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 32.675938,
+        "high_vol_p90_bias": -28.429066,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 27.6427,
+            "mean_realized": 23.9043,
+            "bias": 3.7384
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 31.0915,
+            "mean_realized": 29.2096,
+            "bias": 1.8819
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 33.4866,
+            "mean_realized": 30.7368,
+            "bias": 2.7497
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.5817,
+            "mean_realized": 32.5799,
+            "bias": 4.0019
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 44.1697,
+            "mean_realized": 40.1567,
+            "bias": 4.013
+          }
+        ]
+      },
+      "M3_GAMMA": {
+        "rmse": 15.590921,
+        "mae": 12.270204,
+        "medae": 10.170066,
+        "mean_signed_error": 4.076608,
+        "mean_forecast": 35.394519,
+        "mean_realized": 31.31791,
+        "forecast_std": 4.404783,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.275955,
+        "calibration_intercept": -12.153192,
+        "calibration_slope": 1.228187,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 32.326202,
+        "high_vol_p90_bias": -28.52146,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 30.4235,
+            "mean_realized": 23.7233,
+            "bias": 6.7002
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 32.9386,
+            "mean_realized": 28.7385,
+            "bias": 4.2001
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 34.6191,
+            "mean_realized": 32.1983,
+            "bias": 2.4207
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.7319,
+            "mean_realized": 31.9622,
+            "bias": 4.7697
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 42.2566,
+            "mean_realized": 39.9656,
+            "bias": 2.291
+          }
+        ]
+      },
+      "B4_F2": {
+        "rmse": 15.24205,
+        "mae": 11.309326,
+        "medae": 8.870952,
+        "mean_signed_error": 1.978326,
+        "mean_forecast": 33.296236,
+        "mean_realized": 31.31791,
+        "forecast_std": 7.50983,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.470483,
+        "calibration_intercept": 6.903905,
+        "calibration_slope": 0.733236,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 33.164134,
+        "high_vol_p90_bias": -28.998982,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 24.0327,
+            "mean_realized": 24.0507,
+            "bias": -0.018
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 29.2363,
+            "mean_realized": 28.6783,
+            "bias": 0.558
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 32.2153,
+            "mean_realized": 31.264,
+            "bias": 0.9512
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.0433,
+            "mean_realized": 32.7075,
+            "bias": 3.3358
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 44.95,
+            "mean_realized": 39.887,
+            "bias": 5.063
+          }
+        ]
+      },
+      "B3_HAR_RV": {
+        "rmse": 15.449496,
+        "mae": 11.561736,
+        "medae": 9.208085,
+        "mean_signed_error": 2.36137,
+        "mean_forecast": 33.679281,
+        "mean_realized": 31.31791,
+        "forecast_std": 7.011274,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.439249,
+        "calibration_intercept": 7.078267,
+        "calibration_slope": 0.71972,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 33.094382,
+        "high_vol_p90_bias": -29.34241,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 25.3039,
+            "mean_realized": 24.8742,
+            "bias": 0.4297
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 29.8749,
+            "mean_realized": 27.9262,
+            "bias": 1.9487
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 32.4452,
+            "mean_realized": 33.4816,
+            "bias": -1.0363
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.1902,
+            "mean_realized": 30.9013,
+            "bias": 5.2889
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 44.5782,
+            "mean_realized": 39.4037,
+            "bias": 5.1745
+          }
+        ]
+      },
+      "B5_HAR_LOG": {
+        "rmse": 15.462953,
+        "mae": 11.455712,
+        "medae": 8.96377,
+        "mean_signed_error": 2.014972,
+        "mean_forecast": 33.332882,
+        "mean_realized": 31.31791,
+        "forecast_std": 7.221309,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.452408,
+        "calibration_intercept": 8.365069,
+        "calibration_slope": 0.688595,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 33.788051,
+        "high_vol_p90_bias": -29.907722,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 23.8099,
+            "mean_realized": 24.9713,
+            "bias": -1.1615
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 29.803,
+            "mean_realized": 28.3379,
+            "bias": 1.4651
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 32.575,
+            "mean_realized": 33.2276,
+            "bias": -0.6526
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.3191,
+            "mean_realized": 30.0554,
+            "bias": 6.2637
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 44.1555,
+            "mean_realized": 39.9938,
+            "bias": 4.1617
+          }
+        ]
+      },
+      "B2_EWMA": {
+        "rmse": 17.560727,
+        "mae": 13.01545,
+        "medae": 9.862391,
+        "mean_signed_error": 1.120537,
+        "mean_forecast": 32.438448,
+        "mean_realized": 31.31791,
+        "forecast_std": 13.726962,
+        "realized_std": 15.961947,
+        "dispersion_ratio": 0.85998,
+        "calibration_intercept": 19.611921,
+        "calibration_slope": 0.360868,
+        "negative_raw_forecast_count": 0,
+        "extreme_forecast_gt_200_count": 0,
+        "high_vol_p90_threshold": 51.6824,
+        "high_vol_p90_rmse": 33.261686,
+        "high_vol_p90_bias": -26.869726,
+        "five_quantile_calibration": [
+          {
+            "quintile": 1,
+            "n": 658,
+            "mean_pred": 17.763,
+            "mean_realized": 25.7108,
+            "bias": -7.9479
+          },
+          {
+            "quintile": 2,
+            "n": 657,
+            "mean_pred": 24.4749,
+            "mean_realized": 29.0528,
+            "bias": -4.578
+          },
+          {
+            "quintile": 3,
+            "n": 657,
+            "mean_pred": 29.9337,
+            "mean_realized": 31.4512,
+            "bias": -1.5175
+          },
+          {
+            "quintile": 4,
+            "n": 657,
+            "mean_pred": 36.2622,
+            "mean_realized": 32.0523,
+            "bias": 4.2099
+          },
+          {
+            "quintile": 5,
+            "n": 658,
+            "mean_pred": 53.7483,
+            "mean_realized": 38.3202,
+            "bias": 15.4281
+          }
+        ]
+      }
+    }
+  }
+}
