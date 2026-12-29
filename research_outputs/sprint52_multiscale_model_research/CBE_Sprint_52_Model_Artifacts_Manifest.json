@@ -1,0 +1,44 @@
+{
+  "sprint": "52",
+  "artifacts": {
+    "H4": {
+      "model_identity": "CBE-NG-MS-H4-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h4_0.1.0_research.json",
+      "artifact_checksum_sha256": "69827ef7ab82fd7cf93cc2005837deeef26830b8e0b988411165af4f042b0ac3",
+      "feature_group": "F2",
+      "ridge_alpha": 100.0,
+      "subprocess_reload_verification": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "n_rows": 50,
+        "checksum": "69827ef7ab82fd7cf93cc2005837deeef26830b8e0b988411165af4f042b0ac3"
+      }
+    },
+    "H12": {
+      "model_identity": "CBE-NG-MS-H12-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h12_0.1.0_research.json",
+      "artifact_checksum_sha256": "8773985cacc2951c9681c3a04b37d51d31496e07c82a4008a77ac4010d4adbe1",
+      "feature_group": "F2",
+      "ridge_alpha": 100.0,
+      "subprocess_reload_verification": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "n_rows": 50,
+        "checksum": "8773985cacc2951c9681c3a04b37d51d31496e07c82a4008a77ac4010d4adbe1"
+      }
+    },
+    "H24": {
+      "model_identity": "CBE-NG-MS-H24-0.1.0-RESEARCH",
+      "path": "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h24_0.1.0_research.json",
+      "artifact_checksum_sha256": "0539fbbc01952a154a532a38cf8708dd11063fe64b12c15cdea9aebc918b28e4",
+      "feature_group": "F2",
+      "ridge_alpha": 100.0,
+      "subprocess_reload_verification": {
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "n_rows": 50,
+        "checksum": "0539fbbc01952a154a532a38cf8708dd11063fe64b12c15cdea9aebc918b28e4"
+      }
+    }
+  }
+}

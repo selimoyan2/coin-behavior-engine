@@ -1,0 +1,41 @@
+{
+  "sprint": "52",
+  "horizons": {
+    "H4": {
+      "common_assessment_n": 3307,
+      "non_overlapping_n": 827,
+      "common_training_n": 37913,
+      "identical_origins_and_targets": true,
+      "har_rv_ols_coefficients": {
+        "intercept": 4.121184140773849,
+        "daily_24h": 0.4011112131155565,
+        "weekly_168h": 0.1883479507737662,
+        "monthly_720h": 0.05685065562721553
+      }
+    },
+    "H12": {
+      "common_assessment_n": 3299,
+      "non_overlapping_n": 275,
+      "common_training_n": 37897,
+      "identical_origins_and_targets": true,
+      "har_rv_ols_coefficients": {
+        "intercept": 6.446364368669834,
+        "daily_24h": 0.4076189237803458,
+        "weekly_168h": 0.2505464733046754,
+        "monthly_720h": 0.08935051911001174
+      }
+    },
+    "H24": {
+      "common_assessment_n": 3287,
+      "non_overlapping_n": 137,
+      "common_training_n": 37873,
+      "identical_origins_and_targets": true,
+      "har_rv_ols_coefficients": {
+        "intercept": 8.864132346507793,
+        "daily_24h": 0.34144680805078576,
+        "weekly_168h": 0.2983290755693986,
+        "monthly_720h": 0.10571064388596885
+      }
+    }
+  }
+}

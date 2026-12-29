@@ -1,0 +1,44 @@
+{
+  "sprint": "52",
+  "horizons": {
+    "H4": {
+      "classification": "CLASS_B",
+      "model_identity": "CBE-NG-MS-H4-0.1.0-RESEARCH",
+      "feature_group": "F2",
+      "alpha": 100.0,
+      "rel_imp_vs_har_rv_pct": 2.6258,
+      "rel_imp_vs_ewma_pct": 17.5375,
+      "holm_p_vs_har_rv": 0.009782,
+      "holm_p_vs_ewma": 0.0,
+      "practical_5pct_vs_har_rv": false,
+      "practical_5pct_vs_ewma": true,
+      "retrospective_qualification": "RETROSPECTIVE_RESEARCH_ASSESSMENT_NOT_INDEPENDENT_PROSPECTIVE_VALIDATION"
+    },
+    "H12": {
+      "classification": "CLASS_C",
+      "model_identity": "CBE-NG-MS-H12-0.1.0-RESEARCH",
+      "feature_group": "F2",
+      "alpha": 100.0,
+      "rel_imp_vs_har_rv_pct": 1.6182,
+      "rel_imp_vs_ewma_pct": 12.1597,
+      "holm_p_vs_har_rv": 0.232774,
+      "holm_p_vs_ewma": 4.9e-05,
+      "practical_5pct_vs_har_rv": false,
+      "practical_5pct_vs_ewma": true,
+      "retrospective_qualification": "RETROSPECTIVE_RESEARCH_ASSESSMENT_NOT_INDEPENDENT_PROSPECTIVE_VALIDATION"
+    },
+    "H24": {
+      "classification": "CLASS_C",
+      "model_identity": "CBE-NG-MS-H24-0.1.0-RESEARCH",
+      "feature_group": "F2",
+      "alpha": 100.0,
+      "rel_imp_vs_har_rv_pct": 1.3427,
+      "rel_imp_vs_ewma_pct": 13.2038,
+      "holm_p_vs_har_rv": 0.232774,
+      "holm_p_vs_ewma": 0.000902,
+      "practical_5pct_vs_har_rv": false,
+      "practical_5pct_vs_ewma": true,
+      "retrospective_qualification": "RETROSPECTIVE_RESEARCH_ASSESSMENT_NOT_INDEPENDENT_PROSPECTIVE_VALIDATION"
+    }
+  }
+}

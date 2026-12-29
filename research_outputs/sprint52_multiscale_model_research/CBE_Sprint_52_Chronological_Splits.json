@@ -1,0 +1,104 @@
+{
+  "H4": {
+    "FOLD_A": {
+      "train_raw_origins": 17518,
+      "train_purged_boundary_count": 3,
+      "train_eligible_count": 16025,
+      "eval_raw_origins": 8784,
+      "eval_purged_boundary_count": 3,
+      "eval_eligible_count": 8781
+    },
+    "FOLD_B": {
+      "train_raw_origins": 26302,
+      "train_purged_boundary_count": 3,
+      "train_eligible_count": 24809,
+      "eval_raw_origins": 8760,
+      "eval_purged_boundary_count": 3,
+      "eval_eligible_count": 8757
+    },
+    "FOLD_C": {
+      "train_raw_origins": 35062,
+      "train_purged_boundary_count": 3,
+      "train_eligible_count": 33569,
+      "eval_raw_origins": 4344,
+      "eval_purged_boundary_count": 3,
+      "eval_eligible_count": 4341
+    },
+    "RETROSPECTIVE_ASSESSMENT": {
+      "train_raw_origins": 39406,
+      "train_purged_boundary_count": 3,
+      "train_eligible_count": 37913,
+      "eval_raw_origins": 3310,
+      "eval_purged_boundary_count": 0,
+      "eval_eligible_count": 3307
+    }
+  },
+  "H12": {
+    "FOLD_A": {
+      "train_raw_origins": 17518,
+      "train_purged_boundary_count": 11,
+      "train_eligible_count": 16009,
+      "eval_raw_origins": 8784,
+      "eval_purged_boundary_count": 11,
+      "eval_eligible_count": 8773
+    },
+    "FOLD_B": {
+      "train_raw_origins": 26302,
+      "train_purged_boundary_count": 11,
+      "train_eligible_count": 24793,
+      "eval_raw_origins": 8760,
+      "eval_purged_boundary_count": 11,
+      "eval_eligible_count": 8749
+    },
+    "FOLD_C": {
+      "train_raw_origins": 35062,
+      "train_purged_boundary_count": 11,
+      "train_eligible_count": 33553,
+      "eval_raw_origins": 4344,
+      "eval_purged_boundary_count": 11,
+      "eval_eligible_count": 4333
+    },
+    "RETROSPECTIVE_ASSESSMENT": {
+      "train_raw_origins": 39406,
+      "train_purged_boundary_count": 11,
+      "train_eligible_count": 37897,
+      "eval_raw_origins": 3310,
+      "eval_purged_boundary_count": 0,
+      "eval_eligible_count": 3299
+    }
+  },
+  "H24": {
+    "FOLD_A": {
+      "train_raw_origins": 17518,
+      "train_purged_boundary_count": 23,
+      "train_eligible_count": 15985,
+      "eval_raw_origins": 8784,
+      "eval_purged_boundary_count": 23,
+      "eval_eligible_count": 8761
+    },
+    "FOLD_B": {
+      "train_raw_origins": 26302,
+      "train_purged_boundary_count": 23,
+      "train_eligible_count": 24769,
+      "eval_raw_origins": 8760,
+      "eval_purged_boundary_count": 23,
+      "eval_eligible_count": 8737
+    },
+    "FOLD_C": {
+      "train_raw_origins": 35062,
+      "train_purged_boundary_count": 23,
+      "train_eligible_count": 33529,
+      "eval_raw_origins": 4344,
+      "eval_purged_boundary_count": 23,
+      "eval_eligible_count": 4321
+    },
+    "RETROSPECTIVE_ASSESSMENT": {
+      "train_raw_origins": 39406,
+      "train_purged_boundary_count": 23,
+      "train_eligible_count": 37873,
+      "eval_raw_origins": 3310,
+      "eval_purged_boundary_count": 0,
+      "eval_eligible_count": 3287
+    }
+  }
+}

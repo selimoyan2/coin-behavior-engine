@@ -1,0 +1,137 @@
+{
+  "sprint": "52",
+  "horizons": {
+    "H4": {
+      "assessment_monthly": {
+        "2026-07": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 15.1576,
+          "har_rv_rmse": 15.6108,
+          "ewma_rmse": 18.2721,
+          "rel_imp_vs_har_rv_pct": 2.9
+        },
+        "2026-08": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 19.6647,
+          "har_rv_rmse": 19.6926,
+          "ewma_rmse": 23.4745,
+          "rel_imp_vs_har_rv_pct": 0.14
+        },
+        "2026-09": {
+          "n": 720,
+          "partial_month": false,
+          "candidate_rmse": 18.3228,
+          "har_rv_rmse": 18.7451,
+          "ewma_rmse": 22.5922,
+          "rel_imp_vs_har_rv_pct": 2.25
+        },
+        "2026-10": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 16.2631,
+          "har_rv_rmse": 16.9497,
+          "ewma_rmse": 20.2869,
+          "rel_imp_vs_har_rv_pct": 4.05
+        },
+        "2026-11": {
+          "n": 355,
+          "partial_month": true,
+          "candidate_rmse": 24.978,
+          "har_rv_rmse": 26.1736,
+          "ewma_rmse": 29.6908,
+          "rel_imp_vs_har_rv_pct": 4.57
+        }
+      }
+    },
+    "H12": {
+      "assessment_monthly": {
+        "2026-07": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 13.0536,
+          "har_rv_rmse": 13.6242,
+          "ewma_rmse": 15.2616,
+          "rel_imp_vs_har_rv_pct": 4.19
+        },
+        "2026-08": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 18.5896,
+          "har_rv_rmse": 18.2524,
+          "ewma_rmse": 19.9859,
+          "rel_imp_vs_har_rv_pct": -1.85
+        },
+        "2026-09": {
+          "n": 720,
+          "partial_month": false,
+          "candidate_rmse": 16.5226,
+          "har_rv_rmse": 16.5445,
+          "ewma_rmse": 19.579,
+          "rel_imp_vs_har_rv_pct": 0.13
+        },
+        "2026-10": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 14.3987,
+          "har_rv_rmse": 15.0953,
+          "ewma_rmse": 17.0816,
+          "rel_imp_vs_har_rv_pct": 4.61
+        },
+        "2026-11": {
+          "n": 347,
+          "partial_month": true,
+          "candidate_rmse": 23.7211,
+          "har_rv_rmse": 24.4952,
+          "ewma_rmse": 26.39,
+          "rel_imp_vs_har_rv_pct": 3.16
+        }
+      }
+    },
+    "H24": {
+      "assessment_monthly": {
+        "2026-07": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 11.961,
+          "har_rv_rmse": 12.6051,
+          "ewma_rmse": 14.5235,
+          "rel_imp_vs_har_rv_pct": 5.11
+        },
+        "2026-08": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 17.8517,
+          "har_rv_rmse": 17.3403,
+          "ewma_rmse": 18.6294,
+          "rel_imp_vs_har_rv_pct": -2.95
+        },
+        "2026-09": {
+          "n": 720,
+          "partial_month": false,
+          "candidate_rmse": 14.2233,
+          "har_rv_rmse": 14.28,
+          "ewma_rmse": 17.4406,
+          "rel_imp_vs_har_rv_pct": 0.4
+        },
+        "2026-10": {
+          "n": 744,
+          "partial_month": false,
+          "candidate_rmse": 13.0633,
+          "har_rv_rmse": 13.7424,
+          "ewma_rmse": 16.0714,
+          "rel_imp_vs_har_rv_pct": 4.94
+        },
+        "2026-11": {
+          "n": 335,
+          "partial_month": true,
+          "candidate_rmse": 20.9815,
+          "har_rv_rmse": 21.5318,
+          "ewma_rmse": 23.6469,
+          "rel_imp_vs_har_rv_pct": 2.56
+        }
+      }
+    }
+  }
+}

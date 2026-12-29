@@ -1,0 +1,85 @@
+{
+  "sprint": "52",
+  "branch": "research/sprint52-multiscale-model-research",
+  "protocol_sha256": "3ebefa228629b20a7aa92901cfb04a986e07440b25002efdbf2eeddd98372a36",
+  "selection_sha256": "9586b81bb211ab4a2eadffad4e9db46f7f81371446a09983929b17c1b23e2afb",
+  "artifact_count": 19,
+  "artifacts": {
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Research_Protocol.json": {
+      "sha256": "3ebefa228629b20a7aa92901cfb04a986e07440b25002efdbf2eeddd98372a36",
+      "size_bytes": 7938
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Data_Lineage.json": {
+      "sha256": "d2a052e1daa6af844734954a42c62b5a8a95c3e6cd981d7095af99dedaab55bf",
+      "size_bytes": 613
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Chronological_Splits.json": {
+      "sha256": "c33a54bc5dc3bccb4f16c38aa588472565df1728b6d1a7a7b81a5e5d63695ece",
+      "size_bytes": 3085
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Development_Fold_Results.csv": {
+      "sha256": "7bfe88d3b84aed84af95e75bc92b62a439742168b4211e6f7f8bde031e79b1f5",
+      "size_bytes": 8787
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_PreAssessment_Selection.json": {
+      "sha256": "9586b81bb211ab4a2eadffad4e9db46f7f81371446a09983929b17c1b23e2afb",
+      "size_bytes": 14919
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Feature_Ablation_Results.csv": {
+      "sha256": "88274332b09d339eb8de644074d9d04f4e4b1277ff608fb27b9ed84a2e97ea1e",
+      "size_bytes": 1443
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Model_Comparison.csv": {
+      "sha256": "a05e05a22644b661485f450c6671e5315054c0c24594f20b6fc574ce2469c50a",
+      "size_bytes": 3103
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Statistical_Evidence.json": {
+      "sha256": "80def51b35b6fc78e94d67c470f0f1a24aad8bf514d31252240ad924e78cf203",
+      "size_bytes": 13800
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Baseline_Fairness.json": {
+      "sha256": "641e7f11c04feece32edf6d947069f8ad62bc84302530820277ba6f5a371bfe4",
+      "size_bytes": 1211
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Feature_Redundancy_Audit.json": {
+      "sha256": "0959f969fe440dd99916456797d36929058d0ef9e6d5b53f746be651a8649572",
+      "size_bytes": 1933
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Calibration_Report.json": {
+      "sha256": "c632f4a1fe149bc83ba147556033e4bff5ac71b4d264e2980b24bbfed956bde2",
+      "size_bytes": 23932
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Regime_Robustness.json": {
+      "sha256": "699bf3d7aac926dbb64cff10a40404bbdf14514a3354ea6b4e49964e887394a7",
+      "size_bytes": 6026
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Temporal_Stability.json": {
+      "sha256": "213170e66fc473f4c906d8775cc1f420aecf38ff89ab351a410f5c334ac1d7a4",
+      "size_bytes": 3771
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Model_Artifacts_Manifest.json": {
+      "sha256": "5747c8c94b514c8c9adb9e2c81d88f5681435d3967dc6316b3af8c6e8194138e",
+      "size_bytes": 1752
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Scientific_Classification.json": {
+      "sha256": "e38c24d5ec4320d92b97b4569a192789ec7247b7ead2e722c04d1621bfc8b21f",
+      "size_bytes": 1575
+    },
+    "research_outputs/sprint52_multiscale_model_research/CBE_Sprint_52_Final_Research_Report.md": {
+      "sha256": "f4834c9d35b484bcf36812ff2679c7f0e9d79d924410756f568d75d7de2d9015",
+      "size_bytes": 2002
+    },
+    "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h4_0.1.0_research.json": {
+      "sha256": "30656f387c416de7e42e64dc4020705bb8f336f67adc8a11ef1dccbc0384b242",
+      "size_bytes": 2596
+    },
+    "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h12_0.1.0_research.json": {
+      "sha256": "054c7f2060cdf935b36a86edff603cc244db4c20a223d145984a11035b8018e5",
+      "size_bytes": 2604
+    },
+    "research_outputs/sprint52_multiscale_model_research/models/cbe_ng_ms_h24_0.1.0_research.json": {
+      "sha256": "50da5a3fbe3056855c994332b324cf667a806a348755ec5ce3c0d6144525ef12",
+      "size_bytes": 2601
+    }
+  }
+}
