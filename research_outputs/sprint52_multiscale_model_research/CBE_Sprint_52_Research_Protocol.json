@@ -1,0 +1,130 @@
+{
+  "protocol_id": "CBE_SPRINT_52_MULTISCALE_VOLATILITY_PROTOCOL_V1",
+  "sprint": "52",
+  "protocol_lock_timestamp_utc": "2026-12-29T00:05:00Z",
+  "scientific_base_commit": "31e0326f67f90eabc0e8800945bb9a32bd4b41c1",
+  "accepted_production_reference": "992a85ab8f80d0334c83589901493d9673f541a7",
+  "validation_classification": "RETROSPECTIVE_RESEARCH_ASSESSMENT",
+  "historical_reuse_disclosure": "The historical assessment calendar 2026-07-01T00:00:00Z through 2026-11-15T22:00:00Z exclusive was previously examined in Sprints 47, 48, and 50. Sprint 51 feature design was informed by prior HAR-RV results. All Sprint 52 assessment metrics are strictly RETROSPECTIVE_RESEARCH_ASSESSMENT, not independent prospective validation.",
+  "dataset": {
+    "identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "expected_raw_bars": 42717,
+    "expected_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "hard_read_layer_boundary_utc": "2026-11-15T22:00:00Z",
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "prospective_protection_boundary_utc": "2026-12-14T20:00:00Z"
+  },
+  "feature_schema": {
+    "version": "NG-FEAT-2.0.0",
+    "checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+    "previous_version": "NG-FEAT-1.0.0",
+    "previous_checksum_sha256": "074e942c10627c011fc48c28cc6e2dc2df349f8f17ee4671bbe3f65fb1b51073",
+    "minimum_warmup_bars": 744,
+    "ablation_feature_groups": {
+      "F0": {"count": 7, "groups": ["G0"]},
+      "F1": {"count": 3, "groups": ["G1"]},
+      "F2": {"count": 9, "groups": ["G0", "G1"]},
+      "F3": {"count": 22, "groups": ["G0", "G1", "G2", "G3"]},
+      "F4": {"count": 26, "groups": ["G0", "G1", "G2", "G3", "G4"]}
+    },
+    "secondary_redundancy_reduced_variants": {
+      "F3_RED": {
+        "dropped_features": ["vol_expansion_weekly_vs_monthly"],
+        "rationale": "Exact affine transform of rv_ratio_168h_720h (r = 1.000000) identified in Sprint 51."
+      },
+      "F4_RED": {
+        "dropped_features": ["vol_expansion_weekly_vs_monthly", "mom_log_24h"],
+        "rationale": "Exact affine transform (vol_expansion_weekly_vs_monthly) + near-collinear pair with momentum_24h_pct (|r| > 0.99) identified in Sprint 51."
+      }
+    }
+  },
+  "targets": {
+    "H4": {"column": "fwd_realized_vol_4h_ann_pct", "horizon_hours": 4, "units": "annualized_pct"},
+    "H12": {"column": "fwd_realized_vol_12h_ann_pct", "horizon_hours": 12, "units": "annualized_pct"},
+    "H24": {"column": "fwd_realized_vol_24h_ann_pct", "horizon_hours": 24, "units": "annualized_pct"}
+  },
+  "chronological_splits": {
+    "fold_A": {
+      "train_start_utc": "2022-01-01T00:00:00Z",
+      "train_end_exclusive_utc": "2024-01-01T00:00:00Z",
+      "val_start_utc": "2024-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2025-01-01T00:00:00Z"
+    },
+    "fold_B": {
+      "train_start_utc": "2022-01-01T00:00:00Z",
+      "train_end_exclusive_utc": "2025-01-01T00:00:00Z",
+      "val_start_utc": "2025-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2026-01-01T00:00:00Z"
+    },
+    "fold_C": {
+      "train_start_utc": "2022-01-01T00:00:00Z",
+      "train_end_exclusive_utc": "2026-01-01T00:00:00Z",
+      "val_start_utc": "2026-01-01T00:00:00Z",
+      "val_end_exclusive_utc": "2026-07-01T00:00:00Z"
+    },
+    "retrospective_assessment": {
+      "train_start_utc": "2022-01-01T00:00:00Z",
+      "train_end_exclusive_utc": "2026-07-01T00:00:00Z",
+      "eval_start_utc": "2026-07-01T00:00:00Z",
+      "eval_end_exclusive_utc": "2026-11-15T22:00:00Z"
+    },
+    "target_purging_rule": "Timestamp-based purging: exclude every training origin whose target outcome_completion_utc > train_end_exclusive_utc, and every validation/assessment origin whose target outcome_completion_utc > eval_end_exclusive_utc."
+  },
+  "estimator_family": {
+    "estimator": "RIDGE_STANDARDIZED",
+    "scaler": "StandardScaler (fit strictly on eligible purged training rows only)",
+    "primary_reference_alpha": 100.0,
+    "development_alpha_grid": [10.0, 100.0, 1000.0],
+    "nonnegative_prediction_policy": "Preserve raw Ridge predictions for diagnostics; evaluate primary metrics on raw predictions clipped at >= 0.0 (pre-declared nonnegative volatility transformation, applied identically to all linear estimators including HAR-RV)."
+  },
+  "development_model_selection_rule": {
+    "eligible_candidate_groups": ["F2", "F3", "F4"],
+    "reference_groups": ["F0", "F1"],
+    "primary_metric": "Aggregated Mean Squared Error (MSE) across all common-mask development validation observations (Folds A+B+C).",
+    "tie_breaking_tolerance_rel_mse": 0.0025,
+    "tie_breaking_rule": "If two candidate configurations are within 0.25% relative development MSE, prefer the simpler feature set (F2 < F3 < F4), and if same feature set, prefer alpha=100.0.",
+    "eligibility_gate": "Selected multi-scale candidate must achieve strictly lower aggregated development MSE than B2 (EWMA) and be finite across all 3 folds; otherwise classify NO_ELIGIBLE_MULTISCALE_CANDIDATE."
+  },
+  "benchmarks": {
+    "B0": "Unconditional training target mean",
+    "B1": "Trailing 24h realized volatility persistence",
+    "B2": "Causal EWMA volatility (lambda=0.94)",
+    "B3": "Causal S40 historical regime-conditioned volatility baseline",
+    "B4": "Causal HAR-RV OLS (intercept + har_rv_daily_24h + har_rv_weekly_168h + har_rv_monthly_720h)",
+    "B5": "NG-FEAT-1.0.0 F0 Standardized Ridge (alpha=100.0)",
+    "B6": "HAR-compatible F1 Standardized Ridge (alpha=100.0)"
+  },
+  "primary_hypotheses": [
+    {"id": "H4-HAR", "horizon": 4, "baseline": "B4_HAR_RV", "alternative": "E[SE_HAR_RV - SE_CAND] > 0"},
+    {"id": "H12-HAR", "horizon": 12, "baseline": "B4_HAR_RV", "alternative": "E[SE_HAR_RV - SE_CAND] > 0"},
+    {"id": "H24-HAR", "horizon": 24, "baseline": "B4_HAR_RV", "alternative": "E[SE_HAR_RV - SE_CAND] > 0"},
+    {"id": "H4-EWMA", "horizon": 4, "baseline": "B2_EWMA", "alternative": "E[SE_EWMA - SE_CAND] > 0"},
+    {"id": "H12-EWMA", "horizon": 12, "baseline": "B2_EWMA", "alternative": "E[SE_EWMA - SE_CAND] > 0"},
+    {"id": "H24-EWMA", "horizon": 24, "baseline": "B2_EWMA", "alternative": "E[SE_EWMA - SE_CAND] > 0"}
+  ],
+  "statistical_inference": {
+    "primary_loss": "squared_error",
+    "differential_definition": "d_t = loss_baseline_t - loss_candidate_t (positive favors candidate)",
+    "hac_estimator": "Newey-West Bartlett kernel",
+    "primary_hac_bandwidth_rule": "L = max(2 * horizon_hours, floor(4 * (N / 100)^(2/9)))",
+    "test_direction": "one_sided_superiority",
+    "ci_reporting": "two_sided_95_pct_ordinary_unadjusted_ci",
+    "multiplicity_correction": "Holm-Bonferroni across fixed 6-hypothesis primary family at FWER alpha = 0.05",
+    "practical_significance_threshold_rel_rmse_pct": 5.0,
+    "robustness_bootstrap": {"method": "circular_moving_block_bootstrap", "B": 2000, "seed": 42, "primary_block": "max(24, 2*h)", "sensitivity_blocks": [24, 48, 72]},
+    "non_overlapping_stride": "horizon_hours aligned at index % horizon_hours == 0"
+  },
+  "scientific_classification_policy": {
+    "CLASS_A": "Positive d_t, Holm p <= 0.05 vs both EWMA and HAR-RV, >= 5% relative RMSE reduction vs both, no material robustness contradiction, no integrity violation.",
+    "CLASS_B": "Statistically supported superiority over HAR-RV (Holm p <= 0.05) but practical 5% threshold not met or EWMA criteria incomplete.",
+    "CLASS_C": "Historical incremental value over EWMA (Holm p <= 0.05), but HAR-RV superiority not established.",
+    "CLASS_D": "No demonstrated incremental value over strong benchmarks.",
+    "CLASS_E": "Inconclusive due to inadequate sample, invalid inference, or unresolved robustness limitations.",
+    "CLASS_F": "Scientific integrity failure."
+  },
+  "artifact_identities": {
+    "H4": "CBE-NG-MS-H4-0.1.0-RESEARCH",
+    "H12": "CBE-NG-MS-H12-0.1.0-RESEARCH",
+    "H24": "CBE-NG-MS-H24-0.1.0-RESEARCH"
+  }
+}
