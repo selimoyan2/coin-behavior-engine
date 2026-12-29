@@ -1,0 +1,115 @@
+{
+  "protocol_id": "CBE_SPRINT_53_VOLATILITY_DISTRIBUTION_PROTOCOL_V1",
+  "sprint": "53",
+  "protocol_lock_timestamp_utc": "2026-12-29T00:20:00Z",
+  "scientific_base_commit": "48372698b09360070f6d8f0815cd68871d45cdb2",
+  "accepted_production_reference": "992a85ab8f80d0334c83589901493d9673f541a7",
+  "validation_classification": "RETROSPECTIVE_RESEARCH_ASSESSMENT",
+  "historical_reuse_disclosure": "The assessment window 2026-07-01T00:00:00Z through 2026-11-15T22:00:00Z exclusive was previously examined in Sprints 47, 48, 50, and 52. Sprint 53 modeling choices are directly motivated by observed dispersion compression, residual upward bias, and tail underestimation. All Sprint 53 assessment metrics are strictly RETROSPECTIVE_RESEARCH_ASSESSMENT.",
+  "dataset": {
+    "identity": "BTCUSDT_1H_IMMUTABLE_2022_01_TO_2026_11_15_DEV",
+    "expected_raw_bars": 42717,
+    "expected_checksum_sha256": "58f821189ea5ad3fab269261ec2048f987fc37cb2cc974b78423569cd17fd127",
+    "hard_read_layer_boundary_utc": "2026-11-15T22:00:00Z",
+    "max_allowed_bar_open_utc": "2026-11-15T21:00:00Z",
+    "prospective_protection_boundary_utc": "2026-12-14T20:00:00Z"
+  },
+  "feature_architecture_freeze": {
+    "schema_version": "NG-FEAT-2.0.0",
+    "schema_checksum_sha256": "af15b7fed5d4030d93e1dcf256576a3f3d7471a25264db7c76da6bf93fc5247d",
+    "primary_feature_group": "F2",
+    "primary_feature_count": 9,
+    "har_benchmark_group": "F1",
+    "har_benchmark_count": 3
+  },
+  "targets": {
+    "H4": {"column": "fwd_realized_vol_4h_ann_pct", "horizon_hours": 4, "units": "annualized_pct"},
+    "H12": {"column": "fwd_realized_vol_12h_ann_pct", "horizon_hours": 12, "units": "annualized_pct"},
+    "H24": {"column": "fwd_realized_vol_24h_ann_pct", "horizon_hours": 24, "units": "annualized_pct"}
+  },
+  "target_transformation_policy": {
+    "epsilon": 1.0,
+    "log_transform": "z = log(y + epsilon)",
+    "zero_target_handling": "Common positive shift y_pos = y + epsilon (epsilon = 1.0 annualized pct unit) preserves every eligible zero-volatility observation without discarding rows; inverse subtracts epsilon.",
+    "naive_inverse_m1": "y_hat = exp(z_hat) - epsilon (estimates back-transformed conditional log mean, NOT arithmetic conditional mean)",
+    "smearing_inverse_m2": "y_hat = exp(z_hat) * S - epsilon where S = mean(exp(e_i)) estimated strictly from chronological out-of-fold training log residuals (Folds A+B+C), zero assessment leakage.",
+    "gamma_link_m3": "GammaRegressor(alpha=1.0, max_iter=1000) with log link on y_pos = y + epsilon, inverse y_hat = mu_hat - epsilon; strictly positive output, deterministic L-BFGS solver.",
+    "overflow_cap_z": 12.0,
+    "negative_inverse_diagnostics": "Preserve raw inverse predictions for diagnostics; clip final volatility predictions at >= 0.0 identically across all models."
+  },
+  "point_candidate_models": {
+    "M0_F2_RIDGE_REFERENCE": "Immutable Sprint 52 F2 Standardized Ridge (alpha=100.0) on original y",
+    "M1_F2_LOG_RIDGE": "F2 Standardized Ridge (alpha=100.0) on z = log(y + 1.0), naive inverse exp(z_hat) - 1.0",
+    "M2_F2_LOG_RIDGE_SMEARING": "F2 Standardized Ridge (alpha=100.0) on z = log(y + 1.0), chronological out-of-fold Duan smearing S = mean(exp(z - z_hat))",
+    "M3_F2_GAMMA_LOG_LINK": "F2 Standardized Gamma GLM (log link, alpha=1.0) on y + 1.0, inverse mu_hat - 1.0"
+  },
+  "benchmarks": {
+    "B0_UNCOND_MEAN": "Training target mean",
+    "B1_TRAILING_24H": "Trailing 24h realized volatility",
+    "B2_CAUSAL_EWMA": "Causal EWMA (lambda=0.94)",
+    "B3_HAR_RV_OLS": "Original-scale HAR-RV OLS (1 + har_d + har_w + har_m)",
+    "B4_S52_F2_RIDGE": "Accepted Sprint 52 F2 Ridge (alpha=100.0)",
+    "B5_HAR_LOG_RV": "Fully log-transformed HAR OLS: log(y+1) ~ 1 + log(har_d+1) + log(har_w+1) + log(har_m+1) with chronological out-of-fold Duan smearing"
+  },
+  "quantile_research_track": {
+    "model": "M4_F2_QUANTILE_REGRESSION",
+    "estimator": "sklearn.linear_model.QuantileRegressor(alpha=0.001, solver='highs')",
+    "quantiles": [0.10, 0.50, 0.90],
+    "nominal_interval_coverage": 0.80,
+    "crossing_policy": "Report raw crossing count/rate/magnitude; apply pre-declared monotonic rearrangement (sort [q10, q50, q90]) and report both raw and corrected pinball loss, coverage, width, and Winkler interval score.",
+    "benchmarks": {
+      "Q0_UNCOND_EMPIRICAL": "Training target empirical quantiles [q10, q50, q90]",
+      "Q1_HAR_OOF_RESIDUAL": "HAR-RV prediction + chronological out-of-fold training residual [q10, q50, q90]",
+      "Q2_F2_OOF_RESIDUAL": "Sprint 52 F2 Ridge prediction + chronological out-of-fold training residual [q10, q50, q90]"
+    },
+    "classification_rules": {
+      "Q_RETROSPECTIVELY_PROMISING": "Crossing rate <= 5%, empirical coverage in [0.72, 0.88], and lower mean pinball loss & interval score than Q0 and Q1.",
+      "Q_FUNCTIONALLY_VALID": "Crossing rate <= 5%, finite valid predictions, coverage in [0.65, 0.92], no material improvement over Q2.",
+      "Q_CALIBRATION_REVIEW_REQUIRED": "Crossing rate > 5% or coverage outside [0.65, 0.92].",
+      "Q_NOT_ELIGIBLE": "Solver failure or non-finite outputs."
+    }
+  },
+  "extreme_volatility_policy": {
+    "thresholds": "Frozen training-only target quantiles T90 (90th pct) and T95 (95th pct) computed strictly on eligible training rows (< 2026-07-01).",
+    "HIGH_REALIZED_VOLATILITY": "y >= T90",
+    "EXTREME_REALIZED_VOLATILITY": "y >= T95",
+    "tail_practical_threshold_mae_pct": 10.0
+  },
+  "chronological_splits": {
+    "fold_A": {"train_start_utc": "2022-01-01T00:00:00Z", "train_end_exclusive_utc": "2024-01-01T00:00:00Z", "val_start_utc": "2024-01-01T00:00:00Z", "val_end_exclusive_utc": "2025-01-01T00:00:00Z"},
+    "fold_B": {"train_start_utc": "2022-01-01T00:00:00Z", "train_end_exclusive_utc": "2025-01-01T00:00:00Z", "val_start_utc": "2025-01-01T00:00:00Z", "val_end_exclusive_utc": "2026-01-01T00:00:00Z"},
+    "fold_C": {"train_start_utc": "2022-01-01T00:00:00Z", "train_end_exclusive_utc": "2026-01-01T00:00:00Z", "val_start_utc": "2026-01-01T00:00:00Z", "val_end_exclusive_utc": "2026-07-01T00:00:00Z"},
+    "retrospective_assessment": {"train_start_utc": "2022-01-01T00:00:00Z", "train_end_exclusive_utc": "2026-07-01T00:00:00Z", "eval_start_utc": "2026-07-01T00:00:00Z", "eval_end_exclusive_utc": "2026-11-15T22:00:00Z"}
+  },
+  "point_selection_rule": {
+    "eligible_candidates": ["M1_F2_LOG_RIDGE", "M2_F2_LOG_RIDGE_SMEARING", "M3_F2_GAMMA_LOG_LINK"],
+    "primary_metric": "Aggregated original-scale MSE across chronological development validation Folds A+B+C on common mask.",
+    "tie_tolerance_rel_rmse": 0.0025,
+    "tie_order": ["M1_F2_LOG_RIDGE", "M2_F2_LOG_RIDGE_SMEARING", "M3_F2_GAMMA_LOG_LINK"],
+    "eligibility_gate": "Finite across all 3 folds and strictly lower aggregated dev MSE than B2 (EWMA)."
+  },
+  "primary_point_hypotheses_family_9": [
+    {"id": "H4-F2", "horizon": 4, "reference": "B4_S52_F2_RIDGE"},
+    {"id": "H12-F2", "horizon": 12, "reference": "B4_S52_F2_RIDGE"},
+    {"id": "H24-F2", "horizon": 24, "reference": "B4_S52_F2_RIDGE"},
+    {"id": "H4-HAR", "horizon": 4, "reference": "B3_HAR_RV_OLS"},
+    {"id": "H12-HAR", "horizon": 12, "reference": "B3_HAR_RV_OLS"},
+    {"id": "H24-HAR", "horizon": 24, "reference": "B3_HAR_RV_OLS"},
+    {"id": "H4-HARLOG", "horizon": 4, "reference": "B5_HAR_LOG_RV"},
+    {"id": "H12-HARLOG", "horizon": 12, "reference": "B5_HAR_LOG_RV"},
+    {"id": "H24-HARLOG", "horizon": 24, "reference": "B5_HAR_LOG_RV"}
+  ],
+  "statistical_inference": {
+    "loss": "squared_error_original_scale",
+    "differential": "d_t = loss_reference_t - loss_candidate_t",
+    "hac": "Newey-West Bartlett kernel, L = max(2*h, floor(4*(N/100)^(2/9)))",
+    "direction": "one_sided_superiority",
+    "multiplicity": "Holm-Bonferroni across fixed 9-hypothesis primary family at FWER alpha = 0.05",
+    "practical_threshold_rel_rmse_pct": 5.0,
+    "bootstrap": {"method": "circular_moving_block_bootstrap", "B": 2000, "seed": 42, "blocks": [24, 48, 72]}
+  },
+  "artifact_identities": {
+    "point": {"H4": "CBE-NG-DIST-H4-0.1.0-RESEARCH", "H12": "CBE-NG-DIST-H12-0.1.0-RESEARCH", "H24": "CBE-NG-DIST-H24-0.1.0-RESEARCH"},
+    "quantile": {"H4": "CBE-NG-Q-H4-0.1.0-RESEARCH", "H12": "CBE-NG-Q-H12-0.1.0-RESEARCH", "H24": "CBE-NG-Q-H24-0.1.0-RESEARCH"}
+  }
+}
