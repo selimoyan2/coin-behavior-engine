@@ -1,0 +1,104 @@
+{
+  "acceptance_matrix_a01_a30": {
+    "A01_root_cause_identified": "PASS",
+    "A02_shared_header_corrected": "PASS",
+    "A03_overview_corrected": "PASS",
+    "A04_six_portfolio_details_corrected": "PASS",
+    "A05_virtual_transactions_corrected": "PASS",
+    "A06_target_vs_realized_allocation_corrected": "PASS",
+    "A07_risk_analysis_corrected": "PASS",
+    "A08_performance_comparison_corrected": "PASS",
+    "A09_transaction_costs_corrected": "PASS",
+    "A10_locked_protocol_displayed": "PASS",
+    "A11_historical_evidence_preserved": "PASS",
+    "A12_data_infrastructure_corrected": "PASS",
+    "A13_readiness_matrix_corrected": "PASS",
+    "A14_scheduler_health_presentation_verified": "PASS",
+    "A15_istanbul_utc_consistency_verified": "PASS",
+    "A16_global_governance_scope_clarified": "PASS",
+    "A17_market_freshness_discrepancy_explained": "PASS",
+    "A18_option_b_isolation_verified": "PASS",
+    "A19_protected_values_absent_from_browser": "PASS",
+    "A20_historical_results_unchanged": "PASS",
+    "A21_active_campaign_identity_preserved": "PASS",
+    "A22_original_observation_dates_preserved": "PASS",
+    "A23_formal_protocol_lock_preserved": "PASS",
+    "A24_scientific_binding_maintenance_auth_identified": "PASS",
+    "A25_canonical_model_integrity_29_29": "PASS",
+    "A26_relevant_regression_suite_passed": "PASS",
+    "A27_no_unauthorized_production_mutations": "PASS",
+    "A28_no_new_backup_infrastructure": "PASS",
+    "A29_release_candidate_commit_prepared": "PASS",
+    "A30_deployment_boundary_respected": "PASS"
+  },
+  "browser_verification": {
+    "api_errors": [],
+    "canary_leakage_detected": false,
+    "console_errors": [],
+    "mobile_390x844_horizontal_overflow": false,
+    "portfolio_tabs_verified": 6,
+    "screenshots": [
+      "screenshots/s72_3_desktop_1440x900_overview.png",
+      "screenshots/s72_3_desktop_1440x900_portfolios.png",
+      "screenshots/s72_3_desktop_1440x900_protocol.png",
+      "screenshots/s72_3_desktop_1440x900_readiness.png",
+      "screenshots/s72_3_mobile_390x844_overview.png"
+    ],
+    "views": {
+      "allocation": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "costs": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "evidence": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "overview": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "performance": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "portfolios": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "protocol": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "readiness": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "risk": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      },
+      "transactions": {
+        "has_active_banner": true,
+        "horizontal_overflow": false,
+        "status": "PASS"
+      }
+    },
+    "views_passed": 10
+  },
+  "local_candidate_acceptance": "PASSED",
+  "new_candidate_production_acceptance": "NOT_DEPLOYED",
+  "sprint": "72.3"
+}

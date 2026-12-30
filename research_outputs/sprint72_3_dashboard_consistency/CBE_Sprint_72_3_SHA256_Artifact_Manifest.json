@@ -1,0 +1,17 @@
+{
+  "file_count": 10,
+  "files": {
+    "CBE_Sprint_72_3_Final_Report.md": "73244eceff3d6c19f90a2df36b9f6e55bcb63952e9d5430597b2127aa5c8e452",
+    "CBE_Sprint_72_3_Operator_Summary_TR.md": "dcce09d26db092bd67e41ca5739a7dd7057f39b180742964c79f573183d809c8",
+    "CBE_Sprint_72_3_Release_Candidate.json": "17ce334dc0a1c762dd11702208e4f3f73fb8f848a999efa8451afd0b6645ec25",
+    "CBE_Sprint_72_3_Scientific_Preservation.json": "8f213845992964d87604c28f0c5d0fb9aead48cbe6330f556e9842568b92b8f4",
+    "CBE_Sprint_72_3_View_Acceptance.json": "907e54e440d11dd432a982c48126d5163b5c7e503395b3fe6527d78935c2d0e0",
+    "screenshots/s72_3_desktop_1440x900_overview.png": "66f295aff90aa015a4dcb40465f1663132ae2c8028bea9b10e26a536adf48756",
+    "screenshots/s72_3_desktop_1440x900_portfolios.png": "39f5e5ca057dca92f4500ddaf689d2418de42d60381d5b6bbaf0f489eb6c4a7a",
+    "screenshots/s72_3_desktop_1440x900_protocol.png": "93684c2d471afe8ea93387f5d22ddfd34097d31eb0f550a31523ece4cadfef83",
+    "screenshots/s72_3_desktop_1440x900_readiness.png": "25725fc653f80540e7aa1bead1e3813508b3aa982506c551886a02e354b38055",
+    "screenshots/s72_3_mobile_390x844_overview.png": "a7bd689f1242817ffeb178f90426a07077780a99c5b224e6b186e6383d648d54"
+  },
+  "manifest_excludes_self": true,
+  "sprint": "72.3"
+}

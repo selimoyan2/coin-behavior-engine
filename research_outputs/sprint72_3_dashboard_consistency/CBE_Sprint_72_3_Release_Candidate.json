@@ -1,0 +1,15 @@
+{
+  "base_commit": "3092876c8eeaec6067b025c70b632167539f4b6b",
+  "candidate_branch": "fix/sprint72-3-active-observation-dashboard-consistency",
+  "changed_source_files": [
+    "src/coin_behavior_engine/product/economic_api.py",
+    "src/coin_behavior_engine/product/economic_v17_ui.py",
+    "tests/test_sprint72_3_dashboard_consistency.py"
+  ],
+  "deployment_authorized": false,
+  "maintenance_authorization_required": true,
+  "rollback_compatibility": "Application-image rollback to 3092876c8eeaec6067b025c70b632167539f4b6b is 100% compatible with the active SQLite WAL database; NEVER roll back or overwrite the SQLite database.",
+  "scheduler_continuity_note": "cbe-paper-observation-scheduler.service dynamically resolves the active 6t63aehpaw0cw1bbt4zcm09g container via Restart=always (10s) and uses single-owner lock + SQLite WAL idempotency; no duplicate scheduler or campaign reset will occur on future authorized deploy.",
+  "sprint": "72.3",
+  "status": "SPRINT72_3_RC_READY_AWAITING_BOUND_MAINTENANCE_AUTHORIZATION"
+}

@@ -1,0 +1,35 @@
+{
+  "campaign_id_preserved": true,
+  "canonical_integrity": "29/29_STRICTLY_FROZEN",
+  "canonical_model": "CBE-0.7.0",
+  "class_b_bound_maintenance_changes": [
+    {
+      "changed": true,
+      "classification": "CLASS_B_READ_ONLY_API_OR_PRESENTATION_BOUND",
+      "execution_or_accounting_semantics_changed": false,
+      "new_sha256_lf": "e6840fd8b18819b531f4175179f4738b1d904597b96a2b5396e301d8a71c90c8",
+      "original_sha256_lf": "6438b0f8d9037f5e2b49d0814f53cc84391784353f61636c54a05ff50e74cf4d",
+      "path": "src/coin_behavior_engine/product/economic_api.py"
+    },
+    {
+      "changed": true,
+      "classification": "CLASS_B_READ_ONLY_API_OR_PRESENTATION_BOUND",
+      "execution_or_accounting_semantics_changed": false,
+      "new_sha256_lf": "826207d20a8632204d0b4ca0250f727fa197c9d7028f86a6adf97fcf22ee7bdf",
+      "original_sha256_lf": "71a5b0bd841fe523a2f2d0d4beeb564dae2063a8644fc00ef45a1dccef03cac6",
+      "path": "src/coin_behavior_engine/product/economic_v17_ui.py"
+    }
+  ],
+  "class_c_scientific_runtime_files_unchanged": true,
+  "maintenance_authorization_required": true,
+  "maintenance_reason": "Two Class B read-only presentation/API files (economic_api.py, economic_v17_ui.py) included in the 20-file manifest were updated; zero Class C scientific runtime, accounting, scheduler, quote, or statistical files were changed.",
+  "option_b_canary_leakage_detected": false,
+  "original_campaign_id": "CBE-PAPER-OBS-20261230T003626Z",
+  "original_draft_v6_1_sha256_preserved": "032919f030389a6cc199d03a29766bfc9a8d0c8bb84345a4eda8b5ae8a639010",
+  "original_formal_lock_id": "CBE-PAPER-LOCK-V6.1-20261230T003625Z",
+  "original_implementation_manifest_preserved": "87ec5e238f9b9f818a48086701789a3f6952146c30caa185aea5ed32c5992ce5",
+  "original_observation_end_utc": "2027-06-28T00:36:26Z",
+  "original_observation_start_utc": "2026-12-30T00:36:26Z",
+  "production_database_mutated": false,
+  "sprint": "72.3"
+}
