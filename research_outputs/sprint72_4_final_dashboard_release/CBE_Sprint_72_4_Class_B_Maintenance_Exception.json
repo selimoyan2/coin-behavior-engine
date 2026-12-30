@@ -1,0 +1,42 @@
+{
+  "maintenance_exception_id": "CBE-CLASS-B-MAINT-EX-72.4-20261230",
+  "created_at_utc": "2026-12-30T01:12:00Z",
+  "operator_authorizations": [
+    "A72.4-01",
+    "A72.4-02",
+    "A72.4-03"
+  ],
+  "authorization_statement": "Bilimsel davranış değişikliği yasaktır. Maddi kaynak değişikliği gerektiren yeni aday için tekrar onay alınsın. Mevcut kampanya, protokol, veritabanı ve zamanlayıcı korunsun.",
+  "original_campaign_id": "CBE-PAPER-OBS-20261230T003626Z",
+  "original_protocol_lock_id": "CBE-PAPER-LOCK-V6.1-20261230T003625Z",
+  "original_protocol_source": "DRAFT_V6_1",
+  "original_protocol_source_sha256": "032919f030389a6cc199d03a29766bfc9a8d0c8bb84345a4eda8b5ae8a639010",
+  "original_implementation_manifest_sha256": "87ec5e238f9b9f818a48086701789a3f6952146c30caa185aea5ed32c5992ce5",
+  "original_production_commit": "3092876c8eeaec6067b025c70b632167539f4b6b",
+  "approved_candidate_commit": "da4cd62b75564c48a3bb2723518537dac3d40d8a",
+  "scope": "READ_ONLY_API_AND_DASHBOARD_V17_PRESENTATION_ONLY",
+  "reason": "Correct Dashboard V17 active observation UX consistency (UX-01..UX-23) across all 10 read-only views and 6 portfolio details without altering any scientific, accounting, scheduler, execution, or Option B isolation behavior.",
+  "permitted_class_b_files": {
+    "src/coin_behavior_engine/product/economic_api.py": {
+      "original_sha256_lf": "6438b0f8d9037f5e2b49d0814f53cc84391784353f61636c54a05ff50e74cf4d",
+      "new_sha256_lf": "e6840fd8b18819b531f4175179f4738b1d904597b96a2b5396e301d8a71c90c8",
+      "git_blob_sha1": "6316e8b18ef3ceaa9dd5fdb198febc1b2d00f255"
+    },
+    "src/coin_behavior_engine/product/economic_v17_ui.py": {
+      "original_sha256_lf": "71a5b0bd841fe523a2f2d0d4beeb564dae2063a8644fc00ef45a1dccef03cac6",
+      "new_sha256_lf": "826207d20a8632204d0b4ca0250f727fa197c9d7028f86a6adf97fcf22ee7bdf",
+      "git_blob_sha1": "468bfd80a9df67325505dc775495263507cb3935"
+    }
+  },
+  "scientific_behavior_changed": false,
+  "accounting_behavior_changed": false,
+  "scheduler_behavior_changed": false,
+  "protected_data_policy_changed": false,
+  "remaining_18_bound_files_unchanged": true,
+  "original_lock_preserved": true,
+  "original_campaign_preserved": true,
+  "protocol_relock_performed": false,
+  "campaign_restart_performed": false,
+  "future_changes_auto_authorized": false,
+  "cryptographically_signed_or_external_worm": false
+}

@@ -279,4 +279,4 @@ def test_s72_1_critical_failure_cases_and_deliverables(tmp_path: Path, monkeypat
     assert man["manifest_excludes_self"] is True and man["total_deliverables_including_manifest"] == 8
     for rel, exp_h in man["files"].items():
         fp = S72_1_DIR / rel
-        assert fp.exists() and hashlib.sha256(fp.read_bytes()).hexdigest() == exp_h
+        assert fp.exists() and hashlib.sha256(fp.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == exp_h

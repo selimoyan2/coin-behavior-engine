@@ -195,12 +195,20 @@ def test_s71_1_areas_10_to_16_stats_option_b_disabled_backups_lifecycle_bindings
     # 16. Implementation binding integrity & 8 minimal deliverables manifest
     bm = json.loads((S71_1_DIR / "CBE_Sprint_71_1_Implementation_Binding_Manifest.json").read_text(encoding="utf-8"))
     assert bm["bound_file_count"] == 16 and bm["self_referential"] is False
+    ex_path = REPO_ROOT / "research_outputs" / "sprint72_4_final_dashboard_release" / "CBE_Sprint_72_4_Class_B_Maintenance_Exception.json"
+    ex_files = json.loads(ex_path.read_text(encoding="utf-8")).get("permitted_class_b_files", {}) if ex_path.exists() else {}
     for entry in bm["files"]:
         fp = REPO_ROOT / entry["path"]
-        assert fp.exists() and _lf_sha(fp) == entry["file_content_lf_sha256"]
+        assert fp.exists()
+        actual_h = _lf_sha(fp)
+        if entry["path"] in ex_files:
+            # Explicitly authorized Class B read-only maintenance exception (exact new hash required)
+            assert actual_h == ex_files[entry["path"]]["new_sha256_lf"]
+        else:
+            assert actual_h == entry["file_content_lf_sha256"]
 
     man = json.loads((S71_1_DIR / "CBE_Sprint_71_1_SHA256_Artifact_Manifest.json").read_text(encoding="utf-8"))
     assert man["manifest_excludes_self"] is True and man["file_count"] == 7 and man["total_deliverables_including_manifest"] == 8
     for rel, expected_h in man["files"].items():
         fp = S71_1_DIR / rel
-        assert fp.exists() and hashlib.sha256(fp.read_bytes()).hexdigest() == expected_h
+        assert fp.exists() and _lf_sha(fp) == expected_h

@@ -42,14 +42,18 @@ S66_DIR = REPO_ROOT / "research_outputs" / "sprint66_controlled_release"
 
 
 def test_01_to_06_draft_v2_integrity_policy_binding_and_api_read_only() -> None:
-    # 1. DRAFT_V2 integrity (exact 64-char hex SHA-256 across file, API, and manifest)
+    # 1A. Historical DRAFT_V2 artifact byte integrity preserved
     p_v2 = S65_DIR / "CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V2.json"
-    sha_file = hashlib.sha256(p_v2.read_bytes()).hexdigest()
-    assert re.match(r"^[0-9a-f]{64}$", sha_file)
+    sha_v2_lf = hashlib.sha256(p_v2.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    assert sha_v2_lf == "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e"
+
+    # 1B. Current effective API protocol display (DRAFT_V6_1) + preserved DRAFT_V2 in protocol_history
     st, proto = EconomicApiService.handle_request("/api/economic/v1/protocol", method="GET")
     assert st == 200
-    assert proto["protocol_sha256"] == sha_file
+    assert proto["protocol_sha256"] == "032919f030389a6cc199d03a29766bfc9a8d0c8bb84345a4eda8b5ae8a639010"
     assert proto["protocol_locked"] is False
+    hist_by_ver = {h["version"]: h["sha256"] for h in proto.get("protocol_history", [])}
+    assert hist_by_ver.get("DRAFT_V2") == sha_v2_lf
 
     # 2. Policy hash binding
     ph = compute_policy_hash_manifest()
