@@ -223,13 +223,29 @@ def render_v17_economic_scripts() -> str:
           const ports = d.portfolios.portfolios || [];
           const act = d.activation;
           const metCnt = (act.gates || []).filter(g => g.met).length;
+          const stateColor = st.observation_active ? '#34d399' : (st.campaign_state === 'INTEGRITY_REVIEW_REQUIRED' || st.campaign_state === 'DATA_UNAVAILABLE' ? '#f87171' : '#fbbf24');
+          const startStr = st.actual_observation_start_utc || 'Başlatılmadı';
+          const endStr = st.actual_observation_end_utc || 'Planlanmadı';
+          const elapsedStr = st.actual_elapsed_duration_hours !== null && st.actual_elapsed_duration_hours !== undefined ? `${st.actual_elapsed_duration_hours} saat` : '—';
+          const remStr = st.remaining_duration_hours !== null && st.remaining_duration_hours !== undefined ? `${st.remaining_duration_hours} saat` : '—';
+          const nextRevStr = st.next_scheduled_review_utc || '—';
+          const hbStr = st.last_scheduler_heartbeat_utc || '—';
           root.innerHTML = `
+            <div class="econ-banner">
+              <div><strong style="color:${stateColor};">${escHtml(st.campaign_state_tr)}</strong> · <span>${escHtml(st.scheduler_status_tr || '')}</span></div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;">
+                <span class="badge">Gerçek para kullanılmıyor</span>
+                <span class="badge">Gerçek ticaret devre dışı</span>
+                <span class="badge">Yedekleme şu aşamada devre dışı</span>
+                <span class="badge">Korunan bilimsel sonuçlar kısıtlı</span>
+              </div>
+            </div>
             <div class="econ-grid">
-              <div class="econ-kpi"><div class="econ-kpi-label">Planlanan Sanal Sermaye</div><div class="econ-kpi-val">60.000 USDT</div><div class="econ-kpi-sub">6 bağımsız portföy × 10.000 USDT (Başlatılmadı)</div></div>
-              <div class="econ-kpi"><div class="econ-kpi-label">Gerçekleşen Güncel Değer</div><div class="econ-kpi-val" style="color:#94a3b8;">null</div><div class="econ-kpi-sub">Gözlem Durumu: ${escHtml(st.campaign_state_tr)}</div></div>
-              <div class="econ-kpi"><div class="econ-kpi-label">Gerçekleşen Net Getiri / DD</div><div class="econ-kpi-val" style="color:#94a3b8;">null / null</div><div class="econ-kpi-sub">Gerçekleşen &amp; Gerçekleşmemiş K/Z: null</div></div>
-              <div class="econ-kpi"><div class="econ-kpi-label">Planlanan Gözlem Süresi</div><div class="econ-kpi-val">180 Gün</div><div class="econ-kpi-sub">Başlangıç: null | Geçen Süre: null</div></div>
-              <div class="econ-kpi"><div class="econ-kpi-label">Aktivasyon Kapısı</div><div class="econ-kpi-val" style="color:#f87171;">BLOKLU</div><div class="econ-kpi-sub">${metCnt} / ${(act.gates || []).length} zorunlu kapı hazır</div></div>
+              <div class="econ-kpi"><div class="econ-kpi-label">Planlanan Sanal Sermaye</div><div class="econ-kpi-val">60.000 USDT</div><div class="econ-kpi-sub">6 bağımsız sanal portföy × 10.000 USDT</div></div>
+              <div class="econ-kpi"><div class="econ-kpi-label">Gözlem Durumu</div><div class="econ-kpi-val" style="color:${stateColor};font-size:15px;">${escHtml(st.campaign_state_tr)}</div><div class="econ-kpi-sub">Başlangıç: ${escHtml(startStr)} | Bitiş: ${escHtml(endStr)}</div></div>
+              <div class="econ-kpi"><div class="econ-kpi-label">Geçen / Kalan Süre</div><div class="econ-kpi-val" style="font-size:16px;">${escHtml(elapsedStr)} / ${escHtml(remStr)}</div><div class="econ-kpi-sub">Sonraki Değerleme: ${escHtml(nextRevStr)}</div></div>
+              <div class="econ-kpi"><div class="econ-kpi-label">Zamanlayıcı Kalp Atışı</div><div class="econ-kpi-val" style="font-size:14px;">${escHtml(st.scheduler_status_tr || '—')}</div><div class="econ-kpi-sub">Son Kalp Atışı: ${escHtml(hbStr)}</div></div>
+              <div class="econ-kpi"><div class="econ-kpi-label">Korunan Performans (Seçenek B)</div><div class="econ-kpi-val" style="color:#94a3b8;font-size:15px;">Kısıtlı</div><div class="econ-kpi-sub">Özsermaye / Getiri / K-Z: null (kısıtlı) · Kapılar: ${metCnt}/${(act.gates || []).length}</div></div>
             </div>
             <div class="econ-card">
               <h3>6 Planlanan Sanal Portföy Özeti (Pasif / Başlatılmadı)</h3>

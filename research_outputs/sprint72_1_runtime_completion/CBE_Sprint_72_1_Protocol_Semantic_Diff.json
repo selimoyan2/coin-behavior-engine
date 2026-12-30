@@ -1,0 +1,22 @@
+{
+  "amendment_scope": "IMPLEMENTATION_BINDING_AND_RUNTIME_METADATA_ONLY",
+  "changed_metadata_keys": [
+    "protocol_identity",
+    "protocol_version",
+    "prior_draft_sha256_preserved.DRAFT_V6",
+    "implementation_binding_manifest_ref"
+  ],
+  "from_protocol": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6",
+  "from_sha256": "583337e0fea25e53a6f3db925e0b3a568a8160cde512a2b46c531adae9b66da9",
+  "substantive_scientific_rules_changed": false,
+  "to_protocol": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6.1",
+  "to_sha256": "032919f030389a6cc199d03a29766bfc9a8d0c8bb84345a4eda8b5ae8a639010",
+  "unchanged_substantive_sections_verified": {
+    "execution_contract": true,
+    "option_b_scientific_isolation": true,
+    "portfolios": true,
+    "revised_gate_candidates": true,
+    "statistical_evaluation_contract_ref": true,
+    "storage_governance": true
+  }
+}

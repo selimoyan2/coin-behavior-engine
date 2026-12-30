@@ -1,0 +1,182 @@
+{
+  "activation_authorized": false,
+  "actual_campaign_id": null,
+  "actual_observation_end": null,
+  "actual_observation_start": null,
+  "execution_contract": {
+    "additional_modeled_adverse_slippage_bps": 5,
+    "approved_parameters_count": 17,
+    "calendar_extension_allowed": false,
+    "commission_bps": 10,
+    "displayed_liquidity_verified": true,
+    "failed_allocation_behavior": "REMAINS_CASH_NO_CLOCK_RESET",
+    "min_notional_usdt": 10.0,
+    "missing_valuation_status": "CURRENT_PORTFOLIO_VALUATION_UNAVAILABLE",
+    "order_sequence": "DETERMINISTIC_SELLS_BEFORE_BUYS",
+    "partial_fills_allowed": false,
+    "quantity_rounding": "DECIMAL_ROUND_DOWN",
+    "quote_adapter_identity": "CBE-PUBLIC-SPOT-QUOTE-ADAPTER-0.3.0",
+    "quote_reference": "OBSERVED_BID_ASK_NO_DOUBLE_COUNTING",
+    "quote_timestamp_semantics": "Binance event time E is an exchange depth-update event timestamp, NOT an individual price-level submission timestamp; fail-closed freshness and causality checks preserved.",
+    "unscheduled_catchup_rebalances": false
+  },
+  "formal_protocol_approval": false,
+  "implementation_binding_manifest_ref": {
+    "bound_file_count": 20,
+    "file": "CBE_Sprint_72_1_Runtime_Implementation_Manifest.json",
+    "runtime_engine_entrypoint": "python -m coin_behavior_engine.economic_engine.paper_observation_runtime",
+    "scheduler_entrypoint": "python -m coin_behavior_engine.economic_engine.paper_observation_scheduler",
+    "sha256": "87ec5e238f9b9f818a48086701789a3f6952146c30caa185aea5ed32c5992ce5"
+  },
+  "option_b_scientific_isolation": {
+    "final_governance_approval": false,
+    "policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
+    "scientific_gates_utc": {
+      "Gate_A": "2027-03-14T20:00:00Z",
+      "Gate_B": "2027-06-12T20:00:00Z",
+      "Gate_C": "2027-07-01T00:00:00Z"
+    }
+  },
+  "outstanding_formal_operator_decisions": [
+    "1. Final statistical contract (including H3: D vs C in fixed M=5 Holm-Bonferroni family)",
+    "2. Portfolio B failed initial acquisition policy",
+    "3. DRAFT_V6 content and LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED residual risk acceptance",
+    "4. Final execution contract approval",
+    "5. Option B governance approval",
+    "6. Formal protocol lock",
+    "7. Separate paper observation activation authorization"
+  ],
+  "portfolios": {
+    "actual_balances_initialized": false,
+    "count": 6,
+    "deadband_absolute": 0.05,
+    "definitions": [
+      {
+        "id": "PORTFOLIO_A_CASH_CONTROL",
+        "weights": {
+          "USDT": 1.0
+        }
+      },
+      {
+        "failed_initial_acquisition_proposal": {
+          "acquisition_failed": true,
+          "affected_b_dependent_comparisons": [
+            "H1_C_VS_B",
+            "H2_D_VS_B"
+          ],
+          "affected_comparisons_classification": "INCONCLUSIVE_EXECUTION_OR_VALUATION_FAILURE",
+          "observation_calendar_reset": false,
+          "periodic_btc_acquisition_introduced": false,
+          "portfolio_id": "PORTFOLIO_B_BTC_CONTROL",
+          "preserved_unspent_cash_usdt": 10000.0,
+          "proposal_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+          "realized_portfolio_path_preserved": true,
+          "retry_outside_approved_window": false
+        },
+        "id": "PORTFOLIO_B_BTC_CONTROL",
+        "weights": {
+          "BTCUSDT": 1.0
+        }
+      },
+      {
+        "id": "PORTFOLIO_C_BALANCED_BTC",
+        "weights": {
+          "BTCUSDT": 0.5,
+          "USDT": 0.5
+        }
+      },
+      {
+        "id": "PORTFOLIO_D_HIGHER_BTC_EXPOSURE",
+        "weights": {
+          "BTCUSDT": 0.8,
+          "USDT": 0.2
+        }
+      },
+      {
+        "id": "PORTFOLIO_E_EQUAL_WEIGHT_MULTI_ASSET",
+        "weights": {
+          "BNBUSDT": 0.2,
+          "BTCUSDT": 0.2,
+          "ETHUSDT": 0.2,
+          "SOLUSDT": 0.2,
+          "USDT": 0.2
+        }
+      },
+      {
+        "id": "PORTFOLIO_F_CONSERVATIVE_MULTI_ASSET",
+        "max_single_risky_weight": 0.25,
+        "min_contiguous_closed_1h_candles": 169,
+        "risky_pool": 0.5,
+        "usdt_reserve": 0.5,
+        "vol_window_hours": 168
+      }
+    ],
+    "display_timezone": "Europe/Istanbul",
+    "duration_days": 180,
+    "duration_hours": 4320,
+    "internal_timezone": "UTC",
+    "planned_capital_per_portfolio_usdt": 10000.0,
+    "planned_total_virtual_capital_usdt": 60000.0,
+    "review_interval_hours": 168
+  },
+  "prior_draft_sha256_preserved": {
+    "DRAFT_V1": "c447b2dc84e3953d02e0d724f5523526d154257a8655ac1dc1739c1e6c20e56e",
+    "DRAFT_V2": "cf1530845c32bb45e2e54ec4573d523b7a79c09443c15959521781aa49a5249e",
+    "DRAFT_V3": "52d8e314781069d4c7a425d1b7591238052579ae1f70713d1faaba28555e6cde",
+    "DRAFT_V4": "4544c1cd116e95cf188bc6981a8bfd6b4be40fa422c149327052d5be016aaa64",
+    "DRAFT_V5": "9280f716918d2269cf965f1db28d29f4729cc7a2d41e3009c27525450276ef9b",
+    "DRAFT_V6": "583337e0fea25e53a6f3db925e0b3a568a8160cde512a2b46c531adae9b66da9"
+  },
+  "protocol_identity": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6.1",
+  "protocol_locked": false,
+  "protocol_status": "DRAFT_NOT_LOCKED",
+  "protocol_version": "6.1.0-DRAFT-BINDING-AMENDMENT",
+  "revised_gate_candidates": {
+    "G10_V3": {
+      "candidate_status": "TECHNICALLY_VERIFIED_LOCAL_CANDIDATE",
+      "name": "LOCAL_DATABASE_PERSISTENCE_AND_ACCOUNTING_INTEGRITY",
+      "requirements": [
+        "Persistent database path",
+        "SQLite PRAGMA integrity_check",
+        "WAL configuration",
+        "Atomic accounting",
+        "Event uniqueness",
+        "Idempotency",
+        "Existing hash-chain verification",
+        "Safe restart behavior"
+      ]
+    },
+    "G12_V3": {
+      "backup_scheduler": "DISABLED",
+      "counted_as_technically_passed": false,
+      "independent_disaster_recovery": "NOT_AVAILABLE",
+      "name": "BACKUP_REQUIREMENT_DEFERRED_BY_OPERATOR",
+      "restore_verification": "NOT_REQUIRED_IN_CURRENT_PROFILE",
+      "technical_backup_verification": "NOT_PERFORMED"
+    }
+  },
+  "statistical_evaluation_contract_ref": {
+    "approval_status": "PROPOSED_PENDING_FINAL_OPERATOR_APPROVAL",
+    "comparison_family_size": 5,
+    "file": "CBE_Sprint_71_1_Final_Statistical_Contract.json",
+    "sha256": "54e6219e3c3941e116621472cd4db4d7118f169790e07cc336282bfc2cbf4110"
+  },
+  "storage_governance": {
+    "backup_retention_automation_enabled": false,
+    "daily_local_backup_enabled": false,
+    "daily_local_backup_required": false,
+    "database_persistence_preserved": [
+      "SQLite WAL database on existing persistent volume",
+      "Atomic transactions & Decimal ROUND_DOWN accounting",
+      "Unique event identities & idempotency",
+      "Application-level event hash chain & integrity validation"
+    ],
+    "external_backup_enabled": false,
+    "external_backup_required": false,
+    "independent_immutability_verified": false,
+    "mode": "LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED",
+    "offhost_disaster_recovery_verified": false,
+    "residual_risk_disclosure": "Local SQLite persistence does NOT protect against complete VPS loss, physical disk failure, or privileged host compromise. Backup requirements are deferred by operator decision, not technically satisfied.",
+    "scheduled_checkpoint_enabled": false
+  }
+}

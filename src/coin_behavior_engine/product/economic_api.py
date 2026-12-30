@@ -34,12 +34,112 @@ from coin_behavior_engine.economic_engine.paper_engine_v2 import (
     compute_policy_hash_manifest,
 )
 from coin_behavior_engine.economic_engine.paper_event_store import EVENT_STORE_IDENTITY, SCHEMA_VERSION
+from coin_behavior_engine.economic_engine.paper_observation_runtime import (
+    PAPER_RUNTIME_IDENTITY,
+    PaperObservationRuntime,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 S63_DIR = REPO_ROOT / "research_outputs" / "sprint63_paper_portfolio_protocol_design"
 S65_DIR = REPO_ROOT / "research_outputs" / "sprint65_dashboard_v17"
 
 _CACHE: Dict[str, Any] = {}
+
+_LIFECYCLE_LABELS_TR: Dict[str, str] = {
+    "ACTIVE": "Bilimsel gözlem aktif",
+    "INACTIVE": "Bilimsel gözlem henüz başlamadı",
+    "DRAFT": "Bilimsel gözlem henüz başlamadı",
+    "PAUSED": "Gözlem duraklatıldı",
+    "INTEGRITY_REVIEW_REQUIRED": "Bütünlük incelemesi gerekli",
+    "AWAITING_FINAL_EVALUATION": "Gözlem tamamlandı",
+    "COMPLETED": "Gözlem tamamlandı",
+    "DATA_UNAVAILABLE": "Veri geçici olarak kullanılamıyor",
+}
+
+
+def _read_live_runtime_operational_state() -> Dict[str, Any]:
+    """Read live persisted SQLite operational state under strict Option B allowlist.
+
+    If CBE_PAPER_EVENT_STORE_DB is set and cannot be opened/verified, returns explicit
+    DATA_UNAVAILABLE degraded state (never silently fakes healthy inactive!).
+    """
+    db_env = os.environ.get("CBE_PAPER_EVENT_STORE_DB", "").strip()
+    if not db_env:
+        return {
+            "source": "DEFAULT_INACTIVE_NO_DB_CONFIGURED",
+            "db_accessible": True,
+            "campaign_exists": False,
+            "campaign_id": None,
+            "lifecycle_state": CURRENT_CAMPAIGN_STATE,
+            "observation_active": OBSERVATION_ACTIVE,
+            "protocol_locked": PROTOCOL_LOCKED,
+            "formal_lock_id": None,
+            "observation_start_utc": None,
+            "observation_end_utc": None,
+            "elapsed_hours": None,
+            "remaining_hours": None,
+            "next_scheduled_review_utc": None,
+            "scheduler_status": "STOPPED",
+            "scheduler_healthy": False,
+            "scheduler_heartbeat_stale": True,
+            "last_scheduler_heartbeat_utc": None,
+            "integrity_valid": True,
+            "generic_incident_count": 0,
+            "restricted_performance_transmitted": False,
+        }
+    try:
+        db_path = Path(db_env)
+        if not db_path.exists():
+            return {
+                "source": "CONFIGURED_DB_NOT_YET_INITIALIZED",
+                "db_accessible": True,
+                "campaign_exists": False,
+                "campaign_id": None,
+                "lifecycle_state": "INACTIVE",
+                "observation_active": False,
+                "protocol_locked": False,
+                "formal_lock_id": None,
+                "observation_start_utc": None,
+                "observation_end_utc": None,
+                "elapsed_hours": None,
+                "remaining_hours": None,
+                "next_scheduled_review_utc": None,
+                "scheduler_status": "STOPPED",
+                "scheduler_healthy": False,
+                "scheduler_heartbeat_stale": True,
+                "last_scheduler_heartbeat_utc": None,
+                "integrity_valid": True,
+                "generic_incident_count": 0,
+                "restricted_performance_transmitted": False,
+            }
+        rt = PaperObservationRuntime(db_path)
+        snap = rt.get_option_b_operational_snapshot()
+        snap["source"] = "LIVE_SQLITE_PERSISTED_STATE"
+        snap["db_accessible"] = True
+        return snap
+    except Exception:
+        return {
+            "source": "SQLITE_ACCESS_ERROR",
+            "db_accessible": False,
+            "campaign_exists": False,
+            "campaign_id": None,
+            "lifecycle_state": "DATA_UNAVAILABLE",
+            "observation_active": False,
+            "protocol_locked": False,
+            "formal_lock_id": None,
+            "observation_start_utc": None,
+            "observation_end_utc": None,
+            "elapsed_hours": None,
+            "remaining_hours": None,
+            "next_scheduled_review_utc": None,
+            "scheduler_status": "UNAVAILABLE",
+            "scheduler_healthy": False,
+            "scheduler_heartbeat_stale": True,
+            "last_scheduler_heartbeat_utc": None,
+            "integrity_valid": False,
+            "generic_incident_count": 1,
+            "restricted_performance_transmitted": False,
+        }
 
 
 def _load_cached_json(key: str, path: Path) -> Dict[str, Any]:
@@ -188,19 +288,31 @@ class EconomicApiService:
         )
 
         if url_path == "/api/economic/v1/status":
+            live = _read_live_runtime_operational_state()
+            lc_state = live["lifecycle_state"]
+            lc_label_tr = _LIFECYCLE_LABELS_TR.get(lc_state, "Bilimsel gözlem henüz başlamadı")
+            sched_tr = (
+                "Zamanlayıcı çalışıyor"
+                if live["scheduler_healthy"]
+                else ("Zamanlayıcı bağlantısı kesildi" if live["campaign_exists"] else "Zamanlayıcı beklemede")
+            )
             return 200, {
                 "evidence_type": "OPERATIONAL_METADATA",
                 "dashboard_version": "V17",
-                "paper_engine_identity": PAPER_ENGINE_IDENTITY,
+                "paper_engine_identity": PAPER_RUNTIME_IDENTITY if live["campaign_exists"] else PAPER_ENGINE_IDENTITY,
                 "event_store_identity": EVENT_STORE_IDENTITY,
                 "event_store_schema_version": SCHEMA_VERSION,
-                "campaign_state": CURRENT_CAMPAIGN_STATE,
-                "campaign_state_tr": "DRAFT / Başlatılmadı",
+                "state_source": live["source"],
+                "db_accessible": live["db_accessible"],
+                "campaign_exists": live["campaign_exists"],
+                "campaign_id": live["campaign_id"],
+                "campaign_state": lc_state,
+                "campaign_state_tr": lc_label_tr,
                 "visibility_policy": "OPTION_B_OPERATIONAL_ONLY_PERFORMANCE_RESTRICTED",
                 "restricted_performance_transmitted": False,
                 "approved_execution_parameters_count": 17,
                 "p1_order_book_sync_remediated": True,
-                "latest_protocol_candidate": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6",
+                "latest_protocol_candidate": "CBE-PAPER-PORTFOLIO-OBSERVATION-DRAFT-V6.1",
                 "storage_governance_mode": "LOCAL_PERSISTENCE_ONLY_BACKUPS_DEFERRED",
                 "external_backup_required": False,
                 "external_backup_enabled": False,
@@ -214,17 +326,21 @@ class EconomicApiService:
                     "persistence": "Kalıcı yerel veri deposu",
                     "backup": "Yedekleme şu aşamada devre dışı",
                     "external_storage": "Harici depolama kullanılmıyor",
-                    "observation": "Bilimsel gözlem henüz başlamadı",
-                    "protocol": "Protokol nihai onay bekliyor",
+                    "observation": lc_label_tr,
+                    "protocol": "Protokol kilitli" if live["protocol_locked"] else "Protokol nihai onay bekliyor",
                     "risk": "Veri kaybı riski: bağımsız yedekleme bulunmuyor",
+                    "real_money": "Gerçek para kullanılmıyor",
+                    "real_trading": "Gerçek ticaret devre dışı",
+                    "option_b": "Korunan bilimsel sonuçlar kısıtlı",
                 },
                 "simulation_only": SIMULATION_ONLY,
                 "real_trading_enabled": REAL_TRADING_ENABLED,
                 "real_execution_allowed": REAL_EXECUTION_ALLOWED,
                 "live_model_inference_enabled": LIVE_MODEL_INFERENCE_ENABLED,
                 "production_approved": PRODUCTION_APPROVED,
-                "observation_active": OBSERVATION_ACTIVE,
-                "protocol_locked": PROTOCOL_LOCKED,
+                "observation_active": bool(live["observation_active"]),
+                "protocol_locked": bool(live["protocol_locked"]),
+                "formal_lock_id": live["formal_lock_id"],
                 "planned_virtual_capital_usdt": 60000.0,
                 "planned_portfolio_count": 6,
                 "planned_observation_duration_days": 180,
@@ -233,10 +349,20 @@ class EconomicApiService:
                 "actual_realized_pnl_usdt": None,
                 "actual_unrealized_pnl_usdt": None,
                 "actual_drawdown_pct": None,
-                "actual_observation_start_utc": None,
-                "actual_elapsed_duration_hours": None,
-                "balances_initialized": False,
-                "activation_readiness": "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
+                "actual_observation_start_utc": live["observation_start_utc"],
+                "actual_observation_end_utc": live["observation_end_utc"],
+                "actual_elapsed_duration_hours": live["elapsed_hours"],
+                "remaining_duration_hours": live["remaining_hours"],
+                "next_scheduled_review_utc": live["next_scheduled_review_utc"],
+                "last_scheduler_heartbeat_utc": live["last_scheduler_heartbeat_utc"],
+                "scheduler_status": live["scheduler_status"],
+                "scheduler_healthy": live["scheduler_healthy"],
+                "scheduler_heartbeat_stale": live["scheduler_heartbeat_stale"],
+                "scheduler_status_tr": sched_tr,
+                "integrity_valid": live["integrity_valid"],
+                "generic_incident_count": live["generic_incident_count"],
+                "balances_initialized": bool(live["campaign_exists"]),
+                "activation_readiness": "PAPER_OBSERVATION_ACTIVE" if live["observation_active"] else "PAPER_OBSERVATION_ACTIVATION_BLOCKED",
                 "default_timezone": "Europe/Istanbul",
                 "internal_timezone": "UTC",
             }

@@ -1,0 +1,15 @@
+{
+  "file_count": 7,
+  "files": {
+    "CBE_Paper_Portfolio_Observation_Protocol_DRAFT_V6_1.json": "032919f030389a6cc199d03a29766bfc9a8d0c8bb84345a4eda8b5ae8a639010",
+    "CBE_Sprint_72_1_End_To_End_Acceptance.json": "5131ed14df6b8fe06a8724196cf8e86e5a39565c497f0bc82cec3b1c64b464ec",
+    "CBE_Sprint_72_1_Final_Report.md": "be5bd55e0851d4786d0054ed37c62f97d7eb52bd443e1e0fce5cd9cb76b96720",
+    "CBE_Sprint_72_1_P0_Closure_And_Regression.json": "e9c60b5c6d7718328e2a1eb499b4b971b0fa848c8d324410dda98b5b5334c23a",
+    "CBE_Sprint_72_1_Production_Release_Plan.md": "4079f027eb8ac9eccf50f8710e43697bff9a5d974bf8f5d1f89514c108df1db3",
+    "CBE_Sprint_72_1_Protocol_Semantic_Diff.json": "41406ff52076a05d661e0cac3a8e1d058ee8f6034f7f7693029337a0db53e2b1",
+    "CBE_Sprint_72_1_Runtime_Implementation_Manifest.json": "87ec5e238f9b9f818a48086701789a3f6952146c30caa185aea5ed32c5992ce5"
+  },
+  "manifest_excludes_self": true,
+  "sprint": "72.1",
+  "total_deliverables_including_manifest": 8
+}

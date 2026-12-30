@@ -1,0 +1,17 @@
+{
+  "actual_production_observation_active": false,
+  "critical_failure_cases_covered": 16,
+  "generated_at_utc": "2026-12-30T00:17:34Z",
+  "lifecycle_steps_covered": 27,
+  "option_b_canary_leakage_tested": true,
+  "production_read_only_snapshot": {
+    "common_contiguous_closed_1h_candles": 342,
+    "production_runtime_commit": "8105a936274663c427f7f29005c19929e66c0ec5",
+    "production_unchanged": true,
+    "warmup_ready": true
+  },
+  "sprint": "72.1",
+  "subprocess_smoke_test_included": true,
+  "test_suite": "tests/test_sprint72_1_runtime_completion.py",
+  "verification_classification": "SYNTHETIC_END_TO_END_RUNTIME_VERIFIED"
+}
